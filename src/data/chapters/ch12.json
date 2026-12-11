@@ -1,0 +1,784 @@
+{
+  "id": "ch-12",
+  "number": "12",
+  "title": "Responsive Design",
+  "description": "Adapt layouts to any viewport using relative units, @media breakpoints, fluid clamp(), and CSS variables.",
+  "lessons": [
+    {
+      "id": "css-12-units",
+      "slug": "units",
+      "chapterId": "ch-12",
+      "chapterNumber": "12",
+      "chapterTitle": "Responsive Design",
+      "title": "Units",
+      "summary": "Replace rigid px measurements with flexible %, vw screen percentages, and user-respecting rem units so layouts look great on phones and monitors.",
+      "keywords": [
+        "px",
+        "%",
+        "rem",
+        "vw",
+        "units"
+      ],
+      "steps": [
+        {
+          "id": "un-s1",
+          "title": "Use % and vw for layout widths, and rem for typography/spacing",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** Pixel values (`px`) stay frozen no matter what device the user opens. Relative units (`%`, `vw`, `rem`) let your site breathe and stretch naturally on any screen!",
+            "**Small details:** `%` measures relative to the parent container's width; `vw` measures `%` of the whole browser window (`1vw = 1%` of screen width); `rem` scales relative to the root `<html>` font size (usually `16px`, so `1.5rem = 24px`).",
+            "**Beginner tip:** Use `rem` for font sizes and spacing—if a user bumps their browser zoom/default text size for easier reading, `rem` scales up respectfully while `px` stays stubborn."
+          ],
+          "legend": [
+            {
+              "label": "Relative %, rem, vw",
+              "tone": "b"
+            },
+            {
+              "label": "Rigid px",
+              "tone": "c"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "un-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "u1",
+                  "label": ".container { width: 90%; max-width: 45rem; }",
+                  "provenanceId": "box",
+                  "state": "added"
+                },
+                {
+                  "id": "u2",
+                  "label": "h1 { font-size: 2rem; }",
+                  "provenanceId": "txt",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "90% · 45rem · 2rem",
+            "box": {
+              "elementLabel": ".container (width: 90%)",
+              "provenanceId": "box",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 250,
+                "height": 68
+              },
+              "padding": {
+                "top": 16,
+                "right": 16,
+                "bottom": 16,
+                "left": 16
+              },
+              "border": {
+                "top": 2,
+                "right": 2,
+                "bottom": 2,
+                "left": 2
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 250
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/units",
+            "statusText": "✓ Fluid % container + accessible rem typography",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "90% Fluid Container (2rem heading)",
+                "provenanceId": "box",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "%, rem, vw",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "width",
+              "value": "90%",
+              "origin": ".container",
+              "provenanceId": "box",
+              "state": "changed"
+            },
+            {
+              "property": "font-size",
+              "value": "2rem (32px)",
+              "origin": "h1",
+              "provenanceId": "txt",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".container { width: 90%; padding: 1.5rem; }",
+              "highlight": true,
+              "provenanceId": "box"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "h1 { font-size: 2rem; }",
+              "highlight": true,
+              "provenanceId": "txt"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Experiment with % widths and rem font sizes.",
+        "starterHtml": "<div class=\"wrap\"><h1>Responsive Units</h1><p>This box uses 90% width and 1.25rem padding.</p></div>",
+        "starterCss": ".wrap { width: 90%; max-width: 30rem; padding: 1.25rem; background: #d7eeea; border-radius: 10px; }\nh1 { font-size: 1.75rem; margin: 0 0 0.5rem; }",
+        "exercises": [
+          "Change .container width between 90% and 70vw.",
+          "Scale heading font-size with rem (e.g. 1.5rem vs 2.2rem).",
+          "Compare how rem padding responds consistently compared to px."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "rem",
+          "meaning": "Relative to root <html> font size (1rem = 16px by default).",
+          "example": "font-size: 1.5rem;",
+          "kind": "css"
+        },
+        {
+          "syntax": "%",
+          "meaning": "Percentage relative to the parent element's dimension.",
+          "example": "width: 90%;",
+          "kind": "css"
+        },
+        {
+          "syntax": "vw / vh",
+          "meaning": "1% of the browser viewport width (vw) or height (vh).",
+          "example": "min-height: 50vh;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Convert a fixed layout",
+        "prompt": "Convert .panel from fixed px to responsive units: width: 90%, max-width: 30rem, and padding: 1.5rem.",
+        "hint": "Replace fixed px with width: 90%; max-width: 30rem; and padding: 1.5rem;.",
+        "starterHtml": "<div class=\"panel\">Convert me from rigid px!</div>",
+        "starterCss": ".panel { width: 600px; padding: 24px; background: #fde6dd; border: 1.5px solid #1f1d1a; }",
+        "solutionHtml": "<div class=\"panel\">Convert me from rigid px!</div>",
+        "solutionCss": ".panel { width: 90%; max-width: 30rem; padding: 1.5rem; background: #fde6dd; border: 1.5px solid #1f1d1a; }",
+        "checks": [
+          {
+            "id": "chk-pct",
+            "label": "Uses % width in CSS",
+            "type": "cssText",
+            "pattern": "width:\\s*90%"
+          },
+          {
+            "id": "chk-rem",
+            "label": "Uses rem for max-width and padding",
+            "type": "cssText",
+            "pattern": "30rem[\\s\\S]*1\\.5rem|1\\.5rem[\\s\\S]*30rem"
+          },
+          {
+            "id": "chk-pad",
+            "label": "Computed padding-top is 24px (1.5rem)",
+            "type": "computed",
+            "selector": ".panel",
+            "property": "padding-top",
+            "equals": "24px"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-12-media-queries",
+      "slug": "media-queries",
+      "chapterId": "ch-12",
+      "chapterNumber": "12",
+      "chapterTitle": "Responsive Design",
+      "title": "Media queries",
+      "summary": "Change layouts cleanly at specific screen width breakpoints using @media (max-width) and @media (min-width) without disturbing desktop designs.",
+      "keywords": [
+        "@media",
+        "max-width",
+        "min-width",
+        "mobile navbar",
+        "breakpoint"
+      ],
+      "steps": [
+        {
+          "id": "mq-s1",
+          "title": "Switch a horizontal navbar to a vertical stack below 768px",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Media queries act like 'if' statements in CSS: 'IF the screen is narrow like a phone, stack these links vertically instead of squeezing them side-by-side.'",
+            "**Small details:** Rules wrapped inside `@media (max-width: 767px) { ... }` apply **only** when the browser viewport is `767px` wide or narrower, leaving Desktop (`>=1024px`) and Tablet (`768px–1023px`) completely untouched!",
+            "**Beginner tip:** Put your `@media` overrides *after* your default styles so matching screen sizes cleanly override earlier rules."
+          ],
+          "legend": [
+            {
+              "label": "Desktop/Tablet (>=768px)",
+              "tone": "b"
+            },
+            {
+              "label": "Mobile @media (<=767px)",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "mq-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "m1",
+                  "label": ".nav { display: flex; flex-direction: row; }",
+                  "provenanceId": "nav",
+                  "state": "idle"
+                },
+                {
+                  "id": "m2",
+                  "label": "@media (max-width: 767px) { .nav { flex-direction: column; } }",
+                  "provenanceId": "mob",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "flex",
+            "metricPill": "@media (max-width: 767px)",
+            "flex": {
+              "direction": "column",
+              "justifyContent": "flex-start",
+              "alignItems": "stretch",
+              "wrap": "nowrap",
+              "gap": 6,
+              "containerLabel": ".nav on mobile",
+              "provenanceId": "mob",
+              "items": [
+                {
+                  "id": "i1",
+                  "label": "Home",
+                  "provenanceId": "mob",
+                  "highlight": true
+                },
+                {
+                  "id": "i2",
+                  "label": "Docs",
+                  "provenanceId": "mob",
+                  "highlight": true
+                },
+                {
+                  "id": "i3",
+                  "label": "About",
+                  "provenanceId": "mob",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev (375px)",
+            "statusText": "✓ Stacked cleanly on mobile without breaking desktop",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "nav",
+                "text": "Mobile Stacked Nav",
+                "subtext": "Triggered at <= 767px",
+                "provenanceId": "mob",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "@media active",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "@media (max-width: 767px)",
+              "value": "flex-direction: column",
+              "origin": "breakpoint",
+              "provenanceId": "mob",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".nav { display: flex; gap: 10px; }",
+              "provenanceId": "nav"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "@media (max-width: 767px) { .nav { flex-direction: column; } }",
+              "highlight": true,
+              "provenanceId": "mob"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Adjust the @media max-width breakpoint or mobile styles.",
+        "starterHtml": "<nav class=\"nav\">\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Lessons</a>\n  <a href=\"#\">Contact</a>\n</nav>",
+        "starterCss": ".nav { display: flex; gap: 10px; }\n.nav a { background: #d7eeea; padding: 6px 12px; border-radius: 8px; text-decoration: none; color: #1f1d1a; }\n@media (max-width: 500px) {\n  .nav { flex-direction: column; }\n}",
+        "exercises": [
+          "Change the @media breakpoint pixel width to see .nav switch between row and column.",
+          "Add a background-color change inside the @media rule.",
+          "Practice writing a min-width query for desktop screens."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "@media (max-width: 767px)",
+          "meaning": "Applies CSS only when the viewport is 767px wide or narrower.",
+          "example": "@media (max-width: 767px) { .nav { flex-direction: column; } }",
+          "kind": "css"
+        },
+        {
+          "syntax": "@media (min-width: 768px)",
+          "meaning": "Mobile-first breakpoint applying CSS on tablets and wider screens.",
+          "example": "@media (min-width: 768px) { .grid { grid-template-columns: 1fr 1fr; } }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Mobile navbar",
+        "prompt": "Keep .nav as a horizontal flex row by default, and add a @media (max-width: 600px) rule that switches .nav to flex-direction: column.",
+        "hint": "Write @media (max-width: 600px) { .nav { flex-direction: column; } } below .nav { display: flex; }.",
+        "starterHtml": "<nav class=\"nav\"><a href=\"#\">Home</a><a href=\"#\">Docs</a><a href=\"#\">Blog</a></nav>",
+        "starterCss": ".nav { display: flex; gap: 8px; }\n.nav a { background: #fde6dd; padding: 6px 12px; border-radius: 6px; text-decoration: none; color: #1f1d1a; }",
+        "solutionHtml": "<nav class=\"nav\"><a href=\"#\">Home</a><a href=\"#\">Docs</a><a href=\"#\">Blog</a></nav>",
+        "solutionCss": ".nav { display: flex; gap: 8px; }\n.nav a { background: #fde6dd; padding: 6px 12px; border-radius: 6px; text-decoration: none; color: #1f1d1a; }\n@media (max-width: 600px) {\n  .nav { flex-direction: column; }\n}",
+        "checks": [
+          {
+            "id": "chk-flex",
+            "label": ".nav defaults to display: flex",
+            "type": "computed",
+            "selector": ".nav",
+            "property": "display",
+            "equals": "flex"
+          },
+          {
+            "id": "chk-mq",
+            "label": "Defines @media (max-width: 600px)",
+            "type": "cssText",
+            "pattern": "@media\\s*\\(\\s*max-width:\\s*600px\\s*\\)"
+          },
+          {
+            "id": "chk-col",
+            "label": "Switches flex-direction: column inside media query",
+            "type": "cssText",
+            "pattern": "flex-direction:\\s*column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-12-fluid",
+      "slug": "fluid-sizing",
+      "chapterId": "ch-12",
+      "chapterNumber": "12",
+      "chapterTitle": "Responsive Design",
+      "title": "Fluid sizing",
+      "summary": "Scale font sizes and card widths smoothly between minimum and maximum limits with clamp(), min(), and max()—no media queries needed!",
+      "keywords": [
+        "clamp",
+        "min",
+        "max",
+        "fluid headings"
+      ],
+      "steps": [
+        {
+          "id": "fls-s1",
+          "title": "Scale headings fluidly with clamp(min, preferred, max)",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** `clamp()` gives headings a smart cruise-control range: never shrink smaller than a comfortable minimum, grow smoothly with the screen in the middle, and stop at a neat maximum!",
+            "**Small details:** `font-size: clamp(1.5rem, 4vw, 3rem)` keeps text >= `1.5rem` on tiny phones, tracks `4vw` on tablets, and caps at `3rem` on huge monitors. Similarly, `width: min(90%, 400px)` automatically picks whichever value is smaller at that moment.",
+            "**Beginner tip:** Always include a `rem` base inside `clamp()`'s middle value (like `1rem + 2vw`) in real sites so users can still zoom text smoothly."
+          ],
+          "legend": [
+            {
+              "label": "Fluid clamp()",
+              "tone": "b"
+            },
+            {
+              "label": "Min / Max bounds",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "fls-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": "font-size: clamp(1.5rem, 4vw, 3rem);",
+                  "provenanceId": "h1",
+                  "state": "added"
+                },
+                {
+                  "id": "c2",
+                  "label": "width: min(90%, 400px);",
+                  "provenanceId": "box",
+                  "state": "idle"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "24px .. 4vw .. 48px",
+            "box": {
+              "elementLabel": "h1 (fluid clamp)",
+              "provenanceId": "h1",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 240,
+                "height": 58
+              },
+              "padding": {
+                "top": 10,
+                "right": 10,
+                "bottom": 10,
+                "left": 10
+              },
+              "border": {
+                "top": 1,
+                "right": 1,
+                "bottom": 1,
+                "left": 1
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 240
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/fluid",
+            "statusText": "✓ Heading scales smoothly between 24px and 48px",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "h1",
+                "text": "Fluid Title",
+                "badge": "clamp()",
+                "provenanceId": "h1",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "clamp / min / max",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "font-size",
+              "value": "clamp(1.5rem, 4vw, 3rem)",
+              "origin": "h1",
+              "provenanceId": "h1",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": "h1 { font-size: clamp(1.5rem, 4vw, 3rem); }",
+              "highlight": true,
+              "provenanceId": "h1"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".card { width: min(90%, 400px); }",
+              "provenanceId": "box"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Edit the clamp() minimum, viewport vw, and maximum on .fluid-title.",
+        "starterHtml": "<h1 class=\"fluid-title\">Fluid Typography</h1>",
+        "starterCss": ".fluid-title {\n  font-size: clamp(1.4rem, 5vw, 2.75rem);\n  width: min(92%, 420px);\n}",
+        "exercises": [
+          "Adjust the minimum and maximum limits inside clamp(1.2rem, 4vw, 2.5rem).",
+          "Try width: min(92%, 380px) on a card.",
+          "Try max(200px, 40%) to enforce a floor width."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "clamp(min, val, max)",
+          "meaning": "Clamps a fluid value between a minimum floor and maximum ceiling.",
+          "example": "font-size: clamp(1.25rem, 4vw, 2.5rem);",
+          "kind": "css"
+        },
+        {
+          "syntax": "min(a, b) / max(a, b)",
+          "meaning": "Picks the smaller or larger value dynamically.",
+          "example": "width: min(90%, 500px);",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Fluid headings",
+        "prompt": "Set .hero-title font-size using clamp() (e.g. clamp(1.5rem, 5vw, 3rem)) and set .card width using min(90%, 360px).",
+        "hint": "Use font-size: clamp(1.5rem, 5vw, 3rem); on .hero-title and width: min(90%, 360px); on .card.",
+        "starterHtml": "<div class=\"card\"><h1 class=\"hero-title\">Fluid Heading</h1></div>",
+        "starterCss": ".card { padding: 14px; background: #d7eeea; }\n.hero-title { margin: 0; }",
+        "solutionHtml": "<div class=\"card\"><h1 class=\"hero-title\">Fluid Heading</h1></div>",
+        "solutionCss": ".card { width: min(90%, 360px); padding: 14px; background: #d7eeea; }\n.hero-title { margin: 0; font-size: clamp(1.5rem, 5vw, 3rem); }",
+        "checks": [
+          {
+            "id": "chk-clamp",
+            "label": "Uses clamp() for .hero-title font-size",
+            "type": "cssText",
+            "pattern": "font-size:\\s*clamp\\("
+          },
+          {
+            "id": "chk-min",
+            "label": "Uses min() for .card width",
+            "type": "cssText",
+            "pattern": "width:\\s*min\\("
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-12-variables",
+      "slug": "variables",
+      "chapterId": "ch-12",
+      "chapterNumber": "12",
+      "chapterTitle": "Responsive Design",
+      "title": "Variables",
+      "summary": "Store reusable theme colors and spacing in CSS custom properties (--var), read them with var(), and do live math with calc().",
+      "keywords": [
+        "custom properties",
+        "var",
+        "calc",
+        "theme",
+        "variables"
+      ],
+      "steps": [
+        {
+          "id": "vr-s1",
+          "title": "Define --tokens on :root and override them for dark themes",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** CSS Variables (`--tokens`) work like saved color swatches: define `--bg: #fbfaf6` once at the top, and reuse `var(--bg)` in 50 places across your app!",
+            "**Small details:** Putting `--bg`, `--ink`, and `--pad` inside `:root` makes them available everywhere. Pair variables with `calc(var(--pad) + 4px)` for dynamic math, or swap values inside `[data-theme='dark']` to power Light & Dark modes instantly!",
+            "**Beginner tip:** Custom property names ALWAYS start with double hyphens (`--`) and are case-sensitive (`--Ink` ≠ `--ink`)."
+          ],
+          "legend": [
+            {
+              "label": "--custom-property",
+              "tone": "b"
+            },
+            {
+              "label": "var() & calc()",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "vr-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "v1",
+                  "label": ":root { --accent: #e8714f; --pad: 12px; }",
+                  "provenanceId": "root",
+                  "state": "active"
+                },
+                {
+                  "id": "v2",
+                  "label": ".btn { background: var(--accent); padding: calc(var(--pad) * 1.5); }",
+                  "provenanceId": "btn",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "--accent → var(--accent)",
+            "root": {
+              "id": "rt",
+              "tag": ":root",
+              "detail": "--accent: #e8714f",
+              "provenanceId": "root",
+              "highlight": "active",
+              "children": [
+                {
+                  "id": "bt",
+                  "tag": ".btn",
+                  "detail": "var(--accent) + calc()",
+                  "provenanceId": "btn",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/theme",
+            "statusText": "✓ Theme switched via CSS custom properties",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "button",
+                "text": "Themed Button",
+                "badge": "var(--accent)",
+                "provenanceId": "btn",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "var() + calc()",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "padding",
+              "value": "calc(12px * 1.5) = 18px",
+              "origin": "var(--pad)",
+              "provenanceId": "btn",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ":root { --bg: #fbfaf6; --ink: #1f1d1a; --pad: 12px; }",
+              "highlight": true,
+              "provenanceId": "root"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".card { background: var(--bg); color: var(--ink); padding: calc(var(--pad) + 4px); }",
+              "highlight": true,
+              "provenanceId": "btn"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Toggle .dark on the wrapper or edit --bg and --accent variables.",
+        "starterHtml": "<div class=\"card dark\">\n  <h3>Theme Card</h3>\n  <p>Powered by CSS variables and calc().</p>\n</div>",
+        "starterCss": ":root { --bg: #fbfaf6; --ink: #1f1d1a; --space: 10px; }\n.dark { --bg: #1c1b18; --ink: #f1ede5; }\n.card {\n  background: var(--bg);\n  color: var(--ink);\n  padding: calc(var(--space) * 1.5);\n  border-radius: 10px;\n}",
+        "exercises": [
+          "Change --brand or --bg color inside :root and watch every element update together.",
+          "Update calc(var(--pad) + 8px) inside styles.css.",
+          "Add a new --radius variable and apply it via var(--radius)."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "--name: value;",
+          "meaning": "Declares a reusable CSS custom property inside a selector (often :root).",
+          "example": ":root { --accent: #e8714f; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "var(--name)",
+          "meaning": "Reads the value of a custom property.",
+          "example": "color: var(--accent);",
+          "kind": "css"
+        },
+        {
+          "syntax": "calc(a + b)",
+          "meaning": "Performs live CSS math mixing units and variables.",
+          "example": "padding: calc(var(--pad) * 2);",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Light and dark theme",
+        "prompt": "Define --bg and --ink on :root, override them inside .theme-dark, and apply them to .card using var() along with a calc() padding.",
+        "hint": "Set :root { --bg: #fbfaf6; --ink: #1f1d1a; --unit: 8px; }, .theme-dark { --bg: #1c1b18; --ink: #f1ede5; }, and .card { background-color: var(--bg); color: var(--ink); padding: calc(var(--unit) * 2); }.",
+        "starterHtml": "<div class=\"card theme-dark\">Dark Mode Card</div>",
+        "starterCss": ".card { border-radius: 10px; }",
+        "solutionHtml": "<div class=\"card theme-dark\">Dark Mode Card</div>",
+        "solutionCss": ":root { --bg: #fbfaf6; --ink: #1f1d1a; --unit: 8px; }\n.theme-dark { --bg: #1c1b18; --ink: #f1ede5; }\n.card {\n  background-color: var(--bg);\n  color: var(--ink);\n  padding: calc(var(--unit) * 2);\n  border-radius: 10px;\n}",
+        "checks": [
+          {
+            "id": "chk-vars",
+            "label": "Uses var(--...) and calc(...) in CSS",
+            "type": "cssText",
+            "pattern": "var\\(--[\\s\\S]*calc\\("
+          },
+          {
+            "id": "chk-bg",
+            "label": ".card resolves dark background rgb(28, 27, 24)",
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "rgb(28, 27, 24)"
+          },
+          {
+            "id": "chk-pad",
+            "label": ".card padding resolves to 16px",
+            "type": "computed",
+            "selector": ".card",
+            "property": "padding-top",
+            "equals": "16px"
+          }
+        ]
+      }
+    }
+  ]
+}

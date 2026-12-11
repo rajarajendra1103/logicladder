@@ -1,0 +1,1125 @@
+{
+  "id": "ch-07",
+  "number": "07",
+  "title": "Forms",
+  "description": "Build accessible interactive forms with labels, submit/reset buttons, dropdown optgroups, datalist autocomplete, fieldsets, and validation.",
+  "lessons": [
+    {
+      "id": "html-07-basic-form",
+      "slug": "basic-form",
+      "chapterId": "ch-07",
+      "chapterNumber": "07",
+      "chapterTitle": "Forms",
+      "title": "Basic form & buttons",
+      "summary": "Build accessible forms by matching <label for> to <input id>, and learn the difference between submit, reset, and plain button actions.",
+      "keywords": [
+        "form",
+        "label",
+        "input",
+        "button",
+        "submit",
+        "reset",
+        "login"
+      ],
+      "steps": [
+        {
+          "id": "bf-s1",
+          "title": "Pair every <input> with a matching <label for>",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** `<label>` is the name tag glued to an input box. Linking them properly means clicking the word 'Email' jumps the typing cursor right into the Email box!",
+            "**Small details:** Match `<label for=\"email\">` to `<input id=\"email\">` using the exact same ID string. Inside `<form>`, clicking a submit button sends all named field values together.",
+            "**Beginner tip:** Never replace `<label>` with `placeholder` text alone—placeholders vanish the moment you start typing, leaving users guessing what box they're editing."
+          ],
+          "legend": [
+            {
+              "label": "Form & Label",
+              "tone": "a"
+            },
+            {
+              "label": "Input & Submit",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "bf-src-1",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "f1",
+                  "label": "<form>",
+                  "provenanceId": "form",
+                  "state": "active",
+                  "indent": 0
+                },
+                {
+                  "id": "f2",
+                  "label": "<label for=\"email\">Email</label>",
+                  "provenanceId": "email",
+                  "state": "added",
+                  "indent": 1
+                },
+                {
+                  "id": "f3",
+                  "label": "<input id=\"email\" type=\"email\">",
+                  "provenanceId": "email",
+                  "state": "added",
+                  "indent": 1
+                },
+                {
+                  "id": "f4",
+                  "label": "<button type=\"submit\">Log in</button>",
+                  "provenanceId": "btn",
+                  "state": "idle",
+                  "indent": 1
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "for=\"email\" ↔ id=\"email\"",
+            "root": {
+              "id": "form",
+              "tag": "form",
+              "provenanceId": "form",
+              "children": [
+                {
+                  "id": "l",
+                  "tag": "label[for=email]",
+                  "detail": "\"Email\"",
+                  "provenanceId": "email",
+                  "highlight": "active"
+                },
+                {
+                  "id": "i",
+                  "tag": "input#email",
+                  "detail": "type=\"email\"",
+                  "provenanceId": "email",
+                  "highlight": "active"
+                },
+                {
+                  "id": "b",
+                  "tag": "button[type=submit]",
+                  "detail": "\"Log in\"",
+                  "provenanceId": "btn"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/login",
+            "statusText": "✓ Accessible form with paired labels",
+            "statusTone": "ok",
+            "containerProvenanceId": "form",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Email: [ you@site.dev ]",
+                "badge": "paired",
+                "provenanceId": "email",
+                "tone": "b"
+              },
+              {
+                "id": "n2",
+                "tag": "button",
+                "text": "Log in",
+                "badge": "submit",
+                "provenanceId": "btn",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "for ↔ id paired",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "for / id",
+              "value": "email ↔ email",
+              "origin": "<label> + <input>",
+              "provenanceId": "email",
+              "state": "changed"
+            },
+            {
+              "property": "button type",
+              "value": "submit",
+              "origin": "<button>",
+              "provenanceId": "btn"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<form>",
+              "provenanceId": "form"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "  <label for=\"email\">Email</label>",
+              "highlight": true,
+              "provenanceId": "email"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "  <input id=\"email\" type=\"email\" />",
+              "highlight": true,
+              "provenanceId": "email"
+            },
+            {
+              "no": 4,
+              "lang": "html",
+              "text": "  <button type=\"submit\">Log in</button>",
+              "provenanceId": "btn"
+            },
+            {
+              "no": 5,
+              "lang": "html",
+              "text": "</form>",
+              "provenanceId": "form"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "bf-s2",
+          "title": "Compare submit, reset, and plain button types",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** Not all buttons inside a `<form>` should send data! HTML gives buttons 3 distinct jobs via the `type` attribute.",
+            "**Small details:** `type=\"submit\"` (or `<input type=\"submit\">`) sends the form; `type=\"reset\"` wipes inputs back to their starting values; `type=\"button\"` does nothing by itself so JavaScript can attach custom clicks safely.",
+            "**Watch out:** Inside a `<form>`, a `<button>` with NO `type` attribute automatically defaults to `type=\"submit\"`! Always add `type=\"button\"` if you don't want it submitting."
+          ],
+          "legend": [
+            {
+              "label": "submit / input[submit]",
+              "tone": "a"
+            },
+            {
+              "label": "reset / button",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "bf-src-2",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "b1",
+                  "label": "<button type=\"submit\">Send</button>",
+                  "sublabel": "submits form",
+                  "provenanceId": "sub",
+                  "state": "active"
+                },
+                {
+                  "id": "b2",
+                  "label": "<input type=\"submit\" value=\"Quick Submit\">",
+                  "sublabel": "void submit control",
+                  "provenanceId": "sub",
+                  "state": "idle"
+                },
+                {
+                  "id": "b3",
+                  "label": "<button type=\"reset\">Clear</button>",
+                  "sublabel": "resets form values",
+                  "provenanceId": "rst",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "submit · reset · button",
+            "root": {
+              "id": "form",
+              "tag": "form",
+              "children": [
+                {
+                  "id": "s",
+                  "tag": "button[type=submit]",
+                  "detail": "submits",
+                  "provenanceId": "sub",
+                  "highlight": "active"
+                },
+                {
+                  "id": "r",
+                  "tag": "button[type=reset]",
+                  "detail": "clears inputs",
+                  "provenanceId": "rst",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/buttons",
+            "statusText": "✓ Explicit submit & reset form buttons",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "button",
+                "text": "Submit",
+                "badge": "type=submit",
+                "provenanceId": "sub",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "button",
+                "text": "Clear",
+                "badge": "type=reset",
+                "provenanceId": "rst",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "button types",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "default <button> type",
+              "value": "submit (inside <form>)",
+              "origin": "HTML5 spec",
+              "provenanceId": "sub"
+            },
+            {
+              "property": "type=\"reset\"",
+              "value": "restores starter values",
+              "origin": "<button>",
+              "provenanceId": "rst",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<button type=\"submit\">Log in</button>",
+              "highlight": true,
+              "provenanceId": "sub"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<button type=\"reset\">Reset</button>",
+              "highlight": true,
+              "provenanceId": "rst"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "<input type=\"submit\" value=\"Go\" />",
+              "provenanceId": "sub"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Test typing into Email/Password and clicking Reset vs Log in.",
+        "starterHtml": "<form>\n  <label for=\"email\">Email</label>\n  <input id=\"email\" type=\"email\" placeholder=\"you@example.com\" />\n  <label for=\"pass\">Password</label>\n  <input id=\"pass\" type=\"password\" />\n  <div style=\"display:flex; gap:8px;\">\n    <button type=\"submit\">Log in</button>\n    <button type=\"reset\">Reset</button>\n  </div>\n</form>",
+        "starterCss": "form { display: flex; flex-direction: column; gap: 8px; max-width: 260px; }\ninput { padding: 6px 8px; border: 1px solid #d6d0c3; border-radius: 6px; }\nbutton[type='submit'] { background: #e8714f; color: white; border: 0; padding: 8px 14px; border-radius: 8px; }\nbutton[type='reset'] { background: #ece8de; border: 1px solid #d6d0c3; padding: 8px 14px; border-radius: 8px; }",
+        "exercises": [
+          "Click the label text in the preview to watch the paired input focus.",
+          "Test clicking Reset vs Submit buttons inside the <form>.",
+          "Add a plain type=\"button\" action button that doesn't submit."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<form>",
+          "meaning": "Groups interactive inputs and handles form submission.",
+          "example": "<form>...</form>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<label for=\"id\">",
+          "meaning": "Accessible text label linked to an input with matching id.",
+          "example": "<label for=\"user\">Username</label>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<button type=\"submit\"> / <input type=\"submit\">",
+          "meaning": "Submits the enclosing form.",
+          "example": "<button type=\"submit\">Send</button>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<button type=\"reset\"> / type=\"button\"",
+          "meaning": "reset clears fields back to initial values; button avoids unintended form submits.",
+          "example": "<button type=\"reset\">Clear</button>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Login form",
+        "prompt": "Build a <form> with paired email and password fields (<label for> matching <input id>), a <button type=\"submit\">, and a <button type=\"reset\">.",
+        "hint": "Include <label for=\"email\"> + <input id=\"email\" type=\"email\">, <label for=\"password\"> + <input id=\"password\" type=\"password\">, <button type=\"submit\">, and <button type=\"reset\">.",
+        "starterHtml": "<form>\n  <input type=\"text\" placeholder=\"Email\" />\n  <button>Sign in</button>\n</form>",
+        "starterCss": "form { display: flex; flex-direction: column; gap: 8px; max-width: 240px; }",
+        "solutionHtml": "<form>\n  <label for=\"email\">Email</label>\n  <input id=\"email\" type=\"email\" />\n  <label for=\"password\">Password</label>\n  <input id=\"password\" type=\"password\" />\n  <button type=\"submit\">Log in</button>\n  <button type=\"reset\">Reset</button>\n</form>",
+        "solutionCss": "form { display: flex; flex-direction: column; gap: 8px; max-width: 240px; }",
+        "checks": [
+          {
+            "id": "chk-em-l",
+            "label": "Has <label for=\"email\"> paired with #email",
+            "type": "selector",
+            "selector": "form label[for='email']"
+          },
+          {
+            "id": "chk-em-i",
+            "label": "Has <input id=\"email\" type=\"email\">",
+            "type": "selector",
+            "selector": "form input#email[type='email']"
+          },
+          {
+            "id": "chk-pw-i",
+            "label": "Has <input type=\"password\"> with id",
+            "type": "selector",
+            "selector": "form input[type='password'][id]"
+          },
+          {
+            "id": "chk-sub",
+            "label": "Has <button type=\"submit\"> and <button type=\"reset\">",
+            "type": "selector",
+            "selector": "form button[type='submit'], form button[type='reset']",
+            "minCount": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-07-choices",
+      "slug": "choices",
+      "chapterId": "ch-07",
+      "chapterNumber": "07",
+      "chapterTitle": "Forms",
+      "title": "Dropdowns, choices & datalist",
+      "summary": "Create dropdown menus (<select>, <optgroup>, <option>), searchable suggestions (<datalist>), single-choice radio buttons, and multi-choice checkboxes.",
+      "keywords": [
+        "select",
+        "option",
+        "optgroup",
+        "datalist",
+        "dropdown",
+        "radio",
+        "checkbox",
+        "choices"
+      ],
+      "steps": [
+        {
+          "id": "ch-s1",
+          "title": "Group dropdown choices with <select>, <optgroup>, and <option>",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** When users need to pick from options, HTML gives you native dropdowns (`<select>`), searchable hints (`<datalist>`), single-pick circles (`radio`), and multi-pick squares (`checkbox`).",
+            "**Small details:** `<select>` wraps `<option>` choices—or `<optgroup label=\"...\">` headings to group long menus. `<datalist id=\"...\">` attaches autocomplete suggestions to `<input list=\"...\">`. Radio buttons sharing the same `name` allow picking 1; checkboxes toggle independently.",
+            "**Beginner tip:** Remember: radio buttons MUST share the exact same `name=\"size\"` attribute so selecting one unselects the others."
+          ],
+          "legend": [
+            {
+              "label": "<select> + <optgroup>",
+              "tone": "a"
+            },
+            {
+              "label": "radio & checkbox",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ch-src",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": "<select name=\"crust\"><optgroup label=\"Classic\"><option>Thin</option></optgroup></select>",
+                  "provenanceId": "sel",
+                  "state": "active"
+                },
+                {
+                  "id": "c2",
+                  "label": "<input type=\"radio\" name=\"size\" value=\"lg\">",
+                  "sublabel": "pick 1 of group",
+                  "provenanceId": "rad",
+                  "state": "added"
+                },
+                {
+                  "id": "c3",
+                  "label": "<input type=\"checkbox\" name=\"toppings\">",
+                  "sublabel": "pick multiple",
+                  "provenanceId": "chk",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "select > optgroup > option",
+            "root": {
+              "id": "f",
+              "tag": "form",
+              "children": [
+                {
+                  "id": "s",
+                  "tag": "select",
+                  "provenanceId": "sel",
+                  "highlight": "active",
+                  "children": [
+                    {
+                      "id": "og",
+                      "tag": "optgroup",
+                      "detail": "label=\"Classic\"",
+                      "provenanceId": "sel"
+                    }
+                  ]
+                },
+                {
+                  "id": "r",
+                  "tag": "input[type=radio]",
+                  "detail": "shared name=\"size\"",
+                  "provenanceId": "rad"
+                },
+                {
+                  "id": "c",
+                  "tag": "input[type=checkbox]",
+                  "detail": "multi-select",
+                  "provenanceId": "chk"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/pizza",
+            "statusText": "✓ Grouped dropdown + radios + checkboxes",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Crust: [ Thin (Classic) ▾ ]",
+                "provenanceId": "sel",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "div",
+                "text": "(•) Large  ( ) Medium",
+                "provenanceId": "rad",
+                "tone": "b"
+              },
+              {
+                "id": "n3",
+                "tag": "div",
+                "text": "[✓] Basil  [✓] Olives",
+                "provenanceId": "chk",
+                "tone": "neutral"
+              }
+            ]
+          },
+          "inspectorBadge": "dropdown + choices",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "<optgroup>",
+              "value": "groups dropdown options",
+              "origin": "<select>",
+              "provenanceId": "sel",
+              "state": "changed"
+            },
+            {
+              "property": "radio name",
+              "value": "same name groups options",
+              "origin": "input[radio]",
+              "provenanceId": "rad"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<select name=\"crust\"><optgroup label=\"Classic\"><option>Thin</option><option>Deep</option></optgroup></select>",
+              "highlight": true,
+              "provenanceId": "sel"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<input type=\"radio\" name=\"size\" value=\"md\" /> Medium",
+              "provenanceId": "rad"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "<input type=\"checkbox\" name=\"extra\" value=\"cheese\" /> Extra cheese",
+              "provenanceId": "chk"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Open the <select> dropdown to see <optgroup>, and type in the <datalist> box.",
+        "starterHtml": "<form>\n  <select name=\"crust\">\n    <optgroup label=\"Classic\">\n      <option value=\"thin\">Thin Crust</option>\n      <option value=\"pan\">Pan Crust</option>\n    </optgroup>\n  </select>\n  <label>City <input list=\"cities\" /></label>\n  <datalist id=\"cities\"><option value=\"Austin\" /><option value=\"Tokyo\" /></datalist>\n  <label><input type=\"radio\" name=\"size\" value=\"sm\" /> Small</label>\n  <label><input type=\"radio\" name=\"size\" value=\"lg\" /> Large</label>\n  <label><input type=\"checkbox\" name=\"topping\" value=\"olives\" /> Olives</label>\n</form>",
+        "starterCss": "form { display: flex; flex-direction: column; gap: 8px; }",
+        "exercises": [
+          "Add another <optgroup> and <option> inside <select>.",
+          "Type in the <input list=\"...\"> field to test <datalist> suggestions.",
+          "Check that sharing name=\"size\" limits radios to one selection."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<select> + <option>",
+          "meaning": "Dropdown list letting users pick from defined <option> items.",
+          "example": "<select><option>Small</option></select>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<optgroup label=\"...\">",
+          "meaning": "Groups related <option> choices under a bold header inside <select>.",
+          "example": "<optgroup label=\"Fruits\"><option>Apple</option></optgroup>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<datalist>",
+          "meaning": "Provides autocomplete dropdown suggestions for an <input list=\"id\">.",
+          "example": "<input list=\"tags\"><datalist id=\"tags\"><option value=\"CSS\"></datalist>",
+          "kind": "html"
+        },
+        {
+          "syntax": "type=\"radio\" / type=\"checkbox\"",
+          "meaning": "Radio picks 1 in a named group; checkbox toggles independently.",
+          "example": "<input type=\"radio\" name=\"size\" value=\"lg\">",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Pizza order form",
+        "prompt": "Build a pizza <form> with a <select> containing an <optgroup> and at least 2 <option> choices, at least 2 <input type=\"radio\"> sharing the same name, and at least 2 <input type=\"checkbox\"> toppings.",
+        "hint": "Use <select><optgroup label=\"Crusts\"><option>...</option><option>...</option></optgroup></select>, two <input type=\"radio\" name=\"size\">, and two <input type=\"checkbox\">.",
+        "starterHtml": "<form>\n  <select><option>Thin</option></select>\n</form>",
+        "starterCss": "form { display: flex; flex-direction: column; gap: 8px; }",
+        "solutionHtml": "<form>\n  <select name=\"crust\">\n    <optgroup label=\"Classic\">\n      <option value=\"thin\">Thin</option>\n      <option value=\"thick\">Thick</option>\n    </optgroup>\n  </select>\n  <label><input type=\"radio\" name=\"size\" value=\"m\" /> Medium</label>\n  <label><input type=\"radio\" name=\"size\" value=\"l\" /> Large</label>\n  <label><input type=\"checkbox\" name=\"top\" value=\"basil\" /> Basil</label>\n  <label><input type=\"checkbox\" name=\"top\" value=\"olives\" /> Olives</label>\n</form>",
+        "solutionCss": "form { display: flex; flex-direction: column; gap: 8px; }",
+        "checks": [
+          {
+            "id": "chk-og",
+            "label": "<select> groups options with <optgroup>",
+            "type": "selector",
+            "selector": "form select optgroup"
+          },
+          {
+            "id": "chk-opt",
+            "label": "<select> has at least 2 <option> choices",
+            "type": "selector",
+            "selector": "form select option",
+            "minCount": 2
+          },
+          {
+            "id": "chk-rad",
+            "label": "Has at least 2 radio inputs",
+            "type": "selector",
+            "selector": "form input[type='radio'][name]",
+            "minCount": 2
+          },
+          {
+            "id": "chk-chk",
+            "label": "Has at least 2 checkbox inputs",
+            "type": "selector",
+            "selector": "form input[type='checkbox']",
+            "minCount": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-07-grouping",
+      "slug": "grouping",
+      "chapterId": "ch-07",
+      "chapterNumber": "07",
+      "chapterTitle": "Forms",
+      "title": "Grouping",
+      "summary": "Organize long forms cleanly into labeled sections with <fieldset> and <legend>, and add multi-line text boxes with <textarea>.",
+      "keywords": [
+        "fieldset",
+        "legend",
+        "textarea",
+        "feedback"
+      ],
+      "steps": [
+        {
+          "id": "gr-s1",
+          "title": "Group related inputs inside <fieldset> with a <legend>",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** Long forms feel overwhelming unless split into cozy sections—just like boxes on a paper application form.",
+            "**Small details:** `<fieldset>` draws a grouped box around related controls, and `<legend>` puts a clean title directly into the top border of that box. For long multi-line paragraphs (like messages or bios), use `<textarea rows=\"3\">` instead of `<input>`.",
+            "**Beginner tip:** Screen readers read `<legend>` aloud before every input inside its `<fieldset>`, making questions like 'Shipping Address' crystal clear."
+          ],
+          "legend": [
+            {
+              "label": "<fieldset> + <legend>",
+              "tone": "a"
+            },
+            {
+              "label": "<textarea>",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "gr-src",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "g1",
+                  "label": "<fieldset><legend>Your Feedback</legend>",
+                  "provenanceId": "fs",
+                  "state": "active"
+                },
+                {
+                  "id": "g2",
+                  "label": "<textarea rows=\"3\"></textarea>",
+                  "provenanceId": "ta",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "fieldset > legend",
+            "root": {
+              "id": "f",
+              "tag": "form",
+              "children": [
+                {
+                  "id": "fs",
+                  "tag": "fieldset",
+                  "provenanceId": "fs",
+                  "highlight": "active",
+                  "children": [
+                    {
+                      "id": "lg",
+                      "tag": "legend",
+                      "detail": "\"Your Feedback\"",
+                      "provenanceId": "fs"
+                    },
+                    {
+                      "id": "ta",
+                      "tag": "textarea",
+                      "detail": "multi-line input",
+                      "provenanceId": "ta",
+                      "highlight": "active"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/feedback",
+            "statusText": "✓ Grouped fieldset + multi-line textarea",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "fieldset",
+                "text": "Your Feedback (<legend>)",
+                "subtext": "[ Multi-line textarea... ]",
+                "provenanceId": "fs",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "fieldset + textarea",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "fieldset",
+              "value": "groups related inputs",
+              "origin": "accessibility",
+              "provenanceId": "fs",
+              "state": "changed"
+            },
+            {
+              "property": "rows",
+              "value": "3 lines",
+              "origin": "<textarea>",
+              "provenanceId": "ta"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<fieldset>",
+              "provenanceId": "fs"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "  <legend>Your Feedback</legend>",
+              "highlight": true,
+              "provenanceId": "fs"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "  <textarea rows=\"3\" placeholder=\"Share thoughts...\"></textarea>",
+              "highlight": true,
+              "provenanceId": "ta"
+            },
+            {
+              "no": 4,
+              "lang": "html",
+              "text": "</fieldset>",
+              "provenanceId": "fs"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Customize the <legend> title and <textarea> rows.",
+        "starterHtml": "<form>\n  <fieldset>\n    <legend>Feedback</legend>\n    <label for=\"msg\">Comments</label>\n    <textarea id=\"msg\" rows=\"4\" placeholder=\"Write here...\"></textarea>\n  </fieldset>\n</form>",
+        "starterCss": "fieldset { border: 1.5px solid #1f1d1a; border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }\ntextarea { padding: 8px; border-radius: 6px; border: 1px solid #d6d0c3; }",
+        "exercises": [
+          "Edit the <legend> title inside <fieldset>.",
+          "Increase rows on <textarea> from 3 to 5.",
+          "Add a second <fieldset> group below the first."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<fieldset> + <legend>",
+          "meaning": "Visually frames and labels a group of related form controls.",
+          "example": "<fieldset><legend>Contact</legend>...</fieldset>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<textarea rows=\"4\">",
+          "meaning": "Multi-line resizable text input box.",
+          "example": "<textarea rows=\"4\"></textarea>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Feedback form",
+        "prompt": "Wrap a <textarea> inside a <fieldset> with a <legend> inside a <form>, and add a submit <button>.",
+        "hint": "Put <fieldset><legend>...</legend><textarea ...></textarea></fieldset> and <button type=\"submit\"> inside <form>.",
+        "starterHtml": "<form>\n  <textarea placeholder=\"Feedback\"></textarea>\n</form>",
+        "starterCss": "fieldset { border: 1.5px solid #1f1d1a; border-radius: 8px; padding: 10px; }",
+        "solutionHtml": "<form>\n  <fieldset>\n    <legend>Feedback</legend>\n    <label for=\"notes\">Notes</label>\n    <textarea id=\"notes\" rows=\"4\"></textarea>\n  </fieldset>\n  <button type=\"submit\">Submit</button>\n</form>",
+        "solutionCss": "fieldset { border: 1.5px solid #1f1d1a; border-radius: 8px; padding: 10px; }",
+        "checks": [
+          {
+            "id": "chk-fs",
+            "label": "Uses <fieldset> inside <form>",
+            "type": "selector",
+            "selector": "form fieldset"
+          },
+          {
+            "id": "chk-lg",
+            "label": "Places <legend> inside <fieldset>",
+            "type": "selector",
+            "selector": "form fieldset > legend"
+          },
+          {
+            "id": "chk-ta",
+            "label": "Places <textarea> inside <fieldset>",
+            "type": "selector",
+            "selector": "form fieldset textarea"
+          },
+          {
+            "id": "chk-btn",
+            "label": "Has submit <button>",
+            "type": "selector",
+            "selector": "form button"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-07-validation",
+      "slug": "validation",
+      "chapterId": "ch-07",
+      "chapterNumber": "07",
+      "chapterTitle": "Forms",
+      "title": "Validation",
+      "summary": "Let the browser block empty or wrong inputs automatically with required, type, min, max, and pattern—plus <progress>, <meter>, and <output> feedback.",
+      "keywords": [
+        "required",
+        "pattern",
+        "min",
+        "max",
+        "type",
+        "validation",
+        "progress",
+        "meter",
+        "output"
+      ],
+      "steps": [
+        {
+          "id": "vl-s1",
+          "title": "Let HTML5 attributes block empty or invalid submissions",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** You don't need JavaScript just to stop blank forms or misspelled emails—HTML5 attributes check user input right in the browser!",
+            "**Small details:** `required` blocks empty fields; `type=\"email\"` checks for `@`; `min` and `max` lock number ranges; `pattern` checks custom formats like 5-digit PINs. For live status feedback, show task progress with `<progress>`, ranges/gauges with `<meter>`, and calculations with `<output>`.",
+            "**Beginner tip:** Combine HTML5 attributes with CSS `:valid` and `:invalid` pseudo-classes to show instant green or red input borders automatically."
+          ],
+          "legend": [
+            {
+              "label": "Validation rule",
+              "tone": "a"
+            },
+            {
+              "label": "Browser check",
+              "tone": "ok"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "vl-src",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "v1",
+                  "label": "<input type=\"email\" required>",
+                  "provenanceId": "em",
+                  "state": "active"
+                },
+                {
+                  "id": "v2",
+                  "label": "<input type=\"number\" min=\"13\" max=\"120\">",
+                  "provenanceId": "age",
+                  "state": "added"
+                },
+                {
+                  "id": "v3",
+                  "label": "<input pattern=\"[0-9]{5}\" required>",
+                  "provenanceId": "pin",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Native Constraint API",
+            "root": {
+              "id": "f",
+              "tag": "form",
+              "children": [
+                {
+                  "id": "e",
+                  "tag": "input[type=email][required]",
+                  "provenanceId": "em",
+                  "highlight": "active"
+                },
+                {
+                  "id": "a",
+                  "tag": "input[type=number][min=13]",
+                  "provenanceId": "age"
+                },
+                {
+                  "id": "p",
+                  "tag": "input[pattern]",
+                  "detail": "5 digits",
+                  "provenanceId": "pin",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/signup",
+            "statusText": "✓ Native validation blocks bad input automatically",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Email (required)",
+                "badge": "valid ✓",
+                "provenanceId": "em",
+                "tone": "b"
+              },
+              {
+                "id": "n2",
+                "tag": "div",
+                "text": "Age (13–120)",
+                "badge": "min/max",
+                "provenanceId": "age",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "4 rules active",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "required",
+              "value": "blocks empty submit",
+              "origin": "HTML5",
+              "provenanceId": "em",
+              "state": "changed"
+            },
+            {
+              "property": "min / max",
+              "value": "13 .. 120",
+              "origin": "input[number]",
+              "provenanceId": "age"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<input type=\"email\" required />",
+              "highlight": true,
+              "provenanceId": "em"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<input type=\"number\" min=\"13\" max=\"120\" required />",
+              "provenanceId": "age"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "<input type=\"text\" pattern=\"[0-9]{5}\" required />",
+              "highlight": true,
+              "provenanceId": "pin"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Try submitting empty or out-of-range values to see built-in browser tooltips.",
+        "starterHtml": "<form oninput=\"res.value = Number(a.value) + Number(b.value)\">\n  <label>Email <input type=\"email\" required /></label>\n  <label>Age <input type=\"number\" min=\"18\" max=\"99\" required /></label>\n  <label>ZIP <input type=\"text\" pattern=\"[0-9]{5}\" required /></label>\n  <label>Add: <input id=\"a\" type=\"number\" value=\"2\" /> + <input id=\"b\" type=\"number\" value=\"3\" /> = <output name=\"res\" for=\"a b\">5</output></label>\n  <label>Upload: <progress value=\"70\" max=\"100\">70%</progress></label>\n  <label>Disk: <meter min=\"0\" max=\"100\" low=\"30\" high=\"80\" optimum=\"50\" value=\"65\">65%</meter></label>\n  <button type=\"submit\">Create Account</button>\n</form>",
+        "starterCss": "form { display: flex; flex-direction: column; gap: 8px; }\ninput:invalid { border-color: #d6544a; }\ninput:valid { border-color: #3f9a62; }",
+        "exercises": [
+          "Try submitting an invalid email to trigger native validation styling.",
+          "Change the <progress> and <meter> value numbers and watch the bars update.",
+          "Change the number inputs next to <output> to see the calculated value."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "required",
+          "meaning": "Prevents form submission if the field is left blank.",
+          "example": "<input type=\"text\" required>",
+          "kind": "html"
+        },
+        {
+          "syntax": "type=\"email\" / \"number\"",
+          "meaning": "Enforces built-in format rules and mobile keyboards.",
+          "example": "<input type=\"email\" required>",
+          "kind": "html"
+        },
+        {
+          "syntax": "min / max",
+          "meaning": "Sets lowest and highest allowed numeric or date values.",
+          "example": "<input type=\"number\" min=\"1\" max=\"10\">",
+          "kind": "html"
+        },
+        {
+          "syntax": "pattern=\"regex\"",
+          "meaning": "Matches text input against a regular expression.",
+          "example": "<input pattern=\"[A-Za-z]{3,}\">",
+          "kind": "html"
+        },
+        {
+          "syntax": "<progress> / <meter> / <output>",
+          "meaning": "progress tracks task completion; meter displays a gauge within a range; output shows a calculated form result.",
+          "example": "<progress value=\"70\" max=\"100\"></progress> <output>5</output>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Signup form that blocks bad input",
+        "prompt": "Create a signup <form> with a required email input, a number input with min=\"13\" and max=\"120\", and a text input using pattern.",
+        "hint": "Add <input type=\"email\" required>, <input type=\"number\" min=\"13\" max=\"120\" required>, and <input pattern=\"[A-Za-z0-9]{4,}\" required>.",
+        "starterHtml": "<form>\n  <input type=\"text\" placeholder=\"Email\" />\n  <input type=\"text\" placeholder=\"Age\" />\n  <button type=\"submit\">Sign Up</button>\n</form>",
+        "starterCss": "form { display: flex; flex-direction: column; gap: 8px; }",
+        "solutionHtml": "<form>\n  <input type=\"email\" required placeholder=\"Email\" />\n  <input type=\"number\" min=\"13\" max=\"120\" required placeholder=\"Age\" />\n  <input type=\"text\" pattern=\"[A-Za-z0-9]{4,}\" required placeholder=\"Username\" />\n  <button type=\"submit\">Sign Up</button>\n</form>",
+        "solutionCss": "form { display: flex; flex-direction: column; gap: 8px; }",
+        "checks": [
+          {
+            "id": "chk-em",
+            "label": "Has required email input",
+            "type": "selector",
+            "selector": "form input[type='email'][required]"
+          },
+          {
+            "id": "chk-age",
+            "label": "Has number input with min and max",
+            "type": "selector",
+            "selector": "form input[type='number'][min][max]"
+          },
+          {
+            "id": "chk-pat",
+            "label": "Has input with pattern validation",
+            "type": "selector",
+            "selector": "form input[pattern]"
+          }
+        ]
+      }
+    }
+  ]
+}

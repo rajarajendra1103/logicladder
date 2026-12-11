@@ -1,0 +1,921 @@
+{
+  "id": "ch-08",
+  "number": "08",
+  "title": "Semantic HTML",
+  "description": "Replace generic divs with page landmarks, article/section/aside regions, native interactive tags, and proper <head> metadata.",
+  "lessons": [
+    {
+      "id": "html-08-page-layout",
+      "slug": "page-layout",
+      "chapterId": "ch-08",
+      "chapterNumber": "08",
+      "chapterTitle": "Semantic HTML",
+      "title": "Page layout",
+      "summary": "Replace plain <div> boxes with meaningful page landmarks (<header>, <nav>, <main>, <footer>) so browsers and screen readers understand your page layout.",
+      "keywords": [
+        "header",
+        "nav",
+        "main",
+        "footer",
+        "landmarks",
+        "semantic"
+      ],
+      "steps": [
+        {
+          "id": "pl-s1",
+          "title": "Swap generic <div> wrappers for <header>, <nav>, <main>, <footer>",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** Instead of wrapping your entire website in confusing `<div>` boxes, semantic landmark tags tell both humans and screen readers what each area *does*.",
+            "**Small details:** Use `<header>` for your top banner/logo, `<nav>` for main menu links, `<main>` for the unique core content of that page, and `<footer>` for bottom copyright and links.",
+            "**Beginner tip:** All 4 landmark tags behave identically to `<div>` in CSS—so you get better accessibility and SEO completely free."
+          ],
+          "legend": [
+            {
+              "label": "Top & Nav landmarks",
+              "tone": "a"
+            },
+            {
+              "label": "Main & Footer",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "pl-src",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "s1",
+                  "label": "<header><nav>Links</nav></header>",
+                  "provenanceId": "head",
+                  "state": "active"
+                },
+                {
+                  "id": "s2",
+                  "label": "<main>Blog Post</main>",
+                  "provenanceId": "main",
+                  "state": "added"
+                },
+                {
+                  "id": "s3",
+                  "label": "<footer>© 2026</footer>",
+                  "provenanceId": "foot",
+                  "state": "idle"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "4 ARIA landmarks",
+            "root": {
+              "id": "body",
+              "tag": "body",
+              "children": [
+                {
+                  "id": "h",
+                  "tag": "header",
+                  "detail": "banner",
+                  "provenanceId": "head",
+                  "highlight": "active",
+                  "children": [
+                    {
+                      "id": "nv",
+                      "tag": "nav",
+                      "detail": "navigation",
+                      "provenanceId": "head"
+                    }
+                  ]
+                },
+                {
+                  "id": "m",
+                  "tag": "main",
+                  "detail": "primary content",
+                  "provenanceId": "main",
+                  "highlight": "active"
+                },
+                {
+                  "id": "f",
+                  "tag": "footer",
+                  "detail": "contentinfo",
+                  "provenanceId": "foot"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/blog",
+            "statusText": "✓ 4 semantic landmarks exposed",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "header",
+                "text": "Header + <nav>",
+                "provenanceId": "head",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "main",
+                "text": "Main Blog Post",
+                "provenanceId": "main",
+                "tone": "b"
+              },
+              {
+                "id": "n3",
+                "tag": "footer",
+                "text": "Footer",
+                "provenanceId": "foot",
+                "tone": "neutral"
+              }
+            ]
+          },
+          "inspectorBadge": "4 landmarks",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "role (header)",
+              "value": "banner",
+              "origin": "HTML5",
+              "provenanceId": "head",
+              "state": "changed"
+            },
+            {
+              "property": "role (main)",
+              "value": "main",
+              "origin": "HTML5",
+              "provenanceId": "main",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<header><nav>Home · Posts</nav></header>",
+              "highlight": true,
+              "provenanceId": "head"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<main><h1>Blog Post</h1></main>",
+              "highlight": true,
+              "provenanceId": "main"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "<footer>© 2026</footer>",
+              "provenanceId": "foot"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Build a clean blog skeleton using header, nav, main, and footer.",
+        "starterHtml": "<header>\n  <h1>Dev Blog</h1>\n  <nav><a href=\"#\">Home</a> · <a href=\"#\">Posts</a></nav>\n</header>\n<main>\n  <p>Welcome to the main reading area.</p>\n</main>\n<footer>© 2026 Dev Blog</footer>",
+        "starterCss": "header, main, footer { border: 1px solid #d6d0c3; padding: 10px; border-radius: 8px; margin-bottom: 8px; }",
+        "exercises": [
+          "Add a navigation link inside <nav> within <header>.",
+          "Update the main headline inside <main> and copyright year in <footer>.",
+          "Give <header> and <footer> distinct background colors in CSS."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<header>",
+          "meaning": "Introductory banner or logo/navigation area.",
+          "example": "<header><h1>Site</h1></header>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<nav>",
+          "meaning": "Primary navigation links section.",
+          "example": "<nav><a href=\"/\">Home</a></nav>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<main>",
+          "meaning": "The unique primary content of the page (one per page).",
+          "example": "<main>...</main>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<footer>",
+          "meaning": "Closing copyright, author, or utility links.",
+          "example": "<footer>© 2026</footer>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Blog skeleton",
+        "prompt": "Replace generic divs with semantic <header>, <nav> (inside <header>), <main>, and <footer> landmarks.",
+        "hint": "Use <header><nav>...</nav></header>, <main>...</main>, and <footer>...</footer>.",
+        "starterHtml": "<div class=\"top\">Blog</div>\n<div class=\"content\">Post body</div>\n<div class=\"bottom\">© 2026</div>",
+        "starterCss": "header, main, footer { border: 1.5px solid #1f1d1a; padding: 8px; margin-bottom: 6px; border-radius: 6px; }",
+        "solutionHtml": "<header>\n  <h1>Blog</h1>\n  <nav><a href=\"#\">Home</a></nav>\n</header>\n<main>\n  <p>Post body</p>\n</main>\n<footer>© 2026</footer>",
+        "solutionCss": "header, main, footer { border: 1.5px solid #1f1d1a; padding: 8px; margin-bottom: 6px; border-radius: 6px; }",
+        "checks": [
+          {
+            "id": "chk-hdr",
+            "label": "Includes <header> landmark",
+            "type": "selector",
+            "selector": "header"
+          },
+          {
+            "id": "chk-nav",
+            "label": "Includes <nav> inside <header>",
+            "type": "selector",
+            "selector": "header nav"
+          },
+          {
+            "id": "chk-main",
+            "label": "Includes <main> landmark",
+            "type": "selector",
+            "selector": "main"
+          },
+          {
+            "id": "chk-ftr",
+            "label": "Includes <footer> landmark",
+            "type": "selector",
+            "selector": "footer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-08-content-areas",
+      "slug": "content-areas",
+      "chapterId": "ch-08",
+      "chapterNumber": "08",
+      "chapterTitle": "Semantic HTML",
+      "title": "Content areas",
+      "summary": "Tell apart standalone <article> stories, grouped <section> blocks, and helper <aside> sidebars so every part of a page has clear meaning.",
+      "keywords": [
+        "section",
+        "article",
+        "aside",
+        "news"
+      ],
+      "steps": [
+        {
+          "id": "ca-s1",
+          "title": "Choose <article>, <section>, and <aside> by independence",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** Imagine clipping out an article from a newspaper: if it still makes total sense on its own, it's an `<article>`. A themed chapter inside a page is a `<section>`, and a side note is an `<aside>`.",
+            "**Small details:** Use `<article>` for blog posts, product cards, or news stories; use `<section>` to split a page into titled parts (like 'Features' and 'Pricing'); use `<aside>` for sidebars, author bios, or related links.",
+            "**Beginner tip:** Every `<section>` and `<article>` should ideally start with its own `<h2>` or `<h3>` heading."
+          ],
+          "legend": [
+            {
+              "label": "<section> + <article>",
+              "tone": "a"
+            },
+            {
+              "label": "<aside> sidebar",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ca-src",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": "<section><h2>Top News</h2><article>Story</article></section>",
+                  "provenanceId": "art",
+                  "state": "active"
+                },
+                {
+                  "id": "c2",
+                  "label": "<aside>Related Links</aside>",
+                  "provenanceId": "aside",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "section / article / aside",
+            "root": {
+              "id": "main",
+              "tag": "main",
+              "children": [
+                {
+                  "id": "sec",
+                  "tag": "section",
+                  "provenanceId": "art",
+                  "children": [
+                    {
+                      "id": "ar",
+                      "tag": "article",
+                      "detail": "standalone story",
+                      "provenanceId": "art",
+                      "highlight": "active"
+                    }
+                  ]
+                },
+                {
+                  "id": "as",
+                  "tag": "aside",
+                  "detail": "complementary",
+                  "provenanceId": "aside",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/news",
+            "statusText": "✓ Structured news grid",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "grid",
+              "gridTemplateColumns": "2fr 1fr",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "article",
+                "text": "Lead News Article",
+                "badge": "<article>",
+                "provenanceId": "art",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "aside",
+                "text": "Sidebar",
+                "badge": "<aside>",
+                "provenanceId": "aside",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "3 content tags",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "role (article)",
+              "value": "article",
+              "origin": "HTML5",
+              "provenanceId": "art",
+              "state": "changed"
+            },
+            {
+              "property": "role (aside)",
+              "value": "complementary",
+              "origin": "HTML5",
+              "provenanceId": "aside"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<main><section><article><h2>Story</h2></article></section><aside>Related</aside></main>",
+              "highlight": true,
+              "provenanceId": "art"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Add a second <article> inside <section>.",
+        "starterHtml": "<main>\n  <section>\n    <h2>Latest Stories</h2>\n    <article><h3>Story 1</h3><p>Summary...</p></article>\n  </section>\n  <aside><h3>Trending</h3></aside>\n</main>",
+        "starterCss": "main { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }\narticle, aside { border: 1px solid #d6d0c3; padding: 8px; border-radius: 8px; }",
+        "exercises": [
+          "Add a second standalone <article> inside <section>.",
+          "Update the sidebar note inside <aside>.",
+          "Try putting <main> and <aside> side-by-side with CSS Grid or Flex."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<section>",
+          "meaning": "Thematic grouping of content, usually with a heading.",
+          "example": "<section><h2>Features</h2>...</section>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<article>",
+          "meaning": "Self-contained composition (blog post, news item, product card).",
+          "example": "<article><h3>Headline</h3>...</article>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<aside>",
+          "meaning": "Tangentially related content such as a sidebar or callout.",
+          "example": "<aside>Related links</aside>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "News home page",
+        "prompt": "Inside <main>, include a <section> containing at least 2 <article> stories, plus an <aside> sidebar.",
+        "hint": "Nest two <article> tags inside <section>, alongside an <aside> inside <main>.",
+        "starterHtml": "<main>\n  <section><h2>Headlines</h2></section>\n</main>",
+        "starterCss": "main { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }",
+        "solutionHtml": "<main>\n  <section>\n    <h2>Headlines</h2>\n    <article><h3>Story A</h3></article>\n    <article><h3>Story B</h3></article>\n  </section>\n  <aside><h3>Trending</h3></aside>\n</main>",
+        "solutionCss": "main { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }",
+        "checks": [
+          {
+            "id": "chk-sec",
+            "label": "Has <section> inside <main>",
+            "type": "selector",
+            "selector": "main section"
+          },
+          {
+            "id": "chk-art",
+            "label": "<section> has at least 2 <article> items",
+            "type": "selector",
+            "selector": "main section article",
+            "minCount": 2
+          },
+          {
+            "id": "chk-asd",
+            "label": "Has <aside> inside <main>",
+            "type": "selector",
+            "selector": "main aside"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-08-interactive",
+      "slug": "interactive-tags",
+      "chapterId": "ch-08",
+      "chapterNumber": "08",
+      "chapterTitle": "Semantic HTML",
+      "title": "Interactive tags",
+      "summary": "Build clickable expand/collapse accordions with <details>/<summary> and native popup windows with <dialog>—with zero JavaScript code needed.",
+      "keywords": [
+        "details",
+        "summary",
+        "dialog",
+        "faq",
+        "accordion"
+      ],
+      "steps": [
+        {
+          "id": "it-s1",
+          "title": "<details> + <summary> toggles open/closed with zero JavaScript",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** HTML gives you working interactive widgets—clickable FAQ accordions and popup windows—without writing a single line of JavaScript!",
+            "**Small details:** Put any collapsible answer inside `<details>` and put the clickable arrow title inside `<summary>`. For popups, `<dialog>` creates a native dialog box (add `open` to display it right away).",
+            "**Beginner tip:** `<details>` works great for FAQs, spoiler warnings, and collapsible mobile menus with zero bundle weight."
+          ],
+          "legend": [
+            {
+              "label": "<details> + <summary>",
+              "tone": "a"
+            },
+            {
+              "label": "<dialog>",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "it-src",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "d1",
+                  "label": "<details open><summary>Is it free?</summary><p>Yes!</p></details>",
+                  "provenanceId": "det",
+                  "state": "active"
+                },
+                {
+                  "id": "d2",
+                  "label": "<dialog open>Welcome!</dialog>",
+                  "provenanceId": "dlg",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Native interactive HTML",
+            "root": {
+              "id": "root",
+              "tag": "main",
+              "children": [
+                {
+                  "id": "dt",
+                  "tag": "details[open]",
+                  "provenanceId": "det",
+                  "highlight": "active",
+                  "children": [
+                    {
+                      "id": "sm",
+                      "tag": "summary",
+                      "detail": "\"Is it free?\"",
+                      "provenanceId": "det"
+                    }
+                  ]
+                },
+                {
+                  "id": "dl",
+                  "tag": "dialog[open]",
+                  "detail": "modal box",
+                  "provenanceId": "dlg",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/faq",
+            "statusText": "✓ Accordion + dialog without any JS",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "details",
+                "text": "▾ Is it free?",
+                "subtext": "Yes, 100% free.",
+                "provenanceId": "det",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "dialog",
+                "text": "Dialog Popup",
+                "badge": "<dialog>",
+                "provenanceId": "dlg",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "zero-JS widgets",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "open attribute",
+              "value": "controls expanded state",
+              "origin": "<details>/<dialog>",
+              "provenanceId": "det",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<details><summary>Is it free?</summary><p>Yes!</p></details>",
+              "highlight": true,
+              "provenanceId": "det"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<dialog open><p>Notice!</p></dialog>",
+              "provenanceId": "dlg"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Click the <summary> items in the preview to toggle them open and closed.",
+        "starterHtml": "<details open>\n  <summary>Do I need an account?</summary>\n  <p>No login or database is needed.</p>\n</details>\n<details>\n  <summary>Works on mobile?</summary>\n  <p>Yes!</p>\n</details>",
+        "starterCss": "details { border: 1px solid #d6d0c3; padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; }\nsummary { font-weight: 700; cursor: pointer; }",
+        "exercises": [
+          "Click the <summary> title in the preview to toggle <details> open and closed.",
+          "Add open to <details> by default so it starts expanded.",
+          "Toggle the open attribute on <dialog> to show or hide it."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<details> + <summary>",
+          "meaning": "Native expandable accordion widget without JavaScript.",
+          "example": "<details><summary>Question</summary><p>Answer</p></details>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<dialog>",
+          "meaning": "Native modal/dialog box element supporting an open attribute.",
+          "example": "<dialog open>Message</dialog>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "FAQ page",
+        "prompt": "Build an FAQ page with at least 2 <details> items (each having a <summary>) and one <dialog> element.",
+        "hint": "Write two <details><summary>...</summary><p>...</p></details> blocks and one <dialog open>...</dialog>.",
+        "starterHtml": "<main>\n  <h1>FAQ</h1>\n  <details><summary>Question 1</summary><p>Answer 1</p></details>\n</main>",
+        "starterCss": "details { border: 1px solid #d6d0c3; padding: 8px; border-radius: 6px; margin-bottom: 6px; }\ndialog { position: static; border: 1.5px solid #2e9387; border-radius: 8px; padding: 8px 12px; }",
+        "solutionHtml": "<main>\n  <h1>FAQ</h1>\n  <details open><summary>Question 1</summary><p>Answer 1</p></details>\n  <details><summary>Question 2</summary><p>Answer 2</p></details>\n  <dialog open>Still need help? Contact us.</dialog>\n</main>",
+        "solutionCss": "details { border: 1px solid #d6d0c3; padding: 8px; border-radius: 6px; margin-bottom: 6px; }\ndialog { position: static; border: 1.5px solid #2e9387; border-radius: 8px; padding: 8px 12px; }",
+        "checks": [
+          {
+            "id": "chk-det",
+            "label": "Has at least 2 <details> elements",
+            "type": "selector",
+            "selector": "details",
+            "minCount": 2
+          },
+          {
+            "id": "chk-sum",
+            "label": "Each <details> includes <summary>",
+            "type": "selector",
+            "selector": "details > summary",
+            "minCount": 2
+          },
+          {
+            "id": "chk-dlg",
+            "label": "Includes a <dialog> element",
+            "type": "selector",
+            "selector": "dialog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-08-page-head",
+      "slug": "page-head",
+      "chapterId": "ch-08",
+      "chapterNumber": "08",
+      "chapterTitle": "Semantic HTML",
+      "title": "Page head",
+      "summary": "Set up hidden essentials inside <head>: UTF-8 character encoding (for emojis and all languages), mobile viewport sizing, page title, and CSS links.",
+      "keywords": [
+        "head",
+        "title",
+        "meta",
+        "link",
+        "viewport",
+        "charset"
+      ],
+      "steps": [
+        {
+          "id": "ph-s1",
+          "title": "Essential tags inside <head>: charset, viewport, title, and link",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** Every clean HTML page needs 4 invisible setup lines inside `<head>` before any visible content renders properly across phones and browsers.",
+            "**Small details:** `<meta charset=\"UTF-8\" />` supports every language and emoji (`🚀`); `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />` prevents mobile phones from zooming out to tiny desktop size; `<title>` names the tab; `<link rel=\"stylesheet\" href=\"styles.css\" />` loads CSS.",
+            "**Watch out:** Forgetting the `viewport` meta tag makes mobile responsive media queries look tiny and broken on real phones!"
+          ],
+          "legend": [
+            {
+              "label": "<meta> config",
+              "tone": "a"
+            },
+            {
+              "label": "<title> & <link>",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ph-src",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "h1",
+                  "label": "<meta charset=\"UTF-8\">",
+                  "provenanceId": "meta",
+                  "state": "active"
+                },
+                {
+                  "id": "h2",
+                  "label": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+                  "provenanceId": "vp",
+                  "state": "added"
+                },
+                {
+                  "id": "h3",
+                  "label": "<title>Docs</title>",
+                  "provenanceId": "ttl",
+                  "state": "idle"
+                },
+                {
+                  "id": "h4",
+                  "label": "<link rel=\"stylesheet\" href=\"styles.css\">",
+                  "provenanceId": "lnk",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Mobile viewport ready",
+            "root": {
+              "id": "head",
+              "tag": "head",
+              "children": [
+                {
+                  "id": "m1",
+                  "tag": "meta[charset=UTF-8]",
+                  "provenanceId": "meta"
+                },
+                {
+                  "id": "m2",
+                  "tag": "meta[name=viewport]",
+                  "detail": "device-width",
+                  "provenanceId": "vp",
+                  "highlight": "active"
+                },
+                {
+                  "id": "t",
+                  "tag": "title",
+                  "detail": "\"Docs\"",
+                  "provenanceId": "ttl"
+                },
+                {
+                  "id": "l",
+                  "tag": "link[rel=stylesheet]",
+                  "provenanceId": "lnk",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev — Docs",
+            "statusText": "✓ Proper UTF-8 + responsive mobile viewport",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Tab: Docs · UTF-8 · 1:1 Mobile Scale",
+                "provenanceId": "vp",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "head complete",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "charset",
+              "value": "UTF-8",
+              "origin": "<meta>",
+              "provenanceId": "meta"
+            },
+            {
+              "property": "viewport",
+              "value": "width=device-width, initial-scale=1.0",
+              "origin": "<meta>",
+              "provenanceId": "vp",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<head>",
+              "provenanceId": "meta"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "  <meta charset=\"UTF-8\" />",
+              "provenanceId": "meta"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+              "highlight": true,
+              "provenanceId": "vp"
+            },
+            {
+              "no": 4,
+              "lang": "html",
+              "text": "  <title>Docs</title>",
+              "provenanceId": "ttl"
+            },
+            {
+              "no": 5,
+              "lang": "html",
+              "text": "  <link rel=\"stylesheet\" href=\"styles.css\" />",
+              "highlight": true,
+              "provenanceId": "lnk"
+            },
+            {
+              "no": 6,
+              "lang": "html",
+              "text": "</head>",
+              "provenanceId": "meta"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Parse CSS"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Inspect and edit the metadata inside <head>.",
+        "isFullDocument": true,
+        "starterHtml": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Head Setup</title>\n    <link rel=\"stylesheet\" href=\"styles.css\" />\n  </head>\n  <body><p>Check the <head> tags!</p></body>\n</html>",
+        "starterCss": "p { font-weight: 600; color: #1e6e64; }",
+        "exercises": [
+          "Change <title> inside <head> and confirm charset=\"UTF-8\" is first.",
+          "Update the meta description content text.",
+          "Verify viewport meta keeps width=device-width, initial-scale=1.0."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<meta charset=\"UTF-8\">",
+          "meaning": "Sets character encoding so all symbols and languages display properly.",
+          "example": "<meta charset=\"UTF-8\">",
+          "kind": "html"
+        },
+        {
+          "syntax": "<meta name=\"viewport\" ...>",
+          "meaning": "Makes mobile browsers match screen width at 1.0 zoom instead of shrinking desktop layout.",
+          "example": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+          "kind": "html"
+        },
+        {
+          "syntax": "<link rel=\"stylesheet\" ...>",
+          "meaning": "Links an external CSS stylesheet into the page.",
+          "example": "<link rel=\"stylesheet\" href=\"styles.css\">",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Fix a broken page head",
+        "prompt": "Fix <head> so it includes <meta charset=\"UTF-8\">, <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">, <title>, and <link rel=\"stylesheet\" href=\"styles.css\">.",
+        "hint": "Place all four tags directly inside <head>...</head>.",
+        "isFullDocument": true,
+        "starterHtml": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n  </head>\n  <body><h1>Fixed Head</h1></body>\n</html>",
+        "starterCss": "h1 { color: #2e9387; }",
+        "solutionHtml": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Fixed Page</title>\n    <link rel=\"stylesheet\" href=\"styles.css\" />\n  </head>\n  <body><h1>Fixed Head</h1></body>\n</html>",
+        "solutionCss": "h1 { color: #2e9387; }",
+        "checks": [
+          {
+            "id": "chk-utf",
+            "label": "Includes <meta charset=\"UTF-8\">",
+            "type": "selector",
+            "selector": "head meta[charset]"
+          },
+          {
+            "id": "chk-vp",
+            "label": "Includes <meta name=\"viewport\">",
+            "type": "selector",
+            "selector": "head meta[name='viewport']"
+          },
+          {
+            "id": "chk-ttl",
+            "label": "Includes <title> in <head>",
+            "type": "selector",
+            "selector": "head title"
+          },
+          {
+            "id": "chk-lnk",
+            "label": "Includes <link rel=\"stylesheet\">",
+            "type": "selector",
+            "selector": "head link[rel='stylesheet']"
+          }
+        ]
+      }
+    }
+  ]
+}

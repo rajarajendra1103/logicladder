@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde6dd" />
+      <stop offset="50%" stop-color="#f5b971" />
+      <stop offset="100%" stop-color="#2e9387" />
+    </linearGradient>
+    <linearGradient id="m1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#245c56" />
+      <stop offset="100%" stop-color="#173835" />
+    </linearGradient>
+    <linearGradient id="m2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3c8a80" />
+      <stop offset="100%" stop-color="#1f544f" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)" />
+  <circle cx="620" cy="115" r="54" fill="#fff6d6" opacity="0.92" />
+  <circle cx="620" cy="115" r="78" fill="#fff6d6" opacity="0.25" />
+  <path d="M0 330 L170 185 L320 295 L490 140 L670 280 L800 205 L800 450 L0 450 Z" fill="url(#m2)" />
+  <path d="M0 375 L140 245 L290 340 L460 190 L650 345 L800 265 L800 450 L0 450 Z" fill="url(#m1)" />
+  <path d="M460 190 L422 232 L455 224 L478 242 L505 228 Z" fill="#fffaf0" opacity="0.9" />
+  <path d="M170 185 L146 212 L172 206 L194 218 Z" fill="#fffaf0" opacity="0.82" />
+  <ellipse cx="180" cy="105" rx="58" ry="18" fill="#ffffff" opacity="0.55" />
+  <ellipse cx="220" cy="112" rx="42" ry="14" fill="#ffffff" opacity="0.45" />
+</svg>

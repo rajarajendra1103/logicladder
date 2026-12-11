@@ -1,0 +1,1022 @@
+{
+  "id": "ch-15",
+  "number": "15",
+  "title": "Shadows and Effects",
+  "description": "Craft tactile depth with box-shadow sliders, borders and outlines, CSS filters, frosted glass, and clip-path shapes.",
+  "lessons": [
+    {
+      "id": "css-15-shadows",
+      "slug": "shadows",
+      "chapterId": "ch-15",
+      "chapterNumber": "15",
+      "chapterTitle": "Shadows and Effects",
+      "title": "Shadows",
+      "summary": "Give flat boxes real 3D tactile depth—and even pressed-in button states—using box-shadow, inset shadows, and crisp text-shadow.",
+      "keywords": [
+        "box-shadow",
+        "inset",
+        "text-shadow",
+        "raised",
+        "pressed"
+      ],
+      "steps": [
+        {
+          "id": "sh-s1",
+          "title": "Tune X, Y, blur, spread, and inset with the interactive Shadow Visualizer",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** `box-shadow` adds soft depth beneath floating cards (or carves an `inset` pressed shadow *inside* a clicked button), while `text-shadow` drops subtle crisp depth behind letters.",
+            "**Small details:** Read `box-shadow: x y blur spread color`: **X** shifts right/left, **Y** shifts down/up, **blur** softens edges, **spread** shrinks or grows shadow size, and adding `inset` flips the shadow inside the border! Drag the live Shadow sliders above to feel each one.",
+            "**Beginner tip:** Use semi-transparent `rgba(0,0,0,0.12)` instead of solid gray so shadows blend naturally over any background color."
+          ],
+          "legend": [
+            {
+              "label": "Outer drop shadow",
+              "tone": "a"
+            },
+            {
+              "label": "Inset pressed shadow",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "sh-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "s1",
+                  "label": ".btn { box-shadow: 0 4px 0 #1f1d1a; }",
+                  "provenanceId": "btn",
+                  "state": "active"
+                },
+                {
+                  "id": "s2",
+                  "label": ".btn:active { box-shadow: inset 0 3px 6px rgba(0,0,0,0.25); }",
+                  "provenanceId": "btn",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "shadow",
+            "metricPill": "Interactive Shadow Sliders",
+            "shadow": {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "spread": 0,
+              "color": "rgba(31, 29, 26, 0.25)",
+              "inset": false,
+              "label": "Shadow Box",
+              "provenanceId": "btn"
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/shadows",
+            "statusText": "✓ Tactile raised & inset button states",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "gap": "10px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "button",
+                "text": "Raised",
+                "badge": "outer",
+                "provenanceId": "btn",
+                "tone": "a",
+                "style": {
+                  "boxShadow": "0 4px 0 var(--edge)"
+                }
+              },
+              {
+                "id": "n2",
+                "tag": "button",
+                "text": "Pressed",
+                "badge": "inset",
+                "provenanceId": "btn",
+                "tone": "b",
+                "style": {
+                  "boxShadow": "inset 0 2px 6px rgba(0,0,0,0.25)"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "box + text shadow",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "box-shadow (raised)",
+              "value": "0 4px 0 #1f1d1a",
+              "origin": ".btn",
+              "provenanceId": "btn",
+              "state": "changed"
+            },
+            {
+              "property": "box-shadow (pressed)",
+              "value": "inset 0 3px 6px ...",
+              "origin": ".pressed",
+              "provenanceId": "btn"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".raised { box-shadow: 0 4px 0 #1f1d1a; text-shadow: 0 1px 0 rgba(0,0,0,0.2); }",
+              "highlight": true,
+              "provenanceId": "btn"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".pressed { box-shadow: inset 0 3px 6px rgba(0,0,0,0.25); }",
+              "highlight": true,
+              "provenanceId": "btn"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Click and hold the button to feel the raised → inset shadow press.",
+        "starterHtml": "<button class=\"tactile\">Press Me</button>",
+        "starterCss": ".tactile {\n  background: #e8714f; color: white; border: 2px solid #1f1d1a;\n  padding: 10px 18px; border-radius: 10px; font-weight: 700;\n  box-shadow: 0 4px 0 #1f1d1a;\n  text-shadow: 0 1px 1px rgba(0,0,0,0.25);\n}\n.tactile:active { box-shadow: inset 0 3px 6px rgba(0,0,0,0.3); transform: translateY(2px); }",
+        "exercises": [
+          "Increase blur radius and soften rgba alpha for a subtle card lift.",
+          "Add inset to create a pressed-button sunken look.",
+          "Add a crisp 1px text-shadow behind a light heading."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "box-shadow: x y blur spread color",
+          "meaning": "Adds outer depth shadows around an element box.",
+          "example": "box-shadow: 0 6px 16px rgba(0,0,0,0.18);",
+          "kind": "css"
+        },
+        {
+          "syntax": "inset",
+          "meaning": "Turns box-shadow inward inside the border (for pressed buttons or wells).",
+          "example": "box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);",
+          "kind": "css"
+        },
+        {
+          "syntax": "text-shadow: x y blur color",
+          "meaning": "Adds a soft or crisp shadow directly behind text characters.",
+          "example": "text-shadow: 0 1px 2px rgba(0,0,0,0.3);",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Raised and pressed buttons",
+        "prompt": "Give .raised an outer box-shadow + text-shadow, and give .pressed an inset box-shadow.",
+        "hint": "Use box-shadow: 0 4px 0 #1f1d1a; text-shadow: 0 1px 1px rgba(0,0,0,0.25); on .raised and box-shadow: inset 0 3px 6px rgba(0,0,0,0.25); on .pressed.",
+        "starterHtml": "<button class=\"raised\">Raised</button>\n<button class=\"pressed\">Pressed</button>",
+        "starterCss": "button { padding: 10px 16px; border-radius: 8px; border: 2px solid #1f1d1a; margin-right: 10px; }",
+        "solutionHtml": "<button class=\"raised\">Raised</button>\n<button class=\"pressed\">Pressed</button>",
+        "solutionCss": "button { padding: 10px 16px; border-radius: 8px; border: 2px solid #1f1d1a; margin-right: 10px; }\n.raised { background: #e8714f; color: white; box-shadow: 0 4px 0 #1f1d1a; text-shadow: 0 1px 1px rgba(0,0,0,0.25); }\n.pressed { background: #d7eeea; box-shadow: inset 0 3px 6px rgba(0,0,0,0.25); }",
+        "checks": [
+          {
+            "id": "chk-rs",
+            "label": ".raised has an outer box-shadow",
+            "type": "computed",
+            "selector": ".raised",
+            "property": "box-shadow",
+            "notEquals": "none"
+          },
+          {
+            "id": "chk-ts",
+            "label": ".raised has text-shadow",
+            "type": "computed",
+            "selector": ".raised",
+            "property": "text-shadow",
+            "notEquals": "none"
+          },
+          {
+            "id": "chk-in",
+            "label": ".pressed uses an inset box-shadow",
+            "type": "computed",
+            "selector": ".pressed",
+            "property": "box-shadow",
+            "includes": "inset"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-15-borders",
+      "slug": "borders",
+      "chapterId": "ch-15",
+      "chapterNumber": "15",
+      "chapterTitle": "Shadows and Effects",
+      "title": "Borders",
+      "summary": "Turn square avatars into circles with border-radius: 50%, style dashed/dotted borders, and add outer focus rings with outline and outline-offset.",
+      "keywords": [
+        "border-radius",
+        "border-style",
+        "outline",
+        "outline-offset",
+        "avatar"
+      ],
+      "steps": [
+        {
+          "id": "bd-s1",
+          "title": "Pair border-radius: 50% with outline + outline-offset for avatar rings",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** `border` sits *inside* the box footprint, while `outline` draws a second halo ring floating *outside* the border without shifting neighbors even 1 pixel!",
+            "**Small details:** On an equal square (`72px × 72px`), `border-radius: 50%` carves a perfect circle. Pairing `border: 2px dashed` with `outline: 3px solid #e8714f; outline-offset: 4px;` adds a clean floating status ring around avatars.",
+            "**Beginner tip:** Unlike `border`, `outline` NEVER adds width to the Box Model—making it ideal for `:hover` and `:focus-visible` rings that won't wiggle layouts!"
+          ],
+          "legend": [
+            {
+              "label": "border-radius: 50%",
+              "tone": "b"
+            },
+            {
+              "label": "outline + offset ring",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "bd-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "b1",
+                  "label": "border-radius: 50%; border: 2px solid #1f1d1a;",
+                  "provenanceId": "av",
+                  "state": "active"
+                },
+                {
+                  "id": "b2",
+                  "label": "outline: 3px solid #e8714f; outline-offset: 4px;",
+                  "provenanceId": "ring",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "50% circle + 4px offset ring",
+            "box": {
+              "elementLabel": ".avatar",
+              "provenanceId": "av",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 72,
+                "height": 72
+              },
+              "padding": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "border": {
+                "top": 2,
+                "right": 2,
+                "bottom": 2,
+                "left": 2
+              },
+              "margin": {
+                "top": 6,
+                "right": 6,
+                "bottom": 6,
+                "left": 6
+              },
+              "activeLayer": "border",
+              "totalRenderedWidth": 72
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/avatar",
+            "statusText": "✓ Circle avatar with crisp offset ring",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "ML",
+                "badge": "50% + ring",
+                "provenanceId": "ring",
+                "tone": "a",
+                "style": {
+                  "borderRadius": "999px",
+                  "outline": "2px solid var(--accent)",
+                  "outlineOffset": "3px"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "radius + outline",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "border-radius",
+              "value": "50%",
+              "origin": ".avatar",
+              "provenanceId": "av",
+              "state": "changed"
+            },
+            {
+              "property": "outline / offset",
+              "value": "3px solid / 4px",
+              "origin": ".avatar",
+              "provenanceId": "ring",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".avatar { width: 72px; height: 72px; border-radius: 50%; border: 2px dashed #1f1d1a;",
+              "provenanceId": "av"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "  outline: 3px solid #e8714f; outline-offset: 4px; }",
+              "highlight": true,
+              "provenanceId": "ring"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Try dashed/dotted border-style and adjust outline-offset.",
+        "starterHtml": "<div class=\"avatar\">TC</div>",
+        "starterCss": ".avatar {\n  width: 72px; height: 72px; margin: 14px;\n  display: grid; place-items: center; font-weight: 700;\n  background: #d7eeea; border-radius: 50%;\n  border: 2px solid #1f1d1a;\n  outline: 3px solid #e8714f; outline-offset: 4px;\n}",
+        "exercises": [
+          "Set border-radius: 50% on a square avatar image.",
+          "Switch border-style between solid, dashed, and dotted.",
+          "Increase outline-offset from 4px to 8px to float the outer ring wider."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "border-radius: 50%",
+          "meaning": "Rounds corners into an ellipse or perfect circle on equal-sided boxes.",
+          "example": "border-radius: 50%;",
+          "kind": "css"
+        },
+        {
+          "syntax": "border-style",
+          "meaning": "Line style of border: solid, dashed, dotted, double.",
+          "example": "border-style: dashed;",
+          "kind": "css"
+        },
+        {
+          "syntax": "outline + outline-offset",
+          "meaning": "Draws a ring outside the border with spacing without affecting box size.",
+          "example": "outline: 3px solid #e8714f;\noutline-offset: 4px;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Circle avatar with ring",
+        "prompt": "Make .avatar an 80×80 circle (border-radius: 50%) with a border and an outer ring using outline + outline-offset: 4px.",
+        "hint": "Add width: 80px; height: 80px; border-radius: 50%; border: 2px solid #1f1d1a; outline: 3px solid #e8714f; outline-offset: 4px; on .avatar.",
+        "starterHtml": "<div class=\"avatar\">AB</div>",
+        "starterCss": ".avatar { width: 80px; height: 80px; margin: 16px; background: #d7eeea; display: grid; place-items: center; font-weight: 700; }",
+        "solutionHtml": "<div class=\"avatar\">AB</div>",
+        "solutionCss": ".avatar {\n  width: 80px;\n  height: 80px;\n  margin: 16px;\n  background: #d7eeea;\n  display: grid;\n  place-items: center;\n  font-weight: 700;\n  border-radius: 50%;\n  border: 2px solid #1f1d1a;\n  outline: 3px solid #e8714f;\n  outline-offset: 4px;\n}",
+        "checks": [
+          {
+            "id": "chk-rad",
+            "label": ".avatar has border-radius: 50%",
+            "type": "computed",
+            "selector": ".avatar",
+            "property": "border-top-left-radius",
+            "equals": "50%"
+          },
+          {
+            "id": "chk-out",
+            "label": ".avatar has a visible outline",
+            "type": "computed",
+            "selector": ".avatar",
+            "property": "outline-style",
+            "notEquals": "none"
+          },
+          {
+            "id": "chk-off",
+            "label": ".avatar has outline-offset: 4px",
+            "type": "computed",
+            "selector": ".avatar",
+            "property": "outline-offset",
+            "equals": "4px"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-15-filters",
+      "slug": "filters",
+      "chapterId": "ch-15",
+      "chapterNumber": "15",
+      "chapterTitle": "Shadows and Effects",
+      "title": "Filters",
+      "summary": "Soften photos with blur(), boost brightness(), and add shape-following shadows onto transparent icons with drop-shadow().",
+      "keywords": [
+        "filter",
+        "blur",
+        "brightness",
+        "drop-shadow",
+        "hover"
+      ],
+      "steps": [
+        {
+          "id": "flt-s1",
+          "title": "Combine blur(), brightness(), and shape-aware drop-shadow()",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** `filter` acts like live Instagram/Photoshop lenses straight inside CSS—softening photos (`blur`), brightening thumbnails (`brightness`), or casting shadows around irregular PNG shapes (`drop-shadow`)!",
+            "**Small details:** `filter: brightness(1.1) drop-shadow(0 6px 10px rgba(0,0,0,0.25))` hugs the actual non-transparent shape of a star or logo icon—whereas `box-shadow` can only draw a plain rectangular box shadow.",
+            "**Beginner tip:** Chain multiple filters in one rule separated by spaces, e.g. `filter: grayscale(100%) contrast(1.1);`."
+          ],
+          "legend": [
+            {
+              "label": "CSS filter()",
+              "tone": "b"
+            },
+            {
+              "label": "Hover effect",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "flt-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "f1",
+                  "label": ".photo { filter: brightness(0.95) blur(1px); }",
+                  "provenanceId": "ph",
+                  "state": "idle"
+                },
+                {
+                  "id": "f2",
+                  "label": ".photo:hover { filter: brightness(1.1) drop-shadow(0 8px 14px rgba(0,0,0,0.25)); }",
+                  "provenanceId": "ph",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "filter: brightness + drop-shadow",
+            "box": {
+              "elementLabel": ".photo (GPU filter pipeline)",
+              "provenanceId": "ph",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 200,
+                "height": 76
+              },
+              "padding": {
+                "top": 8,
+                "right": 8,
+                "bottom": 8,
+                "left": 8
+              },
+              "border": {
+                "top": 1.5,
+                "right": 1.5,
+                "bottom": 1.5,
+                "left": 1.5
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 200
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/filters",
+            "statusText": "✓ Smooth filter hover brightening + shadow",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Filtered Photo",
+                "badge": "brightness(1.1)",
+                "provenanceId": "ph",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "filter pipeline",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "filter",
+              "value": "brightness(1.1) drop-shadow(...)",
+              "origin": ".photo",
+              "provenanceId": "ph",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".photo { filter: blur(1px) brightness(0.92); transition: filter 0.25s; }",
+              "provenanceId": "ph"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".photo:hover { filter: brightness(1.1) drop-shadow(0 8px 14px rgba(0,0,0,0.25)); }",
+              "highlight": true,
+              "provenanceId": "ph"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Hover the box and tweak blur() / brightness() values.",
+        "starterHtml": "<img class=\"photo\" src=\"/assets/images/mountain-hero.svg\" alt=\"Scenic mountain sunrise\" />",
+        "starterCss": ".photo {\n  width: 220px; height: 130px; object-fit: cover; border-radius: 12px; display: block;\n  filter: brightness(0.92) blur(1px);\n  transition: filter 0.25s ease;\n}\n.photo:hover { filter: brightness(1.08) drop-shadow(0 8px 16px rgba(0,0,0,0.28)); }",
+        "exercises": [
+          "Hover over the photo to transition from soft blur(1px) to crisp drop-shadow.",
+          "Try grayscale(100%) on the normal state and grayscale(0%) on :hover.",
+          "Adjust brightness(1.15) to make the hovered photo pop."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "filter: blur(4px)",
+          "meaning": "Applies a Gaussian blur to the element.",
+          "example": "filter: blur(4px);",
+          "kind": "css"
+        },
+        {
+          "syntax": "filter: brightness(1.15)",
+          "meaning": "Darkens (<1) or brightens (>1) element colors.",
+          "example": "filter: brightness(1.15);",
+          "kind": "css"
+        },
+        {
+          "syntax": "filter: drop-shadow(...)",
+          "meaning": "Shadow that follows the non-rectangular alpha shape of SVGs/PNGs.",
+          "example": "filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25));",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Photo hover effects",
+        "prompt": "Apply a filter on .photo (using brightness or blur) and a .photo:hover rule using brightness() and drop-shadow().",
+        "hint": "Set filter: brightness(0.95); on .photo and filter: brightness(1.1) drop-shadow(0 6px 12px rgba(0,0,0,0.25)); on .photo:hover.",
+        "starterHtml": "<div class=\"photo\">Photo Tile</div>",
+        "starterCss": ".photo { width: 180px; padding: 20px; background: #d7eeea; border-radius: 10px; transition: filter 0.25s; }",
+        "solutionHtml": "<div class=\"photo\">Photo Tile</div>",
+        "solutionCss": ".photo {\n  width: 180px;\n  padding: 20px;\n  background: #d7eeea;\n  border-radius: 10px;\n  transition: filter 0.25s;\n  filter: brightness(0.95);\n}\n.photo:hover {\n  filter: brightness(1.1) drop-shadow(0 6px 12px rgba(0,0,0,0.25));\n}",
+        "checks": [
+          {
+            "id": "chk-flt",
+            "label": ".photo applies a CSS filter",
+            "type": "computed",
+            "selector": ".photo",
+            "property": "filter",
+            "notEquals": "none"
+          },
+          {
+            "id": "chk-hov",
+            "label": ".photo:hover combines brightness and drop-shadow",
+            "type": "cssText",
+            "pattern": "\\.photo:hover[\\s\\S]*brightness\\([\\s\\S]*drop-shadow\\("
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-15-glass",
+      "slug": "glass-and-blending",
+      "chapterId": "ch-15",
+      "chapterNumber": "15",
+      "chapterTitle": "Shadows and Effects",
+      "title": "Glass and blending",
+      "summary": "Create frosted Apple-style glass UI cards by pairing translucent rgba() surfaces with backdrop-filter: blur() and mix-blend-mode.",
+      "keywords": [
+        "backdrop-filter",
+        "rgba",
+        "mix-blend-mode",
+        "glassmorphism",
+        "glass card"
+      ],
+      "steps": [
+        {
+          "id": "gl-s1",
+          "title": "Combine translucent rgba() background + backdrop-filter: blur()",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Frosted-glass UI panels look misty because they blur whatever sits *behind* the card—which means the card itself must be partly see-through!",
+            "**Small details:** `backdrop-filter: blur(10px)` blurs pixels underneath `.glass`, paired with `background: rgba(255, 255, 255, 0.55)` so behind-card colors shine softly through. Meanwhile `mix-blend-mode` blends foreground colors directly with layers below.",
+            "**Watch out:** If you set a solid opaque `background: #ffffff`, `backdrop-filter: blur()` won't show anything behind it—always use translucent `rgba()` or `oklch(... / 0.6)`!"
+          ],
+          "legend": [
+            {
+              "label": "Translucent rgba()",
+              "tone": "a"
+            },
+            {
+              "label": "backdrop-filter: blur()",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "gl-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "g1",
+                  "label": "background: rgba(255, 255, 255, 0.55);",
+                  "provenanceId": "glass",
+                  "state": "idle"
+                },
+                {
+                  "id": "g2",
+                  "label": "backdrop-filter: blur(10px);",
+                  "provenanceId": "glass",
+                  "state": "added"
+                },
+                {
+                  "id": "g3",
+                  "label": ".badge { mix-blend-mode: multiply; }",
+                  "provenanceId": "blend",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "rgba(0.55) + blur(10px)",
+            "box": {
+              "elementLabel": ".glass-card",
+              "provenanceId": "glass",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 220,
+                "height": 76
+              },
+              "padding": {
+                "top": 14,
+                "right": 14,
+                "bottom": 14,
+                "left": 14
+              },
+              "border": {
+                "top": 1,
+                "right": 1,
+                "bottom": 1,
+                "left": 1
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 220
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/glass",
+            "statusText": "✓ Frosted glass card over gradient backdrop",
+            "statusTone": "ok",
+            "containerStyle": {
+              "background": "linear-gradient(135deg, #fde6dd, #d7eeea)",
+              "padding": "12px",
+              "borderRadius": "10px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Frosted Glass Card",
+                "badge": "backdrop-filter",
+                "provenanceId": "glass",
+                "tone": "neutral",
+                "style": {
+                  "background": "rgba(255,255,255,0.6)"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "glass + blend",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "backdrop-filter",
+              "value": "blur(10px)",
+              "origin": ".glass",
+              "provenanceId": "glass",
+              "state": "changed"
+            },
+            {
+              "property": "mix-blend-mode",
+              "value": "multiply",
+              "origin": ".badge",
+              "provenanceId": "blend"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".glass { background: rgba(255,255,255,0.55); backdrop-filter: blur(10px); }",
+              "highlight": true,
+              "provenanceId": "glass"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Adjust the alpha opacity and blur radius on .glass-card.",
+        "starterHtml": "<div class=\"scene\">\n  <div class=\"glass-card\">Frosted Glass</div>\n</div>",
+        "starterCss": ".scene { padding: 28px; background: url(\"/assets/images/mountain-hero.svg\") center / cover no-repeat; border-radius: 12px; }\n.glass-card {\n  padding: 18px; border-radius: 12px;\n  background: rgba(255, 255, 255, 0.45);\n  backdrop-filter: blur(10px);\n  border: 1px solid rgba(255, 255, 255, 0.65);\n  font-weight: 700;\n}",
+        "exercises": [
+          "Adjust backdrop-filter: blur(10px) between 4px and 18px.",
+          "Lower background rgba alpha to 0.25 to let more scenery bleed through.",
+          "Test mix-blend-mode: multiply or overlay on a badge inside."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "backdrop-filter: blur(10px)",
+          "meaning": "Blurs pixels directly behind a semi-transparent element.",
+          "example": "backdrop-filter: blur(10px);",
+          "kind": "css"
+        },
+        {
+          "syntax": "rgba(r, g, b, alpha)",
+          "meaning": "RGB color with alpha transparency between 0 and 1.",
+          "example": "background: rgba(255, 255, 255, 0.5);",
+          "kind": "css"
+        },
+        {
+          "syntax": "mix-blend-mode",
+          "meaning": "Controls how an element's colors blend with the layer underneath (multiply, screen, overlay).",
+          "example": "mix-blend-mode: multiply;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Glass card",
+        "prompt": "Create a frosted .glass card using a semi-transparent rgba(...) background and backdrop-filter: blur(10px).",
+        "hint": "Set background-color: rgba(255, 255, 255, 0.45); and backdrop-filter: blur(10px); on .glass.",
+        "starterHtml": "<div class=\"backdrop\"><div class=\"glass\">Frosted Card</div></div>",
+        "starterCss": ".backdrop { padding: 24px; background: linear-gradient(135deg, #e8714f, #2e9387); }\n.glass { padding: 16px; border-radius: 12px; }",
+        "solutionHtml": "<div class=\"backdrop\"><div class=\"glass\">Frosted Card</div></div>",
+        "solutionCss": ".backdrop { padding: 24px; background: linear-gradient(135deg, #e8714f, #2e9387); }\n.glass {\n  padding: 16px;\n  border-radius: 12px;\n  background-color: rgba(255, 255, 255, 0.45);\n  backdrop-filter: blur(10px);\n}",
+        "checks": [
+          {
+            "id": "chk-bf",
+            "label": ".glass uses backdrop-filter blur",
+            "type": "computed",
+            "selector": ".glass",
+            "property": "backdrop-filter",
+            "includes": "blur"
+          },
+          {
+            "id": "chk-rgba",
+            "label": ".glass uses translucent rgba() background",
+            "type": "cssText",
+            "pattern": "rgba\\("
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-15-shapes",
+      "slug": "shapes",
+      "chapterId": "ch-15",
+      "chapterNumber": "15",
+      "chapterTitle": "Shadows and Effects",
+      "title": "Shapes",
+      "summary": "Lock square or widescreen proportions automatically using aspect-ratio, and carve polygons or hexagons cleanly with clip-path.",
+      "keywords": [
+        "clip-path",
+        "aspect-ratio",
+        "polygon",
+        "hexagon"
+      ],
+      "steps": [
+        {
+          "id": "shp-s1",
+          "title": "Lock proportions with aspect-ratio and clip polygons with clip-path",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Keep video boxes 16:9 or thumbnails square automatically with `aspect-ratio`, and slice boxes into triangles, badges, or hexagons with `clip-path`!",
+            "**Small details:** `aspect-ratio: 1 / 1` locks height equal to width at any screen size automatically. `clip-path: polygon(...)` maps X/Y percentage corners (`50% 0%` = top tip) to trim away everything outside the polygon.",
+            "**Beginner tip:** Remember `clip-path` cuts away borders and box-shadows outside its shape—if you want a shadow around a polygon, wrap it in a parent with `filter: drop-shadow(...)`!"
+          ],
+          "legend": [
+            {
+              "label": "aspect-ratio: 1",
+              "tone": "b"
+            },
+            {
+              "label": "clip-path polygon",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "shp-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "s1",
+                  "label": "aspect-ratio: 1 / 1;",
+                  "provenanceId": "hex",
+                  "state": "idle"
+                },
+                {
+                  "id": "s2",
+                  "label": "clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);",
+                  "provenanceId": "hex",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "aspect-ratio: 1 · hexagon clip",
+            "box": {
+              "elementLabel": ".hex (6-point polygon)",
+              "provenanceId": "hex",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 100,
+                "height": 100
+              },
+              "padding": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "border": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 100
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/shapes",
+            "statusText": "✓ Clipped 1:1 hexagon tile",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "⬡ Hexagon Tile",
+                "badge": "clip-path",
+                "provenanceId": "hex",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "clip-path + ratio",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "aspect-ratio",
+              "value": "1 / 1",
+              "origin": ".hex",
+              "provenanceId": "hex"
+            },
+            {
+              "property": "clip-path",
+              "value": "polygon(...)",
+              "origin": ".hex",
+              "provenanceId": "hex",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".hex { width: 100px; aspect-ratio: 1 / 1;",
+              "provenanceId": "hex"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }",
+              "highlight": true,
+              "provenanceId": "hex"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Tweak the polygon points or change aspect-ratio (e.g. 16 / 9 vs 1 / 1).",
+        "starterHtml": "<div class=\"hex-grid\">\n  <div class=\"hex\">1</div>\n  <div class=\"hex\">2</div>\n</div>",
+        "starterCss": ".hex-grid { display: flex; gap: 12px; }\n.hex {\n  width: 96px; aspect-ratio: 1 / 1;\n  background: #e8714f; color: white; display: grid; place-items: center; font-weight: 700;\n  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);\n}",
+        "exercises": [
+          "Change aspect-ratio from 1 / 1 to 16 / 9.",
+          "Edit the polygon() corner points inside clip-path to create a diamond or arrow.",
+          "Try circle(45% at center) as a simpler clip-path."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "clip-path: polygon(...)",
+          "meaning": "Clips an element to any custom polygon, circle, or ellipse shape.",
+          "example": "clip-path: polygon(50% 0%, 100% 100%, 0% 100%);",
+          "kind": "css"
+        },
+        {
+          "syntax": "aspect-ratio: w / h",
+          "meaning": "Maintains proportional width-to-height ratio automatically.",
+          "example": "aspect-ratio: 16 / 9;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Hexagon gallery",
+        "prompt": "Give .hex width: 100px, aspect-ratio: 1 / 1, and a 6-point hexagon clip-path: polygon(...).",
+        "hint": "Add aspect-ratio: 1 / 1; and clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); to .hex.",
+        "starterHtml": "<div class=\"gallery\"><div class=\"hex\">A</div><div class=\"hex\">B</div></div>",
+        "starterCss": ".gallery { display: flex; gap: 10px; }\n.hex { width: 100px; background: #2e9387; color: white; display: grid; place-items: center; }",
+        "solutionHtml": "<div class=\"gallery\"><div class=\"hex\">A</div><div class=\"hex\">B</div></div>",
+        "solutionCss": ".gallery { display: flex; gap: 10px; }\n.hex {\n  width: 100px;\n  aspect-ratio: 1 / 1;\n  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);\n  background: #2e9387;\n  color: white;\n  display: grid;\n  place-items: center;\n}",
+        "checks": [
+          {
+            "id": "chk-ar",
+            "label": ".hex sets aspect-ratio: 1 / 1",
+            "type": "computed",
+            "selector": ".hex",
+            "property": "aspect-ratio",
+            "includes": "1"
+          },
+          {
+            "id": "chk-cp",
+            "label": ".hex uses polygon() clip-path",
+            "type": "computed",
+            "selector": ".hex",
+            "property": "clip-path",
+            "includes": "polygon"
+          }
+        ]
+      }
+    }
+  ]
+}

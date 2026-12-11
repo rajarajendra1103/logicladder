@@ -1,0 +1,1100 @@
+{
+  "id": "ch-16",
+  "number": "16",
+  "title": "Advanced Grid",
+  "description": "Master grid-template-areas, responsive auto-fit/minmax(), alignment, dense implicit tracks, and subgrid.",
+  "lessons": [
+    {
+      "id": "css-16-named-areas",
+      "slug": "named-areas",
+      "chapterId": "ch-16",
+      "chapterNumber": "16",
+      "chapterTitle": "Advanced Grid",
+      "title": "Named areas",
+      "summary": "Design full dashboard layouts that read like a visual ASCII map using grid-template-areas and grid-area names.",
+      "keywords": [
+        "grid-template-areas",
+        "grid-area",
+        "dashboard"
+      ],
+      "steps": [
+        {
+          "id": "na-s1",
+          "title": "Draw your layout map visually with grid-template-areas",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** `grid-template-areas` lets you sketch a page blueprint using plain English words—just draw rows as quoted strings!",
+            "**Small details:** Writing `grid-template-areas: \"head head\" \"side main\";` defines a 2-column, 2-row map where `head` spans both columns on top, and `side` + `main` sit underneath. Assigning `grid-area: head` snaps `<header>` straight into place.",
+            "**Beginner tip:** Every row string MUST contain the exact same number of column words—and repeating a word (`\"head head\"`) seamlessly merges those cells together."
+          ],
+          "legend": [
+            {
+              "label": "Named grid-area",
+              "tone": "b"
+            },
+            {
+              "label": "Grid lines 1..3",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "na-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "a1",
+                  "label": "grid-template-areas: \"head head\" \"side main\";",
+                  "provenanceId": "dash",
+                  "state": "added"
+                },
+                {
+                  "id": "a2",
+                  "label": "header { grid-area: head; }",
+                  "provenanceId": "head",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "grid",
+            "metricPill": "Named Areas Blueprint",
+            "grid": {
+              "columnsLabel": [
+                "110px",
+                "1fr"
+              ],
+              "rowsLabel": [
+                "auto",
+                "auto"
+              ],
+              "gap": 8,
+              "showLineNumbers": true,
+              "containerLabel": ".dash",
+              "provenanceId": "dash",
+              "cells": [
+                {
+                  "id": "h",
+                  "label": "header",
+                  "colStart": 1,
+                  "colSpan": 2,
+                  "rowStart": 1,
+                  "areaName": "head",
+                  "provenanceId": "head",
+                  "highlight": true
+                },
+                {
+                  "id": "s",
+                  "label": "aside",
+                  "colStart": 1,
+                  "rowStart": 2,
+                  "areaName": "side",
+                  "provenanceId": "side"
+                },
+                {
+                  "id": "m",
+                  "label": "main",
+                  "colStart": 2,
+                  "rowStart": 2,
+                  "areaName": "main",
+                  "provenanceId": "main",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/dashboard",
+            "statusText": "✓ Dashboard built from named grid-template-areas",
+            "statusTone": "ok",
+            "containerProvenanceId": "dash",
+            "containerStyle": {
+              "display": "grid",
+              "gridTemplateAreas": "\"head head\" \"side main\"",
+              "gridTemplateColumns": "90px 1fr",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "header",
+                "text": "Header",
+                "badge": "area: head",
+                "provenanceId": "head",
+                "tone": "b",
+                "style": {
+                  "gridArea": "head"
+                }
+              },
+              {
+                "id": "n2",
+                "tag": "aside",
+                "text": "Sidebar",
+                "badge": "area: side",
+                "provenanceId": "side",
+                "tone": "a",
+                "style": {
+                  "gridArea": "side"
+                }
+              },
+              {
+                "id": "n3",
+                "tag": "main",
+                "text": "Main Metrics",
+                "badge": "area: main",
+                "provenanceId": "main",
+                "tone": "b",
+                "style": {
+                  "gridArea": "main"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "named areas",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "grid-template-areas",
+              "value": "\"head head\" \"side main\"",
+              "origin": ".dash",
+              "provenanceId": "dash",
+              "state": "changed"
+            },
+            {
+              "property": "grid-area",
+              "value": "head",
+              "origin": "header",
+              "provenanceId": "head"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".dash { display: grid; grid-template-columns: 120px 1fr;",
+              "provenanceId": "dash"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "  grid-template-areas: \"head head\" \"side main\"; gap: 8px; }",
+              "highlight": true,
+              "provenanceId": "dash"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": "header { grid-area: head; } aside { grid-area: side; } main { grid-area: main; }",
+              "highlight": true,
+              "provenanceId": "head"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Rearrange the named strings in grid-template-areas (e.g. swap side & main).",
+        "starterHtml": "<div class=\"dash\">\n  <header class=\"hd\">Header</header>\n  <aside class=\"sd\">Nav</aside>\n  <main class=\"mn\">Dashboard</main>\n</div>",
+        "starterCss": ".dash { display: grid; grid-template-columns: 100px 1fr; grid-template-areas: \"head head\" \"side main\"; gap: 8px; }\n.hd { grid-area: head; background: #d7eeea; padding: 8px; }\n.sd { grid-area: side; background: #fde6dd; padding: 8px; }\n.mn { grid-area: main; background: #f5f2eb; padding: 8px; }",
+        "exercises": [
+          "Make \"side side\" span a row or move \"side\" to the right column (\"main side\").",
+          "Match each element's grid-area name to its area word.",
+          "Use a dot (.) inside grid-template-areas to leave an empty cell."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "grid-template-areas",
+          "meaning": "ASCII string map naming grid cells row by row.",
+          "example": "grid-template-areas: \"head head\" \"side main\";",
+          "kind": "css"
+        },
+        {
+          "syntax": "grid-area: name",
+          "meaning": "Assigns a child element to a named area from grid-template-areas.",
+          "example": ".sidebar { grid-area: side; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Dashboard layout",
+        "prompt": "Define grid-template-areas on .dash (e.g. \"head head\" \"side main\") and place .hd, .sd, and .mn using grid-area.",
+        "hint": "Add grid-template-areas: \"head head\" \"side main\"; to .dash and grid-area: head / side / main on .hd, .sd, .mn.",
+        "starterHtml": "<div class=\"dash\"><header class=\"hd\">Top</header><aside class=\"sd\">Nav</aside><main class=\"mn\">Main</main></div>",
+        "starterCss": ".dash { display: grid; grid-template-columns: 100px 1fr; gap: 8px; }\n.hd { background: #d7eeea; padding: 8px; }\n.sd { background: #fde6dd; padding: 8px; }\n.mn { background: #fbeecf; padding: 8px; }",
+        "solutionHtml": "<div class=\"dash\"><header class=\"hd\">Top</header><aside class=\"sd\">Nav</aside><main class=\"mn\">Main</main></div>",
+        "solutionCss": ".dash {\n  display: grid;\n  grid-template-columns: 100px 1fr;\n  grid-template-areas:\n    \"head head\"\n    \"side main\";\n  gap: 8px;\n}\n.hd { grid-area: head; background: #d7eeea; padding: 8px; }\n.sd { grid-area: side; background: #fde6dd; padding: 8px; }\n.mn { grid-area: main; background: #fbeecf; padding: 8px; }",
+        "checks": [
+          {
+            "id": "chk-gta",
+            "label": ".dash defines grid-template-areas",
+            "type": "computed",
+            "selector": ".dash",
+            "property": "grid-template-areas",
+            "notEquals": "none"
+          },
+          {
+            "id": "chk-ga-h",
+            "label": ".hd uses grid-area",
+            "type": "cssText",
+            "pattern": "\\.hd[\\s\\S]*grid-area:"
+          },
+          {
+            "id": "chk-ga-s",
+            "label": ".sd and .mn use grid-area",
+            "type": "cssText",
+            "pattern": "\\.sd[\\s\\S]*grid-area:[\\s\\S]*\\.mn[\\s\\S]*grid-area:"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-16-auto-layout",
+      "slug": "auto-layout",
+      "chapterId": "ch-16",
+      "chapterNumber": "16",
+      "chapterTitle": "Advanced Grid",
+      "title": "Auto layout",
+      "summary": "Build card grids that automatically add or wrap columns to fit any screen width using repeat(auto-fit, minmax())—no media queries required!",
+      "keywords": [
+        "repeat",
+        "auto-fit",
+        "auto-fill",
+        "minmax",
+        "responsive grid"
+      ],
+      "steps": [
+        {
+          "id": "al2-s1",
+          "title": "repeat(auto-fit, minmax(140px, 1fr)) adapts columns automatically",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Instead of writing 3 media queries to switch from 4 columns → 2 columns → 1 column, let CSS Grid count how many cards fit automatically!",
+            "**Small details:** `grid-template-columns: repeat(auto-fit, minmax(140px, 1fr))` tells Grid: 'Fit as many columns as you can (`auto-fit`), never let any card drop below `140px`, and stretch leftover space evenly (`1fr`).'",
+            "**Beginner tip:** Use `auto-fit` when you want fewer items to stretch across the full row, and `auto-fill` when you want empty track slots kept open."
+          ],
+          "legend": [
+            {
+              "label": "Auto-fitted tracks",
+              "tone": "b"
+            },
+            {
+              "label": "minmax(140px, 1fr)",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "al2-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": "grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));",
+                  "provenanceId": "grid",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "grid",
+            "metricPill": "repeat(auto-fit, minmax(...))",
+            "grid": {
+              "columnsLabel": [
+                "minmax(140px,1fr)",
+                "minmax(140px,1fr)"
+              ],
+              "rowsLabel": [
+                "auto"
+              ],
+              "gap": 8,
+              "showLineNumbers": true,
+              "containerLabel": ".cards",
+              "provenanceId": "grid",
+              "cells": [
+                {
+                  "id": "c1",
+                  "label": "Card 1",
+                  "colStart": 1,
+                  "rowStart": 1,
+                  "provenanceId": "grid",
+                  "highlight": true
+                },
+                {
+                  "id": "c2",
+                  "label": "Card 2",
+                  "colStart": 2,
+                  "rowStart": 1,
+                  "provenanceId": "grid",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/auto-grid",
+            "statusText": "✓ Responsive columns with 1 line of CSS",
+            "statusTone": "ok",
+            "containerProvenanceId": "grid",
+            "containerStyle": {
+              "display": "grid",
+              "gridTemplateColumns": "repeat(auto-fit, minmax(90px, 1fr))",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Card 1",
+                "provenanceId": "grid",
+                "tone": "b"
+              },
+              {
+                "id": "n2",
+                "tag": "div",
+                "text": "Card 2",
+                "provenanceId": "grid",
+                "tone": "b"
+              },
+              {
+                "id": "n3",
+                "tag": "div",
+                "text": "Card 3",
+                "provenanceId": "grid",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "auto-fit + minmax",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "grid-template-columns",
+              "value": "repeat(auto-fit, minmax(140px, 1fr))",
+              "origin": ".cards",
+              "provenanceId": "grid",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }",
+              "highlight": true,
+              "provenanceId": "grid"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Compare auto-fit vs auto-fill when only 2 cards exist in a wide row.",
+        "starterHtml": "<div class=\"cards\"><div>1</div><div>2</div><div>3</div><div>4</div></div>",
+        "starterCss": ".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }\n.cards div { background: #d7eeea; padding: 14px; border-radius: 8px; text-align: center; }",
+        "exercises": [
+          "Change minmax(140px, 1fr) to minmax(100px, 1fr) to fit more cards per row.",
+          "Compare auto-fit vs auto-fill when only 2 cards exist.",
+          "Adjust gap between auto-wrapped cards."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "repeat(n, track)",
+          "meaning": "Repeats a track pattern cleanly instead of writing 1fr 1fr 1fr.",
+          "example": "grid-template-columns: repeat(3, 1fr);",
+          "kind": "css"
+        },
+        {
+          "syntax": "auto-fit / auto-fill",
+          "meaning": "Automatically packs as many tracks as fit; auto-fit collapses empty tracks to stretch items.",
+          "example": "repeat(auto-fit, minmax(180px, 1fr))",
+          "kind": "css"
+        },
+        {
+          "syntax": "minmax(min, max)",
+          "meaning": "Sets a minimum and maximum size range for each grid track.",
+          "example": "minmax(150px, 1fr)",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Responsive cards without media queries",
+        "prompt": "Make .cards a CSS Grid using repeat(auto-fit, minmax(120px, 1fr)) and gap: 10px.",
+        "hint": "Set display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; on .cards.",
+        "starterHtml": "<div class=\"cards\"><div>One</div><div>Two</div><div>Three</div></div>",
+        "starterCss": ".cards { display: grid; }\n.cards div { background: #fde6dd; padding: 12px; border-radius: 8px; }",
+        "solutionHtml": "<div class=\"cards\"><div>One</div><div>Two</div><div>Three</div></div>",
+        "solutionCss": ".cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));\n  gap: 10px;\n}\n.cards div { background: #fde6dd; padding: 12px; border-radius: 8px; }",
+        "checks": [
+          {
+            "id": "chk-g",
+            "label": ".cards uses display: grid",
+            "type": "computed",
+            "selector": ".cards",
+            "property": "display",
+            "equals": "grid"
+          },
+          {
+            "id": "chk-rep",
+            "label": "Uses repeat(auto-fit, minmax(...)) in CSS",
+            "type": "cssText",
+            "pattern": "repeat\\(\\s*auto-(fit|fill)\\s*,\\s*minmax\\("
+          },
+          {
+            "id": "chk-gap",
+            "label": ".cards sets gap: 10px",
+            "type": "computed",
+            "selector": ".cards",
+            "property": "column-gap",
+            "equals": "10px"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-16-alignment",
+      "slug": "grid-alignment",
+      "chapterId": "ch-16",
+      "chapterNumber": "16",
+      "chapterTitle": "Advanced Grid",
+      "title": "Alignment",
+      "summary": "Center items inside individual grid cells with place-items, or center the whole grid block itself inside a big box with place-content.",
+      "keywords": [
+        "justify-items",
+        "align-items",
+        "place-content",
+        "center"
+      ],
+      "steps": [
+        {
+          "id": "ga-s1",
+          "title": "Center items inside cells (place-items) and the grid itself (place-content)",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Grid gives you two separate centering switches: center each item *inside its own box*, OR center the *whole grid* inside a huge parent!",
+            "**Small details:** `place-items: center` is shorthand for `align-items: center; justify-items: center;`—centering items inside each cell. `place-content: center` aligns the entire grid track block inside the container when extra empty container space exists.",
+            "**Beginner tip:** Two-word trick: **`display: grid; place-items: center;`** is the shortest way in CSS to center anything perfectly both horizontally and vertically!"
+          ],
+          "legend": [
+            {
+              "label": "Cell alignment",
+              "tone": "b"
+            },
+            {
+              "label": "Track alignment",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ga-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "g1",
+                  "label": "justify-items: center; align-items: center;",
+                  "provenanceId": "grid",
+                  "state": "added"
+                },
+                {
+                  "id": "g2",
+                  "label": "place-content: center;",
+                  "provenanceId": "grid",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "grid",
+            "metricPill": "justify-items + align-items + place-content",
+            "grid": {
+              "columnsLabel": [
+                "90px",
+                "90px"
+              ],
+              "rowsLabel": [
+                "56px"
+              ],
+              "gap": 8,
+              "showLineNumbers": true,
+              "containerLabel": ".grid",
+              "provenanceId": "grid",
+              "cells": [
+                {
+                  "id": "c1",
+                  "label": "• A •",
+                  "colStart": 1,
+                  "rowStart": 1,
+                  "provenanceId": "grid",
+                  "highlight": true
+                },
+                {
+                  "id": "c2",
+                  "label": "• B •",
+                  "colStart": 2,
+                  "rowStart": 1,
+                  "provenanceId": "grid",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/grid-align",
+            "statusText": "✓ Items centered inside each cell",
+            "statusTone": "ok",
+            "containerProvenanceId": "grid",
+            "containerStyle": {
+              "display": "grid",
+              "gridTemplateColumns": "1fr 1fr",
+              "placeItems": "center",
+              "gap": "8px",
+              "minHeight": "90px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Cell A",
+                "provenanceId": "grid",
+                "tone": "b"
+              },
+              {
+                "id": "n2",
+                "tag": "div",
+                "text": "Cell B",
+                "provenanceId": "grid",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "grid alignment",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "justify-items / align-items",
+              "value": "center / center",
+              "origin": ".grid",
+              "provenanceId": "grid",
+              "state": "changed"
+            },
+            {
+              "property": "place-content",
+              "value": "center",
+              "origin": ".grid",
+              "provenanceId": "grid"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".grid { display: grid; grid-template-columns: 90px 90px; justify-items: center; align-items: center; place-content: center; }",
+              "highlight": true,
+              "provenanceId": "grid"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Experiment with justify-items, align-items, and place-content.",
+        "starterHtml": "<div class=\"grid\"><div>A</div><div>B</div><div>C</div><div>D</div></div>",
+        "starterCss": ".grid { display: grid; grid-template-columns: 90px 90px; grid-template-rows: 60px 60px; gap: 8px; height: 180px; border: 1.5px dashed #1f1d1a; justify-items: center; align-items: center; place-content: center; }\n.grid div { background: #d7eeea; padding: 6px 12px; border-radius: 6px; }",
+        "exercises": [
+          "Switch place-items between start, center, and end.",
+          "Test place-content: space-between inside a tall fixed-height grid.",
+          "Override one grid cell independently with justify-self."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "justify-items / align-items",
+          "meaning": "Aligns every grid item horizontally (justify) or vertically (align) inside its cell.",
+          "example": "justify-items: center; align-items: center;",
+          "kind": "css"
+        },
+        {
+          "syntax": "place-content",
+          "meaning": "Shorthand for align-content + justify-content to position all grid tracks inside the container.",
+          "example": "place-content: center;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Centre items in cells",
+        "prompt": "In .grid (180px tall), center items inside cells with justify-items: center and align-items: center, and center the whole grid with place-content: center.",
+        "hint": "Set justify-items: center; align-items: center; place-content: center; on .grid.",
+        "starterHtml": "<div class=\"grid\"><div>1</div><div>2</div></div>",
+        "starterCss": ".grid { display: grid; grid-template-columns: 80px 80px; height: 180px; border: 1.5px solid #1f1d1a; gap: 8px; }\n.grid div { background: #fde6dd; padding: 6px 10px; border-radius: 6px; }",
+        "solutionHtml": "<div class=\"grid\"><div>1</div><div>2</div></div>",
+        "solutionCss": ".grid {\n  display: grid;\n  grid-template-columns: 80px 80px;\n  height: 180px;\n  border: 1.5px solid #1f1d1a;\n  gap: 8px;\n  justify-items: center;\n  align-items: center;\n  place-content: center;\n}\n.grid div { background: #fde6dd; padding: 6px 10px; border-radius: 6px; }",
+        "checks": [
+          {
+            "id": "chk-ji",
+            "label": ".grid sets justify-items: center",
+            "type": "computed",
+            "selector": ".grid",
+            "property": "justify-items",
+            "equals": "center"
+          },
+          {
+            "id": "chk-ai",
+            "label": ".grid sets align-items: center",
+            "type": "computed",
+            "selector": ".grid",
+            "property": "align-items",
+            "equals": "center"
+          },
+          {
+            "id": "chk-pc",
+            "label": ".grid sets place-content: center",
+            "type": "computed",
+            "selector": ".grid",
+            "property": "align-content",
+            "equals": "center"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-16-implicit",
+      "slug": "implicit-grid",
+      "chapterId": "ch-16",
+      "chapterNumber": "16",
+      "chapterTitle": "Advanced Grid",
+      "title": "Implicit grid",
+      "summary": "Control row heights created automatically for extra items with grid-auto-rows, and pack uneven tiles tightly with grid-auto-flow: dense.",
+      "keywords": [
+        "grid-auto-rows",
+        "grid-auto-flow",
+        "dense",
+        "masonry"
+      ],
+      "steps": [
+        {
+          "id": "ig-s1",
+          "title": "Backfill awkward gaps with grid-auto-flow: dense",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** What happens when items don't specify row coordinates or one tall tile leaves an awkward empty hole earlier in the grid? Implicit Grid rules tidy them automatically!",
+            "**Small details:** `grid-auto-rows: 60px` enforces uniform `60px` height on any extra auto-created rows. Adding `grid-auto-flow: dense` allows smaller 1×1 tiles later in HTML to jump backward and neatly fill empty gaps!",
+            "**Watch out:** Because `dense` can reorder visual tiles out of HTML sequence, avoid using it on forms or focusable card lists where reading order matters."
+          ],
+          "legend": [
+            {
+              "label": "Tall/wide item",
+              "tone": "a"
+            },
+            {
+              "label": "Dense-packed tile",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ig-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "i1",
+                  "label": "grid-auto-rows: 60px;",
+                  "provenanceId": "wall",
+                  "state": "idle"
+                },
+                {
+                  "id": "i2",
+                  "label": "grid-auto-flow: dense;",
+                  "provenanceId": "wall",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "grid",
+            "metricPill": "grid-auto-flow: dense",
+            "grid": {
+              "columnsLabel": [
+                "1fr",
+                "1fr",
+                "1fr"
+              ],
+              "rowsLabel": [
+                "60px",
+                "60px"
+              ],
+              "gap": 8,
+              "showLineNumbers": true,
+              "containerLabel": ".wall",
+              "provenanceId": "wall",
+              "cells": [
+                {
+                  "id": "c1",
+                  "label": "Small (backfilled)",
+                  "colStart": 1,
+                  "rowStart": 1,
+                  "provenanceId": "wall",
+                  "highlight": true
+                },
+                {
+                  "id": "c2",
+                  "label": "Wide (span 2)",
+                  "colStart": 2,
+                  "colSpan": 2,
+                  "rowStart": 1,
+                  "provenanceId": "wide"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/masonry",
+            "statusText": "✓ Zero empty holes with dense packing",
+            "statusTone": "ok",
+            "containerProvenanceId": "wall",
+            "containerStyle": {
+              "display": "grid",
+              "gridTemplateColumns": "1fr 1fr 1fr",
+              "gridAutoFlow": "dense",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Wide",
+                "provenanceId": "wide",
+                "tone": "a",
+                "style": {
+                  "gridColumn": "span 2"
+                }
+              },
+              {
+                "id": "n2",
+                "tag": "div",
+                "text": "Fit",
+                "provenanceId": "wall",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "dense implicit",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "grid-auto-rows",
+              "value": "60px",
+              "origin": ".wall",
+              "provenanceId": "wall",
+              "state": "changed"
+            },
+            {
+              "property": "grid-auto-flow",
+              "value": "dense",
+              "origin": ".wall",
+              "provenanceId": "wall",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".wall { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 60px; grid-auto-flow: dense; gap: 8px; }",
+              "highlight": true,
+              "provenanceId": "wall"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Toggle grid-auto-flow between row and dense to watch item 3 fill the gap.",
+        "starterHtml": "<div class=\"wall\">\n  <div>1</div>\n  <div class=\"wide\">2 (wide)</div>\n  <div>3 (fills hole)</div>\n</div>",
+        "starterCss": ".wall { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 52px; grid-auto-flow: dense; gap: 8px; }\n.wall div { background: #d7eeea; border-radius: 6px; display: grid; place-items: center; }\n.wide { grid-column: span 2; background: #fde6dd !important; }",
+        "exercises": [
+          "Change grid-auto-rows height from 60px to 80px.",
+          "Toggle grid-auto-flow: dense off and on to watch small tiles fill gaps.",
+          "Give one card grid-column: span 2 to create an irregular wall."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "grid-auto-rows",
+          "meaning": "Sets the height for any implicitly generated rows beyond explicit tracks.",
+          "example": "grid-auto-rows: 80px;",
+          "kind": "css"
+        },
+        {
+          "syntax": "grid-auto-flow: dense",
+          "meaning": "Allows later smaller grid items to backfill earlier gaps.",
+          "example": "grid-auto-flow: dense;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Masonry-style photo wall",
+        "prompt": "Configure .wall as a 3-column grid with grid-auto-rows: 60px and grid-auto-flow: dense.",
+        "hint": "Add grid-auto-rows: 60px; and grid-auto-flow: dense; on .wall.",
+        "starterHtml": "<div class=\"wall\"><div>1</div><div class=\"wide\">2</div><div>3</div></div>",
+        "starterCss": ".wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.wall div { background: #d7eeea; padding: 10px; }\n.wide { grid-column: span 2; background: #fde6dd !important; }",
+        "solutionHtml": "<div class=\"wall\"><div>1</div><div class=\"wide\">2</div><div>3</div></div>",
+        "solutionCss": ".wall {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-auto-rows: 60px;\n  grid-auto-flow: dense;\n  gap: 8px;\n}\n.wall div { background: #d7eeea; padding: 10px; }\n.wide { grid-column: span 2; background: #fde6dd !important; }",
+        "checks": [
+          {
+            "id": "chk-ar",
+            "label": ".wall sets grid-auto-rows: 60px",
+            "type": "computed",
+            "selector": ".wall",
+            "property": "grid-auto-rows",
+            "equals": "60px"
+          },
+          {
+            "id": "chk-af",
+            "label": ".wall sets grid-auto-flow: dense",
+            "type": "computed",
+            "selector": ".wall",
+            "property": "grid-auto-flow",
+            "includes": "dense"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-16-subgrid",
+      "slug": "subgrid",
+      "chapterId": "ch-16",
+      "chapterNumber": "16",
+      "chapterTitle": "Advanced Grid",
+      "title": "Subgrid",
+      "summary": "Line up card headings, descriptions, and footer buttons across neighboring cards perfectly by sharing parent row tracks with subgrid.",
+      "keywords": [
+        "subgrid",
+        "gap",
+        "card alignment"
+      ],
+      "steps": [
+        {
+          "id": "sg-s1",
+          "title": "Inherit parent row tracks inside nested cards via subgrid",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Ever built 3 pricing cards side-by-side where a longer 3-line description pushes its 'Buy' button lower than its neighbors? `subgrid` aligns all internal card rows perfectly!",
+            "**Small details:** Make `.cards` a 2-column grid, tell each `.card` to span 3 row tracks (`grid-row: span 3`), and give `.card` `display: grid; grid-template-rows: subgrid;`—now every card's title row, body row, and button row share identical tracks across siblings!",
+            "**Beginner tip:** When a card uses `grid-template-rows: subgrid`, you can keep a separate `gap` or override `row-gap` cleanly inside the card."
+          ],
+          "legend": [
+            {
+              "label": "Parent 3-row tracks",
+              "tone": "a"
+            },
+            {
+              "label": "subgrid synced card",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "sg-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "s1",
+                  "label": ".card { grid-row: span 3; display: grid; grid-template-rows: subgrid; }",
+                  "provenanceId": "card",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "grid",
+            "metricPill": "grid-template-rows: subgrid",
+            "grid": {
+              "columnsLabel": [
+                "1fr",
+                "1fr"
+              ],
+              "rowsLabel": [
+                "title",
+                "body",
+                "cta"
+              ],
+              "gap": 8,
+              "showLineNumbers": true,
+              "containerLabel": ".cards (shared subgrid rows)",
+              "provenanceId": "card",
+              "cells": [
+                {
+                  "id": "c1",
+                  "label": "Card 1 (rows 1–3 aligned)",
+                  "colStart": 1,
+                  "rowStart": 1,
+                  "rowSpan": 3,
+                  "provenanceId": "card",
+                  "highlight": true
+                },
+                {
+                  "id": "c2",
+                  "label": "Card 2 (rows 1–3 aligned)",
+                  "colStart": 2,
+                  "rowStart": 1,
+                  "rowSpan": 3,
+                  "provenanceId": "card",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/subgrid",
+            "statusText": "✓ Card titles & footers line up across columns",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "grid",
+              "gridTemplateColumns": "1fr 1fr",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Card 1",
+                "subtext": "Aligned CTA button",
+                "provenanceId": "card",
+                "tone": "b"
+              },
+              {
+                "id": "n2",
+                "tag": "div",
+                "text": "Card 2",
+                "subtext": "Aligned CTA button",
+                "provenanceId": "card",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "subgrid active",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "grid-template-rows",
+              "value": "subgrid",
+              "origin": ".card",
+              "provenanceId": "card",
+              "state": "changed"
+            },
+            {
+              "property": "grid-row",
+              "value": "span 3",
+              "origin": ".card",
+              "provenanceId": "card"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }",
+              "provenanceId": "card"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".card { grid-row: span 3; display: grid; grid-template-rows: subgrid; gap: 8px; }",
+              "highlight": true,
+              "provenanceId": "card"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Notice how Card 1 and Card 2 align their titles, bodies, and buttons even with unequal text.",
+        "starterHtml": "<div class=\"cards\">\n  <article class=\"card\"><h3>Short</h3><p>One line.</p><button>Go</button></article>\n  <article class=\"card\"><h3>A Much Longer Card Title</h3><p>More descriptive text across lines.</p><button>Go</button></article>\n</div>",
+        "starterCss": ".cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n.card { grid-row: span 3; display: grid; grid-template-rows: subgrid; gap: 6px; border: 1.5px solid #1f1d1a; padding: 10px; border-radius: 8px; }",
+        "exercises": [
+          "Add extra lines of text to Card 1's description and verify both buttons still align!",
+          "Temporarily remove subgrid to see buttons jump out of alignment.",
+          "Verify grid-row: span 3 matches the 3 child parts inside each card."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "subgrid",
+          "meaning": "Lets a nested grid adopt its parent grid's column or row track lines.",
+          "example": "grid-template-rows: subgrid;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Line up content across cards",
+        "prompt": "Give .card display: grid, grid-row: span 3, grid-template-rows: subgrid, and gap: 8px so titles, text, and buttons align horizontally.",
+        "hint": "Set grid-row: span 3; display: grid; grid-template-rows: subgrid; gap: 8px; on .card.",
+        "starterHtml": "<div class=\"cards\">\n  <article class=\"card\"><h3>Short</h3><p>Brief.</p><button>Buy</button></article>\n  <article class=\"card\"><h3>Longer Heading Here</h3><p>Details.</p><button>Buy</button></article>\n</div>",
+        "starterCss": ".cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n.card { border: 1.5px solid #1f1d1a; padding: 10px; border-radius: 8px; }",
+        "solutionHtml": "<div class=\"cards\">\n  <article class=\"card\"><h3>Short</h3><p>Brief.</p><button>Buy</button></article>\n  <article class=\"card\"><h3>Longer Heading Here</h3><p>Details.</p><button>Buy</button></article>\n</div>",
+        "solutionCss": ".cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n.card {\n  display: grid;\n  grid-row: span 3;\n  grid-template-rows: subgrid;\n  gap: 8px;\n  border: 1.5px solid #1f1d1a;\n  padding: 10px;\n  border-radius: 8px;\n}",
+        "checks": [
+          {
+            "id": "chk-sg",
+            "label": "Uses grid-template-rows: subgrid on .card",
+            "type": "cssText",
+            "pattern": "grid-template-rows:\\s*subgrid"
+          },
+          {
+            "id": "chk-span",
+            "label": ".card spans 3 rows",
+            "type": "computed",
+            "selector": ".card",
+            "property": "grid-row",
+            "includes": "span 3"
+          },
+          {
+            "id": "chk-gap",
+            "label": ".card sets gap: 8px",
+            "type": "computed",
+            "selector": ".card",
+            "property": "row-gap",
+            "equals": "8px"
+          }
+        ]
+      }
+    }
+  ]
+}

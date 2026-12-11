@@ -1,0 +1,1746 @@
+{
+  "id": "ch-20",
+  "number": "20",
+  "title": "Intermediate CSS Mastery",
+  "description": "Write maintainable modern CSS with native nesting, :focus-visible/:focus-within, @property, color-mix()/oklch(), @font-face, logical properties, user-preference queries, 3D transforms, mask-image, and rendering performance.",
+  "lessons": [
+    {
+      "id": "css-20-nesting-selectors",
+      "slug": "nesting-selectors-forms",
+      "chapterId": "ch-20",
+      "chapterNumber": "20",
+      "chapterTitle": "Intermediate CSS Mastery",
+      "title": "Nesting, Selectors & Form Resets",
+      "summary": "Write cleaner nested CSS using &, style keyboard-only focus rings with :focus-visible / :focus-within, customize ::marker, and reset controls with appearance: none.",
+      "keywords": [
+        "nesting",
+        "&",
+        ":focus-visible",
+        ":focus-within",
+        ":empty",
+        ":target",
+        "::marker",
+        "nth-of-type",
+        "appearance",
+        "caret-color",
+        "resize"
+      ],
+      "steps": [
+        {
+          "id": "ns20-s1",
+          "title": "Organize rules cleanly with native CSS Nesting (&) and intermediate selectors",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** CSS used to need tools like Sass just to nest selectors—now native **CSS Nesting (`&`)** works right inside ordinary `.css` files!",
+            "**Small details:** Write `.card { &:focus-within { border-color: #2e9387; } }` to target `.card` whenever any input inside it is focused! Pair with `:focus-visible` (focus rings for keyboard Tab users only, hidden on mouse clicks), `li::marker` (colored bullets), `:empty`, `:target`, and `:nth-of-type()`.",
+            "**Beginner tip:** Always style focus rings using `:focus-visible` instead of disabling `:focus { outline: none }`—mouse users stay clean while keyboard users keep crystal-clear visibility."
+          ],
+          "legend": [
+            {
+              "label": "Native CSS Nesting (&)",
+              "tone": "a"
+            },
+            {
+              "label": ":focus-visible / :focus-within / ::marker",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ns20-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "n1",
+                  "label": ".card { &:focus-within { border-color: #2e9387; } & li::marker { color: #e8714f; } }",
+                  "provenanceId": "nst",
+                  "state": "added"
+                },
+                {
+                  "id": "n2",
+                  "label": "button:focus-visible { outline: 3px solid #2e9387; }",
+                  "provenanceId": "fv",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Native CSS Nesting",
+            "root": {
+              "id": "crd",
+              "tag": "form.card (:focus-within)",
+              "provenanceId": "nst",
+              "highlight": "active",
+              "children": [
+                {
+                  "id": "ul",
+                  "tag": "ul",
+                  "children": [
+                    {
+                      "id": "li",
+                      "tag": "li (::marker styled)",
+                      "provenanceId": "fv"
+                    }
+                  ]
+                },
+                {
+                  "id": "bt",
+                  "tag": "button (:focus-visible)",
+                  "provenanceId": "fv",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/nesting",
+            "statusText": "✓ Focus-within lights parent; keyboard Tab gets crisp ring",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "p1",
+                "tag": "div",
+                "text": "Nested Card (:focus-within + ::marker)",
+                "badge": "CSS Nesting",
+                "provenanceId": "nst",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "nesting + states",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": ":focus-visible",
+              "value": "shows ring for keyboard only",
+              "origin": "button",
+              "provenanceId": "fv",
+              "state": "changed"
+            },
+            {
+              "property": ":focus-within",
+              "value": "lights parent when child focuses",
+              "origin": "form.card",
+              "provenanceId": "nst"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".card { &:focus-within { border-color: #2e9387; } & p:empty { display: none; } }",
+              "highlight": true,
+              "provenanceId": "nst"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "button:focus-visible { outline: 3px solid #2e9387; outline-offset: 2px; }",
+              "highlight": true,
+              "provenanceId": "fv"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": "li::marker { color: #e8714f; } li:nth-of-type(even) { background: #fbf9f4; } :target { background: #fbeecf; }",
+              "provenanceId": "fv"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Paint"
+          ]
+        },
+        {
+          "id": "ns20-s2",
+          "title": "Customize controls with appearance: none, caret-color, and resize",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** Browser operating systems paint clunky default dropdown arrows and resize corners—3 simple CSS properties let you polish them smoothly.",
+            "**Small details:** `appearance: none` strips OS styling on `<select>` or `<input>` so borders and padding behave consistently across Windows, Mac, and iOS; `caret-color: #e8714f` colors the blinking typing cursor; `resize: vertical` prevents users from dragging a `<textarea>` awkwardly wider than its card.",
+            "**Beginner tip:** After setting `appearance: none` on a `<select>`, remember to add a custom background arrow icon or `::after` chevron so users still recognize it as a dropdown!"
+          ],
+          "legend": [
+            {
+              "label": "appearance: none",
+              "tone": "a"
+            },
+            {
+              "label": "caret-color + resize",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ns20-css-2",
+              "title": "styles.css",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "f1",
+                  "label": "select { appearance: none; padding: 8px 12px; }",
+                  "provenanceId": "app",
+                  "state": "added"
+                },
+                {
+                  "id": "f2",
+                  "label": "textarea { caret-color: #e8714f; resize: vertical; }",
+                  "provenanceId": "car",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "Custom Input Chrome",
+            "box": {
+              "elementLabel": "select / textarea",
+              "provenanceId": "app",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 200,
+                "height": 42,
+                "label": "caret-color: #e8714f"
+              },
+              "padding": {
+                "top": 8,
+                "right": 12,
+                "bottom": 8,
+                "left": 12
+              },
+              "border": {
+                "top": 2,
+                "right": 2,
+                "bottom": 2,
+                "left": 2
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 228
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/appearance",
+            "statusText": "✓ Custom select + coral typing caret",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Custom Dropdown (appearance: none)",
+                "badge": "custom UI",
+                "provenanceId": "app",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "form polish",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "appearance",
+              "value": "none",
+              "origin": "select",
+              "provenanceId": "app",
+              "state": "changed"
+            },
+            {
+              "property": "caret-color",
+              "value": "#e8714f",
+              "origin": "textarea",
+              "provenanceId": "car"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": "select { appearance: none; border: 2px solid #1f1d1a; border-radius: 8px; padding: 8px 12px; }",
+              "highlight": true,
+              "provenanceId": "app"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "textarea { caret-color: #e8714f; resize: vertical; }",
+              "highlight": true,
+              "provenanceId": "car"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Click inside the textarea to see caret-color, Tab onto the button to see :focus-visible, and inspect parent :focus-within.",
+        "starterHtml": "<form class=\"box\">\n  <ul><li>Item 1</li><li>Item 2</li></ul>\n  <select><option>Option A</option><option>Option B</option></select>\n  <textarea rows=\"2\" placeholder=\"Type to see coral cursor...\"></textarea>\n  <button type=\"button\">Submit</button>\n</form>",
+        "starterCss": ".box {\n  border: 2px solid #d6d0c3; padding: 12px; border-radius: 10px;\n  &:focus-within { border-color: #2e9387; }\n  & li::marker { color: #e8714f; }\n}\nselect { appearance: none; padding: 6px 12px; border: 1.5px solid #1f1d1a; border-radius: 6px; }\ntextarea { caret-color: #e8714f; resize: vertical; width: 100%; margin: 8px 0; }\nbutton:focus-visible { outline: 3px solid #2e9387; outline-offset: 2px; }",
+        "exercises": [
+          "Tab onto the Submit button to see the :focus-visible ring appear.",
+          "Type inside textarea to test the custom caret-color.",
+          "Edit nested &:focus-within border color inside .box."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "& (CSS Nesting)",
+          "meaning": "Nests child or state rules directly inside a parent selector without build tools.",
+          "example": ".card { &:hover { transform: translateY(-2px); } }",
+          "kind": "css"
+        },
+        {
+          "syntax": ":focus-visible / :focus-within",
+          "meaning": ":focus-visible styles keyboard focus only; :focus-within matches parents of focused inputs.",
+          "example": ".form:focus-within { border-color: teal; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "::marker / :empty / :target / :nth-of-type()",
+          "meaning": "Styles list bullets, hides empty elements, highlights #hash targets, and filters by tag type.",
+          "example": "li::marker { color: coral; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "appearance: none / caret-color / resize",
+          "meaning": "Resets OS form styling, tints the text cursor, and controls textarea drag-resizing.",
+          "example": "textarea { caret-color: coral; resize: vertical; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Nested card with :focus-visible & custom select",
+        "prompt": "Use native CSS Nesting (&), add a :focus-visible and :focus-within rule, style li::marker, and set appearance: none on .picker and caret-color on .notes.",
+        "hint": "Nest &:focus-within inside .panel, style li::marker, button:focus-visible, .picker { appearance: none; }, and .notes { caret-color: #e8714f; resize: vertical; }.",
+        "starterHtml": "<form class=\"panel\">\n  <ul><li>Step 1</li><li>Step 2</li></ul>\n  <select class=\"picker\"><option>Fast</option></select>\n  <textarea class=\"notes\"></textarea>\n  <button type=\"button\">Save</button>\n</form>",
+        "starterCss": ".panel { border: 2px solid #d6d0c3; padding: 10px; }",
+        "solutionHtml": "<form class=\"panel\">\n  <ul><li>Step 1</li><li>Step 2</li></ul>\n  <select class=\"picker\"><option>Fast</option></select>\n  <textarea class=\"notes\"></textarea>\n  <button type=\"button\">Save</button>\n</form>",
+        "solutionCss": ".panel {\n  border: 2px solid #d6d0c3;\n  padding: 10px;\n  &:focus-within { border-color: #2e9387; }\n}\nli::marker { color: #e8714f; }\nbutton:focus-visible { outline: 3px solid #2e9387; }\n.picker { appearance: none; padding: 6px 10px; }\n.notes { caret-color: #e8714f; resize: vertical; }",
+        "checks": [
+          {
+            "id": "chk-nst",
+            "label": "Uses native CSS Nesting (&:focus-within)",
+            "type": "cssText",
+            "pattern": "&\\s*:focus-within"
+          },
+          {
+            "id": "chk-fv",
+            "label": "Includes :focus-visible and ::marker",
+            "type": "cssText",
+            "pattern": ":focus-visible[\\s\\S]*::marker|::marker[\\s\\S]*:focus-visible"
+          },
+          {
+            "id": "chk-app",
+            "label": ".picker sets appearance: none",
+            "type": "computed",
+            "selector": ".picker",
+            "property": "appearance",
+            "equals": "none"
+          },
+          {
+            "id": "chk-car",
+            "label": "Sets caret-color on .notes",
+            "type": "cssText",
+            "pattern": "caret-color\\s*:"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-20-property-colors",
+      "slug": "property-and-modern-colors",
+      "chapterId": "ch-20",
+      "chapterNumber": "20",
+      "chapterTitle": "Intermediate CSS Mastery",
+      "title": "@property, color-mix() & oklch()",
+      "summary": "Animate CSS gradients smoothly using typed @property variables, and build harmonious UI color shades using oklch() and color-mix().",
+      "keywords": [
+        "@property",
+        "color-mix",
+        "oklch",
+        "custom properties",
+        "animate gradient"
+      ],
+      "steps": [
+        {
+          "id": "pc20-s1",
+          "title": "Register typed variables with @property to animate CSS gradients",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** Regular CSS `--variables` hold plain text strings, so browsers don't know how to smoothly animate a `--angle` from `0deg` to `180deg`. `@property` solves that!",
+            "**Small details:** Writing `@property --angle { syntax: \"<angle>\"; inherits: false; initial-value: 0deg; }` registers `--angle` as a true typed angle value—allowing `transition: --angle 0.5s` to smoothly spin linear or conic gradients on hover!",
+            "**Beginner tip:** `@property` works with `<color>`, `<length>`, `<number>`, `<percentage>`, and `<angle>` syntax types."
+          ],
+          "legend": [
+            {
+              "label": "@property syntax: \"<angle>\"",
+              "tone": "a"
+            },
+            {
+              "label": "Smoothly transitioned var(--angle)",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "pc20-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "p1",
+                  "label": "@property --angle { syntax: \"<angle>\"; inherits: false; initial-value: 0deg; }",
+                  "provenanceId": "prop",
+                  "state": "added"
+                },
+                {
+                  "id": "p2",
+                  "label": ".glow { background: conic-gradient(from var(--angle), #e8714f, #2e9387); }",
+                  "provenanceId": "grad",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "gradient",
+            "metricPill": "@property <angle>",
+            "gradient": {
+              "kind": "conic",
+              "angle": 120,
+              "stops": [
+                {
+                  "color": "#e8714f",
+                  "position": 0
+                },
+                {
+                  "color": "#2e9387",
+                  "position": 55
+                },
+                {
+                  "color": "#e8714f",
+                  "position": 100
+                }
+              ],
+              "label": "conic-gradient(from var(--angle), ...)",
+              "provenanceId": "grad"
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/at-property",
+            "statusText": "✓ Conic gradient spins smoothly via @property",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Typed CSS Variable Card",
+                "badge": "@property",
+                "provenanceId": "prop",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "@property typed",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "@property --angle",
+              "value": "syntax: \"<angle>\"",
+              "origin": "at-rule",
+              "provenanceId": "prop",
+              "state": "changed"
+            },
+            {
+              "property": "transition",
+              "value": "--angle 0.5s ease",
+              "origin": ".glow",
+              "provenanceId": "grad"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": "@property --angle { syntax: \"<angle>\"; inherits: false; initial-value: 45deg; }",
+              "highlight": true,
+              "provenanceId": "prop"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".glow { background: linear-gradient(var(--angle), #e8714f, #2e9387); transition: --angle 0.5s; }",
+              "highlight": true,
+              "provenanceId": "grad"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Paint"
+          ]
+        },
+        {
+          "id": "pc20-s2",
+          "title": "Build uniform design tints with oklch() and color-mix()",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** In old HSL colors, yellow looks blindingly bright and blue looks dark even at the same 50% lightness! **`oklch()`** fixes brightness so every color hue matches visually—and **`color-mix()`** blends hover tints automatically!",
+            "**Small details:** `oklch(0.62 0.19 35)` uses Lightness (`0–1`), Chroma (vibrancy), and Hue (`0–360`). Pair it with `color-mix(in oklch, var(--brand) 20%, white)` to generate soft surface tints directly from one single brand variable!",
+            "**Beginner tip:** You can mix any color with `transparent` (`color-mix(in srgb, var(--brand) 15%, transparent)`) to generate translucent hover backgrounds from hex codes!"
+          ],
+          "legend": [
+            {
+              "label": "oklch(lightness chroma hue)",
+              "tone": "a"
+            },
+            {
+              "label": "color-mix(in oklch, ...)",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "pc20-css-2",
+              "title": "styles.css",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": "--brand: oklch(0.62 0.19 35);",
+                  "provenanceId": "okl",
+                  "state": "added"
+                },
+                {
+                  "id": "c2",
+                  "label": "background: color-mix(in oklch, var(--brand) 20%, white);",
+                  "provenanceId": "mix",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Perceptual Palette",
+            "root": {
+              "id": "thm",
+              "tag": ":root",
+              "children": [
+                {
+                  "id": "b",
+                  "tag": "--brand: oklch(0.62 0.19 35)",
+                  "provenanceId": "okl",
+                  "highlight": "active"
+                },
+                {
+                  "id": "m",
+                  "tag": "color-mix(20% brand, white)",
+                  "detail": "auto soft surface tint",
+                  "provenanceId": "mix",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/oklch",
+            "statusText": "✓ Auto-tinted surface derived from 1 brand token",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Brand Pill + Mixed Tint",
+                "badge": "color-mix()",
+                "provenanceId": "mix",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "oklch + mix",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "--brand",
+              "value": "oklch(0.62 0.19 35)",
+              "origin": ":root",
+              "provenanceId": "okl",
+              "state": "changed"
+            },
+            {
+              "property": "background",
+              "value": "color-mix(in oklch, ...)",
+              "origin": ".tint",
+              "provenanceId": "mix"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ":root { --brand: oklch(0.62 0.19 35); }",
+              "highlight": true,
+              "provenanceId": "okl"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".pill { background: color-mix(in oklch, var(--brand) 18%, white); color: var(--brand); }",
+              "highlight": true,
+              "provenanceId": "mix"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Hover over the gradient badge to spin --angle via @property, and tweak the color-mix() percentage.",
+        "starterHtml": "<div class=\"pill\">Hover to spin @property gradient &amp; test color-mix()</div>",
+        "starterCss": "@property --angle { syntax: \"<angle>\"; inherits: false; initial-value: 45deg; }\n:root { --brand: oklch(0.62 0.18 175); }\n.pill {\n  padding: 16px; border-radius: 12px; color: #1f1d1a; font-weight: 700;\n  border: 2px solid var(--brand);\n  background: linear-gradient(var(--angle), color-mix(in oklch, var(--brand) 22%, white), #fde6dd);\n  transition: --angle 0.5s ease;\n}\n.pill:hover { --angle: 225deg; }",
+        "exercises": [
+          "Hover over the gradient pill to spin --angle smoothly via @property.",
+          "Change the color-mix() percentage between 15% and 50%.",
+          "Tweak the oklch() hue number (0–360) for --brand."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "@property --name",
+          "meaning": "Registers typed custom properties (<color>, <angle>, <length>) so CSS can transition/animate them.",
+          "example": "@property --p { syntax: \"<percentage>\"; inherits: false; initial-value: 0%; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "oklch(L C H)",
+          "meaning": "Perceptually uniform color space where L controls true human brightness across every hue.",
+          "example": "color: oklch(0.62 0.19 35);",
+          "kind": "css"
+        },
+        {
+          "syntax": "color-mix(in oklch, A p%, B)",
+          "meaning": "Blends two colors natively in CSS to create hover shades or soft surfaces.",
+          "example": "background: color-mix(in oklch, var(--brand) 15%, white);",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Typed @property & color-mix() badge",
+        "prompt": "Define @property --tilt with syntax \"<angle>\", use oklch() for --accent, and mix it on .chip using color-mix().",
+        "hint": "Add @property --tilt { syntax: \"<angle>\"; inherits: false; initial-value: 20deg; }, --accent: oklch(0.6 0.18 30), and color-mix(in oklch, var(--accent) 20%, white).",
+        "starterHtml": "<div class=\"chip\">Modern Color System</div>",
+        "starterCss": ".chip { padding: 14px; border-radius: 10px; }",
+        "solutionHtml": "<div class=\"chip\">Modern Color System</div>",
+        "solutionCss": "@property --tilt { syntax: \"<angle>\"; inherits: false; initial-value: 20deg; }\n:root { --accent: oklch(0.6 0.18 30); }\n.chip {\n  padding: 14px;\n  border-radius: 10px;\n  background: linear-gradient(var(--tilt), color-mix(in oklch, var(--accent) 20%, white), #fff);\n}",
+        "checks": [
+          {
+            "id": "chk-prop",
+            "label": "Registers a @property rule",
+            "type": "cssText",
+            "pattern": "@property\\s+--[a-z0-9-]+"
+          },
+          {
+            "id": "chk-oklch",
+            "label": "Uses oklch() color function",
+            "type": "cssText",
+            "pattern": "oklch\\("
+          },
+          {
+            "id": "chk-mix",
+            "label": "Uses color-mix() in CSS",
+            "type": "cssText",
+            "pattern": "color-mix\\("
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-20-typography-logical",
+      "slug": "fonts-wrapping-logical",
+      "chapterId": "ch-20",
+      "chapterNumber": "20",
+      "chapterTitle": "Intermediate CSS Mastery",
+      "title": "Web Fonts, Wrapping & Logical Layout",
+      "summary": "Load web fonts safely with @font-face (font-display: swap), clamp multi-line text, write RTL-friendly logical properties, and auto-number sections.",
+      "keywords": [
+        "@font-face",
+        "font-display",
+        "word-break",
+        "hyphens",
+        "line-clamp",
+        "text-wrap",
+        "padding-inline",
+        "padding-block",
+        "inset",
+        "writing-mode",
+        "column-count",
+        "counter-reset"
+      ],
+      "steps": [
+        {
+          "id": "tl20-s1",
+          "title": "Load @font-face cleanly and wrap/clamp multi-line text",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** Custom web fonts look great, but slow networks can leave text invisible for seconds unless you add `font-display: swap`—and long card titles look messy unless clamped neatly to 2 lines.",
+            "**Small details:** `@font-face` loads custom fonts while `font-display: swap` shows readable fallback text immediately until ready. Use `text-wrap: balance` on headings to stop orphan single words, `hyphens: auto` / `word-break: break-word` for long words, and `-webkit-line-clamp: 2` (`display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;`) for 2-line `...` truncation.",
+            "**Beginner tip:** `text-wrap: balance` works automatically on short 1–4 line headings without calculating breakpoints!"
+          ],
+          "legend": [
+            {
+              "label": "@font-face + font-display: swap",
+              "tone": "a"
+            },
+            {
+              "label": "hyphens / text-wrap / line-clamp",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "tl20-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "f1",
+                  "label": "@font-face { font-family: 'Display'; font-display: swap; }",
+                  "provenanceId": "ff",
+                  "state": "added"
+                },
+                {
+                  "id": "f2",
+                  "label": "h1 { text-wrap: balance; }",
+                  "provenanceId": "wrp",
+                  "state": "active"
+                },
+                {
+                  "id": "f3",
+                  "label": ".excerpt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
+                  "provenanceId": "clp",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "2-Line Clamped Card",
+            "box": {
+              "elementLabel": ".excerpt",
+              "provenanceId": "clp",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 220,
+                "height": 44,
+                "label": "line-clamp: 2 · overflow: hidden"
+              },
+              "padding": {
+                "top": 8,
+                "right": 12,
+                "bottom": 8,
+                "left": 12
+              },
+              "border": {
+                "top": 1,
+                "right": 1,
+                "bottom": 1,
+                "left": 1
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 246
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/fonts-clamp",
+            "statusText": "✓ Instant fallback font + clean 2-line ellipsis",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "p",
+                "text": "Long article summary clamps neatly after two...",
+                "badge": "line-clamp: 2",
+                "provenanceId": "clp",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "type control",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "font-display",
+              "value": "swap (no invisible text)",
+              "origin": "@font-face",
+              "provenanceId": "ff",
+              "state": "changed"
+            },
+            {
+              "property": "-webkit-line-clamp",
+              "value": "2 lines",
+              "origin": ".excerpt",
+              "provenanceId": "clp"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": "@font-face { font-family: 'Brand'; src: local('Inter'); font-display: swap; }",
+              "highlight": true,
+              "provenanceId": "ff"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "h2 { text-wrap: balance; hyphens: auto; word-break: break-word; }",
+              "highlight": true,
+              "provenanceId": "wrp"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": ".excerpt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
+              "highlight": true,
+              "provenanceId": "clp"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "tl20-s2",
+          "title": "Write global CSS with logical properties, writing-mode, multi-column, and counters",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Writing `padding-left` assumes every language reads left-to-right! **Logical properties** automatically adapt to right-to-left (Arabic/Hebrew) AND vertical text (`writing-mode: vertical-rl`).",
+            "**Small details:** Use `padding-inline` (left+right in English), `padding-block` (top+bottom), `border-inline-start`, and `inset: 0` (top/right/bottom/left all zero!). For newspaper articles, split text using `column-count: 2` and auto-number sections cleanly via `counter-reset` + `counter-increment`.",
+            "**Beginner tip:** `margin-inline: auto` is the clean modern logical replacement for `margin-left: auto; margin-right: auto;`!"
+          ],
+          "legend": [
+            {
+              "label": "padding-inline / inset / writing-mode",
+              "tone": "a"
+            },
+            {
+              "label": "column-count + counter-increment",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "tl20-css-2",
+              "title": "styles.css",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "l1",
+                  "label": ".callout { padding-inline: 16px; padding-block: 10px; border-inline-start: 4px solid #2e9387; }",
+                  "provenanceId": "log",
+                  "state": "added"
+                },
+                {
+                  "id": "l2",
+                  "label": ".editorial { column-count: 2; counter-reset: sec; }",
+                  "provenanceId": "col",
+                  "state": "added"
+                },
+                {
+                  "id": "l3",
+                  "label": ".tag-vert { writing-mode: vertical-rl; }",
+                  "provenanceId": "wm",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Logical Axes (Inline / Block)",
+            "root": {
+              "id": "ed",
+              "tag": "article.editorial",
+              "children": [
+                {
+                  "id": "cal",
+                  "tag": ".callout (padding-inline + border-inline-start)",
+                  "provenanceId": "log",
+                  "highlight": "active"
+                },
+                {
+                  "id": "cols",
+                  "tag": "column-count: 2 + counter(sec)",
+                  "provenanceId": "col",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/logical",
+            "statusText": "✓ RTL-safe spacing + 2-column numbered headings",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Logical Callout + 2-Col Prose",
+                "badge": "padding-inline",
+                "provenanceId": "log",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "logical CSS",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "padding-inline / padding-block",
+              "value": "16px / 10px",
+              "origin": ".callout",
+              "provenanceId": "log",
+              "state": "changed"
+            },
+            {
+              "property": "column-count",
+              "value": "2",
+              "origin": ".editorial",
+              "provenanceId": "col"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".callout { padding-inline: 16px; padding-block: 10px; border-inline-start: 4px solid #2e9387; }",
+              "highlight": true,
+              "provenanceId": "log"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".editorial { column-count: 2; counter-reset: sec; } .tag-v { writing-mode: vertical-rl; }",
+              "highlight": true,
+              "provenanceId": "col"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": ".editorial h3::before { counter-increment: sec; content: counter(sec) \". \"; }",
+              "provenanceId": "col"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Tweak padding-inline, -webkit-line-clamp, column-count, or writing-mode to watch logical axes respond.",
+        "starterHtml": "<div class=\"callout\">\n  <span class=\"ribbon\">NEW</span>\n  <p class=\"excerpt\">Long editorial paragraph showing how multi-line text truncation and logical inline padding adapt automatically across writing modes.</p>\n</div>\n<div class=\"cols\">\n  <h3>Intro</h3><p>First column prose.</p>\n  <h3>Details</h3><p>Second column prose with automatic CSS counters.</p>\n</div>",
+        "starterCss": "@font-face { font-family: 'LocalSans'; src: local('Segoe UI'), local('Inter'); font-display: swap; }\n.callout { display: flex; gap: 10px; padding-inline: 16px; padding-block: 10px; border: 1.5px solid #d6d0c3; border-radius: 8px; }\n.ribbon { writing-mode: vertical-rl; background: #fde6dd; padding: 4px; font-size: 11px; font-weight: 700; }\n.excerpt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; hyphens: auto; }\n.cols { column-count: 2; counter-reset: item; margin-top: 10px; }\n.cols h3::before { counter-increment: item; content: counter(item) '. '; color: #2e9387; }",
+        "exercises": [
+          "Change -webkit-line-clamp from 2 to 3 lines on .excerpt.",
+          "Adjust padding-inline and padding-block on .callout.",
+          "Change column-count from 2 to 3 and inspect auto-numbered headings."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "@font-face + font-display: swap",
+          "meaning": "Loads custom web font files while showing fallback typography immediately.",
+          "example": "@font-face { font-family: 'Brand'; src: url('f.woff2'); font-display: swap; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "text-wrap / hyphens / -webkit-line-clamp",
+          "meaning": "Balances heading line lengths, enables hyphenation, and clamps cards to N lines.",
+          "example": ".clamp { -webkit-line-clamp: 2; overflow: hidden; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "padding-inline / padding-block / inset / writing-mode",
+          "meaning": "Direction-agnostic logical spacing and inset positioning that adapts to RTL or vertical text.",
+          "example": ".box { padding-inline: 16px; inset: 0; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "column-count / counter-reset / counter-increment",
+          "meaning": "Flows text across newspaper columns and auto-numbers headings via pure CSS.",
+          "example": "ol { counter-reset: n; } li::before { counter-increment: n; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Logical editorial card with web font & clamp",
+        "prompt": "Add a @font-face rule with font-display: swap, use padding-inline and padding-block on .article, truncate .summary with -webkit-line-clamp: 2, and apply column-count: 2 on .prose.",
+        "hint": "Include @font-face { font-family: 'Custom'; src: local('Arial'); font-display: swap; }, padding-inline/padding-block on .article, -webkit-line-clamp: 2 on .summary, and column-count: 2 on .prose.",
+        "starterHtml": "<article class=\"article\">\n  <p class=\"summary\">Long description truncated at two lines cleanly.</p>\n  <div class=\"prose\"><p>Column A text.</p><p>Column B text.</p></div>\n</article>",
+        "starterCss": ".article { border: 1.5px solid #d6d0c3; }",
+        "solutionHtml": "<article class=\"article\">\n  <p class=\"summary\">Long description truncated at two lines cleanly for compact preview cards in modern layouts.</p>\n  <div class=\"prose\"><p>Column A text.</p><p>Column B text.</p></div>\n</article>",
+        "solutionCss": "@font-face { font-family: 'Custom'; src: local('Arial'); font-display: swap; }\n.article { border: 1.5px solid #d6d0c3; padding-inline: 16px; padding-block: 12px; }\n.summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }\n.prose { column-count: 2; }",
+        "checks": [
+          {
+            "id": "chk-ff",
+            "label": "Defines @font-face with font-display: swap",
+            "type": "cssText",
+            "pattern": "@font-face[\\s\\S]*font-display:\\s*swap"
+          },
+          {
+            "id": "chk-log",
+            "label": "Uses logical padding-inline and padding-block",
+            "type": "cssText",
+            "pattern": "padding-inline[\\s\\S]*padding-block|padding-block[\\s\\S]*padding-inline"
+          },
+          {
+            "id": "chk-clp",
+            "label": "Uses -webkit-line-clamp on .summary",
+            "type": "cssText",
+            "pattern": "-webkit-line-clamp\\s*:\\s*2"
+          },
+          {
+            "id": "chk-col",
+            "label": ".prose uses column-count: 2",
+            "type": "computed",
+            "selector": ".prose",
+            "property": "column-count",
+            "equals": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-20-preferences-scroll",
+      "slug": "preferences-and-scroll-polish",
+      "chapterId": "ch-20",
+      "chapterNumber": "20",
+      "chapterTitle": "Intermediate CSS Mastery",
+      "title": "User Preferences & Scroll Polish",
+      "summary": "Respect user preferences (prefers-reduced-motion, prefers-color-scheme, print, hover) and stop sticky headers from covering jump links with scroll-margin-top.",
+      "keywords": [
+        "prefers-reduced-motion",
+        "prefers-color-scheme",
+        "hover",
+        "pointer",
+        "@media print",
+        "scroll-margin",
+        "scroll-padding",
+        "overscroll-behavior",
+        "scrollbar-gutter"
+      ],
+      "steps": [
+        {
+          "id": "ps20-s1",
+          "title": "Respect user settings with prefers-reduced-motion, prefers-color-scheme, hover/pointer, and print",
+          "badge": "WATCH OUT",
+          "narrative": [
+            "**Simple idea:** Great CSS respects each visitor's personal OS settings—turning down dizzying motion, matching Dark Mode, checking if they use touch vs a mouse, and cleaning up pages when printed!",
+            "**Small details:** `@media (prefers-reduced-motion: reduce)` turns off transitions/animations for motion-sensitive users; `@media (prefers-color-scheme: dark)` detects OS dark theme; `@media (hover: hover)` avoids sticky hover states on touchscreens; `@media print` hides nav bars when printing to paper/PDF.",
+            "**Beginner tip:** Put `@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }` in global styles as an accessibility safety net!"
+          ],
+          "legend": [
+            {
+              "label": "prefers-reduced-motion / color-scheme",
+              "tone": "a"
+            },
+            {
+              "label": "@media (hover: hover) + print",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ps20-css-1",
+              "title": "styles.css",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "m1",
+                  "label": "@media (prefers-reduced-motion: reduce) { * { animation: none; transition: none; } }",
+                  "provenanceId": "prm",
+                  "state": "warn"
+                },
+                {
+                  "id": "m2",
+                  "label": "@media (prefers-color-scheme: dark) { body { background: #141414; } }",
+                  "provenanceId": "pcs",
+                  "state": "added"
+                },
+                {
+                  "id": "m3",
+                  "label": "@media (hover: hover) and (pointer: fine) { .btn:hover { transform: scale(1.02); } }",
+                  "provenanceId": "hov",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "OS & Device Queries",
+            "root": {
+              "id": "mq",
+              "tag": "@media Capabilities",
+              "children": [
+                {
+                  "id": "rm",
+                  "tag": "prefers-reduced-motion: reduce",
+                  "detail": "stops vestibular motion",
+                  "provenanceId": "prm",
+                  "highlight": "warn"
+                },
+                {
+                  "id": "cs",
+                  "tag": "prefers-color-scheme: dark",
+                  "detail": "OS dark mode",
+                  "provenanceId": "pcs",
+                  "highlight": "active"
+                },
+                {
+                  "id": "hp",
+                  "tag": "(hover: hover) / print",
+                  "detail": "mouse-only hover + clean paper",
+                  "provenanceId": "hov"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/media-prefs",
+            "statusText": "✓ Adapts to OS motion, theme, touch & printer",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Accessible Motion + Print Ready",
+                "badge": "@media",
+                "provenanceId": "prm",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "user-first CSS",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "prefers-reduced-motion",
+              "value": "disables animations safely",
+              "origin": "accessibility",
+              "provenanceId": "prm",
+              "state": "changed"
+            },
+            {
+              "property": "@media print",
+              "value": "hides nav & buttons on paper",
+              "origin": "print CSS",
+              "provenanceId": "hov"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": "@media (prefers-reduced-motion: reduce) { .card { transition: none; animation: none; } }",
+              "highlight": true,
+              "provenanceId": "prm"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "@media (prefers-color-scheme: dark) { :root { --bg: #181715; --fg: #f3efe6; } }",
+              "highlight": true,
+              "provenanceId": "pcs"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": "@media (hover: hover) { .btn:hover { background: #e8714f; } } @media print { nav { display: none; } }",
+              "provenanceId": "hov"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Paint"
+          ]
+        },
+        {
+          "id": "ps20-s2",
+          "title": "Prevent sticky-header anchor clipping & scroll chaining",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Ever clicked a `#faq` table-of-contents link only for your fixed top navbar to cover up the heading? One CSS property fixes that forever!",
+            "**Small details:** Setting `scroll-margin-top: 64px` on headings (or `scroll-padding-top: 64px` on `html`) leaves clean breathing room below sticky headers on jump links. Add `overscroll-behavior: contain` on drawers so scrolling a sidebar never drags the main page behind it, and `scrollbar-gutter: stable` to prevent horizontal layout jumps when scrollbars appear.",
+            "**Beginner tip:** Always match `scroll-margin-top` slightly taller than your sticky header height (e.g. `56px` bar → `72px` scroll margin) so headings look airy!"
+          ],
+          "legend": [
+            {
+              "label": "scroll-margin-top / scroll-padding-top",
+              "tone": "a"
+            },
+            {
+              "label": "overscroll-behavior + scrollbar-gutter",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ps20-css-2",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "s1",
+                  "label": "section[id] { scroll-margin-top: 64px; }",
+                  "provenanceId": "sm",
+                  "state": "added"
+                },
+                {
+                  "id": "s2",
+                  "label": ".drawer { overscroll-behavior: contain; scrollbar-gutter: stable; }",
+                  "provenanceId": "ov",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "scroll-margin-top: 64px",
+            "box": {
+              "elementLabel": "section#faq",
+              "provenanceId": "sm",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 210,
+                "height": 50,
+                "label": "clears sticky header cleanly"
+              },
+              "padding": {
+                "top": 10,
+                "right": 12,
+                "bottom": 10,
+                "left": 12
+              },
+              "border": {
+                "top": 1,
+                "right": 1,
+                "bottom": 1,
+                "left": 1
+              },
+              "margin": {
+                "top": 24,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "margin",
+              "totalRenderedWidth": 236
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/scroll#faq",
+            "statusText": "✓ Anchor lands 64px below sticky topbar",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Sticky Header (56px) + Heading clears cleanly",
+                "badge": "scroll-margin-top",
+                "provenanceId": "sm",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "scroll polish",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "scroll-margin-top",
+              "value": "64px",
+              "origin": "section[id]",
+              "provenanceId": "sm",
+              "state": "changed"
+            },
+            {
+              "property": "overscroll-behavior",
+              "value": "contain",
+              "origin": ".drawer",
+              "provenanceId": "ov"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": "html { scroll-padding-top: 64px; } h2[id] { scroll-margin-top: 64px; }",
+              "highlight": true,
+              "provenanceId": "sm"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".drawer { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }",
+              "highlight": true,
+              "provenanceId": "ov"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Click the #sec-2 jump link and watch scroll-margin-top clear the sticky bar.",
+        "starterHtml": "<header class=\"bar\"><a href=\"#sec-2\">Jump to Section 2</a></header>\n<div class=\"scroller\">\n  <section id=\"sec-1\">Section 1</section>\n  <section id=\"sec-2\">Section 2 (clears bar!)</section>\n</div>",
+        "starterCss": ".bar { position: sticky; top: 0; background: #1f1d1a; color: #fff; padding: 8px 12px; }\n.bar a { color: #fbeecf; }\n.scroller { height: 130px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scroll-padding-top: 44px; }\nsection { height: 110px; padding: 12px; border-bottom: 1px solid #d6d0c3; scroll-margin-top: 44px; }\n@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }\n@media (hover: hover) { .bar a:hover { text-decoration: underline; } }\n@media print { .bar { display: none; } }",
+        "exercises": [
+          "Click the Jump to Section 2 link to see scroll-margin-top clear the sticky bar.",
+          "Check overscroll-behavior: contain inside the scrollable panel.",
+          "Inspect @media (prefers-reduced-motion: reduce) and @media print rules."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "@media (prefers-reduced-motion: reduce)",
+          "meaning": "Turns off heavy motion/animations for users sensitive to vestibular motion.",
+          "example": "@media (prefers-reduced-motion: reduce) { * { animation: none; } }",
+          "kind": "css"
+        },
+        {
+          "syntax": "@media (prefers-color-scheme: dark) / print",
+          "meaning": "Switches to dark-mode palettes automatically or formats pages for paper printing.",
+          "example": "@media print { .sidebar { display: none; } }",
+          "kind": "css"
+        },
+        {
+          "syntax": "@media (hover: hover) / (pointer: coarse)",
+          "meaning": "Detects mouse hover support vs coarse touch screens.",
+          "example": "@media (hover: hover) { .card:hover { transform: scale(1.02); } }",
+          "kind": "css"
+        },
+        {
+          "syntax": "scroll-margin-top / overscroll-behavior / scrollbar-gutter",
+          "meaning": "Adds anchor scroll clearance below sticky headers, traps drawer scroll chaining, and stops scrollbar jitter.",
+          "example": ".panel { overscroll-behavior: contain; scrollbar-gutter: stable; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Accessible & scroll-polished panel",
+        "prompt": "Include @media (prefers-reduced-motion: reduce), @media (prefers-color-scheme: dark), @media print, scroll-margin-top on #target, and overscroll-behavior: contain on .drawer.",
+        "hint": "Add the 3 @media blocks plus scroll-margin-top: 60px on #target and overscroll-behavior: contain; scrollbar-gutter: stable; on .drawer.",
+        "starterHtml": "<div class=\"drawer\"><div id=\"target\">Target Heading</div></div>",
+        "starterCss": ".drawer { height: 120px; overflow-y: auto; }",
+        "solutionHtml": "<div class=\"drawer\"><div id=\"target\">Target Heading</div></div>",
+        "solutionCss": ".drawer { height: 120px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }\n#target { scroll-margin-top: 60px; }\n@media (prefers-reduced-motion: reduce) { * { transition: none; } }\n@media (prefers-color-scheme: dark) { body { background: #141414; color: #f5f5f5; } }\n@media print { .drawer { overflow: visible; } }",
+        "checks": [
+          {
+            "id": "chk-prm",
+            "label": "Respects prefers-reduced-motion",
+            "type": "cssText",
+            "pattern": "prefers-reduced-motion"
+          },
+          {
+            "id": "chk-pcs",
+            "label": "Handles prefers-color-scheme and @media print",
+            "type": "cssText",
+            "pattern": "prefers-color-scheme[\\s\\S]*@media\\s+print|@media\\s+print[\\s\\S]*prefers-color-scheme"
+          },
+          {
+            "id": "chk-sm",
+            "label": "Sets scroll-margin-top on #target",
+            "type": "cssText",
+            "pattern": "scroll-margin-top\\s*:"
+          },
+          {
+            "id": "chk-ob",
+            "label": ".drawer uses overscroll-behavior: contain",
+            "type": "computed",
+            "selector": ".drawer",
+            "property": "overscroll-behavior-y",
+            "equals": "contain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-20-3d-mask-perf",
+      "slug": "3d-masking-and-performance",
+      "chapterId": "ch-20",
+      "chapterNumber": "20",
+      "chapterTitle": "Intermediate CSS Mastery",
+      "title": "3D Transforms, Masking & Performance",
+      "summary": "Flip 3D cards cleanly with perspective, preserve-3d, and backface-visibility, fade visuals with mask-image, and speed up long pages with content-visibility.",
+      "keywords": [
+        "perspective",
+        "transform-style",
+        "preserve-3d",
+        "backface-visibility",
+        "transform-origin",
+        "will-change",
+        "mask-image",
+        "content-visibility",
+        "contain"
+      ],
+      "steps": [
+        {
+          "id": "tm20-s1",
+          "title": "Rotate cards in 3D space with perspective, preserve-3d, backface-visibility, and transform-origin",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** 2D `rotate()` spins elements flat like a pinwheel, while 3D transforms tilt cards *toward or away* from you through real depth—letting you flip cards front-to-back!",
+            "**Small details:** Put `perspective: 800px` on the outer `.scene` stage, `transform-style: preserve-3d` on the `.card3d` flipper, and `backface-visibility: hidden` on both `.front` and `.back` faces so reversed backs disappear cleanly. Shift hinge pivots with `transform-origin: left center` and hint heavy animated layers with `will-change: transform`.",
+            "**Watch out:** Overusing `will-change` on dozens of static cards wastes GPU memory—apply it sparingly only on elements actively animating."
+          ],
+          "legend": [
+            {
+              "label": "perspective + preserve-3d",
+              "tone": "a"
+            },
+            {
+              "label": "backface-visibility: hidden + transform-origin",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "tm20-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "d1",
+                  "label": ".scene { perspective: 800px; }",
+                  "provenanceId": "per",
+                  "state": "added"
+                },
+                {
+                  "id": "d2",
+                  "label": ".card3d { transform-style: preserve-3d; transform-origin: center; will-change: transform; }",
+                  "provenanceId": "p3d",
+                  "state": "active"
+                },
+                {
+                  "id": "d3",
+                  "label": ".face { backface-visibility: hidden; }",
+                  "provenanceId": "bf",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "3D Depth Layer",
+            "box": {
+              "elementLabel": ".card3d (perspective: 800px)",
+              "provenanceId": "p3d",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 190,
+                "height": 58,
+                "label": "rotateY(180deg) · backface hidden"
+              },
+              "padding": {
+                "top": 8,
+                "right": 8,
+                "bottom": 8,
+                "left": 8
+              },
+              "border": {
+                "top": 2,
+                "right": 2,
+                "bottom": 2,
+                "left": 2
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 210
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/3d-flip",
+            "statusText": "✓ Smooth 3D card depth with clean backface culling",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "3D Card Scene",
+                "badge": "preserve-3d",
+                "provenanceId": "p3d",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "3D GPU layer",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "perspective",
+              "value": "800px",
+              "origin": ".scene",
+              "provenanceId": "per",
+              "state": "changed"
+            },
+            {
+              "property": "backface-visibility",
+              "value": "hidden",
+              "origin": ".face",
+              "provenanceId": "bf"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".scene { perspective: 800px; } .card3d { transform-style: preserve-3d; transition: transform 0.6s; }",
+              "highlight": true,
+              "provenanceId": "p3d"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".face { backface-visibility: hidden; transform-origin: center; } .hinge { will-change: transform; }",
+              "highlight": true,
+              "provenanceId": "bf"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        },
+        {
+          "id": "tm20-s2",
+          "title": "Fade visuals with mask-image and skip off-screen work via content-visibility",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** `clip-path` cuts hard solid edges like scissors, whereas `mask-image` fades visuals softly using gradient transparency—and `content-visibility` speeds up giant pages!",
+            "**Small details:** `mask-image: linear-gradient(to bottom, black 55%, transparent)` gently dissolves image edges smoothly into whatever background sits behind it. Meanwhile, adding `content-visibility: auto; contain: layout style;` on lower page sections lets the browser skip layout and paint work until the user scrolls near them!",
+            "**Beginner tip:** Pair `content-visibility: auto` with `contain-intrinsic-size: 400px` so the browser estimates scrollbar height cleanly before scrolling down."
+          ],
+          "legend": [
+            {
+              "label": "mask-image alpha fade",
+              "tone": "a"
+            },
+            {
+              "label": "content-visibility: auto + contain",
+              "tone": "ok"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "tm20-css-2",
+              "title": "styles.css",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "m1",
+                  "label": ".fade-img { mask-image: linear-gradient(black 55%, transparent); }",
+                  "provenanceId": "msk",
+                  "state": "added"
+                },
+                {
+                  "id": "m2",
+                  "label": ".heavy-section { content-visibility: auto; contain: layout style; }",
+                  "provenanceId": "cv",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Paint Containment",
+            "root": {
+              "id": "pg",
+              "tag": "main",
+              "children": [
+                {
+                  "id": "f",
+                  "tag": "div.fade-img (mask-image)",
+                  "provenanceId": "msk",
+                  "highlight": "active"
+                },
+                {
+                  "id": "s",
+                  "tag": "section[content-visibility=auto]",
+                  "detail": "skips off-screen layout",
+                  "provenanceId": "cv",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/perf-mask",
+            "statusText": "✓ Soft gradient alpha fade + lazy layout rendering",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Soft Masked Hero + Fast Sections",
+                "badge": "content-visibility",
+                "provenanceId": "cv",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "mask + perf",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "mask-image",
+              "value": "linear-gradient(black, transparent)",
+              "origin": ".fade-img",
+              "provenanceId": "msk",
+              "state": "changed"
+            },
+            {
+              "property": "content-visibility",
+              "value": "auto",
+              "origin": ".heavy-section",
+              "provenanceId": "cv"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".fade-box { mask-image: linear-gradient(to bottom, black 50%, transparent); }",
+              "highlight": true,
+              "provenanceId": "msk"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".heavy-section { content-visibility: auto; contain: layout style; contain-intrinsic-size: 400px; }",
+              "highlight": true,
+              "provenanceId": "cv"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Hover over the 3D scene to flip the card cleanly and inspect the mask-image gradient fade below.",
+        "starterHtml": "<div class=\"scene\">\n  <div class=\"card3d\">\n    <div class=\"face front\">Hover to Flip (3D)</div>\n    <div class=\"face back\">Back Face!</div>\n  </div>\n</div>\n<div class=\"masked\">Gradient Mask Fade + content-visibility: auto</div>",
+        "starterCss": ".scene { perspective: 700px; width: 220px; height: 70px; margin-bottom: 14px; }\n.card3d { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s; transform-origin: center; }\n.scene:hover .card3d { transform: rotateY(180deg); }\n.face { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 10px; backface-visibility: hidden; font-weight: 700; }\n.front { background: #fde6dd; }\n.back { background: #d7eeea; transform: rotateY(180deg); }\n.masked { padding: 14px; background: #e8714f; color: #fff; font-weight: 700; mask-image: linear-gradient(to right, black 55%, transparent); content-visibility: auto; }",
+        "exercises": [
+          "Hover over the 3D scene card to flip it cleanly with backface-visibility: hidden.",
+          "Adjust mask-image gradient percentages on .masked.",
+          "Check content-visibility: auto on off-screen sections."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "perspective + transform-style: preserve-3d",
+          "meaning": "Enables real 3D foreshortening on a stage and keeps children in 3D space.",
+          "example": ".stage { perspective: 800px; } .card { transform-style: preserve-3d; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "backface-visibility: hidden / transform-origin",
+          "meaning": "Hides the reversed back side of flipped elements and moves the rotation pivot point.",
+          "example": ".face { backface-visibility: hidden; transform-origin: left center; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "mask-image",
+          "meaning": "Uses gradient or image alpha channels to softly fade or carve an element.",
+          "example": ".hero { mask-image: linear-gradient(black 60%, transparent); }",
+          "kind": "css"
+        },
+        {
+          "syntax": "content-visibility: auto / contain / will-change",
+          "meaning": "Skips off-screen layout/paint, isolates subtrees, and hints GPU-animated layers.",
+          "example": ".feed-item { content-visibility: auto; contain: layout style; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "3D flip card & masked section",
+        "prompt": "Set perspective on .stage, transform-style: preserve-3d on .flipper, backface-visibility: hidden on .side, plus mask-image and content-visibility: auto on .banner.",
+        "hint": "Add perspective: 800px on .stage, transform-style: preserve-3d on .flipper, backface-visibility: hidden on .side, and mask-image + content-visibility: auto on .banner.",
+        "starterHtml": "<div class=\"stage\"><div class=\"flipper\"><div class=\"side\">Front</div></div></div>\n<section class=\"banner\">Masked Banner</section>",
+        "starterCss": ".side { padding: 12px; background: #d7eeea; }\n.banner { padding: 14px; background: #e8714f; color: #fff; margin-top: 10px; }",
+        "solutionHtml": "<div class=\"stage\"><div class=\"flipper\"><div class=\"side\">Front</div></div></div>\n<section class=\"banner\">Masked Banner</section>",
+        "solutionCss": ".stage { perspective: 800px; }\n.flipper { transform-style: preserve-3d; transform-origin: center; will-change: transform; }\n.side { padding: 12px; background: #d7eeea; backface-visibility: hidden; }\n.banner { padding: 14px; background: #e8714f; color: #fff; margin-top: 10px; mask-image: linear-gradient(black 60%, transparent); content-visibility: auto; contain: layout style; }",
+        "checks": [
+          {
+            "id": "chk-per",
+            "label": ".stage sets perspective",
+            "type": "cssText",
+            "pattern": "perspective\\s*:"
+          },
+          {
+            "id": "chk-3d",
+            "label": ".flipper uses transform-style: preserve-3d",
+            "type": "computed",
+            "selector": ".flipper",
+            "property": "transform-style",
+            "equals": "preserve-3d"
+          },
+          {
+            "id": "chk-bf",
+            "label": ".side sets backface-visibility: hidden",
+            "type": "computed",
+            "selector": ".side",
+            "property": "backface-visibility",
+            "equals": "hidden"
+          },
+          {
+            "id": "chk-msk",
+            "label": "Uses mask-image and content-visibility",
+            "type": "cssText",
+            "pattern": "mask-image[\\s\\S]*content-visibility|content-visibility[\\s\\S]*mask-image"
+          }
+        ]
+      }
+    }
+  ]
+}

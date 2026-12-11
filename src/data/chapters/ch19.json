@@ -1,0 +1,1819 @@
+{
+  "id": "ch-19",
+  "number": "19",
+  "title": "Accessibility & Intermediate HTML",
+  "description": "Build inclusive, production-ready web pages with ARIA, keyboard focus order, native popovers/templates, responsive srcset images, SEO metadata, and complex table/form attributes.",
+  "lessons": [
+    {
+      "id": "html-19-aria",
+      "slug": "aria-landmarks",
+      "chapterId": "ch-19",
+      "chapterNumber": "19",
+      "chapterTitle": "Accessibility & Intermediate HTML",
+      "title": "ARIA & roles",
+      "summary": "Make icons, collapsible menus, and live status alerts accessible to screen readers with aria-label, aria-expanded, aria-hidden, role, and aria-live.",
+      "keywords": [
+        "aria",
+        "aria-label",
+        "aria-labelledby",
+        "aria-describedby",
+        "aria-expanded",
+        "aria-hidden",
+        "aria-live",
+        "role",
+        "accessibility"
+      ],
+      "steps": [
+        {
+          "id": "a19-s1",
+          "title": "Name icon buttons with aria-label and hide icons with aria-hidden",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** Blind visitors rely on screen readers reading HTML aloud. If a close button contains only an `×` symbol, a screen reader speaks 'times, button'—unless ARIA labels explain it clearly!",
+            "**Small details:** Add `aria-label=\"Close dialog\"` on the `<button>` to give it a crystal-clear spoken name, and put `aria-hidden=\"true\"` on the decorative `<span>×</span>` so assistive tech skips the raw symbol.",
+            "**Beginner tip:** Always prefer native tags (`<button>`, `<a>`, `<input>`) first before reaching for ARIA—ARIA enhances semantics when text labels aren't visible."
+          ],
+          "legend": [
+            {
+              "label": "aria-label (accessible name)",
+              "tone": "a"
+            },
+            {
+              "label": "aria-hidden=\"true\" (skip icon)",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "a19-src-1",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "b1",
+                  "label": "<button aria-label=\"Close dialog\">",
+                  "provenanceId": "lbl",
+                  "state": "added"
+                },
+                {
+                  "id": "b2",
+                  "label": "<span aria-hidden=\"true\">×</span>",
+                  "sublabel": "decorative glyph hidden",
+                  "provenanceId": "hid",
+                  "state": "active",
+                  "indent": 1
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Accessibility Tree",
+            "root": {
+              "id": "btn",
+              "tag": "button",
+              "detail": "Name: \"Close dialog\"",
+              "provenanceId": "lbl",
+              "highlight": "active",
+              "children": [
+                {
+                  "id": "ic",
+                  "tag": "span[aria-hidden=true]",
+                  "detail": "excluded from speech",
+                  "provenanceId": "hid"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/aria",
+            "statusText": "✓ Screen reader speaks: \"Close dialog, button\"",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "p1",
+                "tag": "button",
+                "text": "× Close",
+                "badge": "aria-label=\"Close dialog\"",
+                "provenanceId": "lbl",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "a11y tree",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "Accessible Name",
+              "value": "\"Close dialog\"",
+              "origin": "aria-label",
+              "provenanceId": "lbl",
+              "state": "changed"
+            },
+            {
+              "property": "Icon Node",
+              "value": "ignored by screen reader",
+              "origin": "aria-hidden=\"true\"",
+              "provenanceId": "hid"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<button type=\"button\" aria-label=\"Close dialog\">",
+              "highlight": true,
+              "provenanceId": "lbl"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "  <span aria-hidden=\"true\">&times;</span>",
+              "highlight": true,
+              "provenanceId": "hid"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "</button>",
+              "provenanceId": "lbl"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Paint"
+          ]
+        },
+        {
+          "id": "a19-s2",
+          "title": "Expose state and live announcements with aria-expanded, aria-describedby, role, and aria-live",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** Interactive menus and status alerts change *after* a page loads—ARIA attributes tell screen readers whether menus are open or when a background save finishes!",
+            "**Small details:** `aria-labelledby` points to a heading ID; `aria-describedby` links helpful hint text; `aria-expanded=\"false\"` reports collapsed/open menu state; `role=\"status\" aria-live=\"polite\"` politely announces saved messages without yanking focus away.",
+            "**Beginner tip:** Use `aria-live=\"polite\"` for normal confirmations ('Saved!') and reserve `role=\"alert\"` (`assertive`) only for urgent errors."
+          ],
+          "legend": [
+            {
+              "label": "aria-expanded / aria-describedby",
+              "tone": "a"
+            },
+            {
+              "label": "role=\"status\" + aria-live",
+              "tone": "ok"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "a19-src-2",
+              "title": "index.html",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "m1",
+                  "label": "<button aria-expanded=\"false\" aria-controls=\"faq\">",
+                  "provenanceId": "exp",
+                  "state": "added"
+                },
+                {
+                  "id": "m2",
+                  "label": "<div role=\"status\" aria-live=\"polite\">Saved!</div>",
+                  "provenanceId": "live",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "ARIA States & Live Regions",
+            "root": {
+              "id": "main",
+              "tag": "section[aria-labelledby=h]",
+              "children": [
+                {
+                  "id": "h",
+                  "tag": "h2#h",
+                  "detail": "Settings",
+                  "provenanceId": "exp"
+                },
+                {
+                  "id": "bt",
+                  "tag": "button[aria-expanded=false]",
+                  "provenanceId": "exp",
+                  "highlight": "active"
+                },
+                {
+                  "id": "st",
+                  "tag": "div[role=status][aria-live=polite]",
+                  "detail": "announces updates",
+                  "provenanceId": "live",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/aria-live",
+            "statusText": "✓ Announces \"Saved!\" politely without stealing focus",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "b1",
+                "tag": "button",
+                "text": "Menu ▾",
+                "badge": "aria-expanded=false",
+                "provenanceId": "exp",
+                "tone": "a"
+              },
+              {
+                "id": "b2",
+                "tag": "div",
+                "text": "Draft saved",
+                "badge": "aria-live=polite",
+                "provenanceId": "live",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "ARIA live",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "aria-expanded",
+              "value": "\"false\" (collapsed)",
+              "origin": "button state",
+              "provenanceId": "exp",
+              "state": "changed"
+            },
+            {
+              "property": "aria-live",
+              "value": "\"polite\" (role=status)",
+              "origin": "live region",
+              "provenanceId": "live"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<button type=\"button\" aria-expanded=\"false\" aria-describedby=\"hint\">Menu</button>",
+              "highlight": true,
+              "provenanceId": "exp"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<p id=\"hint\">Opens account navigation links.</p>",
+              "provenanceId": "exp"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "<div role=\"status\" aria-live=\"polite\">Settings saved.</div>",
+              "highlight": true,
+              "provenanceId": "live"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Inspect how ARIA attributes give names, descriptions, and live status announcements without altering visual layout.",
+        "starterHtml": "<section aria-labelledby=\"sec-title\">\n  <h2 id=\"sec-title\">Notifications</h2>\n  <button type=\"button\" aria-label=\"Close panel\" aria-expanded=\"false\" aria-describedby=\"help-txt\">\n    <span aria-hidden=\"true\">&times;</span>\n  </button>\n  <p id=\"help-txt\">Closes the notification drawer.</p>\n  <div role=\"status\" aria-live=\"polite\">All caught up!</div>\n</section>",
+        "starterCss": "section { border: 1.5px solid #d6d0c3; padding: 12px; border-radius: 10px; }\n[role=\"status\"] { background: #d7eeea; padding: 6px 10px; border-radius: 6px; margin-top: 8px; }",
+        "exercises": [
+          "Update the icon button's aria-label to describe the exact action.",
+          "Ensure decorative symbols inside buttons have aria-hidden=\"true\".",
+          "Change the live message inside [role=\"status\"][aria-live=\"polite\"]."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "aria-label / aria-labelledby",
+          "meaning": "Provides an accessible label directly or by pointing to a heading id.",
+          "example": "<button aria-label=\"Search\">🔍</button>",
+          "kind": "html"
+        },
+        {
+          "syntax": "aria-describedby",
+          "meaning": "Links an element to extra helper instructions or error text.",
+          "example": "<input aria-describedby=\"pw-hint\">",
+          "kind": "html"
+        },
+        {
+          "syntax": "aria-expanded / aria-hidden",
+          "meaning": "Communicates open/closed state; hides purely decorative icons.",
+          "example": "<span aria-hidden=\"true\">★</span>",
+          "kind": "html"
+        },
+        {
+          "syntax": "role=\"status\" + aria-live=\"polite\"",
+          "meaning": "Speaks dynamic updates when the user finishes their current action.",
+          "example": "<div role=\"status\" aria-live=\"polite\">Saved</div>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Accessible icon button & live alert",
+        "prompt": "Create a <button> with aria-label and an inner <span aria-hidden=\"true\">, plus an element with role=\"status\" and aria-live=\"polite\".",
+        "hint": "Add <button aria-label=\"Close\"><span aria-hidden=\"true\">×</span></button> and <div role=\"status\" aria-live=\"polite\">Saved</div>.",
+        "starterHtml": "<button><span>&times;</span></button>\n<div>Saved</div>",
+        "starterCss": "button { padding: 6px 12px; border-radius: 6px; }\n[role=\"status\"] { margin-top: 8px; padding: 6px 10px; background: #d7eeea; }",
+        "solutionHtml": "<button type=\"button\" aria-label=\"Close panel\"><span aria-hidden=\"true\">&times;</span></button>\n<div role=\"status\" aria-live=\"polite\">Saved</div>",
+        "solutionCss": "button { padding: 6px 12px; border-radius: 6px; }\n[role=\"status\"] { margin-top: 8px; padding: 6px 10px; background: #d7eeea; }",
+        "checks": [
+          {
+            "id": "chk-lbl",
+            "label": "Button has aria-label",
+            "type": "attribute",
+            "selector": "button",
+            "attr": "aria-label"
+          },
+          {
+            "id": "chk-hid",
+            "label": "Inner icon has aria-hidden=\"true\"",
+            "type": "attribute",
+            "selector": "button [aria-hidden]",
+            "attr": "aria-hidden",
+            "equals": "true"
+          },
+          {
+            "id": "chk-live",
+            "label": "Includes role=\"status\" and aria-live=\"polite\"",
+            "type": "attribute",
+            "selector": "[role='status']",
+            "attr": "aria-live",
+            "equals": "polite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-19-focus",
+      "slug": "keyboard-focus",
+      "chapterId": "ch-19",
+      "chapterNumber": "19",
+      "chapterTitle": "Accessibility & Intermediate HTML",
+      "title": "Keyboard focus & sr-only",
+      "summary": "Support keyboard-only navigation with skip links, tabindex, .sr-only visually hidden helper text, and inert background locking.",
+      "keywords": [
+        "tabindex",
+        "sr-only",
+        "visually-hidden",
+        "skip link",
+        "inert",
+        "focus",
+        "keyboard"
+      ],
+      "steps": [
+        {
+          "id": "fc19-s1",
+          "title": "Add skip links, natural tabindex, and the .sr-only pattern",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** Keyboard users navigate entire pages using the `Tab` key! Skip links let them jump straight over 20 navbar links directly into `<main>`.",
+            "**Small details:** Put `<a class=\"skip-link\" href=\"#main\">Skip to content</a>` first inside `<body>`, set `tabindex=\"-1\"` on `<main id=\"main\">` so anchor jumps focus it cleanly, and use `.sr-only` (`clip-path: inset(50%)`) to hide extra screen-reader notes visually.",
+            "**Watch out:** Never use positive numbers like `tabindex=\"5\"`—it scrambles logical reading order and confuses keyboard users."
+          ],
+          "legend": [
+            {
+              "label": "Skip link (#main)",
+              "tone": "a"
+            },
+            {
+              "label": ".sr-only text",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "fc19-src-1",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "f1",
+                  "label": "<a class=\"skip-link\" href=\"#main\">Skip to content</a>",
+                  "provenanceId": "skip",
+                  "state": "added"
+                },
+                {
+                  "id": "f2",
+                  "label": "<span class=\"sr-only\">(opens in new tab)</span>",
+                  "provenanceId": "sr",
+                  "state": "active"
+                },
+                {
+                  "id": "f3",
+                  "label": "<main id=\"main\" tabindex=\"-1\">",
+                  "provenanceId": "tab",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Tab Focus Order",
+            "root": {
+              "id": "bd",
+              "tag": "body",
+              "children": [
+                {
+                  "id": "sk",
+                  "tag": "a.skip-link",
+                  "detail": "Tab #1 → jumps to #main",
+                  "provenanceId": "skip",
+                  "highlight": "active"
+                },
+                {
+                  "id": "nv",
+                  "tag": "nav",
+                  "detail": "skipped on Enter",
+                  "provenanceId": "sr"
+                },
+                {
+                  "id": "mn",
+                  "tag": "main#main[tabindex=-1]",
+                  "detail": "programmatic focus target",
+                  "provenanceId": "tab",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/focus",
+            "statusText": "✓ First Tab reveals Skip to content",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "a",
+                "text": "Skip to main content",
+                "badge": "href=#main",
+                "provenanceId": "skip",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "main",
+                "text": "Main landmark (tabindex=-1)",
+                "provenanceId": "tab",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "focus flow",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "clip-path (.sr-only)",
+              "value": "inset(50%)",
+              "origin": "screen-reader utility",
+              "provenanceId": "sr",
+              "state": "changed"
+            },
+            {
+              "property": "tabindex=\"-1\"",
+              "value": "focusable via #main / JS",
+              "origin": "HTML attr",
+              "provenanceId": "tab"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<a class=\"skip-link\" href=\"#main\">Skip to main content</a>",
+              "highlight": true,
+              "provenanceId": "skip"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<main id=\"main\" tabindex=\"-1\">...</main>",
+              "provenanceId": "tab"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": ".sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }",
+              "highlight": true,
+              "provenanceId": "sr"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Parse CSS",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "fc19-s2",
+          "title": "Lock background sections cleanly using the inert attribute",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** When a modal window opens on top of your app, users shouldn't be able to accidentally Tab or click on buttons hidden underneath it!",
+            "**Small details:** Adding the HTML `inert` attribute to a background wrapper (`<div class=\"page-shell\" inert>`) disables mouse clicks, blocks `Tab` focus, stops text selection, AND hides that background section from screen readers in 1 attribute!",
+            "**Beginner tip:** Native `<dialog>.showModal()` automatically makes everything behind it `inert`—use the `inert` attribute yourself for custom drawers and sidebars."
+          ],
+          "legend": [
+            {
+              "label": "inert subtree (locked)",
+              "tone": "warn"
+            },
+            {
+              "label": "Active foreground UI",
+              "tone": "ok"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "fc19-src-2",
+              "title": "index.html",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "i1",
+                  "label": "<div class=\"page\" inert>",
+                  "sublabel": "cannot click or Tab inside",
+                  "provenanceId": "in",
+                  "state": "warn"
+                },
+                {
+                  "id": "i2",
+                  "label": "<dialog open>Confirm delete?</dialog>",
+                  "provenanceId": "dlg",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "inert Focus Trap",
+            "root": {
+              "id": "root",
+              "tag": "body",
+              "children": [
+                {
+                  "id": "bg",
+                  "tag": "div.page[inert]",
+                  "detail": "clicks + Tab blocked",
+                  "provenanceId": "in",
+                  "highlight": "warn"
+                },
+                {
+                  "id": "fg",
+                  "tag": "div.modal",
+                  "detail": "focus stays here",
+                  "provenanceId": "dlg",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/inert",
+            "statusText": "✓ Background inert; keyboard locked to modal",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Background Page (dimmed & inert)",
+                "provenanceId": "in",
+                "tone": "neutral"
+              },
+              {
+                "id": "n2",
+                "tag": "div",
+                "text": "Active Dialog",
+                "badge": "focusable",
+                "provenanceId": "dlg",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "inert active",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "inert",
+              "value": "removes tab order + pointer events",
+              "origin": "HTML attribute",
+              "provenanceId": "in",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<div class=\"page-shell\" inert>",
+              "highlight": true,
+              "provenanceId": "in"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "  <button>Blocked while modal open</button>",
+              "provenanceId": "in"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "</div>",
+              "provenanceId": "in"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Press Tab inside the preview to focus the skip link, inspect .sr-only, and try clicking the inert button.",
+        "starterHtml": "<a class=\"skip-link\" href=\"#main\">Skip to main content</a>\n<div class=\"bg\" inert>\n  <button type=\"button\">Cannot click or Tab (inert)</button>\n</div>\n<main id=\"main\" tabindex=\"-1\">\n  <a href=\"#read\">Read Guide <span class=\"sr-only\">(PDF, 2MB)</span></a>\n</main>",
+        "starterCss": ".sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.skip-link { position: absolute; left: -999px; }\n.skip-link:focus { position: static; background: #fbeecf; padding: 6px 10px; border-radius: 6px; }\n.bg[inert] { opacity: 0.45; margin: 10px 0; }",
+        "exercises": [
+          "Press Tab inside the preview to reveal the .skip-link at the top.",
+          "Try clicking or tabbing onto the button inside the inert container.",
+          "Confirm .sr-only keeps screen reader text without showing visually."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<a class=\"skip-link\" href=\"#main\">",
+          "meaning": "Lets keyboard users jump straight past long nav bars to <main>.",
+          "example": "<a class=\"skip-link\" href=\"#main\">Skip to content</a>",
+          "kind": "html"
+        },
+        {
+          "syntax": "tabindex=\"0\" / \"-1\"",
+          "meaning": "0 puts an item in natural Tab order; -1 allows programmatic/anchor focus without Tab.",
+          "example": "<main id=\"main\" tabindex=\"-1\">",
+          "kind": "html"
+        },
+        {
+          "syntax": ".sr-only",
+          "meaning": "Hides text visually while keeping it readable for screen readers.",
+          "example": ".sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }",
+          "kind": "css"
+        },
+        {
+          "syntax": "inert",
+          "meaning": "Blocks pointer, Tab focus, and screen reader access on a whole background subtree.",
+          "example": "<div class=\"app\" inert>...</div>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Skip link, sr-only & inert panel",
+        "prompt": "Add a skip link (<a class=\"skip-link\" href=\"#main\">), a <main id=\"main\" tabindex=\"-1\">, a <span class=\"sr-only\"> inside a link, and a section with the inert attribute.",
+        "hint": "Include .skip-link linking to #main, <main id=\"main\" tabindex=\"-1\">, <span class=\"sr-only\">, and an inert container.",
+        "starterHtml": "<main id=\"main\">\n  <a href=\"#docs\">Docs</a>\n</main>",
+        "starterCss": ".sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }",
+        "solutionHtml": "<a class=\"skip-link\" href=\"#main\">Skip to content</a>\n<section class=\"locked\" inert><button>Locked</button></section>\n<main id=\"main\" tabindex=\"-1\">\n  <a href=\"#docs\">Docs <span class=\"sr-only\">(opens guide)</span></a>\n</main>",
+        "solutionCss": ".sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }",
+        "checks": [
+          {
+            "id": "chk-skip",
+            "label": "Has .skip-link pointing to #main",
+            "type": "attribute",
+            "selector": "a.skip-link",
+            "attr": "href",
+            "equals": "#main"
+          },
+          {
+            "id": "chk-tab",
+            "label": "<main id=\"main\"> has tabindex=\"-1\"",
+            "type": "attribute",
+            "selector": "main#main",
+            "attr": "tabindex",
+            "equals": "-1"
+          },
+          {
+            "id": "chk-sr",
+            "label": "Includes .sr-only helper text",
+            "type": "selector",
+            "selector": ".sr-only"
+          },
+          {
+            "id": "chk-in",
+            "label": "Includes an inert background element",
+            "type": "selector",
+            "selector": "[inert]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-19-modals-templates",
+      "slug": "modals-popovers-templates",
+      "chapterId": "ch-19",
+      "chapterNumber": "19",
+      "chapterTitle": "Accessibility & Intermediate HTML",
+      "title": "Dialogs, Popovers & Templates",
+      "summary": "Build zero-JS floating menus with the Popover API, style dimmed modal ::backdrop overlays, and store reusable markup in <template> and <slot>.",
+      "keywords": [
+        "dialog",
+        "::backdrop",
+        "popover",
+        "popovertarget",
+        "template",
+        "slot",
+        "modal"
+      ],
+      "steps": [
+        {
+          "id": "md19-s1",
+          "title": "Build zero-JS popovers with popover + popovertarget, and style dialog ::backdrop",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** Want dropdown tooltips or menus that float cleanly above everything and close when you press `Esc` or click outside—without writing a single line of JavaScript?",
+            "**Small details:** Add `popover` to a hidden card (`<div id=\"tip\" popover>`) and connect `<button popovertarget=\"tip\">`. Browsers automatically place it in the **Top Layer** above all `z-index` values! For modal `<dialog>`, style the dimmed overlay behind it with `dialog::backdrop`.",
+            "**Beginner tip:** `z-index: 99999` is obsolete for popups—anything in the native Top Layer (`popover` or `showModal()`) always sits cleanly on top!"
+          ],
+          "legend": [
+            {
+              "label": "popover + popovertarget",
+              "tone": "a"
+            },
+            {
+              "label": "dialog::backdrop",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "md19-src-1",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "p1",
+                  "label": "<button popovertarget=\"menu-pop\">Options</button>",
+                  "provenanceId": "pop",
+                  "state": "added"
+                },
+                {
+                  "id": "p2",
+                  "label": "<div id=\"menu-pop\" popover>Zero-JS menu!</div>",
+                  "provenanceId": "pop",
+                  "state": "active"
+                },
+                {
+                  "id": "p3",
+                  "label": "dialog::backdrop { background: rgba(0,0,0,0.5); }",
+                  "provenanceId": "bk",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Native Top Layer",
+            "root": {
+              "id": "top",
+              "tag": "#top-layer",
+              "children": [
+                {
+                  "id": "bd",
+                  "tag": "::backdrop",
+                  "detail": "dims page behind dialog",
+                  "provenanceId": "bk"
+                },
+                {
+                  "id": "pp",
+                  "tag": "div#menu-pop[popover]",
+                  "detail": "light-dismiss + Esc",
+                  "provenanceId": "pop",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/popover",
+            "statusText": "✓ Click button to toggle native popover",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "button",
+                "text": "Options",
+                "badge": "popovertarget",
+                "provenanceId": "pop",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "div",
+                "text": "Floating Popover Card",
+                "badge": "Top Layer",
+                "provenanceId": "bk",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "Top Layer API",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "popover",
+              "value": "auto (light-dismiss)",
+              "origin": "HTML Popover API",
+              "provenanceId": "pop",
+              "state": "changed"
+            },
+            {
+              "property": "::backdrop",
+              "value": "rgba(0, 0, 0, 0.45)",
+              "origin": "dialog::backdrop",
+              "provenanceId": "bk"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<button popovertarget=\"tip\">Quick Info</button>",
+              "highlight": true,
+              "provenanceId": "pop"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<div id=\"tip\" popover>Press Esc or click outside to close.</div>",
+              "highlight": true,
+              "provenanceId": "pop"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": "dialog::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(2px); }",
+              "highlight": true,
+              "provenanceId": "bk"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Parse CSS",
+            "Paint"
+          ]
+        },
+        {
+          "id": "md19-s2",
+          "title": "Store reusable markup blueprints inside <template> and <slot>",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** `<template>` acts like a quiet stamp mold hidden inside HTML: the browser checks its tags cleanly without displaying them or downloading images inside it until you clone it!",
+            "**Small details:** Wrap repeatable row or card HTML inside `<template id=\"card-tpl\">...</template>`. Inside Web Components, `<slot name=\"heading\">` marks exact drop-in placeholders where custom child content gets projected.",
+            "**Beginner tip:** Unlike `display: none` divs, `<img src=\"...\">` tags inside `<template>` never fire wasted network requests on initial page load!"
+          ],
+          "legend": [
+            {
+              "label": "<template> (inert blueprint)",
+              "tone": "a"
+            },
+            {
+              "label": "<slot> (projection placeholder)",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "md19-src-2",
+              "title": "index.html",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "t1",
+                  "label": "<template id=\"card-tpl\">",
+                  "provenanceId": "tpl",
+                  "state": "active"
+                },
+                {
+                  "id": "t2",
+                  "label": "  <article><slot name=\"title\"></slot></article>",
+                  "provenanceId": "slt",
+                  "state": "added",
+                  "indent": 1
+                },
+                {
+                  "id": "t3",
+                  "label": "</template>",
+                  "provenanceId": "tpl",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "DocumentFragment",
+            "root": {
+              "id": "tpl",
+              "tag": "template#card-tpl",
+              "detail": "not rendered yet",
+              "provenanceId": "tpl",
+              "highlight": "active",
+              "children": [
+                {
+                  "id": "art",
+                  "tag": "article",
+                  "children": [
+                    {
+                      "id": "sl",
+                      "tag": "slot[name=title]",
+                      "detail": "placeholder",
+                      "provenanceId": "slt",
+                      "highlight": "active"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/templates",
+            "statusText": "✓ <template> sits hidden in DOM until cloned",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Template Blueprint (#card-tpl)",
+                "badge": "0px rendered",
+                "provenanceId": "tpl",
+                "tone": "neutral"
+              }
+            ]
+          },
+          "inspectorBadge": "template + slot",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "display (<template>)",
+              "value": "none (DocumentFragment)",
+              "origin": "user-agent",
+              "provenanceId": "tpl",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<template id=\"card-tpl\">",
+              "highlight": true,
+              "provenanceId": "tpl"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "  <div class=\"card\"><slot name=\"heading\">Fallback</slot></div>",
+              "highlight": true,
+              "provenanceId": "slt"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "</template>",
+              "provenanceId": "tpl"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Click the Popover button in the preview and press Escape or click outside to close it automatically.",
+        "starterHtml": "<button type=\"button\" popovertarget=\"info-pop\">Toggle Popover</button>\n<div id=\"info-pop\" popover>Native popover without any JavaScript!</div>\n<template id=\"badge-tpl\">\n  <span class=\"pill\"><slot name=\"label\">Badge</slot></span>\n</template>",
+        "starterCss": "[popover] { border: 2px solid #1f1d1a; border-radius: 10px; padding: 12px 16px; background: #fffdf8; }\ndialog::backdrop { background: rgba(31, 29, 26, 0.5); }",
+        "exercises": [
+          "Click the popovertarget button and press Esc or click outside to close.",
+          "Edit the dimmed color on dialog::backdrop.",
+          "Confirm content inside <template> stays hidden until cloned."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "popover + popovertarget",
+          "meaning": "Zero-JavaScript floating menu/tooltip rendered in the top layer with auto light-dismiss.",
+          "example": "<button popovertarget=\"tip\">Info</button><div id=\"tip\" popover>Hi</div>",
+          "kind": "html"
+        },
+        {
+          "syntax": "dialog::backdrop",
+          "meaning": "Pseudo-element styling the dimmed backdrop behind a modal <dialog> or popover.",
+          "example": "dialog::backdrop { background: rgba(0, 0, 0, 0.5); }",
+          "kind": "css"
+        },
+        {
+          "syntax": "<template>",
+          "meaning": "Inert HTML container not rendered on load until cloned via JavaScript.",
+          "example": "<template id=\"row\"><li>Item</li></template>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<slot name=\"...\">",
+          "meaning": "Placeholder inside a template/shadow tree accepting custom slotted children.",
+          "example": "<slot name=\"title\">Default</slot>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Native Popover, ::backdrop & Template",
+        "prompt": "Connect a <button popovertarget=\"note-pop\"> to a <div id=\"note-pop\" popover>, style dialog::backdrop in CSS, and add a <template> containing a <slot>.",
+        "hint": "Match popovertarget=\"note-pop\" with id=\"note-pop\" + popover, add dialog::backdrop { background: rgba(0,0,0,0.4); }, and put <slot></slot> inside <template>.",
+        "starterHtml": "<button type=\"button\">Open Note</button>\n<div id=\"note-pop\">Saved!</div>",
+        "starterCss": "[popover] { padding: 10px; border-radius: 8px; }",
+        "solutionHtml": "<button type=\"button\" popovertarget=\"note-pop\">Open Note</button>\n<div id=\"note-pop\" popover>Saved!</div>\n<template id=\"tpl\"><article><slot name=\"body\"></slot></article></template>",
+        "solutionCss": "[popover] { padding: 10px; border-radius: 8px; }\ndialog::backdrop { background: rgba(0, 0, 0, 0.45); }",
+        "checks": [
+          {
+            "id": "chk-pt",
+            "label": "Button targets #note-pop via popovertarget",
+            "type": "attribute",
+            "selector": "button[popovertarget]",
+            "attr": "popovertarget",
+            "equals": "note-pop"
+          },
+          {
+            "id": "chk-pop",
+            "label": "#note-pop has popover attribute",
+            "type": "selector",
+            "selector": "#note-pop[popover]"
+          },
+          {
+            "id": "chk-tpl",
+            "label": "Includes <template> and <slot>",
+            "type": "htmlText",
+            "pattern": "<template[\\s\\S]*<slot"
+          },
+          {
+            "id": "chk-bk",
+            "label": "Styles ::backdrop in CSS",
+            "type": "cssText",
+            "pattern": "::backdrop"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-19-media-seo",
+      "slug": "responsive-media-seo",
+      "chapterId": "ch-19",
+      "chapterNumber": "19",
+      "chapterTitle": "Accessibility & Intermediate HTML",
+      "title": "Responsive Images, Performance & SEO",
+      "summary": "Serve fast responsive images with srcset, sizes, and lazy loading, secure external/download links, and add SEO Open Graph and canonical tags.",
+      "keywords": [
+        "srcset",
+        "sizes",
+        "loading",
+        "lazy",
+        "decoding",
+        "og:title",
+        "canonical",
+        "favicon",
+        "noopener",
+        "download"
+      ],
+      "steps": [
+        {
+          "id": "ms19-s1",
+          "title": "Serve sharp, fast images with srcset, sizes, loading=\"lazy\", and decoding=\"async\"",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Sending a giant 4000px desktop photo to a small mobile phone wastes data and slows pages down—let the browser pick the ideal file size automatically!",
+            "**Small details:** `srcset=\"sm.jpg 400w, lg.jpg 800w\"` lists image files by their true pixel widths; `sizes=\"(max-width: 600px) 100vw, 50vw\"` tells the browser how wide the slot will render; `loading=\"lazy\"` waits to download off-screen photos until scrolled near; `decoding=\"async\"` keeps scrolling smooth.",
+            "**Beginner tip:** Always write `width` and `height` attributes on `<img>` so the browser reserves empty box height before downloading—zero layout jump!"
+          ],
+          "legend": [
+            {
+              "label": "srcset + sizes",
+              "tone": "a"
+            },
+            {
+              "label": "loading=\"lazy\" + decoding=\"async\"",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ms19-src-1",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "im1",
+                  "label": "srcset=\"hero-400.png 400w, hero-800.png 800w\"",
+                  "provenanceId": "src",
+                  "state": "added"
+                },
+                {
+                  "id": "im2",
+                  "label": "sizes=\"(max-width: 600px) 100vw, 50vw\"",
+                  "provenanceId": "sz",
+                  "state": "added"
+                },
+                {
+                  "id": "im3",
+                  "label": "loading=\"lazy\" decoding=\"async\" width=\"800\" height=\"450\"",
+                  "provenanceId": "lz",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Responsive Image Picker",
+            "root": {
+              "id": "img",
+              "tag": "img",
+              "detail": "picks 400w on mobile, 800w on desktop",
+              "provenanceId": "src",
+              "highlight": "active"
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/perf",
+            "statusText": "✓ Optimal file picked + lazy loaded off-screen",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "img",
+                "text": "Hero Photo (800×450 reserved)",
+                "badge": "lazy + srcset",
+                "provenanceId": "lz",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "0 layout shift",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "sizes",
+              "value": "(max-width: 600px) 100vw, 50vw",
+              "origin": "img[sizes]",
+              "provenanceId": "sz",
+              "state": "changed"
+            },
+            {
+              "property": "loading / decoding",
+              "value": "lazy / async",
+              "origin": "img attrs",
+              "provenanceId": "lz"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<img src=\"hero-800.png\" srcset=\"hero-400.png 400w, hero-800.png 800w\"",
+              "highlight": true,
+              "provenanceId": "src"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "     sizes=\"(max-width: 600px) 100vw, 50vw\"",
+              "highlight": true,
+              "provenanceId": "sz"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "     loading=\"lazy\" decoding=\"async\" width=\"800\" height=\"450\" alt=\"Landscape\" />",
+              "highlight": true,
+              "provenanceId": "lz"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "ms19-s2",
+          "title": "Add SEO/Open Graph tags in <head> and secure links with rel=\"noopener\" / download",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** Extra tags in `<head>` control how links look when shared on WhatsApp/LinkedIn/Google, while extra link attributes keep external tabs secure.",
+            "**Small details:** `<meta property=\"og:title\">` sets social link preview headlines; `<link rel=\"canonical\">` tells Google the official URL; `<link rel=\"icon\">` sets the tab favicon. On external links (`target=\"_blank\"`), add `rel=\"noopener noreferrer\"` for security, or add `download` to prompt saving a file.",
+            "**Beginner tip:** Add a crisp `<meta name=\"description\">` on every public page—search engines frequently show it right under your page link!"
+          ],
+          "legend": [
+            {
+              "label": "SEO + Open Graph <head>",
+              "tone": "a"
+            },
+            {
+              "label": "rel=\"noopener\" & download",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ms19-src-2",
+              "title": "index.html",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "h1",
+                  "label": "<meta property=\"og:title\" content=\"My Portfolio\">",
+                  "provenanceId": "og",
+                  "state": "added"
+                },
+                {
+                  "id": "h2",
+                  "label": "<link rel=\"canonical\" href=\"https://site.dev/\">",
+                  "provenanceId": "can",
+                  "state": "added"
+                },
+                {
+                  "id": "a1",
+                  "label": "<a href=\"...\" target=\"_blank\" rel=\"noopener noreferrer\">",
+                  "provenanceId": "rel",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "SEO Head + Safe Links",
+            "root": {
+              "id": "doc",
+              "tag": "html",
+              "children": [
+                {
+                  "id": "hd",
+                  "tag": "head",
+                  "provenanceId": "og",
+                  "highlight": "active",
+                  "children": [
+                    {
+                      "id": "og",
+                      "tag": "meta[og:title]",
+                      "provenanceId": "og"
+                    },
+                    {
+                      "id": "cn",
+                      "tag": "link[canonical]",
+                      "provenanceId": "can"
+                    }
+                  ]
+                },
+                {
+                  "id": "bd",
+                  "tag": "body",
+                  "children": [
+                    {
+                      "id": "lnk",
+                      "tag": "a[rel=noopener][download]",
+                      "provenanceId": "rel",
+                      "highlight": "active"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "https://site.dev/",
+            "statusText": "✓ Social preview + canonical URL + safe links",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Social Card: My Portfolio",
+                "badge": "og:title",
+                "provenanceId": "og",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "a",
+                "text": "Download Resume (PDF)",
+                "badge": "download",
+                "provenanceId": "rel",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "SEO + security",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "canonical",
+              "value": "prevents duplicate URLs",
+              "origin": "<link rel=canonical>",
+              "provenanceId": "can",
+              "state": "changed"
+            },
+            {
+              "property": "rel=\"noopener\"",
+              "value": "blocks window.opener access",
+              "origin": "<a target=_blank>",
+              "provenanceId": "rel"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<meta property=\"og:title\" content=\"LogicLadder Guide\" />",
+              "highlight": true,
+              "provenanceId": "og"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<link rel=\"canonical\" href=\"https://site.dev/\" /> <link rel=\"icon\" href=\"favicon.ico\" />",
+              "highlight": true,
+              "provenanceId": "can"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "<a href=\"https://mdn.io\" target=\"_blank\" rel=\"noopener noreferrer\">Docs</a> · <a href=\"cv.pdf\" download>CV</a>",
+              "highlight": true,
+              "provenanceId": "rel"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Explore srcset/sizes attributes alongside lazy loading and safe target=\"_blank\" links.",
+        "starterHtml": "<img src=\"/assets/images/mountain-hero.svg\" srcset=\"/assets/images/card-wide.svg 400w, /assets/images/mountain-hero.svg 800w\" sizes=\"(max-width: 600px) 100vw, 50vw\" loading=\"lazy\" decoding=\"async\" width=\"260\" alt=\"Mountain sunrise banner\" />\n<p><a href=\"https://developer.mozilla.org\" target=\"_blank\" rel=\"noopener noreferrer\">MDN Docs</a> | <a href=\"/assets/images/mountain-hero.svg\" download=\"mountain-hero.svg\">Download Artwork</a></p>",
+        "starterCss": "img { max-width: 100%; border-radius: 8px; }",
+        "exercises": [
+          "Check srcset and sizes descriptors on the <img> tag.",
+          "Confirm loading=\"lazy\" and decoding=\"async\" are set.",
+          "Check target=\"_blank\" links include rel=\"noopener noreferrer\"."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "srcset + sizes",
+          "meaning": "Lets browsers download the right image resolution for the slot width.",
+          "example": "<img srcset=\"s.jpg 400w, l.jpg 800w\" sizes=\"(max-width:600px) 100vw, 50vw\">",
+          "kind": "html"
+        },
+        {
+          "syntax": "loading=\"lazy\" decoding=\"async\"",
+          "meaning": "Defers off-screen image downloads and decodes pixels asynchronously.",
+          "example": "<img src=\"pic.jpg\" loading=\"lazy\" decoding=\"async\" alt=\"...\">",
+          "kind": "html"
+        },
+        {
+          "syntax": "og:title + canonical + rel=\"icon\"",
+          "meaning": "Social preview title, preferred SEO URL, and browser tab icon.",
+          "example": "<link rel=\"canonical\" href=\"https://example.com/\">",
+          "kind": "html"
+        },
+        {
+          "syntax": "rel=\"noopener\" / download",
+          "meaning": "Secures external target=\"_blank\" links; prompts file download instead of navigation.",
+          "example": "<a href=\"file.pdf\" download>Save PDF</a>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "SEO document with responsive image & safe links",
+        "prompt": "Write a full HTML document with og:title and link[rel=\"canonical\"] in <head>, an <img> using srcset, sizes, and loading=\"lazy\", plus an external <a> with rel=\"noopener\" and a download link.",
+        "hint": "Put <meta property=\"og:title\" ...> and <link rel=\"canonical\" ...> in <head>, then <img> and two <a> links in <body>.",
+        "isFullDocument": true,
+        "starterHtml": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Guide</title>\n</head>\n<body>\n  <img src=\"/assets/images/card-wide.svg\" alt=\"Card\" />\n</body>\n</html>",
+        "starterCss": "img { max-width: 100%; }",
+        "solutionHtml": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"description\" content=\"HTML & CSS Guide\" />\n  <meta property=\"og:title\" content=\"HTML & CSS Guide\" />\n  <link rel=\"canonical\" href=\"https://example.com/guide\" />\n  <link rel=\"icon\" href=\"favicon.ico\" />\n  <title>Guide</title>\n</head>\n<body>\n  <img src=\"/assets/images/mountain-hero.svg\" srcset=\"/assets/images/card-wide.svg 400w, /assets/images/mountain-hero.svg 800w\" sizes=\"100vw\" loading=\"lazy\" decoding=\"async\" width=\"240\" alt=\"Card\" />\n  <a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">External</a>\n  <a href=\"/assets/images/card-wide.svg\" download>Download</a>\n</body>\n</html>",
+        "solutionCss": "img { max-width: 100%; }",
+        "checks": [
+          {
+            "id": "chk-og",
+            "label": "Includes <meta property=\"og:title\">",
+            "type": "selector",
+            "selector": "head meta[property='og:title']"
+          },
+          {
+            "id": "chk-can",
+            "label": "Includes <link rel=\"canonical\">",
+            "type": "selector",
+            "selector": "head link[rel='canonical']"
+          },
+          {
+            "id": "chk-img",
+            "label": "Image uses srcset, sizes, and loading=\"lazy\"",
+            "type": "attribute",
+            "selector": "img[srcset][sizes]",
+            "attr": "loading",
+            "equals": "lazy"
+          },
+          {
+            "id": "chk-rel",
+            "label": "Includes external link with rel containing noopener",
+            "type": "attribute",
+            "selector": "a[target='_blank']",
+            "attr": "rel",
+            "includes": "noopener"
+          },
+          {
+            "id": "chk-dl",
+            "label": "Includes a link with download attribute",
+            "type": "selector",
+            "selector": "a[download]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-19-tables-forms",
+      "slug": "complex-tables-smart-forms",
+      "chapterId": "ch-19",
+      "chapterNumber": "19",
+      "chapterTitle": "Accessibility & Intermediate HTML",
+      "title": "Table Spanning & Smart Forms",
+      "summary": "Span multi-column or multi-row table cells cleanly with colspan, rowspan, and <th scope>, and upgrade forms with autocomplete, inputmode, accept, and formaction.",
+      "keywords": [
+        "colspan",
+        "rowspan",
+        "scope",
+        "autocomplete",
+        "inputmode",
+        "accept",
+        "multiple",
+        "formaction"
+      ],
+      "steps": [
+        {
+          "id": "tf19-s1",
+          "title": "Merge cells with colspan / rowspan and clarify headings via <th scope>",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** Real-world schedules and reports sometimes need wide group titles (`colspan`), tall category cells (`rowspan`), and clear header arrows (`scope`) for screen readers!",
+            "**Small details:** `colspan=\"2\"` stretches one header across 2 columns; `rowspan=\"2\"` merges a label down 2 rows; `<th scope=\"col\">` vs `<th scope=\"row\">` clarifies whether a heading labels down a column or across a row.",
+            "**Watch out:** When one row uses `rowspan=\"2\"`, remember the next `<tr>` below needs 1 fewer `<td>` cell because that slot is already occupied!"
+          ],
+          "legend": [
+            {
+              "label": "scope=\"col|row\"",
+              "tone": "a"
+            },
+            {
+              "label": "colspan / rowspan",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "tf19-src-1",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "th1",
+                  "label": "<th scope=\"col\" colspan=\"2\">Q1 Metrics</th>",
+                  "provenanceId": "span",
+                  "state": "added"
+                },
+                {
+                  "id": "th2",
+                  "label": "<th scope=\"row\" rowspan=\"2\">Web</th>",
+                  "provenanceId": "scp",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Structured Table Cells",
+            "root": {
+              "id": "tb",
+              "tag": "table",
+              "children": [
+                {
+                  "id": "r1",
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "id": "c1",
+                      "tag": "th[scope=col][colspan=2]",
+                      "provenanceId": "span",
+                      "highlight": "active"
+                    }
+                  ]
+                },
+                {
+                  "id": "r2",
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "id": "c2",
+                      "tag": "th[scope=row][rowspan=2]",
+                      "provenanceId": "scp",
+                      "highlight": "active"
+                    },
+                    {
+                      "id": "d1",
+                      "tag": "td",
+                      "detail": "HTML"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/table-span",
+            "statusText": "✓ Merged cells + explicit th scope bindings",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "table",
+                "text": "[Q1 Metrics — colspan=2] / Web (rowspan=2)",
+                "provenanceId": "span",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "colspan + scope",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "colspan=\"2\"",
+              "value": "spans 2 columns horizontally",
+              "origin": "HTML table cell",
+              "provenanceId": "span",
+              "state": "changed"
+            },
+            {
+              "property": "scope=\"col|row\"",
+              "value": "binds header direction",
+              "origin": "accessibility",
+              "provenanceId": "scp"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<tr><th>Track</th><th scope=\"col\" colspan=\"2\">Score</th></tr>",
+              "highlight": true,
+              "provenanceId": "span"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<tr><th scope=\"row\" rowspan=\"2\">UI</th><td>HTML</td><td>98%</td></tr>",
+              "highlight": true,
+              "provenanceId": "scp"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "tf19-s2",
+          "title": "Boost mobile UX with autocomplete, inputmode, accept, multiple, and formaction",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** Small HTML attributes make mobile forms 10× faster to fill out without needing any JavaScript libraries!",
+            "**Small details:** `autocomplete=\"one-time-code\"` fills SMS verification codes automatically; `inputmode=\"numeric\"` pops a giant phone digit pad; `<input type=\"file\" accept=\"image/*\" multiple>` filters file pickers to photos and allows multi-select; `<button formaction=\"/draft\">` submits to an alternate draft endpoint!",
+            "**Beginner tip:** Prefer `type=\"text\" inputmode=\"numeric\"` over `type=\"number\"` for ZIP codes or PINs—you get a clean digit keypad without unwanted +/- stepper arrows or stripping leading zeros!"
+          ],
+          "legend": [
+            {
+              "label": "autocomplete + inputmode",
+              "tone": "a"
+            },
+            {
+              "label": "accept + multiple + formaction",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "tf19-src-2",
+              "title": "index.html",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "fm1",
+                  "label": "<input autocomplete=\"email\" inputmode=\"email\">",
+                  "provenanceId": "ac",
+                  "state": "added"
+                },
+                {
+                  "id": "fm2",
+                  "label": "<input type=\"file\" accept=\"image/*\" multiple>",
+                  "provenanceId": "acc",
+                  "state": "added"
+                },
+                {
+                  "id": "fm3",
+                  "label": "<button formaction=\"/save-draft\">Draft</button>",
+                  "provenanceId": "fa",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Smart Form UX",
+            "root": {
+              "id": "fm",
+              "tag": "form",
+              "children": [
+                {
+                  "id": "in1",
+                  "tag": "input[autocomplete][inputmode=numeric]",
+                  "provenanceId": "ac",
+                  "highlight": "active"
+                },
+                {
+                  "id": "in2",
+                  "tag": "input[type=file][accept][multiple]",
+                  "provenanceId": "acc"
+                },
+                {
+                  "id": "bt1",
+                  "tag": "button[formaction=/draft]",
+                  "provenanceId": "fa",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/smart-form",
+            "statusText": "✓ Autofill + numeric keypad + filtered multi-upload",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "OTP (inputmode=numeric) | Upload (image/*, multiple)",
+                "provenanceId": "ac",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "mobile UX",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "inputmode=\"numeric\"",
+              "value": "shows phone digit pad",
+              "origin": "HTML form attr",
+              "provenanceId": "ac",
+              "state": "changed"
+            },
+            {
+              "property": "accept + multiple",
+              "value": "multi-file MIME filter",
+              "origin": "input[file]",
+              "provenanceId": "acc"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<input type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" />",
+              "highlight": true,
+              "provenanceId": "ac"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<input type=\"file\" accept=\"image/*\" multiple />",
+              "highlight": true,
+              "provenanceId": "acc"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "<button type=\"submit\" formaction=\"/draft\">Save Draft</button>",
+              "highlight": true,
+              "provenanceId": "fa"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Inspect table header scopes, cell spans, mobile keypad hints, and file upload filters.",
+        "starterHtml": "<table>\n  <thead><tr><th scope=\"col\">Dept</th><th scope=\"col\" colspan=\"2\">Targets</th></tr></thead>\n  <tbody>\n    <tr><th scope=\"row\" rowspan=\"2\">Core</th><td>HTML</td><td>100%</td></tr>\n    <tr><td>CSS</td><td>95%</td></tr>\n  </tbody>\n</table>\n<form action=\"/publish\">\n  <label>PIN <input type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" /></label>\n  <label>Photos <input type=\"file\" accept=\"image/*\" multiple /></label>\n  <button type=\"submit\" formaction=\"/draft\">Save Draft</button>\n</form>",
+        "starterCss": "table { border-collapse: collapse; margin-bottom: 12px; width: 100%; }\nth, td { border: 1px solid #d6d0c3; padding: 6px; text-align: left; }\nform { display: flex; flex-direction: column; gap: 8px; }",
+        "exercises": [
+          "Check colspan=\"2\" and rowspan=\"2\" alignment in the table rows.",
+          "Test inputmode=\"numeric\" and autocomplete attributes on inputs.",
+          "Verify <button formaction=\"/draft\"> overrides the form's default action."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "colspan / rowspan",
+          "meaning": "Merges a table cell across multiple columns or multiple rows.",
+          "example": "<th colspan=\"2\">Totals</th>",
+          "kind": "html"
+        },
+        {
+          "syntax": "scope=\"col\" / \"row\"",
+          "meaning": "Clarifies whether a <th> header belongs to its column or row.",
+          "example": "<th scope=\"row\">Total</th>",
+          "kind": "html"
+        },
+        {
+          "syntax": "autocomplete + inputmode",
+          "meaning": "Guides browser autofill tokens and virtual touch keyboards.",
+          "example": "<input inputmode=\"numeric\" autocomplete=\"postal-code\">",
+          "kind": "html"
+        },
+        {
+          "syntax": "accept / multiple / formaction",
+          "meaning": "Filters upload types, enables multi-file picking, and overrides submit URL per button.",
+          "example": "<input type=\"file\" accept=\".pdf\" multiple>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Spanned table & smart upload form",
+        "prompt": "Build a <table> with <th scope=\"col\" colspan=\"2\"> and <th scope=\"row\" rowspan=\"2\">, plus a <form> with inputmode=\"numeric\", autocomplete, an upload <input type=\"file\" accept multiple>, and a <button formaction=\"...\">.",
+        "hint": "Combine spanned table headers (scope + colspan/rowspan) and a form with numeric inputmode, autocomplete, accept+multiple file input, and formaction.",
+        "starterHtml": "<table>\n  <thead><tr><th>Item</th><th>Q1</th><th>Q2</th></tr></thead>\n  <tbody><tr><td>UI</td><td>9</td><td>10</td></tr></tbody>\n</table>\n<form>\n  <input type=\"text\" />\n  <input type=\"file\" />\n  <button type=\"submit\">Draft</button>\n</form>",
+        "starterCss": "table { border-collapse: collapse; width: 100%; margin-bottom: 10px; }\nth, td { border: 1px solid #1f1d1a; padding: 6px; }",
+        "solutionHtml": "<table>\n  <thead><tr><th scope=\"col\">Track</th><th scope=\"col\" colspan=\"2\">Scores</th></tr></thead>\n  <tbody>\n    <tr><th scope=\"row\" rowspan=\"2\">Core</th><td>HTML</td><td>9</td></tr>\n    <tr><td>CSS</td><td>10</td></tr>\n  </tbody>\n</table>\n<form action=\"/send\">\n  <input type=\"text\" inputmode=\"numeric\" autocomplete=\"postal-code\" />\n  <input type=\"file\" accept=\"image/*\" multiple />\n  <button type=\"submit\" formaction=\"/draft\">Save Draft</button>\n</form>",
+        "solutionCss": "table { border-collapse: collapse; width: 100%; margin-bottom: 10px; }\nth, td { border: 1px solid #1f1d1a; padding: 6px; }",
+        "checks": [
+          {
+            "id": "chk-colsp",
+            "label": "Table header uses scope=\"col\" and colspan",
+            "type": "selector",
+            "selector": "th[scope='col'][colspan]"
+          },
+          {
+            "id": "chk-rowsp",
+            "label": "Row header uses scope=\"row\" and rowspan",
+            "type": "selector",
+            "selector": "th[scope='row'][rowspan]"
+          },
+          {
+            "id": "chk-inp",
+            "label": "Input uses inputmode and autocomplete",
+            "type": "selector",
+            "selector": "input[inputmode][autocomplete]"
+          },
+          {
+            "id": "chk-file",
+            "label": "File input has accept and multiple",
+            "type": "selector",
+            "selector": "input[type='file'][accept][multiple]"
+          },
+          {
+            "id": "chk-fa",
+            "label": "Button sets custom formaction",
+            "type": "selector",
+            "selector": "button[formaction]"
+          }
+        ]
+      }
+    }
+  ]
+}

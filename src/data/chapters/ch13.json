@@ -1,0 +1,583 @@
+{
+  "id": "ch-13",
+  "number": "13",
+  "title": "Motion",
+  "description": "Animate interfaces smoothly at 60fps with CSS transforms, transitions, and @keyframes animations.",
+  "lessons": [
+    {
+      "id": "css-13-transforms",
+      "slug": "transforms",
+      "chapterId": "ch-13",
+      "chapterNumber": "13",
+      "chapterTitle": "Motion",
+      "title": "Transforms",
+      "summary": "Slide, rotate, and scale elements smoothly on the GPU using transform without pushing or shifting surrounding cards.",
+      "keywords": [
+        "transform",
+        "translate",
+        "rotate",
+        "scale",
+        "card flip"
+      ],
+      "steps": [
+        {
+          "id": "trf-s1",
+          "title": "Transform moves or rotates elements on the GPU without shifting neighbors",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** `transform` lets you slide, spin, or zoom a card visually *without* bumping or pushing any nearby cards out of place.",
+            "**Small details:** `translate(8px, -4px)` nudges X/Y pixels; `rotate(3deg)` tilts clockwise; `scale(1.05)` zooms 5% larger. Because transforms skip Layout recalculation and run directly on the GPU, animations stay silky 60fps!",
+            "**Beginner tip:** Separate multiple transform functions with spaces (NOT commas!)—for example: `transform: translateY(-4px) scale(1.03);`."
+          ],
+          "legend": [
+            {
+              "label": "Transformed box",
+              "tone": "b"
+            },
+            {
+              "label": "Original layout slot",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "trf-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "t1",
+                  "label": ".card:hover { transform: translateY(-4px) scale(1.04); }",
+                  "provenanceId": "card",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "GPU composite transform",
+            "box": {
+              "elementLabel": ".card (translate + scale + rotate)",
+              "provenanceId": "card",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 200,
+                "height": 70
+              },
+              "padding": {
+                "top": 12,
+                "right": 12,
+                "bottom": 12,
+                "left": 12
+              },
+              "border": {
+                "top": 2,
+                "right": 2,
+                "bottom": 2,
+                "left": 2
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 200
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/transforms",
+            "statusText": "✓ Transformed cleanly without reflow",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Tilted & Scaled Card",
+                "badge": "transform",
+                "provenanceId": "card",
+                "tone": "b",
+                "style": {
+                  "transform": "rotate(-2deg)"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "transform",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "transform",
+              "value": "translate / rotate / scale",
+              "origin": ".card",
+              "provenanceId": "card",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".card { transform: translate(8px, -4px) rotate(3deg) scale(1.05); }",
+              "highlight": true,
+              "provenanceId": "card"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Hover the card to see rotateY(180deg) or scale() transforms.",
+        "starterHtml": "<div class=\"flip-card\">Hover to Rotate &amp; Scale</div>",
+        "starterCss": ".flip-card {\n  width: 180px; padding: 20px; background: #fde6dd;\n  border: 2px solid #1f1d1a; border-radius: 10px;\n  transition: transform 0.4s ease;\n}\n.flip-card:hover { transform: rotate(6deg) scale(1.06); }",
+        "exercises": [
+          "Change translate(8px, -4px) values and confirm neighboring elements stay fixed.",
+          "Test rotate(-5deg) and scale(1.1) on hover.",
+          "Combine translate, rotate, and scale separated by spaces."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "translate(x, y)",
+          "meaning": "Shifts an element horizontally/vertically without disturbing neighbors.",
+          "example": "transform: translateY(-4px);",
+          "kind": "css"
+        },
+        {
+          "syntax": "rotate(deg)",
+          "meaning": "Rotates an element around its center (2D or rotateY for 3D flip).",
+          "example": "transform: rotate(15deg);",
+          "kind": "css"
+        },
+        {
+          "syntax": "scale(factor)",
+          "meaning": "Grows (>1) or shrinks (<1) an element visually.",
+          "example": "transform: scale(1.05);",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Card flip",
+        "prompt": "Apply a transform using rotateY(180deg) or rotate(...) and scale(1.05) on .card (and on .card:hover).",
+        "hint": "Set transform: rotateY(180deg) scale(1.05); on .card (or hover) and transition: transform 0.5s;",
+        "starterHtml": "<div class=\"card\">Flip Card</div>",
+        "starterCss": ".card { width: 160px; padding: 18px; background: #d7eeea; border-radius: 10px; }",
+        "solutionHtml": "<div class=\"card\">Flip Card</div>",
+        "solutionCss": ".card {\n  width: 160px;\n  padding: 18px;\n  background: #d7eeea;\n  border-radius: 10px;\n  transition: transform 0.5s ease;\n  transform: rotateY(180deg) scale(1.05);\n}",
+        "checks": [
+          {
+            "id": "chk-tf",
+            "label": ".card has an active transform matrix",
+            "type": "computed",
+            "selector": ".card",
+            "property": "transform",
+            "notEquals": "none"
+          },
+          {
+            "id": "chk-rot",
+            "label": "Uses rotate / rotateY and scale in CSS",
+            "type": "cssText",
+            "pattern": "rotate[XY]?\\([\\s\\S]*scale\\("
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-13-transitions",
+      "slug": "transitions",
+      "chapterId": "ch-13",
+      "chapterNumber": "13",
+      "chapterTitle": "Motion",
+      "title": "Transitions",
+      "summary": "Make hover and focus changes glide smoothly over time instead of snapping abruptly using transition duration and easing curves.",
+      "keywords": [
+        "transition",
+        "duration",
+        "easing",
+        "hover",
+        "button"
+      ],
+      "steps": [
+        {
+          "id": "trs-s1",
+          "title": "Put transition on the base rule so hover-in and hover-out both glide",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** Without `transition`, `:hover` colors snap abruptly in 1 frame. Adding `transition` acts like a dimmer switch that smoothly fades between old and new states.",
+            "**Small details:** Write `transition: transform 0.2s ease-out, background-color 0.2s ease` on the **base selector** (`.btn`), NOT inside `.btn:hover`! Putting it on `.btn` ensures BOTH hovering in AND moving the mouse away glide smoothly.",
+            "**Beginner tip:** Keep UI button transitions fast (`0.15s–0.25s`)—anything slower than `0.5s` feels sluggish when clicking."
+          ],
+          "legend": [
+            {
+              "label": "Base transition",
+              "tone": "b"
+            },
+            {
+              "label": "Hover target state",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "trs-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "t1",
+                  "label": ".btn { transition: transform 0.2s ease-out, background-color 0.2s ease; }",
+                  "provenanceId": "btn",
+                  "state": "added"
+                },
+                {
+                  "id": "t2",
+                  "label": ".btn:hover { transform: translateY(-2px); background: #d65d3b; }",
+                  "provenanceId": "btn",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "200ms ease-out",
+            "box": {
+              "elementLabel": ".btn (smooth state interpolation)",
+              "provenanceId": "btn",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 160,
+                "height": 44
+              },
+              "padding": {
+                "top": 10,
+                "right": 16,
+                "bottom": 10,
+                "left": 16
+              },
+              "border": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 160
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/transitions",
+            "statusText": "✓ 200ms eased button transition",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "button",
+                "text": "Hover Me",
+                "badge": "0.2s ease-out",
+                "provenanceId": "btn",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "transition",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "transition-duration",
+              "value": "0.2s",
+              "origin": ".btn",
+              "provenanceId": "btn",
+              "state": "changed"
+            },
+            {
+              "property": "transition-timing-function",
+              "value": "ease-out",
+              "origin": ".btn",
+              "provenanceId": "btn"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".btn { transition: transform 0.2s ease-out, background-color 0.2s ease; }",
+              "highlight": true,
+              "provenanceId": "btn"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".btn:hover { transform: translateY(-2px); background-color: #d65d3b; }",
+              "provenanceId": "btn"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Hover the button and experiment with ease, linear, or cubic-bezier.",
+        "starterHtml": "<button class=\"cta\">Save Changes</button>",
+        "starterCss": ".cta {\n  background: #e8714f; color: white; border: 0;\n  padding: 10px 18px; border-radius: 10px; font-weight: 700;\n  transition: transform 0.25s ease-out, background-color 0.25s ease;\n}\n.cta:hover { background: #d65d3b; transform: translateY(-3px); }",
+        "exercises": [
+          "Hover over the button and adjust transition duration (0.15s vs 0.6s).",
+          "Compare ease, linear, and cubic-bezier(0.2, 0.8, 0.2, 1).",
+          "Add color or box-shadow to the list of transitioned properties."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "transition",
+          "meaning": "Shorthand for property, duration, easing curve, and delay.",
+          "example": "transition: transform 0.2s ease-out;",
+          "kind": "css"
+        },
+        {
+          "syntax": "ease / ease-out / linear",
+          "meaning": "Controls acceleration curve across the transition duration.",
+          "example": "transition-timing-function: ease-out;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Animated button",
+        "prompt": "Give .btn a transition with duration (e.g. 0.25s) and easing (ease-out), plus a .btn:hover rule that changes transform or background-color.",
+        "hint": "Add transition: transform 0.25s ease-out, background-color 0.25s ease-out; to .btn and style .btn:hover.",
+        "starterHtml": "<button class=\"btn\">Click Me</button>",
+        "starterCss": ".btn { background: #e8714f; color: white; border: 0; padding: 10px 18px; border-radius: 8px; }",
+        "solutionHtml": "<button class=\"btn\">Click Me</button>",
+        "solutionCss": ".btn {\n  background-color: #e8714f;\n  color: white;\n  border: 0;\n  padding: 10px 18px;\n  border-radius: 8px;\n  transition: transform 0.25s ease-out, background-color 0.25s ease-out;\n}\n.btn:hover {\n  background-color: #d65d3b;\n  transform: translateY(-2px);\n}",
+        "checks": [
+          {
+            "id": "chk-dur",
+            "label": ".btn sets a non-zero transition-duration",
+            "type": "computed",
+            "selector": ".btn",
+            "property": "transition-duration",
+            "notEquals": "0s"
+          },
+          {
+            "id": "chk-hov",
+            "label": "Defines a .btn:hover state",
+            "type": "cssText",
+            "pattern": "\\.btn:hover\\s*\\{"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-13-animations",
+      "slug": "animations",
+      "chapterId": "ch-13",
+      "chapterNumber": "13",
+      "chapterTitle": "Motion",
+      "title": "Animations",
+      "summary": "Create continuous looping motion—like loading spinners or gentle pulses—using @keyframes timelines and animation properties.",
+      "keywords": [
+        "@keyframes",
+        "animation",
+        "spinner",
+        "infinite"
+      ],
+      "steps": [
+        {
+          "id": "an-s1",
+          "title": "Loop continuous motion with @keyframes + animation",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** `transition` waits for a user event like `:hover`, while `@keyframes` + `animation` plays multi-step motion automatically in a loop—like a spinning loader.",
+            "**Small details:** `@keyframes spin { to { transform: rotate(360deg); } }` defines the animation steps. Applying `animation: spin 1s linear infinite` on `.spinner` runs one full spin every second forever (`infinite`) at a steady constant speed (`linear`).",
+            "**Beginner tip:** Use `linear` easing for continuous spinning wheels, and `ease-in-out` for bouncing or pulsing badges."
+          ],
+          "legend": [
+            {
+              "label": "@keyframes rule",
+              "tone": "a"
+            },
+            {
+              "label": "animation loop",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "an-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "a1",
+                  "label": "@keyframes spin { to { transform: rotate(360deg); } }",
+                  "provenanceId": "kf",
+                  "state": "active"
+                },
+                {
+                  "id": "a2",
+                  "label": ".spinner { animation: spin 1s linear infinite; }",
+                  "provenanceId": "sp",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "1s linear infinite",
+            "box": {
+              "elementLabel": ".spinner (0deg → 360deg)",
+              "provenanceId": "sp",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 48,
+                "height": 48
+              },
+              "padding": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "border": {
+                "top": 4,
+                "right": 4,
+                "bottom": 4,
+                "left": 4
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "border",
+              "totalRenderedWidth": 48
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/spinner",
+            "statusText": "✓ Continuous infinite CSS keyframe loop",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "⟳ Loading Spinner",
+                "badge": "@keyframes",
+                "provenanceId": "sp",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "@keyframes",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "animation-name",
+              "value": "spin",
+              "origin": ".spinner",
+              "provenanceId": "sp",
+              "state": "changed"
+            },
+            {
+              "property": "animation-iteration-count",
+              "value": "infinite",
+              "origin": ".spinner",
+              "provenanceId": "sp"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": "@keyframes spin { to { transform: rotate(360deg); } }",
+              "highlight": true,
+              "provenanceId": "kf"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".spinner { animation: spin 1s linear infinite; }",
+              "highlight": true,
+              "provenanceId": "sp"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Adjust animation speed (e.g. 0.6s vs 2s) in the live spinner.",
+        "starterHtml": "<div class=\"spinner\" aria-label=\"Loading\"></div>",
+        "starterCss": "@keyframes spin {\n  to { transform: rotate(360deg); }\n}\n.spinner {\n  width: 36px; height: 36px;\n  border: 4px solid #e5e0d5;\n  border-top-color: #e8714f;\n  border-radius: 50%;\n  animation: spin 1s linear infinite;\n}",
+        "exercises": [
+          "Change animation duration from 1s to 2s on .spinner.",
+          "Swap linear easing for ease-in-out and watch the spin rhythm.",
+          "Add a second color stop inside @keyframes."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "@keyframes name",
+          "meaning": "Defines named animation stages (from/to or 0%/50%/100%).",
+          "example": "@keyframes spin { to { transform: rotate(360deg); } }",
+          "kind": "css"
+        },
+        {
+          "syntax": "animation",
+          "meaning": "Applies @keyframes with duration, timing, and iteration count (e.g. infinite).",
+          "example": "animation: spin 1s linear infinite;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Loading spinner",
+        "prompt": "Define @keyframes spin rotating 360deg and apply animation: spin 1s linear infinite on .spinner.",
+        "hint": "Write @keyframes spin { to { transform: rotate(360deg); } } and add animation: spin 1s linear infinite; on .spinner.",
+        "starterHtml": "<div class=\"spinner\"></div>",
+        "starterCss": ".spinner {\n  width: 36px; height: 36px;\n  border: 4px solid #e5e0d5;\n  border-top-color: #2e9387;\n  border-radius: 50%;\n}",
+        "solutionHtml": "<div class=\"spinner\"></div>",
+        "solutionCss": "@keyframes spin {\n  to { transform: rotate(360deg); }\n}\n.spinner {\n  width: 36px; height: 36px;\n  border: 4px solid #e5e0d5;\n  border-top-color: #2e9387;\n  border-radius: 50%;\n  animation: spin 1s linear infinite;\n}",
+        "checks": [
+          {
+            "id": "chk-kf",
+            "label": "Defines @keyframes rule",
+            "type": "cssText",
+            "pattern": "@keyframes\\s+\\w+"
+          },
+          {
+            "id": "chk-name",
+            "label": ".spinner runs named animation",
+            "type": "computed",
+            "selector": ".spinner",
+            "property": "animation-name",
+            "notEquals": "none"
+          },
+          {
+            "id": "chk-inf",
+            "label": ".spinner loops infinitely",
+            "type": "computed",
+            "selector": ".spinner",
+            "property": "animation-iteration-count",
+            "equals": "infinite"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1693 @@
+{
+  "id": "ch-05",
+  "number": "05",
+  "title": "Text and Links",
+  "description": "Structure headings, paragraphs, text meaning, keyboard/code tags, deleted/inserted edits, bidirectional text, and hyperlinks.",
+  "lessons": [
+    {
+      "id": "html-05-headings",
+      "slug": "headings-and-paragraphs",
+      "chapterId": "ch-05",
+      "chapterNumber": "05",
+      "chapterTitle": "Text and Links",
+      "title": "Headings and paragraphs",
+      "summary": "Structure articles like a clean book outline using <h1>–<h6> headings, <p> paragraphs, <br> line breaks, <hr> horizontal lines, and CSS vertical dividers.",
+      "keywords": [
+        "h1",
+        "h2",
+        "h3",
+        "p",
+        "br",
+        "hr",
+        "horizontal line",
+        "vertical line",
+        "headings"
+      ],
+      "steps": [
+        {
+          "id": "hd-s1",
+          "title": "Use <h1>..<h6> for outline levels, not font size",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** Headings (`<h1>` through `<h6>`) act like chapter titles and sub-headings in a book—helping readers, Google, and screen readers skim your page fast.",
+            "**Small details:** Use one `<h1>` for the main page title, `<h2>` for major sections, and `<h3>` for subsections inside those. Never jump straight from `<h1>` to `<h4>` just to get smaller text!",
+            "**Beginner tip:** Pick heading tags for **meaning** and hierarchy; always adjust text size later using CSS `font-size`."
+          ],
+          "legend": [
+            {
+              "label": "Heading outline",
+              "tone": "a"
+            },
+            {
+              "label": "Subsections",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "hd-src-1",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "n1",
+                  "label": "<h1>City Transit Opens</h1>",
+                  "sublabel": "page title",
+                  "provenanceId": "h1",
+                  "state": "active"
+                },
+                {
+                  "id": "n2",
+                  "label": "<h2>Schedule</h2>",
+                  "sublabel": "major section",
+                  "provenanceId": "h2",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "h1 → h2 outline",
+            "root": {
+              "id": "dom-art",
+              "tag": "article",
+              "children": [
+                {
+                  "id": "d1",
+                  "tag": "h1",
+                  "detail": "Level 1 headline",
+                  "provenanceId": "h1",
+                  "highlight": "active"
+                },
+                {
+                  "id": "d4",
+                  "tag": "h2",
+                  "detail": "Level 2 subhead",
+                  "provenanceId": "h2",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/news",
+            "statusText": "✓ Clear h1 > h2 outline",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "b1",
+                "tag": "h1",
+                "text": "City Transit Opens",
+                "badge": "<h1>",
+                "provenanceId": "h1",
+                "tone": "a"
+              },
+              {
+                "id": "b3",
+                "tag": "h2",
+                "text": "Schedule",
+                "badge": "<h2>",
+                "provenanceId": "h2",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "h1 > h2",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "font-size (h1)",
+              "value": "2em (32px)",
+              "origin": "user-agent",
+              "provenanceId": "h1",
+              "state": "changed"
+            },
+            {
+              "property": "font-size (h2)",
+              "value": "1.5em (24px)",
+              "origin": "user-agent",
+              "provenanceId": "h2"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<h1>City Transit Opens</h1>",
+              "highlight": true,
+              "provenanceId": "h1"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<h2>Schedule</h2>",
+              "highlight": true,
+              "provenanceId": "h2"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "hd-s2",
+          "title": "Separate prose with <p>, <br>, horizontal <hr>, or a vertical CSS line",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** Inside text, `<p>` starts a brand-new paragraph block, `<br>` jumps to the next line inside the same paragraph (like in an address or poem), and `<hr>` draws a horizontal divider line.",
+            "**Small details:** `<hr>` stands for Thematic Break—it separates big topic shifts with a horizontal rule. Note that HTML has **no** `<vr>` tag for vertical lines; instead, draw crisp vertical lines with CSS `border-left: 2px solid ...` on a divider `<span>` or flex column.",
+            "**Watch out:** Don't stack `<br><br><br>` just to create vertical gaps—use CSS `margin` or `padding` instead."
+          ],
+          "legend": [
+            {
+              "label": "<p> & <br>",
+              "tone": "a"
+            },
+            {
+              "label": "Horizontal <hr> / Vertical line",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "hd-src-2",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "n2",
+                  "label": "<p>Line 4 launches.<br>Trains run 24/7.</p>",
+                  "provenanceId": "p1",
+                  "state": "idle"
+                },
+                {
+                  "id": "n3",
+                  "label": "<hr>",
+                  "sublabel": "horizontal line",
+                  "provenanceId": "hr",
+                  "state": "added"
+                },
+                {
+                  "id": "n4",
+                  "label": "<span class=\"vr\"></span>",
+                  "sublabel": "CSS vertical line",
+                  "provenanceId": "vr",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "<hr> horizontal · CSS vertical",
+            "root": {
+              "id": "dom-art",
+              "tag": "article",
+              "children": [
+                {
+                  "id": "d2",
+                  "tag": "p",
+                  "detail": "contains <br>",
+                  "provenanceId": "p1"
+                },
+                {
+                  "id": "d3",
+                  "tag": "hr",
+                  "detail": "horizontal rule",
+                  "provenanceId": "hr",
+                  "highlight": "active"
+                },
+                {
+                  "id": "d5",
+                  "tag": "span.vr",
+                  "detail": "border-left: 2px solid",
+                  "provenanceId": "vr",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/news",
+            "statusText": "✓ Horizontal <hr> + vertical CSS divider",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "b2",
+                "tag": "p",
+                "text": "Line 4 launches.",
+                "subtext": "Trains run 24/7. (after <br>)",
+                "provenanceId": "p1",
+                "tone": "neutral"
+              },
+              {
+                "id": "b4",
+                "tag": "hr",
+                "text": "────────── <hr> horizontal line ──────────",
+                "provenanceId": "hr",
+                "tone": "b"
+              },
+              {
+                "id": "b5",
+                "tag": "div",
+                "text": "Left  |  Right (vertical border-left)",
+                "provenanceId": "vr",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "hr + vertical",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "border-top (<hr>)",
+              "value": "1px solid",
+              "origin": "horizontal line",
+              "provenanceId": "hr",
+              "state": "changed"
+            },
+            {
+              "property": "border-left (.vr)",
+              "value": "2px solid",
+              "origin": "vertical line",
+              "provenanceId": "vr",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<p>Line 4 launches.<br>Trains run 24/7.</p>",
+              "provenanceId": "p1"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<hr>",
+              "highlight": true,
+              "provenanceId": "hr"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": ".vr { border-left: 2px solid #d6d0c3; height: 24px; }",
+              "highlight": true,
+              "provenanceId": "vr"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Parse CSS",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Try both the <hr> horizontal line and the CSS .vr vertical line between items.",
+        "starterHtml": "<article>\n  <h1>Morning Brief</h1>\n  <p>First line.<br>Second line after br.</p>\n  <hr>\n  <div class=\"split\">\n    <span>News</span>\n    <span class=\"vr\"></span>\n    <span>Weather</span>\n  </div>\n</article>",
+        "starterCss": "article { max-width: 360px; }\nhr { border: 0; border-top: 2px solid #d6d0c3; margin: 12px 0; }\n.split { display: flex; align-items: center; gap: 10px; }\n.vr { border-left: 2px solid #e8714f; height: 18px; }",
+        "exercises": [
+          "Add an <h3> subheading below <h2> keeping clean outline order.",
+          "Insert an <hr /> horizontal rule between two sections.",
+          "Adjust the vertical divider .vr height and border-left color."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<h1> .. <h6>",
+          "meaning": "Six heading levels from main page title (h1) down to minor subheads (h6).",
+          "example": "<h1>Main Title</h1>\n<h2>Section</h2>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<p> & <br>",
+          "meaning": "Paragraph block (<p>) and single line break (<br>) inside prose/addresses.",
+          "example": "<p>Line 1<br>Line 2</p>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<hr>",
+          "meaning": "Horizontal line representing a thematic break between sections.",
+          "example": "<hr>",
+          "kind": "html"
+        },
+        {
+          "syntax": "Vertical line (CSS)",
+          "meaning": "HTML has no <vr> tag; draw vertical dividers with border-left or a 1px flex child.",
+          "example": ".vr { border-left: 2px solid #d6d0c3; height: 20px; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Structure a news article",
+        "prompt": "Inside <article>, add an <h1> headline, a <p> containing a <br>, an <hr> horizontal line, and an <h2> subheading.",
+        "hint": "Include <h1>, <p> with <br>, <hr>, and <h2> inside <article>.",
+        "starterHtml": "<article>\n  <h1>Breaking News</h1>\n  <p>Lead paragraph.</p>\n</article>",
+        "starterCss": "article { border: 1.5px solid #1f1d1a; padding: 14px; border-radius: 10px; }",
+        "solutionHtml": "<article>\n  <h1>Breaking News</h1>\n  <p>City Center<br>Updated at 9:00 AM</p>\n  <hr>\n  <h2>Full Report</h2>\n  <p>Everything is running smoothly.</p>\n</article>",
+        "solutionCss": "article { border: 1.5px solid #1f1d1a; padding: 14px; border-radius: 10px; }",
+        "checks": [
+          {
+            "id": "chk-h1",
+            "label": "<article> has an <h1>",
+            "type": "selector",
+            "selector": "article h1"
+          },
+          {
+            "id": "chk-h2",
+            "label": "<article> has an <h2>",
+            "type": "selector",
+            "selector": "article h2"
+          },
+          {
+            "id": "chk-br",
+            "label": "Includes a <br> line break",
+            "type": "selector",
+            "selector": "article br"
+          },
+          {
+            "id": "chk-hr",
+            "label": "Includes an <hr> horizontal line",
+            "type": "selector",
+            "selector": "article hr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-05-text-meaning",
+      "slug": "text-meaning",
+      "chapterId": "ch-05",
+      "chapterNumber": "05",
+      "chapterTitle": "Text and Links",
+      "title": "Text meaning",
+      "summary": "Add real meaning to words inside paragraphs: strong importance, em stress, mark highlights, small fine print, abbr tooltips, time dates, sub/sup scripts, wbr breaks, and data values.",
+      "keywords": [
+        "strong",
+        "em",
+        "mark",
+        "small",
+        "abbr",
+        "data",
+        "time",
+        "sub",
+        "sup",
+        "wbr",
+        "text meaning"
+      ],
+      "steps": [
+        {
+          "id": "tm-s1",
+          "title": "Highlight importance & urgency with <strong>, <em>, <mark>, <small>",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** HTML gives you special inline tags to explain *why* words stand out—not just how they look.",
+            "**Small details:** `<strong>` marks serious, urgent importance (shown bold); `<em>` marks spoken emphasis like *stressing* a word aloud (shown italic); `<mark>` highlights key text like a yellow marker; `<small>` marks legal fine print or disclaimers.",
+            "**Beginner tip:** Screen readers actually change their speaking voice on `<strong>` and `<em>`, whereas plain CSS bold/italic has no spoken meaning."
+          ],
+          "legend": [
+            {
+              "label": "Semantic inline tag",
+              "tone": "a"
+            },
+            {
+              "label": "Machine / tooltip metadata",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "tm-src-1",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "t1",
+                  "label": "<strong>Flash Sale:</strong>",
+                  "sublabel": "urgent importance",
+                  "provenanceId": "strong",
+                  "state": "active"
+                },
+                {
+                  "id": "t2",
+                  "label": "Save <mark>50% off</mark> <em>today</em>",
+                  "provenanceId": "mark",
+                  "state": "added"
+                },
+                {
+                  "id": "t3",
+                  "label": "<small>*Terms apply</small>",
+                  "provenanceId": "small",
+                  "state": "idle"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "4 emphasis tags",
+            "root": {
+              "id": "dom-p",
+              "tag": "div.notice",
+              "children": [
+                {
+                  "id": "d1",
+                  "tag": "strong",
+                  "detail": "bold importance",
+                  "provenanceId": "strong",
+                  "highlight": "active"
+                },
+                {
+                  "id": "d2",
+                  "tag": "mark",
+                  "detail": "highlighted",
+                  "provenanceId": "mark",
+                  "highlight": "active"
+                },
+                {
+                  "id": "d3",
+                  "tag": "em",
+                  "detail": "italic stress",
+                  "provenanceId": "mark"
+                },
+                {
+                  "id": "d4",
+                  "tag": "small",
+                  "detail": "fine print",
+                  "provenanceId": "small"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/sale",
+            "statusText": "✓ Semantic meaning + default styling",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "b1",
+                "tag": "div",
+                "text": "Flash Sale: 50% off today",
+                "subtext": "*Terms apply",
+                "provenanceId": "mark",
+                "tone": "c"
+              }
+            ]
+          },
+          "inspectorBadge": "4 tags",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "font-weight (strong)",
+              "value": "bold (700)",
+              "origin": "user-agent",
+              "provenanceId": "strong",
+              "state": "changed"
+            },
+            {
+              "property": "background (mark)",
+              "value": "yellow",
+              "origin": "user-agent",
+              "provenanceId": "mark",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<p><strong>Flash Sale:</strong> <mark>50% off</mark> <em>today</em></p>",
+              "highlight": true,
+              "provenanceId": "mark"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<small>*Terms apply</small>",
+              "provenanceId": "small"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "tm-s2",
+          "title": "Attach machine values with <data> and acronyms with <abbr>",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** Some tags look normal to humans while quietly giving clean, exact values to browsers, search engines, and scripts.",
+            "**Small details:** `<data value=\"49.99\">$49.99</data>` pairs readable price text with a clean number; `<time datetime=\"2026-05-01\">May 1</time>` gives machines a standard ISO date; `<abbr title=\"...\">CSS</abbr>` expands acronyms on hover; `<sub>`/`<sup>` render H<sub>2</sub>O and x<sup>2</sup>; `<wbr>` tells long URLs where it's safe to wrap onto a new line.",
+            "**Beginner tip:** `<wbr>` stays completely invisible until a screen gets too narrow—making it great for preventing ugly horizontal scrolling on long words."
+          ],
+          "legend": [
+            {
+              "label": "<data value=\"...\">",
+              "tone": "b"
+            },
+            {
+              "label": "<abbr title=\"...\">",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "tm-src-2",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "d1",
+                  "label": "<data value=\"49.99\">$49.99</data>",
+                  "sublabel": "machine-readable price",
+                  "provenanceId": "data",
+                  "state": "added"
+                },
+                {
+                  "id": "d2",
+                  "label": "<abbr title=\"Cascading Style Sheets\">CSS</abbr>",
+                  "sublabel": "acronym tooltip",
+                  "provenanceId": "abbr",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "<data> + <abbr>",
+            "root": {
+              "id": "dom-p",
+              "tag": "p",
+              "children": [
+                {
+                  "id": "da",
+                  "tag": "data[value=49.99]",
+                  "detail": "\"$49.99\"",
+                  "provenanceId": "data",
+                  "highlight": "active"
+                },
+                {
+                  "id": "ab",
+                  "tag": "abbr[title]",
+                  "detail": "\"CSS\"",
+                  "provenanceId": "abbr",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/product",
+            "statusText": "✓ Human text + machine data value",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "b1",
+                "tag": "data",
+                "text": "$49.99",
+                "badge": "value=49.99",
+                "provenanceId": "data",
+                "tone": "b"
+              },
+              {
+                "id": "b2",
+                "tag": "abbr",
+                "text": "CSS",
+                "badge": "dotted underline",
+                "provenanceId": "abbr",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "data + abbr",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "value (<data>)",
+              "value": "49.99",
+              "origin": "DOM property",
+              "provenanceId": "data",
+              "state": "changed"
+            },
+            {
+              "property": "text-decoration (<abbr>)",
+              "value": "underline dotted",
+              "origin": "user-agent",
+              "provenanceId": "abbr"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<p>Price: <data value=\"49.99\">$49.99</data></p>",
+              "highlight": true,
+              "provenanceId": "data"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<p>Built with <abbr title=\"Cascading Style Sheets\">CSS</abbr>.</p>",
+              "highlight": true,
+              "provenanceId": "abbr"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Combine strong, em, mark, small, abbr, and data in a product notice.",
+        "starterHtml": "<div class=\"banner\">\n  <p><strong>Limited Offer:</strong> <abbr title=\"HyperText Markup Language\">HTML</abbr> Course ends <time datetime=\"2026-05-01\">May 1</time> — now <mark><data value=\"29\">$29</data></mark> <em>today</em>.</p>\n  <p>Formula: H<sub>2</sub>O &middot; 10<sup>2</sup> &middot; well-structured<wbr>-styles.dev</p>\n  <small>*Online access only.</small>\n</div>",
+        "starterCss": ".banner { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; }\nmark { background: #fbeecf; padding: 1px 4px; border-radius: 4px; }",
+        "exercises": [
+          "Change <time datetime=\"...\"> date and update the <data value=\"...\"> price.",
+          "Hover over <abbr title=\"...\"> to test its acronym tooltip.",
+          "Experiment with <sub>, <sup>, and <wbr> inside a chemical formula or URL."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<strong> / <em>",
+          "meaning": "strong marks importance (bold); em marks spoken emphasis (italic).",
+          "example": "<strong>Note:</strong> Act <em>now</em>.",
+          "kind": "html"
+        },
+        {
+          "syntax": "<mark> / <small>",
+          "meaning": "mark highlights text; small marks disclaimers or fine print.",
+          "example": "<mark>50% off</mark> <small>*Terms</small>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<data value=\"...\">",
+          "meaning": "Attaches a machine-readable value to human-friendly text.",
+          "example": "<data value=\"29.99\">$29.99</data>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<abbr title=\"...\">",
+          "meaning": "Defines an abbreviation or acronym with a hover expansion.",
+          "example": "<abbr title=\"Cascading Style Sheets\">CSS</abbr>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<time datetime=\"...\">",
+          "meaning": "Encodes a machine-readable ISO date or time alongside readable text.",
+          "example": "<time datetime=\"2026-05-01\">May 1</time>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<sub> / <sup> / <wbr>",
+          "meaning": "Subscript (H2O), superscript (x2), and optional word-break hint inside long tokens.",
+          "example": "H<sub>2</sub>O · 10<sup>2</sup> · super<wbr>longword",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Highlight a sale notice",
+        "prompt": "Inside .notice, use <strong>, <mark>, <em>, <small>, and a <data value=\"...\"> tag for the price.",
+        "hint": "Wrap the price in <data value=\"29\">$29</data>, plus <strong>, <mark>, <em>, and <small> inside .notice.",
+        "starterHtml": "<div class=\"notice\">\n  <p>Weekend Sale: Save 30% ($29) before midnight!</p>\n  <p>Valid on select items.</p>\n</div>",
+        "starterCss": ".notice { border: 2px solid #e8714f; padding: 12px; border-radius: 10px; }",
+        "solutionHtml": "<div class=\"notice\">\n  <p><strong>Weekend Sale:</strong> Save <mark>30%</mark> (<data value=\"29\">$29</data>) <em>before midnight</em>!</p>\n  <p><small>Valid on select items.</small></p>\n</div>",
+        "solutionCss": ".notice { border: 2px solid #e8714f; padding: 12px; border-radius: 10px; }",
+        "checks": [
+          {
+            "id": "chk-strong",
+            "label": "Uses <strong> inside .notice",
+            "type": "selector",
+            "selector": ".notice strong"
+          },
+          {
+            "id": "chk-mark",
+            "label": "Uses <mark> inside .notice",
+            "type": "selector",
+            "selector": ".notice mark"
+          },
+          {
+            "id": "chk-em",
+            "label": "Uses <em> inside .notice",
+            "type": "selector",
+            "selector": ".notice em"
+          },
+          {
+            "id": "chk-small",
+            "label": "Uses <small> inside .notice",
+            "type": "selector",
+            "selector": ".notice small"
+          },
+          {
+            "id": "chk-data",
+            "label": "Uses <data value=\"...\"> for the price",
+            "type": "attribute",
+            "selector": ".notice data",
+            "attr": "value"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-05-quotes-code",
+      "slug": "quotes-and-code",
+      "chapterId": "ch-05",
+      "chapterNumber": "05",
+      "chapterTitle": "Text and Links",
+      "title": "Quotes, code & keyboard",
+      "summary": "Display quoted opinions properly using <blockquote> and <cite>, preserve code formatting with <code> and <pre>, and style shortcut keys with <kbd>.",
+      "keywords": [
+        "blockquote",
+        "cite",
+        "code",
+        "pre",
+        "kbd",
+        "keyboard",
+        "snippet"
+      ],
+      "steps": [
+        {
+          "id": "qc-s1",
+          "title": "Wrap multi-line code in <pre><code> and quotes in <blockquote>",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** When sharing someone else's words or showing code snippets on a website, standard `<p>` tags strip extra spaces and hide who said the quote.",
+            "**Small details:** `<blockquote>` indents longer multi-line quotes, while `<cite>` marks the author or source title inside it. Meanwhile, `<code>` switches text to a fixed-width programming font, and `<pre>` preserves every single space, tab, and line break inside it.",
+            "**Beginner tip:** Always nest `<pre><code>...</code></pre>` together for multi-line code blocks so formatting stays intact AND browsers know it's computer code."
+          ],
+          "legend": [
+            {
+              "label": "Quote / Code tag",
+              "tone": "a"
+            },
+            {
+              "label": "Keyboard <kbd>",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "qc-src-1",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "q1",
+                  "label": "<blockquote>...<cite>W3C</cite></blockquote>",
+                  "provenanceId": "quote",
+                  "state": "idle"
+                },
+                {
+                  "id": "q2",
+                  "label": "<pre><code>.box { gap: 8px; }</code></pre>",
+                  "provenanceId": "pre",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "white-space: pre",
+            "root": {
+              "id": "root",
+              "tag": "section",
+              "children": [
+                {
+                  "id": "bq",
+                  "tag": "blockquote",
+                  "detail": "with <cite>",
+                  "provenanceId": "quote"
+                },
+                {
+                  "id": "pr",
+                  "tag": "pre",
+                  "detail": "preserves newlines",
+                  "provenanceId": "pre",
+                  "highlight": "active",
+                  "children": [
+                    {
+                      "id": "cd",
+                      "tag": "code",
+                      "detail": "monospace",
+                      "provenanceId": "pre"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/docs",
+            "statusText": "✓ Formatted quote + multi-line code card",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "blockquote",
+                "text": "\"Design is how it works.\"",
+                "subtext": "— Steve Jobs (<cite>)",
+                "provenanceId": "quote",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "pre",
+                "text": ".box { gap: 8px; }",
+                "badge": "<pre><code>",
+                "provenanceId": "pre",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "pre + code",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "white-space",
+              "value": "pre",
+              "origin": "user-agent (pre)",
+              "provenanceId": "pre",
+              "state": "changed"
+            },
+            {
+              "property": "font-family",
+              "value": "monospace",
+              "origin": "user-agent (code)",
+              "provenanceId": "pre"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<blockquote>Design is how it works. <cite>Steve Jobs</cite></blockquote>",
+              "provenanceId": "quote"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<pre><code>.box {\n  gap: 8px;\n}</code></pre>",
+              "highlight": true,
+              "provenanceId": "pre"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "qc-s2",
+          "title": "Mark keyboard shortcuts cleanly with <kbd>",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** `<kbd>` stands for Keyboard Input—it clearly marks buttons and key combinations users should press on their keyboard.",
+            "**Small details:** Wrapping `<kbd>Ctrl</kbd> + <kbd>K</kbd>` lets both screen readers and CSS style shortcuts cleanly into mini 3D keycaps using border, padding, and rounded corners.",
+            "**Beginner tip:** Pair `<kbd>` inside `<p>` with a bottom shadow (`box-shadow: 0 2px 0 ...`) to make instructions look just like physical keys."
+          ],
+          "legend": [
+            {
+              "label": "<kbd> keycap",
+              "tone": "b"
+            },
+            {
+              "label": "<code> snippet",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "qc-src-2",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "k1",
+                  "label": "<p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search.</p>",
+                  "provenanceId": "kbd",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "<kbd> keyboard input",
+            "root": {
+              "id": "p",
+              "tag": "p",
+              "children": [
+                {
+                  "id": "k1",
+                  "tag": "kbd",
+                  "detail": "\"Ctrl\"",
+                  "provenanceId": "kbd",
+                  "highlight": "active"
+                },
+                {
+                  "id": "k2",
+                  "tag": "kbd",
+                  "detail": "\"K\"",
+                  "provenanceId": "kbd",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/shortcuts",
+            "statusText": "✓ Semantic <kbd> keycaps rendered",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "p",
+                "text": "Press [Ctrl] + [K] to search",
+                "badge": "<kbd>",
+                "provenanceId": "kbd",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "<kbd> keycaps",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "font-family (<kbd>)",
+              "value": "monospace",
+              "origin": "user-agent",
+              "provenanceId": "kbd",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to open search.</p>",
+              "highlight": true,
+              "provenanceId": "kbd"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "kbd { border: 1px solid #d6d0c3; border-radius: 5px; padding: 2px 6px; }",
+              "provenanceId": "kbd"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Style the <kbd> shortcuts and add another quote or code block.",
+        "starterHtml": "<blockquote>\n  Simplicity is prerequisite for reliability.\n  <cite>— Edsger Dijkstra</cite>\n</blockquote>\n<p>Shortcut: <kbd>Ctrl</kbd> + <kbd>S</kbd></p>\n<pre><code>.card { padding: 16px; }</code></pre>",
+        "starterCss": "blockquote { border-left: 3px solid #e8714f; padding-left: 10px; margin: 0 0 10px; }\nkbd { background: #ece8de; border: 1px solid #d6d0c3; padding: 2px 6px; border-radius: 5px; font-family: monospace; }\npre { background: #24221f; color: #ebe5d9; padding: 10px; border-radius: 8px; }",
+        "exercises": [
+          "Update the author name inside <cite> within <blockquote>.",
+          "Add a second line inside <pre><code> and see indentation preserved.",
+          "Add another <kbd> key combination like Shift + Enter."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<blockquote> + <cite>",
+          "meaning": "Long quotation paired with its source attribution.",
+          "example": "<blockquote>Quote <cite>Author</cite></blockquote>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<pre> + <code>",
+          "meaning": "Preserves line breaks and indentation for multi-line code blocks.",
+          "example": "<pre><code>a {\n  color: red;\n}</code></pre>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<kbd>",
+          "meaning": "Marks keyboard input keys or shortcuts (style with borders for keycaps).",
+          "example": "<kbd>Ctrl</kbd> + <kbd>K</kbd>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Build a code snippet card",
+        "prompt": "Inside .snippet-card, include a <blockquote> with <cite>, a <pre> containing <code>, and at least 2 <kbd> shortcut keys.",
+        "hint": "Add <blockquote>...<cite>...</cite></blockquote>, <pre><code>...</code></pre>, and <kbd>Ctrl</kbd> + <kbd>C</kbd> inside .snippet-card.",
+        "starterHtml": "<div class=\"snippet-card\">\n  <p>Add quote, code, and keyboard shortcut here.</p>\n</div>",
+        "starterCss": ".snippet-card { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; }\nkbd { border: 1px solid #d6d0c3; padding: 2px 5px; border-radius: 4px; }",
+        "solutionHtml": "<div class=\"snippet-card\">\n  <blockquote>Keep markup clean. <cite>HTML Guide</cite></blockquote>\n  <p>Copy with <kbd>Ctrl</kbd> + <kbd>C</kbd></p>\n  <pre><code>.box {\n  display: flex;\n}</code></pre>\n</div>",
+        "solutionCss": ".snippet-card { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; }\nkbd { border: 1px solid #d6d0c3; padding: 2px 5px; border-radius: 4px; }",
+        "checks": [
+          {
+            "id": "chk-bq",
+            "label": "Includes a <blockquote>",
+            "type": "selector",
+            "selector": ".snippet-card blockquote"
+          },
+          {
+            "id": "chk-cite",
+            "label": "Includes <cite> inside <blockquote>",
+            "type": "selector",
+            "selector": ".snippet-card blockquote cite"
+          },
+          {
+            "id": "chk-precode",
+            "label": "Nests <code> inside <pre>",
+            "type": "selector",
+            "selector": ".snippet-card pre > code"
+          },
+          {
+            "id": "chk-kbd",
+            "label": "Includes at least 2 <kbd> keys",
+            "type": "selector",
+            "selector": ".snippet-card kbd",
+            "minCount": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-05-edits-bidi",
+      "slug": "edits-and-text-direction",
+      "chapterId": "ch-05",
+      "chapterNumber": "05",
+      "chapterTitle": "Text and Links",
+      "title": "Edits & text direction",
+      "summary": "Track price or document changes visually with <del> and <ins>, and stop right-to-left text (like Arabic or Hebrew) from scrambling punctuation using <bdi> and <bdo>.",
+      "keywords": [
+        "del",
+        "ins",
+        "insert",
+        "delete",
+        "bdo",
+        "bdi",
+        "rtl",
+        "direction"
+      ],
+      "steps": [
+        {
+          "id": "eb-s1",
+          "title": "Show deleted (<del>) and inserted (<ins>) edits cleanly",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** Showing a price drop or editing an article? `<del>` crosses out old removed text, and `<ins>` underlines newly added text.",
+            "**Small details:** Screen readers announce `<del>` as deleted content and `<ins>` as inserted content—much clearer than faking strikethroughs with CSS alone!",
+            "**Beginner tip:** You can even attach optional `datetime=\"2026-05-01\"` attributes onto `<del>` and `<ins>` to record when an edit was made."
+          ],
+          "legend": [
+            {
+              "label": "<del> removed",
+              "tone": "warn"
+            },
+            {
+              "label": "<ins> inserted",
+              "tone": "ok"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "eb-src-1",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "e1",
+                  "label": "<p>Price: <del>$40</del> <ins>$25</ins></p>",
+                  "provenanceId": "edit",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "<del> + <ins> diff",
+            "root": {
+              "id": "p",
+              "tag": "p",
+              "children": [
+                {
+                  "id": "dl",
+                  "tag": "del",
+                  "detail": "line-through ($40)",
+                  "provenanceId": "edit",
+                  "highlight": "warn"
+                },
+                {
+                  "id": "in",
+                  "tag": "ins",
+                  "detail": "underline ($25)",
+                  "provenanceId": "edit",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/changelog",
+            "statusText": "✓ Semantic diff with <del> and <ins>",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "p",
+                "text": "Price: ~$40~ $25",
+                "badge": "<del> + <ins>",
+                "provenanceId": "edit",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "del + ins",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "text-decoration (<del>)",
+              "value": "line-through",
+              "origin": "user-agent",
+              "provenanceId": "edit"
+            },
+            {
+              "property": "text-decoration (<ins>)",
+              "value": "underline",
+              "origin": "user-agent",
+              "provenanceId": "edit",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<p>Price: <del>$40</del> <ins>$25</ins></p>",
+              "highlight": true,
+              "provenanceId": "edit"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Paint"
+          ]
+        },
+        {
+          "id": "eb-s2",
+          "title": "Isolate (<bdi>) or override (<bdo>) text reading direction",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** English reads left-to-right (LTR), while Arabic and Hebrew read right-to-left (RTL). Mixing both in one sentence can flip numbers and colons backward!",
+            "**Small details:** `<bdi>` (**Bidirectional Isolate**) safely wraps user-generated names like `<bdi>إيان</bdi>` so their direction never leaks into nearby numbers or punctuation. `<bdo dir=\"rtl\">` (**Bidirectional Override**) forcefully flips reading direction even on English letters.",
+            "**Beginner tip:** Use `<bdi>` whenever showing usernames or comments whose language you don't know ahead of time."
+          ],
+          "legend": [
+            {
+              "label": "<bdi> isolate",
+              "tone": "b"
+            },
+            {
+              "label": "<bdo dir=\"rtl\"> override",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "eb-src-2",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "b1",
+                  "label": "<p>Winner: <bdi>إيان</bdi> - 90 pts</p>",
+                  "sublabel": "isolates RTL username",
+                  "provenanceId": "bdi",
+                  "state": "added"
+                },
+                {
+                  "id": "b2",
+                  "label": "<bdo dir=\"rtl\">Hello World</bdo>",
+                  "sublabel": "reverses character order",
+                  "provenanceId": "bdo",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "unicode-bidi: isolate / override",
+            "root": {
+              "id": "div",
+              "tag": "div",
+              "children": [
+                {
+                  "id": "bi",
+                  "tag": "bdi",
+                  "detail": "unicode-bidi: isolate",
+                  "provenanceId": "bdi",
+                  "highlight": "active"
+                },
+                {
+                  "id": "bo",
+                  "tag": "bdo[dir=rtl]",
+                  "detail": "unicode-bidi: bidi-override",
+                  "provenanceId": "bdo",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/bidi",
+            "statusText": "✓ Safe mixed-direction text + explicit override",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "p",
+                "text": "Winner: إيان - 90 pts",
+                "badge": "<bdi>",
+                "provenanceId": "bdi",
+                "tone": "b"
+              },
+              {
+                "id": "n2",
+                "tag": "p",
+                "text": "dlroW olleH (dir=\"rtl\")",
+                "badge": "<bdo>",
+                "provenanceId": "bdo",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "bdi + bdo",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "unicode-bidi (<bdi>)",
+              "value": "isolate",
+              "origin": "user-agent",
+              "provenanceId": "bdi",
+              "state": "changed"
+            },
+            {
+              "property": "direction (<bdo dir=\"rtl\">)",
+              "value": "rtl (bidi-override)",
+              "origin": "dir=\"rtl\"",
+              "provenanceId": "bdo",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<p>User <bdi>إيان</bdi> scored 90 points.</p>",
+              "highlight": true,
+              "provenanceId": "bdi"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<p><bdo dir=\"rtl\">Reversed</bdo></p>",
+              "highlight": true,
+              "provenanceId": "bdo"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Test <del>, <ins>, <bdi>, and <bdo dir=\"rtl\"> in the live preview.",
+        "starterHtml": "<p>Sale: <del>$50</del> <ins>$30</ins></p>\n<p>Player: <bdi>سارة</bdi> - Rank #1</p>\n<p>Mirror: <bdo dir=\"rtl\">LogicLadder</bdo></p>",
+        "starterCss": "del { color: #d6544a; }\nins { color: #3f9a62; font-weight: 700; text-decoration: none; border-bottom: 2px solid #3f9a62; }",
+        "exercises": [
+          "Update the <del> old price and <ins> sale price.",
+          "Change <bdo dir=\"rtl\"> to ltr and observe letters flip back.",
+          "Wrap a mixed-language name inside <bdi> to protect surrounding numbers."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<del>",
+          "meaning": "Marks deleted/outdated text (strikethrough by default).",
+          "example": "<del>$40</del>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<ins>",
+          "meaning": "Marks newly inserted text (underlined by default).",
+          "example": "<ins>$25</ins>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<bdi>",
+          "meaning": "Bidirectional Isolate: protects surrounding punctuation when embedding unknown RTL/LTR text (like usernames).",
+          "example": "User: <bdi>إيان</bdi> - 10 pts",
+          "kind": "html"
+        },
+        {
+          "syntax": "<bdo dir=\"rtl\">",
+          "meaning": "Bidirectional Override: explicitly forces text direction to right-to-left (rtl) or left-to-right (ltr).",
+          "example": "<bdo dir=\"rtl\">Hello</bdo>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Price diff & text direction",
+        "prompt": "Build an update notice using <del> for the old value, <ins> for the new value, <bdi> for an isolated username, and <bdo dir=\"rtl\"> for reversed text.",
+        "hint": "Include <del>...</del>, <ins>...</ins>, <bdi>...</bdi>, and <bdo dir=\"rtl\">...</bdo> inside <div class=\"update\">.",
+        "starterHtml": "<div class=\"update\">\n  <p>Old: $99 New: $49</p>\n</div>",
+        "starterCss": ".update { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; }",
+        "solutionHtml": "<div class=\"update\">\n  <p>Price: <del>$99</del> <ins>$49</ins></p>\n  <p>Reviewer: <bdi>إيان</bdi> · <bdo dir=\"rtl\">Approved</bdo></p>\n</div>",
+        "solutionCss": ".update { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; }",
+        "checks": [
+          {
+            "id": "chk-del",
+            "label": "Includes <del> for deleted text",
+            "type": "selector",
+            "selector": ".update del"
+          },
+          {
+            "id": "chk-ins",
+            "label": "Includes <ins> for inserted text",
+            "type": "selector",
+            "selector": ".update ins"
+          },
+          {
+            "id": "chk-bdi",
+            "label": "Includes <bdi> for isolated text",
+            "type": "selector",
+            "selector": ".update bdi"
+          },
+          {
+            "id": "chk-bdo",
+            "label": "Includes <bdo dir=\"rtl\">",
+            "type": "selector",
+            "selector": ".update bdo[dir='rtl']"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-05-links",
+      "slug": "links",
+      "chapterId": "ch-05",
+      "chapterNumber": "05",
+      "chapterTitle": "Text and Links",
+      "title": "Links (<a> & <link>)",
+      "summary": "Create clickable links (<a>) for other pages, new tabs, or #section jumps, and understand how <link> inside <head> quietly loads CSS stylesheets.",
+      "keywords": [
+        "a",
+        "link",
+        "href",
+        "target",
+        "id",
+        "jump link",
+        "anchor"
+      ],
+      "steps": [
+        {
+          "id": "lk-s1",
+          "title": "Clickable <a> hyperlinks vs <head> <link> resources",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** Beginners often mix up `<a>` and `<link>` because both sound like 'links'—but one is for **humans to click**, and one is for **browsers to load files**.",
+            "**Small details:** `<a href=\"...\">` goes inside `<body>` for clickable navigation (`href=\"#faq\"` jumps down to `<section id=\"faq\">`, and `target=\"_blank\"` opens a new tab). `<link rel=\"stylesheet\" href=\"styles.css\">` goes inside `<head>` and quietly loads CSS or icons without showing on screen.",
+            "**Beginner tip:** Remember: `<a>` needs a closing `</a>` around clickable words; `<link />` is a void tag with no closing tag."
+          ],
+          "legend": [
+            {
+              "label": "Clickable <a>",
+              "tone": "a"
+            },
+            {
+              "label": "Resource <link> / #id",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "lk-src",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "l0",
+                  "label": "<link rel=\"stylesheet\" href=\"styles.css\">",
+                  "sublabel": "in <head>",
+                  "provenanceId": "lnk",
+                  "state": "idle"
+                },
+                {
+                  "id": "l1",
+                  "label": "<a href=\"#faq\">Jump to FAQ</a>",
+                  "provenanceId": "jump",
+                  "state": "active"
+                },
+                {
+                  "id": "l2",
+                  "label": "<a href=\"https://example.com\" target=\"_blank\">Docs</a>",
+                  "provenanceId": "ext",
+                  "state": "added"
+                },
+                {
+                  "id": "l3",
+                  "label": "<section id=\"faq\">...</section>",
+                  "provenanceId": "jump",
+                  "state": "idle"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "<a> in body · <link> in head",
+            "root": {
+              "id": "dom-body",
+              "tag": "html",
+              "children": [
+                {
+                  "id": "d0",
+                  "tag": "head > link[rel=stylesheet]",
+                  "detail": "loads CSS",
+                  "provenanceId": "lnk"
+                },
+                {
+                  "id": "d1",
+                  "tag": "a[href=#faq]",
+                  "detail": "internal jump",
+                  "provenanceId": "jump",
+                  "highlight": "active"
+                },
+                {
+                  "id": "d2",
+                  "tag": "a[target=_blank]",
+                  "detail": "new tab",
+                  "provenanceId": "ext"
+                },
+                {
+                  "id": "d3",
+                  "tag": "section#faq",
+                  "detail": "jump destination",
+                  "provenanceId": "jump",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/guide#faq",
+            "statusText": "✓ <a> jump + external link + <link> stylesheet",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "a",
+                "text": "Jump to FAQ →",
+                "badge": "#faq",
+                "provenanceId": "jump",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "a",
+                "text": "External Docs ↗",
+                "badge": "_blank",
+                "provenanceId": "ext",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "<a> & <link>",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "<a> tag",
+              "value": "clickable link in <body>",
+              "origin": "HTML",
+              "provenanceId": "jump",
+              "state": "changed"
+            },
+            {
+              "property": "<link> tag",
+              "value": "external CSS/icon in <head>",
+              "origin": "HTML",
+              "provenanceId": "lnk"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<head><link rel=\"stylesheet\" href=\"styles.css\" /></head>",
+              "provenanceId": "lnk"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<a href=\"#faq\">Jump to FAQ</a>",
+              "highlight": true,
+              "provenanceId": "jump"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "<a href=\"https://example.com\" target=\"_blank\">Docs</a>",
+              "provenanceId": "ext"
+            },
+            {
+              "no": 4,
+              "lang": "html",
+              "text": "<section id=\"faq\"><h2>FAQ</h2></section>",
+              "highlight": true,
+              "provenanceId": "jump"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Add a second jump link pointing to #contact.",
+        "starterHtml": "<nav>\n  <a href=\"#about\">About</a>\n  <a href=\"https://example.com\" target=\"_blank\">External</a>\n</nav>\n<section id=\"about\" style=\"margin-top: 80px;\"><h2>About</h2></section>",
+        "starterCss": "nav { display: flex; gap: 12px; }\na { color: #d65d3b; font-weight: 600; }",
+        "exercises": [
+          "Click the #faq jump link in the preview to scroll to the FAQ section.",
+          "Check that external links include target=\"_blank\" rel=\"noopener noreferrer\".",
+          "Add a second section with an id and link to it from the top."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<a href=\"url\">",
+          "meaning": "Creates a clickable hyperlink to another page or URL.",
+          "example": "<a href=\"https://example.com\">Visit</a>",
+          "kind": "html"
+        },
+        {
+          "syntax": "target=\"_blank\"",
+          "meaning": "Opens the linked URL in a new browser tab.",
+          "example": "<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">Docs</a>",
+          "kind": "html"
+        },
+        {
+          "syntax": "href=\"#section-id\"",
+          "meaning": "Jumps smoothly to the element with matching id=\"section-id\" on the page.",
+          "example": "<a href=\"#faq\">FAQ</a>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<link rel=\"stylesheet\" href=\"...\">",
+          "meaning": "Links an external stylesheet or icon inside <head> (not clickable).",
+          "example": "<link rel=\"stylesheet\" href=\"styles.css\">",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Make a page with jump links",
+        "prompt": "Create two jump links inside <nav> pointing to #about and #contact, matching sections with id=\"about\" and id=\"contact\", plus one external link with target=\"_blank\".",
+        "hint": "Use <a href=\"#about\">, <a href=\"#contact\">, matching <section id=\"about\"> / <section id=\"contact\">, and <a href=\"https://example.com\" target=\"_blank\">.",
+        "starterHtml": "<nav>\n  <a href=\"#\">About</a>\n</nav>\n<section><h2>About</h2></section>",
+        "starterCss": "nav { display: flex; gap: 10px; }\nsection { margin-top: 24px; padding: 10px; border: 1px solid #d6d0c3; }",
+        "solutionHtml": "<nav>\n  <a href=\"#about\">About</a>\n  <a href=\"#contact\">Contact</a>\n  <a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">Docs</a>\n</nav>\n<section id=\"about\"><h2>About</h2></section>\n<section id=\"contact\"><h2>Contact</h2></section>",
+        "solutionCss": "nav { display: flex; gap: 10px; }\nsection { margin-top: 24px; padding: 10px; border: 1px solid #d6d0c3; }",
+        "checks": [
+          {
+            "id": "chk-about-a",
+            "label": "Has jump link href=\"#about\"",
+            "type": "selector",
+            "selector": "a[href='#about']"
+          },
+          {
+            "id": "chk-contact-a",
+            "label": "Has jump link href=\"#contact\"",
+            "type": "selector",
+            "selector": "a[href='#contact']"
+          },
+          {
+            "id": "chk-ids",
+            "label": "Has matching #about and #contact elements",
+            "type": "selector",
+            "selector": "#about, #contact",
+            "minCount": 2
+          },
+          {
+            "id": "chk-blank",
+            "label": "Includes an external link with target=\"_blank\"",
+            "type": "selector",
+            "selector": "a[target='_blank']"
+          }
+        ]
+      }
+    }
+  ]
+}

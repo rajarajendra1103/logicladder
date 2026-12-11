@@ -1,0 +1,678 @@
+{
+  "id": "ch-18",
+  "number": "18",
+  "title": "Final Projects",
+  "description": "Combine semantic HTML, Box Model, Flexbox, Grid, gradients, and responsive CSS in three real-world capstone builds.",
+  "lessons": [
+    {
+      "id": "proj-01-portfolio",
+      "slug": "portfolio-page",
+      "chapterId": "ch-18",
+      "chapterNumber": "18",
+      "chapterTitle": "Final Projects",
+      "title": "Portfolio page",
+      "summary": "Put everything together into a real responsive portfolio page combining semantic landmarks, a Flexbox top bar, and a Grid showcase.",
+      "keywords": [
+        "portfolio",
+        "capstone",
+        "final project",
+        "grid",
+        "flexbox"
+      ],
+      "steps": [
+        {
+          "id": "pf-s1",
+          "title": "Combine semantic landmarks + Flexbox nav + Grid project cards",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Real websites combine small tools together: Semantic landmarks structure the skeleton, Flexbox aligns top navigation rows, and CSS Grid powers responsive project galleries.",
+            "**Small details:** Wrap the top bar in `<header>` with `display: flex; justify-content: space-between; align-items: center;`, place your project cards inside `<main>` with `repeat(auto-fit, minmax(150px, 1fr))`, and close with a `<footer>`.",
+            "**Beginner tip:** Notice how Flexbox handles the 1D top header row while Grid handles the 2D card gallery—each tool does what it's best at!"
+          ],
+          "legend": [
+            {
+              "label": "Flexbox header",
+              "tone": "a"
+            },
+            {
+              "label": "Grid project cards",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "pf-src",
+              "title": "index.html + styles.css",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "p1",
+                  "label": "<header class=\"top\"> (flex row)",
+                  "provenanceId": "top",
+                  "state": "active"
+                },
+                {
+                  "id": "p2",
+                  "label": "<section class=\"projects\"> (CSS Grid)",
+                  "provenanceId": "proj",
+                  "state": "added"
+                },
+                {
+                  "id": "p3",
+                  "label": "<footer>© Portfolio</footer>",
+                  "provenanceId": "foot",
+                  "state": "idle"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "grid",
+            "metricPill": "Capstone: Flex + Grid",
+            "grid": {
+              "columnsLabel": [
+                "1fr",
+                "1fr"
+              ],
+              "rowsLabel": [
+                "auto",
+                "auto"
+              ],
+              "gap": 10,
+              "showLineNumbers": true,
+              "containerLabel": ".projects",
+              "provenanceId": "proj",
+              "cells": [
+                {
+                  "id": "c1",
+                  "label": "Project 1",
+                  "colStart": 1,
+                  "rowStart": 1,
+                  "provenanceId": "proj",
+                  "highlight": true
+                },
+                {
+                  "id": "c2",
+                  "label": "Project 2",
+                  "colStart": 2,
+                  "rowStart": 1,
+                  "provenanceId": "proj",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/portfolio",
+            "statusText": "✓ Portfolio skeleton + responsive grid ready",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "header",
+                "text": "Maya Lin · Work / About",
+                "badge": "flex",
+                "provenanceId": "top",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "section",
+                "text": "[ Project A ]  [ Project B ]",
+                "badge": "grid",
+                "provenanceId": "proj",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "project #1",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "display (header)",
+              "value": "flex",
+              "origin": ".top",
+              "provenanceId": "top",
+              "state": "changed"
+            },
+            {
+              "property": "display (.projects)",
+              "value": "grid",
+              "origin": ".projects",
+              "provenanceId": "proj",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".top { display: flex; justify-content: space-between; align-items: center; }",
+              "highlight": true,
+              "provenanceId": "top"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }",
+              "highlight": true,
+              "provenanceId": "proj"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Customize the portfolio bio, accent colors, and add a 3rd project card.",
+        "starterHtml": "<header class=\"top\"><strong>Maya Lin</strong><nav><a href=\"#work\">Work</a> <a href=\"#contact\">Contact</a></nav></header>\n<main>\n  <section class=\"projects\">\n    <article class=\"work\"><h3>Weather UI</h3><p>Grid + SVG</p></article>\n    <article class=\"work\"><h3>Design System</h3><p>CSS Variables</p></article>\n  </section>\n</main>\n<footer>© 2026 Maya Lin</footer>",
+        "starterCss": ".top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }\n.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }\n.work { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; background: #fbfaf6; }",
+        "exercises": [
+          "Customize the portfolio name and add a 3rd project card inside the grid.",
+          "Adjust Flexbox header alignment with justify-content.",
+          "Check semantic <header>, <main>, and <footer> landmarks."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "Capstone Checklist",
+          "meaning": "Combine semantic landmarks (<header>, <main>, <footer>), Flex navbars, and auto-fit CSS Grid cards.",
+          "example": ".projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Portfolio page",
+        "prompt": "Build a portfolio with <header> (display: flex; justify-content: space-between;), <main> containing .projects (display: grid with gap) and at least 2 <article> cards, plus a <footer>.",
+        "hint": "Use <header><nav>...</nav></header>, <main><section class=\"projects\"><article>...</article><article>...</article></section></main>, and <footer>.",
+        "starterHtml": "<header><strong>Your Name</strong><nav><a href=\"#\">Work</a></nav></header>\n<main><section class=\"projects\"><article>Project 1</article></section></main>",
+        "starterCss": "header { padding: 8px; }\n.projects { display: block; }\narticle { border: 1.5px solid #1f1d1a; padding: 10px; border-radius: 8px; }",
+        "solutionHtml": "<header><strong>Maya Lin</strong><nav><a href=\"#work\">Work</a></nav></header>\n<main>\n  <section class=\"projects\">\n    <article><h3>Design System</h3></article>\n    <article><h3>CSS Sandbox</h3></article>\n  </section>\n</main>\n<footer>© 2026 Maya Lin</footer>",
+        "solutionCss": "header { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }\n.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }\narticle { border: 1.5px solid #1f1d1a; padding: 10px; border-radius: 8px; background: #fde6dd; }",
+        "checks": [
+          {
+            "id": "chk-hd",
+            "label": "header uses display: flex and justify-content: space-between",
+            "type": "computed",
+            "selector": "header",
+            "property": "justify-content",
+            "equals": "space-between"
+          },
+          {
+            "id": "chk-gr",
+            "label": ".projects uses display: grid",
+            "type": "computed",
+            "selector": ".projects",
+            "property": "display",
+            "equals": "grid"
+          },
+          {
+            "id": "chk-art",
+            "label": "Includes at least 2 <article> project cards",
+            "type": "selector",
+            "selector": ".projects article",
+            "minCount": 2
+          },
+          {
+            "id": "chk-ft",
+            "label": "Includes a <footer>",
+            "type": "selector",
+            "selector": "footer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "proj-02-landing",
+      "slug": "product-landing-page",
+      "chapterId": "ch-18",
+      "chapterNumber": "18",
+      "chapterTitle": "Final Projects",
+      "title": "Product landing page",
+      "summary": "Build a modern product landing hero with gradient depth, 3-column feature cards, and a polished call-to-action button.",
+      "keywords": [
+        "landing page",
+        "hero",
+        "gradient",
+        "cta",
+        "final project"
+      ],
+      "steps": [
+        {
+          "id": "lp-s1",
+          "title": "Hero gradient banner + 3-column feature row",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Clean landing pages guide visitors in 3 seconds: an eye-catching hero surface, a primary action button, and 3 crisp feature cards underneath.",
+            "**Small details:** Style `.hero` with a soft diagonal `linear-gradient`, `border-radius`, and gentle `box-shadow`, then line up `.features` below using `display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;`.",
+            "**Beginner tip:** Make your main CTA button stand out with higher contrast so the eye knows immediately where to click."
+          ],
+          "legend": [
+            {
+              "label": "Hero gradient + CTA",
+              "tone": "a"
+            },
+            {
+              "label": "Feature grid",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "lp-src",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "l1",
+                  "label": ".hero { background: linear-gradient(135deg, #fde6dd, #d7eeea); }",
+                  "provenanceId": "hero",
+                  "state": "added"
+                },
+                {
+                  "id": "l2",
+                  "label": ".features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }",
+                  "provenanceId": "feat",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "gradient",
+            "metricPill": "Product Hero + 3 Features",
+            "gradient": {
+              "kind": "linear",
+              "angle": 135,
+              "stops": [
+                {
+                  "color": "#fde6dd",
+                  "position": 0
+                },
+                {
+                  "color": "#d7eeea",
+                  "position": 100
+                }
+              ],
+              "label": "Landing Hero",
+              "provenanceId": "hero"
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/product",
+            "statusText": "✓ Product hero + 3 feature cards",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "section",
+                "text": "FocusDesk App — Try Free",
+                "provenanceId": "hero",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "section",
+                "text": "Fast · Offline · Zero Login",
+                "provenanceId": "feat",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "project #2",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "background-image",
+              "value": "linear-gradient(...)",
+              "origin": ".hero",
+              "provenanceId": "hero",
+              "state": "changed"
+            },
+            {
+              "property": "display (.features)",
+              "value": "grid",
+              "origin": ".features",
+              "provenanceId": "feat"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".hero { background: linear-gradient(135deg, #fde6dd, #d7eeea); padding: 20px; border-radius: 14px; }",
+              "highlight": true,
+              "provenanceId": "hero"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }",
+              "highlight": true,
+              "provenanceId": "feat"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Customize the product name, gradient stops, and feature cards.",
+        "starterHtml": "<section class=\"hero\"><h1>NoteFlow</h1><p>Calm markdown workspace.</p><a class=\"cta\" href=\"#\">Download</a></section>\n<section class=\"features\"><div>Fast</div><div>Local</div><div>Free</div></section>",
+        "starterCss": ".hero { background: linear-gradient(135deg, #fde6dd, #d7eeea); padding: 18px; border-radius: 12px; margin-bottom: 10px; }\n.cta { display: inline-block; background: #e8714f; color: white; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 700; }\n.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.features div { border: 1px solid #d6d0c3; padding: 10px; border-radius: 8px; text-align: center; }",
+        "exercises": [
+          "Change the hero linear-gradient angle and color stops.",
+          "Customize the CTA button text and hover transform.",
+          "Add a 3rd feature card inside the grid row."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "Landing Pattern",
+          "meaning": "Combine a gradient hero section + clear CTA button + 3-column feature grid.",
+          "example": ".features { display: grid; grid-template-columns: repeat(3, 1fr); }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Product landing page",
+        "prompt": "Build a landing page with a gradient .hero containing an <h1> and .cta button/link, plus a .features CSS Grid containing at least 3 feature cards.",
+        "hint": "Give .hero a linear-gradient background, put <h1> and .cta inside .hero, and give .features display: grid with 3 child elements.",
+        "starterHtml": "<section class=\"hero\"><h1>Product</h1></section>\n<section class=\"features\"><div>1</div><div>2</div></section>",
+        "starterCss": ".hero { padding: 16px; border-radius: 10px; }\n.features { margin-top: 10px; }",
+        "solutionHtml": "<section class=\"hero\">\n  <h1>FocusPad</h1>\n  <a class=\"cta\" href=\"#\">Get Started</a>\n</section>\n<section class=\"features\">\n  <div class=\"feat\">Fast</div>\n  <div class=\"feat\">Private</div>\n  <div class=\"feat\">Offline</div>\n</section>",
+        "solutionCss": ".hero { padding: 18px; border-radius: 12px; background: linear-gradient(135deg, #fde6dd, #d7eeea); box-shadow: 0 8px 18px rgba(0,0,0,0.1); }\n.cta { display: inline-block; background: #e8714f; color: white; padding: 8px 14px; border-radius: 8px; text-decoration: none; }\n.features { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.feat { border: 1.5px solid #1f1d1a; padding: 10px; border-radius: 8px; }",
+        "checks": [
+          {
+            "id": "chk-grad",
+            "label": ".hero uses a gradient background",
+            "type": "computed",
+            "selector": ".hero",
+            "property": "background-image",
+            "includes": "gradient"
+          },
+          {
+            "id": "chk-cta",
+            "label": "Includes .cta call-to-action inside .hero",
+            "type": "selector",
+            "selector": ".hero .cta"
+          },
+          {
+            "id": "chk-fg",
+            "label": ".features uses display: grid",
+            "type": "computed",
+            "selector": ".features",
+            "property": "display",
+            "equals": "grid"
+          },
+          {
+            "id": "chk-f3",
+            "label": ".features has at least 3 items",
+            "type": "selector",
+            "selector": ".features > *",
+            "minCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "proj-03-dashboard",
+      "slug": "dashboard-layout",
+      "chapterId": "ch-18",
+      "chapterNumber": "18",
+      "chapterTitle": "Final Projects",
+      "title": "Dashboard layout",
+      "summary": "Assemble an app dashboard shell using named grid areas, sticky navigation, KPI stat cards, and responsive panels.",
+      "keywords": [
+        "dashboard",
+        "grid-template-areas",
+        "kpi",
+        "final project"
+      ],
+      "steps": [
+        {
+          "id": "db-s1",
+          "title": "Named grid areas + inner Flexbox/Grid KPI cards",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Modern app dashboards pair a big outer blueprint (`grid-template-areas`) with smaller inner metric cards (`display: grid` + Flexbox)!",
+            "**Small details:** Sketch `.app` using `grid-template-columns: 110px 1fr; grid-template-areas: \"nav top\" \"nav body\";`, keep `.top` pinned with `position: sticky`, and arrange `.kpis` inside `body` using `repeat(3, 1fr)`.",
+            "**Beginner tip:** On phones (`<= 767px`), switch `grid-template-columns: 1fr` and `grid-template-areas: \"top\" \"nav\" \"body\"` so mobile users don't get squished!"
+          ],
+          "legend": [
+            {
+              "label": "Shell grid areas",
+              "tone": "a"
+            },
+            {
+              "label": "KPI cards",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "db-src",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "d1",
+                  "label": ".app { display: grid; grid-template-areas: \"nav top\" \"nav body\"; }",
+                  "provenanceId": "app",
+                  "state": "added"
+                },
+                {
+                  "id": "d2",
+                  "label": ".kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }",
+                  "provenanceId": "kpi",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "grid",
+            "metricPill": "Capstone: App Dashboard",
+            "grid": {
+              "columnsLabel": [
+                "95px",
+                "1fr"
+              ],
+              "rowsLabel": [
+                "auto",
+                "auto"
+              ],
+              "gap": 8,
+              "showLineNumbers": true,
+              "containerLabel": ".app",
+              "provenanceId": "app",
+              "cells": [
+                {
+                  "id": "n",
+                  "label": "nav",
+                  "colStart": 1,
+                  "rowStart": 1,
+                  "rowSpan": 2,
+                  "areaName": "nav",
+                  "provenanceId": "app"
+                },
+                {
+                  "id": "t",
+                  "label": "topbar",
+                  "colStart": 2,
+                  "rowStart": 1,
+                  "areaName": "top",
+                  "provenanceId": "app"
+                },
+                {
+                  "id": "b",
+                  "label": "KPI body",
+                  "colStart": 2,
+                  "rowStart": 2,
+                  "areaName": "body",
+                  "provenanceId": "kpi",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/dashboard",
+            "statusText": "✓ Full CSS Grid dashboard + KPI row",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "grid",
+              "gridTemplateAreas": "\"nav top\" \"nav body\"",
+              "gridTemplateColumns": "74px 1fr",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "aside",
+                "text": "Nav",
+                "provenanceId": "app",
+                "tone": "a",
+                "style": {
+                  "gridArea": "nav"
+                }
+              },
+              {
+                "id": "n2",
+                "tag": "header",
+                "text": "Overview",
+                "provenanceId": "app",
+                "tone": "neutral",
+                "style": {
+                  "gridArea": "top"
+                }
+              },
+              {
+                "id": "n3",
+                "tag": "main",
+                "text": "[ 12k ] [ 98% ] [ +24 ]",
+                "provenanceId": "kpi",
+                "tone": "b",
+                "style": {
+                  "gridArea": "body"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "project #3",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "grid-template-areas",
+              "value": "\"nav top\" \"nav body\"",
+              "origin": ".app",
+              "provenanceId": "app",
+              "state": "changed"
+            },
+            {
+              "property": "display (.kpis)",
+              "value": "grid",
+              "origin": ".kpis",
+              "provenanceId": "kpi"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".app { display: grid; grid-template-columns: 110px 1fr; grid-template-areas: \"nav top\" \"nav body\"; gap: 8px; }",
+              "highlight": true,
+              "provenanceId": "app"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }",
+              "highlight": true,
+              "provenanceId": "kpi"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Customize the dashboard areas and KPI cards.",
+        "starterHtml": "<div class=\"app\">\n  <aside class=\"nav\">Menu</aside>\n  <header class=\"top\">Analytics</header>\n  <main class=\"body\">\n    <div class=\"kpis\"><div>Users: 1.2k</div><div>Revenue: $8k</div><div>Growth: +18%</div></div>\n  </main>\n</div>",
+        "starterCss": ".app { display: grid; grid-template-columns: 90px 1fr; grid-template-areas: \"nav top\" \"nav body\"; gap: 8px; }\n.nav { grid-area: nav; background: #fde6dd; padding: 10px; border-radius: 8px; }\n.top { grid-area: top; background: #fbfaf6; border: 1px solid #d6d0c3; padding: 10px; border-radius: 8px; }\n.body { grid-area: body; }\n.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.kpis div { background: #d7eeea; padding: 10px; border-radius: 8px; font-weight: 700; }",
+        "exercises": [
+          "Update the grid-template-areas sidebar width from 110px to 140px.",
+          "Add a 4th KPI metric card or adjust repeat(3, 1fr).",
+          "Keep the top header sticky while scrolling long body panels."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "App Shell Pattern",
+          "meaning": "Combine outer grid-template-areas for navigation/header/body with inner KPI grids.",
+          "example": "grid-template-areas: \"nav top\" \"nav body\";",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Dashboard layout",
+        "prompt": "Build .app using grid-template-areas (\"nav top\" \"nav body\") with .nav, .top, and .body placed by grid-area, and put a 3-card .kpis CSS Grid inside .body.",
+        "hint": "Set display: grid; grid-template-areas: \"nav top\" \"nav body\"; on .app, assign grid-area on .nav/.top/.body, and make .kpis display: grid with 3 cards.",
+        "starterHtml": "<div class=\"app\">\n  <aside class=\"nav\">Nav</aside>\n  <header class=\"top\">Header</header>\n  <main class=\"body\"><div class=\"kpis\"><div>1</div><div>2</div></div></main>\n</div>",
+        "starterCss": ".app { display: grid; grid-template-columns: 90px 1fr; gap: 8px; }\n.nav, .top { background: #fde6dd; padding: 8px; border-radius: 6px; }",
+        "solutionHtml": "<div class=\"app\">\n  <aside class=\"nav\">Nav</aside>\n  <header class=\"top\">Dashboard</header>\n  <main class=\"body\">\n    <div class=\"kpis\">\n      <div class=\"kpi\">Users</div>\n      <div class=\"kpi\">Sales</div>\n      <div class=\"kpi\">Speed</div>\n    </div>\n  </main>\n</div>",
+        "solutionCss": ".app {\n  display: grid;\n  grid-template-columns: 90px 1fr;\n  grid-template-areas: \"nav top\" \"nav body\";\n  gap: 8px;\n}\n.nav { grid-area: nav; background: #fde6dd; padding: 8px; border-radius: 6px; }\n.top { grid-area: top; background: #fbfaf6; border: 1px solid #d6d0c3; padding: 8px; border-radius: 6px; }\n.body { grid-area: body; }\n.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.kpi { background: #d7eeea; padding: 10px; border-radius: 6px; }",
+        "checks": [
+          {
+            "id": "chk-gta",
+            "label": ".app defines grid-template-areas",
+            "type": "computed",
+            "selector": ".app",
+            "property": "grid-template-areas",
+            "notEquals": "none"
+          },
+          {
+            "id": "chk-kpis",
+            "label": ".kpis uses display: grid",
+            "type": "computed",
+            "selector": ".kpis",
+            "property": "display",
+            "equals": "grid"
+          },
+          {
+            "id": "chk-kpi3",
+            "label": ".kpis contains at least 3 KPI cards",
+            "type": "selector",
+            "selector": ".kpis > *",
+            "minCount": 3
+          }
+        ]
+      }
+    }
+  ]
+}

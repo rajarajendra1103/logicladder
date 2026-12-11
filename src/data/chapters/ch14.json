@@ -1,0 +1,831 @@
+{
+  "id": "ch-14",
+  "number": "14",
+  "title": "Gradients",
+  "description": "Paint smooth linear, radial, and conic gradients, repeating patterns, and gradient-clipped text.",
+  "lessons": [
+    {
+      "id": "css-14-linear",
+      "slug": "linear-gradients",
+      "chapterId": "ch-14",
+      "chapterNumber": "14",
+      "chapterTitle": "Gradients",
+      "title": "Linear",
+      "summary": "Blend colors smoothly across any angle using linear-gradient() and adjustable color stops with interactive live sliders.",
+      "keywords": [
+        "linear-gradient",
+        "angles",
+        "colour stops",
+        "sunset"
+      ],
+      "steps": [
+        {
+          "id": "lg-s1",
+          "title": "Drag the angle and stop sliders to tune linear-gradient()",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** A linear gradient smoothly blends 2 or more colors along a straight directional line—like a warm sunset sky.",
+            "**Small details:** `linear-gradient(135deg, #e8714f 0%, #f5b971 50%, #2e9387 100%)` tilts diagonally (`135deg`), starts coral at `0%`, passes amber at `50%`, and finishes teal at `100%`. Drag the live Angle and Color Stop sliders in the Engine panel to experiment!",
+            "**Beginner tip:** Place two adjacent color stops at the exact same `%` (e.g. `50%, #2e9387 50%`) whenever you want a razor-sharp stripe instead of a soft blend."
+          ],
+          "legend": [
+            {
+              "label": "Start color stop",
+              "tone": "a"
+            },
+            {
+              "label": "End color stop",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "lg-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "l1",
+                  "label": "background: linear-gradient(135deg, #e8714f 0%, #f5b971 50%, #2e9387 100%);",
+                  "provenanceId": "sky",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "gradient",
+            "metricPill": "Interactive Angle + Stops",
+            "gradient": {
+              "kind": "linear",
+              "angle": 135,
+              "stops": [
+                {
+                  "color": "#e8714f",
+                  "position": 0
+                },
+                {
+                  "color": "#f5b971",
+                  "position": 50
+                },
+                {
+                  "color": "#2e9387",
+                  "position": 100
+                }
+              ],
+              "label": "Sunset Linear",
+              "provenanceId": "sky"
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/sunset",
+            "statusText": "✓ Smooth multi-stop linear gradient",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Sunset Sky",
+                "provenanceId": "sky",
+                "tone": "a",
+                "style": {
+                  "background": "linear-gradient(135deg, #e8714f, #f5b971, #2e9387)",
+                  "color": "#ffffff"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "linear-gradient",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "background-image",
+              "value": "linear-gradient(135deg, ...)",
+              "origin": ".sky",
+              "provenanceId": "sky",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".sky { background: linear-gradient(135deg, #e8714f 0%, #f5b971 50%, #2e9387 100%); }",
+              "highlight": true,
+              "provenanceId": "sky"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Change the degree angle and color stop percentages on .sunset.",
+        "starterHtml": "<div class=\"sunset\">Sunset Horizon</div>",
+        "starterCss": ".sunset {\n  height: 140px; border-radius: 12px; padding: 16px; color: white; font-weight: 700;\n  background: linear-gradient(180deg, #2b2d42 0%, #e8714f 60%, #f5b971 100%);\n}",
+        "exercises": [
+          "Rotate the gradient angle from 135deg to 90deg or to right.",
+          "Add a 3rd intermediate color stop inside linear-gradient().",
+          "Set two stops to the same percentage (e.g. 50% 50%) for a crisp split."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "linear-gradient(angle, c1, c2)",
+          "meaning": "Transitions smoothly between two or more colors along a straight line.",
+          "example": "background: linear-gradient(135deg, #e8714f, #2e9387);",
+          "kind": "css"
+        },
+        {
+          "syntax": "color stops (%)",
+          "meaning": "Optional percentage positions controlling where each color starts and ends.",
+          "example": "linear-gradient(180deg, #e8714f 20%, #f5b971 80%);",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Sunset background",
+        "prompt": "Give .sunset a linear-gradient() background with an explicit angle (e.g. 180deg) and at least 3 color stops.",
+        "hint": "Use background: linear-gradient(180deg, #2b2d42 0%, #e8714f 55%, #f5b971 100%); on .sunset.",
+        "starterHtml": "<div class=\"sunset\">Sunset</div>",
+        "starterCss": ".sunset { height: 140px; border-radius: 12px; color: white; padding: 14px; }",
+        "solutionHtml": "<div class=\"sunset\">Sunset</div>",
+        "solutionCss": ".sunset {\n  height: 140px;\n  border-radius: 12px;\n  color: white;\n  padding: 14px;\n  background: linear-gradient(180deg, #2b2d42 0%, #e8714f 55%, #f5b971 100%);\n}",
+        "checks": [
+          {
+            "id": "chk-lg",
+            "label": ".sunset renders a linear-gradient",
+            "type": "computed",
+            "selector": ".sunset",
+            "property": "background-image",
+            "includes": "linear-gradient"
+          },
+          {
+            "id": "chk-ang",
+            "label": "Includes an explicit angle (deg)",
+            "type": "cssText",
+            "pattern": "linear-gradient\\(\\s*\\d+deg"
+          },
+          {
+            "id": "chk-stops",
+            "label": "Includes at least 3 color stops",
+            "type": "cssText",
+            "pattern": "linear-gradient\\([^)]*,[^)]*,[^)]*\\)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-14-radial-conic",
+      "slug": "radial-and-conic",
+      "chapterId": "ch-14",
+      "chapterNumber": "14",
+      "chapterTitle": "Gradients",
+      "title": "Radial and conic",
+      "summary": "Paint glowing center spotlights with radial-gradient(), and sweep full-circle pie charts with conic-gradient().",
+      "keywords": [
+        "radial-gradient",
+        "conic-gradient",
+        "pie chart"
+      ],
+      "steps": [
+        {
+          "id": "rc-s1",
+          "title": "Radiate from a center point with radial-gradient()",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** While `linear-gradient` blends straight across a box, `radial-gradient()` expands outward in soft circular rings from a center glow!",
+            "**Small details:** `radial-gradient(circle, #fde6dd 0%, #e8714f 65%, #24221f 100%)` keeps rings round (`circle`), glowing warmly in the middle and fading toward the outer edge—perfect for hero spotlights and glowing avatars.",
+            "**Beginner tip:** Swap `circle` for `closest-side` or shift the center (`at top left`) to cast off-center ambient lighting."
+          ],
+          "legend": [
+            {
+              "label": "Center glow stop",
+              "tone": "a"
+            },
+            {
+              "label": "Outer radial fade",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "rc-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "r1",
+                  "label": "background: radial-gradient(circle, #fde6dd 0%, #e8714f 65%, #24221f 100%);",
+                  "provenanceId": "rad",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "gradient",
+            "metricPill": "Interactive Radial Glow",
+            "gradient": {
+              "kind": "radial",
+              "angle": 0,
+              "stops": [
+                {
+                  "color": "#fde6dd",
+                  "position": 0
+                },
+                {
+                  "color": "#e8714f",
+                  "position": 65
+                },
+                {
+                  "color": "#24221f",
+                  "position": 100
+                }
+              ],
+              "label": "Radial Spotlight",
+              "provenanceId": "rad"
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/radial",
+            "statusText": "✓ Smooth circular radial-gradient spotlight",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Radial Glow Orb",
+                "badge": "radial-gradient",
+                "provenanceId": "rad",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "radial-gradient",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "background-image",
+              "value": "radial-gradient(circle, ...)",
+              "origin": ".orb",
+              "provenanceId": "rad",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".orb { background: radial-gradient(circle, #fde6dd 0%, #e8714f 65%, #24221f 100%); }",
+              "highlight": true,
+              "provenanceId": "rad"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        },
+        {
+          "id": "rc-s2",
+          "title": "Sweep color slices around 360° with conic-gradient()",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** `conic-gradient()` sweeps colors clockwise around a center point like hands moving around a clock face!",
+            "**Small details:** By making hard stop edges (`#e8714f 0 40%, #2e9387 40% 100%`) inside a circle (`border-radius: 50%`), a plain single `<div>` turns into a razor-sharp **pure-CSS pie chart**!",
+            "**Beginner tip:** You can even mask out the inner center with a smaller circle to turn a conic pie chart into a donut progress ring."
+          ],
+          "legend": [
+            {
+              "label": "Hard color stops",
+              "tone": "a"
+            },
+            {
+              "label": "Conic sweep",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "rc-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": "background: conic-gradient(#e8714f 0 40%, #2e9387 40% 100%);",
+                  "provenanceId": "pie",
+                  "state": "added"
+                },
+                {
+                  "id": "c2",
+                  "label": "border-radius: 50%;",
+                  "provenanceId": "pie",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "gradient",
+            "metricPill": "Interactive Conic Sweep",
+            "gradient": {
+              "kind": "conic",
+              "angle": 0,
+              "stops": [
+                {
+                  "color": "#e8714f",
+                  "position": 0
+                },
+                {
+                  "color": "#e8714f",
+                  "position": 40
+                },
+                {
+                  "color": "#2e9387",
+                  "position": 40
+                },
+                {
+                  "color": "#2e9387",
+                  "position": 100
+                }
+              ],
+              "label": "CSS Pie Chart",
+              "provenanceId": "pie"
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/pie",
+            "statusText": "✓ Pure CSS conic-gradient pie chart",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "40% / 60% Pie Chart",
+                "provenanceId": "pie",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "conic + radial",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "background-image",
+              "value": "conic-gradient(...)",
+              "origin": ".pie",
+              "provenanceId": "pie",
+              "state": "changed"
+            },
+            {
+              "property": "border-radius",
+              "value": "50%",
+              "origin": ".pie",
+              "provenanceId": "pie"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".pie { width: 120px; height: 120px; border-radius: 50%;",
+              "provenanceId": "pie"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "  background: conic-gradient(#e8714f 0 40%, #2e9387 40% 100%); }",
+              "highlight": true,
+              "provenanceId": "pie"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Adjust slice percentages in conic-gradient() or test radial-gradient().",
+        "starterHtml": "<div class=\"pie\"></div>",
+        "starterCss": ".pie {\n  width: 140px; height: 140px; border-radius: 50%;\n  background: conic-gradient(#e8714f 0 35%, #e0a030 35% 65%, #2e9387 65% 100%);\n}",
+        "exercises": [
+          "Move the radial spotlight origin using radial-gradient(circle at top left, ...).",
+          "Adjust pie slice percentages inside conic-gradient().",
+          "Ensure border-radius: 50% turns the conic box into a circle."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "radial-gradient(circle, c1, c2)",
+          "meaning": "Blends colors outward from the center in a circle or ellipse.",
+          "example": "background: radial-gradient(circle, #fde6dd, #e8714f);",
+          "kind": "css"
+        },
+        {
+          "syntax": "conic-gradient(c1 0 40%, c2 40%)",
+          "meaning": "Rotates color stops around a center point (great for pie charts).",
+          "example": "background: conic-gradient(#e8714f 0 40%, #2e9387 40%);",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Draw a pie chart",
+        "prompt": "Turn .pie into a 120px circle (border-radius: 50%) filled with a conic-gradient() showing at least 2 distinct slices.",
+        "hint": "Set width: 120px; height: 120px; border-radius: 50%; and background: conic-gradient(#e8714f 0 45%, #2e9387 45% 100%); on .pie.",
+        "starterHtml": "<div class=\"pie\"></div>",
+        "starterCss": ".pie { width: 120px; height: 120px; background: #fde6dd; }",
+        "solutionHtml": "<div class=\"pie\"></div>",
+        "solutionCss": ".pie {\n  width: 120px;\n  height: 120px;\n  border-radius: 50%;\n  background: conic-gradient(#e8714f 0 45%, #2e9387 45% 100%);\n}",
+        "checks": [
+          {
+            "id": "chk-rad",
+            "label": ".pie has border-radius: 50%",
+            "type": "computed",
+            "selector": ".pie",
+            "property": "border-top-left-radius",
+            "equals": "50%"
+          },
+          {
+            "id": "chk-conic",
+            "label": ".pie uses conic-gradient()",
+            "type": "computed",
+            "selector": ".pie",
+            "property": "background-image",
+            "includes": "conic-gradient"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-14-patterns",
+      "slug": "patterns",
+      "chapterId": "ch-14",
+      "chapterNumber": "14",
+      "chapterTitle": "Gradients",
+      "title": "Patterns",
+      "summary": "Generate crisp diagonal stripes and checkerboard backgrounds in pure CSS using repeating-linear-gradient()—zero image files needed!",
+      "keywords": [
+        "repeating-linear-gradient",
+        "multiple backgrounds",
+        "stripes",
+        "patterns"
+      ],
+      "steps": [
+        {
+          "id": "pt-s1",
+          "title": "Repeat crisp color bands using repeating-linear-gradient()",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Want diagonal barber-shop stripes or a subtle grid texture? `repeating-linear-gradient()` loops a tiny gradient pattern infinitely across any box!",
+            "**Small details:** `repeating-linear-gradient(45deg, #fde6dd 0 12px, #fbfaf6 12px 24px)` repeats a `24px` band tile seamlessly at 45 degrees. Layer two comma-separated gradients in one `background` rule to weave crisp checkerboards!",
+            "**Beginner tip:** Keep pattern stop widths crisp (`0 12px`, `12px 24px`) so edges stay sharp rather than blurry."
+          ],
+          "legend": [
+            {
+              "label": "Repeating band",
+              "tone": "a"
+            },
+            {
+              "label": "Layered pattern",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "pt-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "p1",
+                  "label": "background: repeating-linear-gradient(45deg, #fde6dd 0 12px, #fbfaf6 12px 24px);",
+                  "provenanceId": "pat",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "repeating-linear-gradient",
+            "box": {
+              "elementLabel": ".pattern (24px tile)",
+              "provenanceId": "pat",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 220,
+                "height": 76
+              },
+              "padding": {
+                "top": 12,
+                "right": 12,
+                "bottom": 12,
+                "left": 12
+              },
+              "border": {
+                "top": 1.5,
+                "right": 1.5,
+                "bottom": 1.5,
+                "left": 1.5
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 220
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/patterns",
+            "statusText": "✓ Pure CSS repeating stripe pattern",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Striped Surface",
+                "badge": "0px images",
+                "provenanceId": "pat",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "CSS pattern",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "background-image",
+              "value": "repeating-linear-gradient(...)",
+              "origin": ".pattern",
+              "provenanceId": "pat",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".stripes { background: repeating-linear-gradient(45deg, #fde6dd 0 12px, #fbfaf6 12px 24px); }",
+              "highlight": true,
+              "provenanceId": "pat"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Layer two repeating-linear-gradients separated by a comma to build a grid or check pattern.",
+        "starterHtml": "<div class=\"pattern\"></div>",
+        "starterCss": ".pattern {\n  height: 140px; border-radius: 10px; border: 1.5px solid #1f1d1a;\n  background-image:\n    repeating-linear-gradient(90deg, rgba(232,113,79,0.2) 0 16px, transparent 16px 32px),\n    repeating-linear-gradient(0deg, rgba(46,147,135,0.2) 0 16px, transparent 16px 32px);\n}",
+        "exercises": [
+          "Change the repeating stripe width from 12px to 8px.",
+          "Tilt stripes from 45deg to -45deg.",
+          "Add a second gradient layer for a subtle grid texture."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "repeating-linear-gradient(...)",
+          "meaning": "Repeats a gradient slice infinitely to form stripes or grid lines.",
+          "example": "background: repeating-linear-gradient(45deg, #fde6dd 0 10px, #fff 10px 20px);",
+          "kind": "css"
+        },
+        {
+          "syntax": "Multiple backgrounds",
+          "meaning": "Comma-separated background layers stacked top-to-bottom.",
+          "example": "background-image: linear-gradient(...), linear-gradient(...);",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Striped and checked patterns",
+        "prompt": "Style .pattern using at least two comma-separated repeating-linear-gradient() layers to create a woven/checked pattern.",
+        "hint": "Set background-image with two repeating-linear-gradient(...) layers (e.g. 90deg and 0deg) separated by a comma.",
+        "starterHtml": "<div class=\"pattern\"></div>",
+        "starterCss": ".pattern { height: 140px; border: 1.5px solid #1f1d1a; border-radius: 10px; }",
+        "solutionHtml": "<div class=\"pattern\"></div>",
+        "solutionCss": ".pattern {\n  height: 140px;\n  border: 1.5px solid #1f1d1a;\n  border-radius: 10px;\n  background-image:\n    repeating-linear-gradient(90deg, rgba(232, 113, 79, 0.25) 0 16px, transparent 16px 32px),\n    repeating-linear-gradient(0deg, rgba(46, 147, 135, 0.25) 0 16px, transparent 16px 32px);\n}",
+        "checks": [
+          {
+            "id": "chk-rep",
+            "label": "Uses repeating-linear-gradient()",
+            "type": "computed",
+            "selector": ".pattern",
+            "property": "background-image",
+            "includes": "repeating-linear-gradient"
+          },
+          {
+            "id": "chk-multi",
+            "label": "Layers multiple repeating-linear-gradients",
+            "type": "cssText",
+            "pattern": "repeating-linear-gradient[\\s\\S]*,[\\s\\S]*repeating-linear-gradient"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-14-gradient-text",
+      "slug": "gradient-text",
+      "chapterId": "ch-14",
+      "chapterNumber": "14",
+      "chapterTitle": "Gradients",
+      "title": "Gradient text",
+      "summary": "Turn plain bold headlines into shimmering gradient logos by clipping background-image onto text glyphs with background-clip: text.",
+      "keywords": [
+        "background-clip",
+        "-webkit-background-clip",
+        "color: transparent",
+        "gradient text"
+      ],
+      "steps": [
+        {
+          "id": "gt-s1",
+          "title": "Clip background to text + make text fill transparent",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Normally gradients fill behind text—but with 3 CSS lines you can pour a colorful gradient directly *inside* the letters of a headline!",
+            "**Small details:** Put your gradient in `background-image`, clip the background strictly to the letter outlines (`-webkit-background-clip: text; background-clip: text;`), and set `color: transparent` so the gradient shines straight through!",
+            "**Watch out:** Always include a readable fallback color or keep `-webkit-background-clip: text` prefixed alongside `background-clip: text` for full browser support."
+          ],
+          "legend": [
+            {
+              "label": "background-clip: text",
+              "tone": "b"
+            },
+            {
+              "label": "color: transparent",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "gt-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "g1",
+                  "label": "background-image: linear-gradient(90deg, #e8714f, #2e9387);",
+                  "provenanceId": "logo",
+                  "state": "idle"
+                },
+                {
+                  "id": "g2",
+                  "label": "-webkit-background-clip: text; background-clip: text;",
+                  "provenanceId": "logo",
+                  "state": "added"
+                },
+                {
+                  "id": "g3",
+                  "label": "color: transparent;",
+                  "provenanceId": "logo",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "gradient",
+            "metricPill": "background-clip: text",
+            "gradient": {
+              "kind": "linear",
+              "angle": 90,
+              "stops": [
+                {
+                  "color": "#e8714f",
+                  "position": 0
+                },
+                {
+                  "color": "#2e9387",
+                  "position": 100
+                }
+              ],
+              "label": "Clipped Logo Gradient",
+              "provenanceId": "logo"
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/logo",
+            "statusText": "✓ Gradient clipped crisply inside typography",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "h1",
+                "text": "LOGICLADDER",
+                "badge": "text-clip",
+                "provenanceId": "logo",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "clip: text",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "background-clip",
+              "value": "text",
+              "origin": ".logo",
+              "provenanceId": "logo",
+              "state": "changed"
+            },
+            {
+              "property": "color",
+              "value": "transparent",
+              "origin": ".logo",
+              "provenanceId": "logo",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".logo { background-image: linear-gradient(90deg, #e8714f, #2e9387);",
+              "provenanceId": "logo"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "  -webkit-background-clip: text; background-clip: text; color: transparent; }",
+              "highlight": true,
+              "provenanceId": "logo"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Change the gradient colors on .glow-logo.",
+        "starterHtml": "<h1 class=\"glow-logo\">GRADIENT LOGO</h1>",
+        "starterCss": ".glow-logo {\n  font-size: 32px; font-weight: 800;\n  background-image: linear-gradient(90deg, #e8714f, #2e9387);\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n}",
+        "exercises": [
+          "Swap the two colors inside background-image: linear-gradient(...).",
+          "Temporarily comment out color: transparent to see why both rules are required.",
+          "Increase font-size to make the gradient shimmer stand out."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "background-clip: text",
+          "meaning": "Clips the element's background image/gradient strictly to its text glyphs.",
+          "example": "-webkit-background-clip: text;\nbackground-clip: text;",
+          "kind": "css"
+        },
+        {
+          "syntax": "color: transparent",
+          "meaning": "Hides solid ink color so the clipped background gradient shows through.",
+          "example": "color: transparent;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Glowing logo text",
+        "prompt": "Apply a linear-gradient to .logo-text, clip it with -webkit-background-clip: text and background-clip: text, and set color: transparent.",
+        "hint": "Add background-image: linear-gradient(...); -webkit-background-clip: text; background-clip: text; color: transparent; to .logo-text.",
+        "starterHtml": "<h1 class=\"logo-text\">STUDIO</h1>",
+        "starterCss": ".logo-text { font-size: 36px; font-weight: 800; }",
+        "solutionHtml": "<h1 class=\"logo-text\">STUDIO</h1>",
+        "solutionCss": ".logo-text {\n  font-size: 36px;\n  font-weight: 800;\n  background-image: linear-gradient(90deg, #e8714f, #2e9387);\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n}",
+        "checks": [
+          {
+            "id": "chk-grad",
+            "label": ".logo-text has gradient background-image",
+            "type": "computed",
+            "selector": ".logo-text",
+            "property": "background-image",
+            "includes": "gradient"
+          },
+          {
+            "id": "chk-clip",
+            "label": "Includes -webkit-background-clip: text",
+            "type": "cssText",
+            "pattern": "-webkit-background-clip:\\s*text"
+          },
+          {
+            "id": "chk-trans",
+            "label": ".logo-text sets color: transparent",
+            "type": "computed",
+            "selector": ".logo-text",
+            "property": "color",
+            "equals": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      }
+    }
+  ]
+}

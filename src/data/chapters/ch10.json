@@ -1,0 +1,1201 @@
+{
+  "id": "ch-10",
+  "number": "10",
+  "title": "Colours and Typography",
+  "description": "Style readable typography, HSL colors, opacity, alignment, and hero backgrounds.",
+  "lessons": [
+    {
+      "id": "css-10-colours",
+      "slug": "colours",
+      "chapterId": "ch-10",
+      "chapterNumber": "10",
+      "chapterTitle": "Colours and Typography",
+      "title": "Colours",
+      "summary": "Pick clean foreground and background colors easily using hsl() (hue, saturation, lightness) and control transparency with opacity.",
+      "keywords": [
+        "color",
+        "background-color",
+        "hsl",
+        "opacity",
+        "theme"
+      ],
+      "steps": [
+        {
+          "id": "col-s1",
+          "title": "Combine HSL colors with crisp foreground contrast",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** `hsl()` stands for **Hue, Saturation, Lightness**—a super human-friendly color system where picking lighter or darker matching shades takes 1 number tweak.",
+            "**Small details:** Hue (`0–360`) picks the color wheel angle (`173` = teal); Saturation (`0%–100%`) picks richness; Lightness (`0%–100%`) shifts from black to pastel white. Keeping hue locked while changing lightness guarantees harmonious backgrounds and text!",
+            "**Beginner tip:** Always keep high contrast between `background-color` and `color` (light background `90%` + dark text `24%`) so text stays crisp and easy to read."
+          ],
+          "legend": [
+            {
+              "label": "Foreground color",
+              "tone": "a"
+            },
+            {
+              "label": "HSL background",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "col-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": "background-color: hsl(173, 45%, 90%);",
+                  "provenanceId": "bg",
+                  "state": "added"
+                },
+                {
+                  "id": "c2",
+                  "label": "color: hsl(173, 55%, 24%);",
+                  "provenanceId": "fg",
+                  "state": "active"
+                },
+                {
+                  "id": "c3",
+                  "label": "opacity: 0.9;",
+                  "provenanceId": "op",
+                  "state": "idle"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "HSL(173°, 45%, 90%)",
+            "box": {
+              "elementLabel": ".profile-card",
+              "provenanceId": "bg",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 220,
+                "height": 64
+              },
+              "padding": {
+                "top": 14,
+                "right": 14,
+                "bottom": 14,
+                "left": 14
+              },
+              "border": {
+                "top": 2,
+                "right": 2,
+                "bottom": 2,
+                "left": 2
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 220
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/card",
+            "statusText": "✓ High-contrast HSL card theme",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Maya Lin",
+                "subtext": "HSL Teal Theme",
+                "provenanceId": "bg",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "HSL + opacity",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "background-color",
+              "value": "hsl(173, 45%, 90%)",
+              "origin": ".card",
+              "provenanceId": "bg",
+              "state": "changed"
+            },
+            {
+              "property": "color",
+              "value": "hsl(173, 55%, 24%)",
+              "origin": ".card",
+              "provenanceId": "fg",
+              "state": "changed"
+            },
+            {
+              "property": "opacity",
+              "value": "0.9",
+              "origin": ".muted",
+              "provenanceId": "op"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".card {",
+              "provenanceId": "bg"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "  background-color: hsl(173, 45%, 90%);",
+              "highlight": true,
+              "provenanceId": "bg"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": "  color: hsl(173, 55%, 24%);",
+              "highlight": true,
+              "provenanceId": "fg"
+            },
+            {
+              "no": 4,
+              "lang": "css",
+              "text": "}",
+              "provenanceId": "bg"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Adjust hue (0-360), lightness, and opacity on .card.",
+        "starterHtml": "<div class=\"card\">\n  <h3>Alex Chen</h3>\n  <p class=\"bio\">UI Engineer</p>\n</div>",
+        "starterCss": ".card {\n  background-color: hsl(14, 80%, 93%);\n  color: hsl(14, 65%, 28%);\n  padding: 16px;\n  border-radius: 12px;\n}\n.bio { opacity: 0.8; }",
+        "exercises": [
+          "Adjust the first hsl() hue number (0–360) to pick blue (210) or coral (15).",
+          "Lower lightness on background and raise lightness on color for dark cards.",
+          "Test opacity: 0.75 on a badge."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "color",
+          "meaning": "Sets the text (foreground) color.",
+          "example": "color: #1f1d1a;",
+          "kind": "css"
+        },
+        {
+          "syntax": "background-color",
+          "meaning": "Fills behind content and padding with a solid color.",
+          "example": "background-color: #d7eeea;",
+          "kind": "css"
+        },
+        {
+          "syntax": "hsl(H, S%, L%)",
+          "meaning": "Human-friendly color format: Hue (0-360), Saturation %, Lightness %.",
+          "example": "color: hsl(173, 52%, 38%);",
+          "kind": "css"
+        },
+        {
+          "syntax": "opacity",
+          "meaning": "Transparency of the whole element from 0 (invisible) to 1 (solid).",
+          "example": "opacity: 0.75;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Theme a profile card",
+        "prompt": "Style .profile with an HSL background-color, a dark readable color, and give .subtitle opacity: 0.75.",
+        "hint": "Use background-color: hsl(173, 45%, 90%); color: hsl(173, 55%, 22%); on .profile and opacity: 0.75; on .subtitle.",
+        "starterHtml": "<div class=\"profile\">\n  <h2>Samira</h2>\n  <p class=\"subtitle\">Product Designer</p>\n</div>",
+        "starterCss": ".profile { padding: 14px; border-radius: 10px; }",
+        "solutionHtml": "<div class=\"profile\">\n  <h2>Samira</h2>\n  <p class=\"subtitle\">Product Designer</p>\n</div>",
+        "solutionCss": ".profile {\n  padding: 14px;\n  border-radius: 10px;\n  background-color: hsl(173, 45%, 90%);\n  color: hsl(173, 55%, 22%);\n}\n.subtitle { opacity: 0.75; }",
+        "checks": [
+          {
+            "id": "chk-bg",
+            "label": ".profile sets an HSL background-color",
+            "type": "cssText",
+            "pattern": "background-color:\\s*hsl\\("
+          },
+          {
+            "id": "chk-col",
+            "label": ".profile sets custom text color",
+            "type": "computed",
+            "selector": ".profile",
+            "property": "color",
+            "notEquals": "rgb(31, 29, 26)"
+          },
+          {
+            "id": "chk-op",
+            "label": ".subtitle has opacity: 0.75",
+            "type": "computed",
+            "selector": ".subtitle",
+            "property": "opacity",
+            "equals": "0.75"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-10-fonts",
+      "slug": "fonts",
+      "chapterId": "ch-10",
+      "chapterNumber": "10",
+      "chapterTitle": "Colours and Typography",
+      "title": "Fonts",
+      "summary": "Make articles comfortable to read by pairing clean font-family fallback stacks with 16px+ font-size, bold font-weight, and airy line-height.",
+      "keywords": [
+        "font-family",
+        "font-size",
+        "font-weight",
+        "line-height"
+      ],
+      "steps": [
+        {
+          "id": "fn-s1",
+          "title": "Pair comfortable font-size (16px+) with generous line-height (1.6)",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Great typography feels effortless to read—letters shouldn't feel squished together vertically or depend on one risky font installed on the user's computer.",
+            "**Small details:** `font-family: Georgia, serif` gives a fallback if the primary font fails; `font-size: 16px` gives comfortable body reading size; `line-height: 1.6` adds generous breathing room between wrapped lines.",
+            "**Beginner tip:** Always write `line-height` as a plain unitless number (`1.6`, NOT `1.6px`!) so it scales naturally if headings or text resize."
+          ],
+          "legend": [
+            {
+              "label": "Type scale",
+              "tone": "a"
+            },
+            {
+              "label": "Line spacing",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "fn-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "f1",
+                  "label": "font-family: Georgia, serif;",
+                  "provenanceId": "art",
+                  "state": "idle"
+                },
+                {
+                  "id": "f2",
+                  "label": "font-size: 16px; line-height: 1.6;",
+                  "provenanceId": "body",
+                  "state": "added"
+                },
+                {
+                  "id": "f3",
+                  "label": "h1 { font-weight: 700; }",
+                  "provenanceId": "head",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "16px · line-height 1.6",
+            "root": {
+              "id": "art",
+              "tag": "article",
+              "provenanceId": "art",
+              "children": [
+                {
+                  "id": "h",
+                  "tag": "h1",
+                  "detail": "weight: 700",
+                  "provenanceId": "head",
+                  "highlight": "active"
+                },
+                {
+                  "id": "p",
+                  "tag": "p",
+                  "detail": "16px / 1.6",
+                  "provenanceId": "body",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/article",
+            "statusText": "✓ Comfortable readable rhythm",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "article",
+                "text": "Readable Essay",
+                "subtext": "16px body with 1.6 line-height",
+                "provenanceId": "body",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "1.6 line-height",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "font-size",
+              "value": "16px",
+              "origin": "p",
+              "provenanceId": "body",
+              "state": "changed"
+            },
+            {
+              "property": "line-height",
+              "value": "25.6px (1.6)",
+              "origin": "p",
+              "provenanceId": "body",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": "article { font-family: Georgia, serif; }",
+              "provenanceId": "art"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "p { font-size: 16px; line-height: 1.6; }",
+              "highlight": true,
+              "provenanceId": "body"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Adjust font-size and line-height on .article to test readability.",
+        "starterHtml": "<article class=\"article\">\n  <h1>Good Typography</h1>\n  <p>Generous line-height gives your reader's eyes room to track smoothly across every line.</p>\n</article>",
+        "starterCss": ".article { font-family: Georgia, serif; max-width: 340px; }\n.article p { font-size: 16px; line-height: 1.6; }",
+        "exercises": [
+          "Switch font-family between serif (Georgia, serif) and sans-serif stacks.",
+          "Adjust line-height from 1.2 to 1.7 and notice reading comfort.",
+          "Change font-weight between 400 and 700 on headings."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "font-family",
+          "meaning": "Ordered fallback stack of fonts for text.",
+          "example": "font-family: Inter, sans-serif;",
+          "kind": "css"
+        },
+        {
+          "syntax": "font-size",
+          "meaning": "Height of the text glyphs (e.g., 16px or 1.2rem).",
+          "example": "font-size: 16px;",
+          "kind": "css"
+        },
+        {
+          "syntax": "font-weight",
+          "meaning": "Thickness from 100 (thin) to 900 (black); 400 normal, 700 bold.",
+          "example": "font-weight: 700;",
+          "kind": "css"
+        },
+        {
+          "syntax": "line-height",
+          "meaning": "Vertical spacing per line of text; unitless numbers (1.5–1.7) scale cleanly.",
+          "example": "line-height: 1.6;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Make an article readable",
+        "prompt": "Give .article a Georgia, serif font-family, give .article h1 font-weight: 700, and set .article p to font-size: 18px with line-height: 1.6 (28.8px).",
+        "hint": "Set font-family: Georgia, serif; on .article, font-weight: 700; on .article h1, and font-size: 18px; line-height: 1.6; on .article p.",
+        "starterHtml": "<article class=\"article\">\n  <h1>Design Notes</h1>\n  <p>Typography shapes how effortless a page feels to read.</p>\n</article>",
+        "starterCss": ".article { max-width: 340px; }\n.article p { font-size: 12px; line-height: 1; }",
+        "solutionHtml": "<article class=\"article\">\n  <h1>Design Notes</h1>\n  <p>Typography shapes how effortless a page feels to read.</p>\n</article>",
+        "solutionCss": ".article { max-width: 340px; font-family: Georgia, serif; }\n.article h1 { font-weight: 700; }\n.article p { font-size: 18px; line-height: 1.6; }",
+        "checks": [
+          {
+            "id": "chk-ff",
+            "label": ".article sets Georgia font-family",
+            "type": "computed",
+            "selector": ".article",
+            "property": "font-family",
+            "includes": "Georgia"
+          },
+          {
+            "id": "chk-fs",
+            "label": ".article p has font-size: 18px",
+            "type": "computed",
+            "selector": ".article p",
+            "property": "font-size",
+            "equals": "18px"
+          },
+          {
+            "id": "chk-lh",
+            "label": ".article p has generous line-height (>= 26px)",
+            "type": "computed",
+            "selector": ".article p",
+            "property": "line-height",
+            "minNumericPx": 26
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-10-text-styling",
+      "slug": "text-styling",
+      "chapterId": "ch-10",
+      "chapterNumber": "10",
+      "chapterTitle": "Colours and Typography",
+      "title": "Text styling",
+      "summary": "Polish headings and paragraphs with text-align, uppercase text-transform, letter-spacing, word-spacing, text-indent, text-decoration, and ... ellipsis truncation.",
+      "keywords": [
+        "text-align",
+        "text-transform",
+        "letter-spacing",
+        "text-decoration",
+        "word-spacing",
+        "text-indent",
+        "text-overflow",
+        "poster"
+      ],
+      "steps": [
+        {
+          "id": "ts-s1",
+          "title": "Center, uppercase, and track out poster typography",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Small tweaks to alignment, capitalization, and letter gaps can instantly turn plain text into crisp poster or badge typography.",
+            "**Small details:** `text-align: center` centers text inside its box; `text-transform: uppercase` turns letters into ALL CAPS via CSS without editing HTML; `letter-spacing: 4px` spreads letters neatly apart.",
+            "**Beginner tip:** Add generous `letter-spacing` whenever styling uppercase labels or eyebrows—uppercase letters packed tightly are hard to read."
+          ],
+          "legend": [
+            {
+              "label": "Alignment & case",
+              "tone": "a"
+            },
+            {
+              "label": "Letter & word spacing",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ts-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "t1",
+                  "label": "text-align: center;",
+                  "provenanceId": "poster",
+                  "state": "idle"
+                },
+                {
+                  "id": "t2",
+                  "label": "text-transform: uppercase; letter-spacing: 4px;",
+                  "provenanceId": "poster",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "uppercase · +4px tracking",
+            "box": {
+              "elementLabel": "h1.poster",
+              "provenanceId": "poster",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 240,
+                "height": 56
+              },
+              "padding": {
+                "top": 12,
+                "right": 12,
+                "bottom": 12,
+                "left": 12
+              },
+              "border": {
+                "top": 2,
+                "right": 2,
+                "bottom": 2,
+                "left": 2
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 240
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/poster",
+            "statusText": "✓ Centered, uppercase, wide-tracked display type",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "h1",
+                "text": "SUMMER SHOW",
+                "badge": "uppercase",
+                "provenanceId": "poster",
+                "tone": "a",
+                "style": {
+                  "textAlign": "center",
+                  "letterSpacing": "3px"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "text styling",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "text-align",
+              "value": "center",
+              "origin": "h1.poster",
+              "provenanceId": "poster"
+            },
+            {
+              "property": "text-transform",
+              "value": "uppercase",
+              "origin": "h1.poster",
+              "provenanceId": "poster",
+              "state": "changed"
+            },
+            {
+              "property": "letter-spacing",
+              "value": "4px",
+              "origin": "h1.poster",
+              "provenanceId": "poster",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": "h1.poster { text-align: center; text-transform: uppercase; letter-spacing: 4px; }",
+              "highlight": true,
+              "provenanceId": "poster"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "ts-s2",
+          "title": "Control text-decoration, word-spacing, text-indent & ellipsis",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** CSS also gives you fine control over underlines, spacing between words, opening paragraph indents, and `...` cutoff on long titles.",
+            "**Small details:** `text-decoration: none` strips default underlines from links; `word-spacing: 2px` widens gaps between words; `text-indent: 24px` indents the first line of a paragraph. To trim overflowing text with `...`, pair `white-space: nowrap; overflow: hidden; text-overflow: ellipsis;`. ",
+            "**Watch out:** `text-overflow: ellipsis` ONLY shows `...` if you also include `white-space: nowrap` and `overflow: hidden`!"
+          ],
+          "legend": [
+            {
+              "label": "text-decoration / indent",
+              "tone": "b"
+            },
+            {
+              "label": "text-overflow: ellipsis",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ts-css-2",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "t3",
+                  "label": "a { text-decoration: none; }",
+                  "provenanceId": "dec",
+                  "state": "added"
+                },
+                {
+                  "id": "t4",
+                  "label": "p { text-indent: 24px; word-spacing: 2px; }",
+                  "provenanceId": "ind",
+                  "state": "idle"
+                },
+                {
+                  "id": "t5",
+                  "label": ".clip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+                  "provenanceId": "clip",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "text-decoration + ellipsis",
+            "box": {
+              "elementLabel": ".clip (1-line ellipsis)",
+              "provenanceId": "clip",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 200,
+                "height": 42
+              },
+              "padding": {
+                "top": 8,
+                "right": 8,
+                "bottom": 8,
+                "left": 8
+              },
+              "border": {
+                "top": 1,
+                "right": 1,
+                "bottom": 1,
+                "left": 1
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 200
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/text-props",
+            "statusText": "✓ Clean links, paragraph indent & ... ellipsis",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "a",
+                "text": "Clean Link (no underline)",
+                "provenanceId": "dec",
+                "tone": "b"
+              },
+              {
+                "id": "n2",
+                "tag": "p",
+                "text": "Long headline truncated...",
+                "badge": "ellipsis",
+                "provenanceId": "clip",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "7 text props",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "text-decoration",
+              "value": "none",
+              "origin": "a",
+              "provenanceId": "dec",
+              "state": "changed"
+            },
+            {
+              "property": "text-overflow",
+              "value": "ellipsis",
+              "origin": ".clip",
+              "provenanceId": "clip",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": "a { text-decoration: none; }",
+              "highlight": true,
+              "provenanceId": "dec"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "p { text-indent: 24px; word-spacing: 2px; }",
+              "provenanceId": "ind"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": ".clip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+              "highlight": true,
+              "provenanceId": "clip"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Tweak text-transform, letter-spacing, text-decoration, and ellipsis truncation.",
+        "starterHtml": "<h1 class=\"poster-title\">Autumn Jazz</h1>\n<a class=\"clean-link\" href=\"#\">Read Program</a>\n<p class=\"clip\">A very long subtitle that truncates cleanly with an ellipsis.</p>",
+        "starterCss": ".poster-title { text-align: center; text-transform: uppercase; letter-spacing: 4px; }\n.clean-link { text-decoration: none; color: #2e9387; font-weight: 700; }\n.clip { width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+        "exercises": [
+          "Change letter-spacing from 4px to 8px on the poster headline.",
+          "Remove underlines on <a> with text-decoration: none.",
+          "Make .clip narrower (140px) to see white-space + text-overflow: ellipsis cut with ...."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "text-align / text-transform",
+          "meaning": "Aligns text (left/center/right) and transforms casing (uppercase/capitalize).",
+          "example": "text-align: center;\ntext-transform: uppercase;",
+          "kind": "css"
+        },
+        {
+          "syntax": "letter-spacing / word-spacing",
+          "meaning": "Adjusts horizontal space between characters or between whole words.",
+          "example": "letter-spacing: 3px;\nword-spacing: 4px;",
+          "kind": "css"
+        },
+        {
+          "syntax": "text-decoration",
+          "meaning": "Adds or removes underlines, overlines, or strikethrough lines.",
+          "example": "a { text-decoration: none; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "text-indent / text-overflow",
+          "meaning": "Indents the first line of text; ellipsis clips overflowing single-line text with '...'.",
+          "example": "text-overflow: ellipsis;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Poster heading",
+        "prompt": "Style .poster-head with text-align: center, text-transform: uppercase, letter-spacing: 3px, and remove the underline from .poster-link with text-decoration: none.",
+        "hint": "Add text-align: center; text-transform: uppercase; letter-spacing: 3px; inside .poster-head and text-decoration: none; inside .poster-link.",
+        "starterHtml": "<h1 class=\"poster-head\">Design Festival</h1>\n<a class=\"poster-link\" href=\"#\">Get Tickets</a>",
+        "starterCss": ".poster-head { padding: 16px; border: 2px solid #1f1d1a; }",
+        "solutionHtml": "<h1 class=\"poster-head\">Design Festival</h1>\n<a class=\"poster-link\" href=\"#\">Get Tickets</a>",
+        "solutionCss": ".poster-head {\n  padding: 16px;\n  border: 2px solid #1f1d1a;\n  text-align: center;\n  text-transform: uppercase;\n  letter-spacing: 3px;\n}\n.poster-link {\n  text-decoration: none;\n  color: #2e9387;\n}",
+        "checks": [
+          {
+            "id": "chk-ta",
+            "label": ".poster-head has text-align: center",
+            "type": "computed",
+            "selector": ".poster-head",
+            "property": "text-align",
+            "equals": "center"
+          },
+          {
+            "id": "chk-tt",
+            "label": ".poster-head has text-transform: uppercase",
+            "type": "computed",
+            "selector": ".poster-head",
+            "property": "text-transform",
+            "equals": "uppercase"
+          },
+          {
+            "id": "chk-ls",
+            "label": ".poster-head has letter-spacing: 3px",
+            "type": "computed",
+            "selector": ".poster-head",
+            "property": "letter-spacing",
+            "equals": "3px"
+          },
+          {
+            "id": "chk-td",
+            "label": ".poster-link removes underline with text-decoration: none",
+            "type": "computed",
+            "selector": ".poster-link",
+            "property": "text-decoration-line",
+            "equals": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-10-backgrounds",
+      "slug": "backgrounds",
+      "chapterId": "ch-10",
+      "chapterNumber": "10",
+      "chapterTitle": "Colours and Typography",
+      "title": "Backgrounds",
+      "summary": "Style full surfaces using background-color, smooth gradient background-image layers, soft box-shadow lift, and background-size/position/repeat for photos.",
+      "keywords": [
+        "background",
+        "background-image",
+        "background-size",
+        "background-position",
+        "background-repeat",
+        "box-shadow",
+        "hero"
+      ],
+      "steps": [
+        {
+          "id": "bg-s1",
+          "title": "Layer a gradient background-image and soft box-shadow",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** `background-image` isn't just for `.jpg` photos—it also paints smooth multi-color CSS gradients cleanly without downloading any image files.",
+            "**Small details:** `background-image: linear-gradient(135deg, #fde6dd, #d7eeea)` blends peach into soft mint diagonally, while `box-shadow: 0 12px 24px rgba(...)` adds a soft pillowy drop shadow underneath the banner.",
+            "**Beginner tip:** Setting a solid `background-color` alongside `background-image` guarantees readable text contrast even if a slow photo hasn't loaded yet."
+          ],
+          "legend": [
+            {
+              "label": "Gradient background",
+              "tone": "b"
+            },
+            {
+              "label": "Elevation shadow",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "bg-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "b1",
+                  "label": "background-image: linear-gradient(135deg, #fde6dd, #d7eeea);",
+                  "provenanceId": "hero",
+                  "state": "added"
+                },
+                {
+                  "id": "b2",
+                  "label": "box-shadow: 0 12px 24px rgba(0,0,0,0.12);",
+                  "provenanceId": "hero",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "gradient",
+            "metricPill": "135deg gradient + shadow",
+            "gradient": {
+              "kind": "linear",
+              "angle": 135,
+              "stops": [
+                {
+                  "color": "#fde6dd",
+                  "position": 0
+                },
+                {
+                  "color": "#d7eeea",
+                  "position": 100
+                }
+              ],
+              "label": ".hero-banner",
+              "provenanceId": "hero"
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/hero",
+            "statusText": "✓ Gradient surface + soft drop shadow",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "section",
+                "text": "Hero Banner",
+                "subtext": "Warm gradient + elevation",
+                "provenanceId": "hero",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "bg + shadow",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "background-image",
+              "value": "linear-gradient(...)",
+              "origin": ".hero",
+              "provenanceId": "hero",
+              "state": "changed"
+            },
+            {
+              "property": "box-shadow",
+              "value": "0 12px 24px rgba(...)",
+              "origin": ".hero",
+              "provenanceId": "hero"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".hero {",
+              "provenanceId": "hero"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "  background-image: linear-gradient(135deg, #fde6dd, #d7eeea);",
+              "highlight": true,
+              "provenanceId": "hero"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": "  box-shadow: 0 12px 24px rgba(31, 29, 26, 0.14);",
+              "highlight": true,
+              "provenanceId": "hero"
+            },
+            {
+              "no": 4,
+              "lang": "css",
+              "text": "}",
+              "provenanceId": "hero"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Paint"
+          ]
+        },
+        {
+          "id": "bg-s2",
+          "title": "Fit background photos cleanly with size, position & repeat",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** By default, a small background image tiles over and over like bathroom wallpaper! Three properties tame how background photos fit inside any card.",
+            "**Small details:** `background-repeat: no-repeat` turns tiling off; `background-position: center` centers the subject; `background-size: cover` fills the entire card cleanly without stretching (cropping edges if needed), while `contain` shrinks so 100% of the photo stays visible.",
+            "**Beginner tip:** Use `cover` for decorative banners/heroes, and `contain` for logos that must never have their edges cropped off."
+          ],
+          "legend": [
+            {
+              "label": "background-size: cover",
+              "tone": "b"
+            },
+            {
+              "label": "position & repeat",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "bg-css-2",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "s1",
+                  "label": "background-size: cover;",
+                  "provenanceId": "bg",
+                  "state": "added"
+                },
+                {
+                  "id": "s2",
+                  "label": "background-position: center;",
+                  "provenanceId": "bg",
+                  "state": "active"
+                },
+                {
+                  "id": "s3",
+                  "label": "background-repeat: no-repeat;",
+                  "provenanceId": "bg",
+                  "state": "idle"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "cover · center · no-repeat",
+            "box": {
+              "elementLabel": ".banner (background-size: cover)",
+              "provenanceId": "bg",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 240,
+                "height": 76
+              },
+              "padding": {
+                "top": 12,
+                "right": 12,
+                "bottom": 12,
+                "left": 12
+              },
+              "border": {
+                "top": 1.5,
+                "right": 1.5,
+                "bottom": 1.5,
+                "left": 1.5
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 240
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/bg-cover",
+            "statusText": "✓ Centered non-repeating cover background",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "section",
+                "text": "Cover Banner",
+                "badge": "no-repeat · center",
+                "provenanceId": "bg",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "cover + center",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "background-size",
+              "value": "cover",
+              "origin": ".banner",
+              "provenanceId": "bg",
+              "state": "changed"
+            },
+            {
+              "property": "background-position",
+              "value": "50% 50% (center)",
+              "origin": ".banner",
+              "provenanceId": "bg"
+            },
+            {
+              "property": "background-repeat",
+              "value": "no-repeat",
+              "origin": ".banner",
+              "provenanceId": "bg"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".banner { background-size: cover; background-position: center; background-repeat: no-repeat; }",
+              "highlight": true,
+              "provenanceId": "bg"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Test background-size (cover vs contain), background-position, and background-repeat on a real landscape backdrop.",
+        "starterHtml": "<section class=\"hero\">\n  <div class=\"hero-overlay\">\n    <h1>Launch Faster</h1>\n    <p>Layered over mountain-hero.svg</p>\n  </div>\n</section>",
+        "starterCss": ".hero {\n  padding: 28px;\n  border-radius: 14px;\n  background-image: url(\"/assets/images/mountain-hero.svg\");\n  background-size: cover;\n  background-position: center;\n  background-repeat: no-repeat;\n  box-shadow: 0 12px 24px rgba(31, 29, 26, 0.16);\n}\n.hero-overlay {\n  background: rgba(255, 255, 255, 0.85);\n  padding: 12px 16px;\n  border-radius: 10px;\n}",
+        "exercises": [
+          "Switch background-size between cover and contain on .hero-photo.",
+          "Change background-position between center, top, and bottom.",
+          "Toggle background-repeat between no-repeat and repeat on a smaller container."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "background-image",
+          "meaning": "Applies an image or CSS gradient behind an element.",
+          "example": "background-image: linear-gradient(135deg, #fde6dd, #d7eeea);",
+          "kind": "css"
+        },
+        {
+          "syntax": "background-size: cover / contain",
+          "meaning": "cover fills the entire box (cropping edges); contain fits the full image inside.",
+          "example": "background-size: cover;",
+          "kind": "css"
+        },
+        {
+          "syntax": "background-position / repeat",
+          "meaning": "Positions the background (e.g., center) and stops tiling with no-repeat.",
+          "example": "background-position: center;\nbackground-repeat: no-repeat;",
+          "kind": "css"
+        },
+        {
+          "syntax": "box-shadow",
+          "meaning": "Adds outer (or inset) elevation shadows around a box.",
+          "example": "box-shadow: 0 8px 20px rgba(0,0,0,0.12);",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Hero banner",
+        "prompt": "Style .hero with a linear-gradient background-image, background-size: cover, background-repeat: no-repeat, and a non-none box-shadow.",
+        "hint": "Add background-image: linear-gradient(135deg, #fde6dd, #d7eeea); background-size: cover; background-repeat: no-repeat; and box-shadow: 0 10px 20px rgba(0,0,0,0.15); on .hero.",
+        "starterHtml": "<section class=\"hero\"><h1>Hero Banner</h1></section>",
+        "starterCss": ".hero { padding: 24px; border-radius: 12px; }",
+        "solutionHtml": "<section class=\"hero\"><h1>Hero Banner</h1></section>",
+        "solutionCss": ".hero {\n  padding: 24px;\n  border-radius: 12px;\n  background-image: linear-gradient(135deg, #fde6dd, #d7eeea);\n  background-size: cover;\n  background-repeat: no-repeat;\n  box-shadow: 0 10px 20px rgba(31, 29, 26, 0.15);\n}",
+        "checks": [
+          {
+            "id": "chk-bg",
+            "label": ".hero uses a gradient background-image",
+            "type": "computed",
+            "selector": ".hero",
+            "property": "background-image",
+            "includes": "gradient"
+          },
+          {
+            "id": "chk-sz",
+            "label": ".hero uses background-size: cover",
+            "type": "computed",
+            "selector": ".hero",
+            "property": "background-size",
+            "equals": "cover"
+          },
+          {
+            "id": "chk-rp",
+            "label": ".hero uses background-repeat: no-repeat",
+            "type": "computed",
+            "selector": ".hero",
+            "property": "background-repeat",
+            "equals": "no-repeat"
+          },
+          {
+            "id": "chk-sh",
+            "label": ".hero has a box-shadow",
+            "type": "computed",
+            "selector": ".hero",
+            "property": "box-shadow",
+            "notEquals": "none"
+          }
+        ]
+      }
+    }
+  ]
+}

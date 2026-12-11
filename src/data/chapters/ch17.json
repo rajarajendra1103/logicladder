@@ -1,0 +1,1055 @@
+{
+  "id": "ch-17",
+  "number": "17",
+  "title": "More CSS and HTML",
+  "description": "Use modern relational selectors (:has, :is, :not, :where), custom form controls, pointer-events/user-select, @container/@supports/@layer, CSS scroll-snap, and SVG/picture embeds.",
+  "lessons": [
+    {
+      "id": "css-17-modern-selectors",
+      "slug": "modern-selectors",
+      "chapterId": "ch-17",
+      "chapterNumber": "17",
+      "chapterTitle": "More CSS and HTML",
+      "title": "Modern selectors",
+      "summary": "Style parent cards based on what's inside them with :has(), group rules neatly with :is() and zero-specificity :where(), and exclude classes with :not().",
+      "keywords": [
+        ":has",
+        ":is",
+        ":not",
+        ":where",
+        "modern selectors"
+      ],
+      "steps": [
+        {
+          "id": "ms-s1",
+          "title": "Style a parent .card based on its children with :has()",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** `:has()` works like a parent detector—letting you style an outer `.card` *only if* a `.badge` or `<img>` lives inside it!",
+            "**Small details:** `.card:has(.badge)` matches the parent `.card` conditionally. Meanwhile `:is(h2, h3)` shortens repetitive comma lists, `:where()` groups selectors with zero specificity weight, and `:not(.plain)` excludes specific elements cleanly.",
+            "**Beginner tip:** Use `:where()` inside base reset stylesheets so project `.classes` can override them effortlessly later."
+          ],
+          "legend": [
+            {
+              "label": "Parent matched by :has()",
+              "tone": "b"
+            },
+            {
+              "label": "Excluded by :not()",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ms-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "m1",
+                  "label": ".card:has(.badge) { border-color: #e8714f; }",
+                  "provenanceId": "has",
+                  "state": "added"
+                },
+                {
+                  "id": "m2",
+                  "label": ":is(h2, h3):not(.plain) { color: #1e6e64; }",
+                  "provenanceId": "is",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": ":has() parent selector",
+            "root": {
+              "id": "wrap",
+              "tag": "div",
+              "children": [
+                {
+                  "id": "c1",
+                  "tag": "div.card (has .badge!)",
+                  "provenanceId": "has",
+                  "highlight": "active",
+                  "children": [
+                    {
+                      "id": "b",
+                      "tag": "span.badge",
+                      "provenanceId": "has"
+                    }
+                  ]
+                },
+                {
+                  "id": "c2",
+                  "tag": "div.card (no badge)",
+                  "provenanceId": "is",
+                  "highlight": "dim"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/has",
+            "statusText": "✓ Parent .card styled conditionally via :has()",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Featured Card",
+                "badge": ":has(.badge)",
+                "provenanceId": "has",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "div",
+                "text": "Plain Card",
+                "provenanceId": "is",
+                "tone": "neutral"
+              }
+            ]
+          },
+          "inspectorBadge": ":has / :is / :not",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "border-color",
+              "value": "#e8714f",
+              "origin": ".card:has(.badge)",
+              "provenanceId": "has",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".card:has(.badge) { border-color: #e8714f; background: #fde6dd; }",
+              "highlight": true,
+              "provenanceId": "has"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ":is(h2, h3):not(.plain) { color: #1e6e64; }",
+              "provenanceId": "is"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Add or remove <span class=\"badge\"> inside the second card and watch its border update.",
+        "starterHtml": "<div class=\"card\"><span class=\"badge\">PRO</span><h3>Pro Plan</h3></div>\n<div class=\"card\"><h3>Free Plan</h3></div>",
+        "starterCss": ".card { border: 2px solid #d6d0c3; padding: 10px; border-radius: 8px; margin-bottom: 8px; }\n.card:has(.badge) { border-color: #e8714f; background: #fde6dd; }\n:is(h2, h3):not(.plain) { margin: 4px 0 0; }",
+        "exercises": [
+          "Add <span class=\"badge\"> inside the second card and watch :has(.badge) light it up.",
+          "Test grouping headings cleanly with :is(h2, h3).",
+          "Exclude one card using :not(.plain) and check :where() zero specificity."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": ":has(child)",
+          "meaning": "Matches a parent element only if it contains a matching descendant.",
+          "example": ".card:has(img) { padding: 0; }",
+          "kind": "css"
+        },
+        {
+          "syntax": ":is(a, b) / :where(a, b)",
+          "meaning": "Groups selectors cleanly; :where() contributes 0 specificity.",
+          "example": ":is(h1, h2) { margin-top: 0; }",
+          "kind": "css"
+        },
+        {
+          "syntax": ":not(sel)",
+          "meaning": "Excludes elements matching the inner selector.",
+          "example": "li:not(:last-child) { margin-bottom: 6px; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Style a card based on its content",
+        "prompt": "Use .card:has(.badge) to give cards containing .badge a coral border-color: rgb(232, 113, 79), and use :is() or :not() in your CSS.",
+        "hint": "Write .card:has(.badge) { border-color: rgb(232, 113, 79); } and :is(h2, h3):not(.muted) { color: #1e6e64; }.",
+        "starterHtml": "<div class=\"card featured\"><span class=\"badge\">NEW</span><h3>Card A</h3></div>\n<div class=\"card plain\"><h3>Card B</h3></div>",
+        "starterCss": ".card { border: 2px solid #d6d0c3; padding: 10px; border-radius: 8px; margin-bottom: 8px; }",
+        "solutionHtml": "<div class=\"card featured\"><span class=\"badge\">NEW</span><h3>Card A</h3></div>\n<div class=\"card plain\"><h3>Card B</h3></div>",
+        "solutionCss": ".card { border: 2px solid #d6d0c3; padding: 10px; border-radius: 8px; margin-bottom: 8px; }\n.card:has(.badge) { border-color: rgb(232, 113, 79); }\n:is(h2, h3):not(.muted) { color: #1e6e64; }",
+        "checks": [
+          {
+            "id": "chk-has",
+            "label": ".featured card matches :has(.badge) coral border",
+            "type": "computed",
+            "selector": ".featured",
+            "property": "border-top-color",
+            "equals": "rgb(232, 113, 79)"
+          },
+          {
+            "id": "chk-plain",
+            "label": ".plain card keeps default border color",
+            "type": "computed",
+            "selector": ".plain",
+            "property": "border-top-color",
+            "equals": "rgb(214, 208, 195)"
+          },
+          {
+            "id": "chk-isnot",
+            "label": "Uses :is() or :where() and :not()",
+            "type": "cssText",
+            "pattern": ":(is|where)\\([\\s\\S]*:not\\("
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-17-form-styling",
+      "slug": "form-styling",
+      "chapterId": "ch-17",
+      "chapterNumber": "17",
+      "chapterTitle": "More CSS and HTML",
+      "title": "Form styling",
+      "summary": "Customize native checkboxes and sliders in 1 line with accent-color, style :checked / :valid / :invalid states, and use user-select and pointer-events.",
+      "keywords": [
+        ":checked",
+        ":valid",
+        ":invalid",
+        "accent-color",
+        "toggle",
+        "pointer-events",
+        "user-select"
+      ],
+      "steps": [
+        {
+          "id": "fs-s1",
+          "title": "Style checked toggles and valid/invalid states with pure CSS",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Styling checkboxes used to take ugly workarounds—now 1 CSS line recolors native controls, and pseudo-classes handle toggle and validation colors automatically!",
+            "**Small details:** `accent-color: #e8714f` tints native checkboxes, radios, and range sliders in 1 line. `input:checked + span` styles labels when ticked; `:valid` / `:invalid` color inputs live; `user-select: none` prevents accidental text highlighting when double-clicking toggles; `pointer-events: none` lets clicks pass cleanly through decorative overlays.",
+            "**Beginner tip:** Pair `input[type='checkbox']:focus-visible` with an outer ring so keyboard users clearly see when a toggle has focus."
+          ],
+          "legend": [
+            {
+              "label": ":checked + accent-color",
+              "tone": "a"
+            },
+            {
+              "label": ":valid / :invalid",
+              "tone": "ok"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "fs-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "f1",
+                  "label": "input { accent-color: #e8714f; }",
+                  "provenanceId": "acc",
+                  "state": "added"
+                },
+                {
+                  "id": "f2",
+                  "label": "input:checked + span { color: #2e9387; font-weight: 700; }",
+                  "provenanceId": "chk",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "accent-color + :checked",
+            "root": {
+              "id": "lbl",
+              "tag": "label.toggle",
+              "children": [
+                {
+                  "id": "in",
+                  "tag": "input[type=checkbox]:checked",
+                  "provenanceId": "acc",
+                  "highlight": "active"
+                },
+                {
+                  "id": "sp",
+                  "tag": "span (via +)",
+                  "detail": "styled when checked",
+                  "provenanceId": "chk",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/forms",
+            "statusText": "✓ Custom accent-color + :checked/:valid states",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "[✓] Dark Mode Toggle",
+                "badge": "accent-color",
+                "provenanceId": "acc",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "form states",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "accent-color",
+              "value": "#e8714f",
+              "origin": "input",
+              "provenanceId": "acc",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": "input[type=\"checkbox\"] { accent-color: #e8714f; }",
+              "highlight": true,
+              "provenanceId": "acc"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "input:checked + span { font-weight: 700; color: #1e6e64; }",
+              "highlight": true,
+              "provenanceId": "chk"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Toggle the checkbox and type into the email input to test :checked and :valid/:invalid.",
+        "starterHtml": "<label class=\"toggle\">\n  <input type=\"checkbox\" checked />\n  <span>Notifications enabled</span>\n</label>\n<input type=\"email\" required value=\"hi@site.dev\" />",
+        "starterCss": "input { accent-color: #e8714f; }\n.toggle span { user-select: none; }\n.toggle input:checked + span { color: #2e9387; font-weight: 700; }\ninput[type='email']:valid { border: 2px solid #3f9a62; }\ninput[type='email']:invalid { border: 2px solid #d6544a; }\n.badge-overlay { pointer-events: none; }",
+        "exercises": [
+          "Toggle the checkbox to trigger input:checked + span styling.",
+          "Clear the email box to see :invalid red border appear live.",
+          "Change accent-color to #2e9387 or #6c47ff."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "accent-color",
+          "meaning": "Colors native checkboxes, radio buttons, and range sliders in one line.",
+          "example": "input { accent-color: #e8714f; }",
+          "kind": "css"
+        },
+        {
+          "syntax": ":checked",
+          "meaning": "Matches checked checkboxes or selected radio buttons.",
+          "example": "input:checked + label { font-weight: 700; }",
+          "kind": "css"
+        },
+        {
+          "syntax": ":valid / :invalid",
+          "meaning": "Matches form inputs passing or failing HTML5 validation.",
+          "example": "input:invalid { border-color: red; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "user-select / pointer-events",
+          "meaning": "user-select: none prevents accidental text selection on UI controls; pointer-events: none lets mouse clicks pass through overlays.",
+          "example": ".btn { user-select: none; } .hint { pointer-events: none; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Custom toggle switch",
+        "prompt": "Set accent-color: rgb(232, 113, 79) on .switch, style .switch:checked + .label to font-weight: 700, and include :valid / :invalid rules.",
+        "hint": "Use accent-color: rgb(232, 113, 79); on .switch, .switch:checked + .label { font-weight: 700; }, and input:valid / input:invalid.",
+        "starterHtml": "<label><input class=\"switch\" type=\"checkbox\" checked /> <span class=\"label\">Enable</span></label>\n<input type=\"email\" required value=\"test@example.com\" />",
+        "starterCss": ".label { color: #1f1d1a; }",
+        "solutionHtml": "<label><input class=\"switch\" type=\"checkbox\" checked /> <span class=\"label\">Enable</span></label>\n<input type=\"email\" required value=\"test@example.com\" />",
+        "solutionCss": ".switch { accent-color: rgb(232, 113, 79); }\n.switch:checked + .label { font-weight: 700; color: #2e9387; }\ninput:valid { border: 2px solid #3f9a62; }\ninput:invalid { border: 2px solid #d6544a; }",
+        "checks": [
+          {
+            "id": "chk-ac",
+            "label": ".switch uses accent-color rgb(232, 113, 79)",
+            "type": "computed",
+            "selector": ".switch",
+            "property": "accent-color",
+            "equals": "rgb(232, 113, 79)"
+          },
+          {
+            "id": "chk-ch",
+            "label": "Checked .label renders bold (700)",
+            "type": "computed",
+            "selector": ".label",
+            "property": "font-weight",
+            "equals": "700"
+          },
+          {
+            "id": "chk-val",
+            "label": "Includes :valid and :invalid rules",
+            "type": "cssText",
+            "pattern": ":valid[\\s\\S]*:invalid|:invalid[\\s\\S]*:valid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-17-containers",
+      "slug": "responsive-containers",
+      "chapterId": "ch-17",
+      "chapterNumber": "17",
+      "chapterTitle": "More CSS and HTML",
+      "title": "Responsive containers",
+      "summary": "Make components adapt to their own parent container's width with @container, guard new CSS with @supports, and manage cascade order with @layer.",
+      "keywords": [
+        "@container",
+        "container-type",
+        "inline-size",
+        "container queries",
+        "@supports",
+        "@layer"
+      ],
+      "steps": [
+        {
+          "id": "cq-s1",
+          "title": "Query a component's parent width via container-type: inline-size + @container",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** `@media` queries check the whole browser window—whereas **`@container`** lets a reusable card adapt to the width of *whatever sidebar or main slot holds it*!",
+            "**Small details:** Set `container-type: inline-size` on `.slot`, then write `@container (min-width: 280px) { .card { flex-direction: row; } }` so the card goes horizontal in wide mains and vertical in narrow sidebars! Guard modern features with `@supports (prop: val)` and lock cascade priority order via `@layer base, components;`.",
+            "**Beginner tip:** `@layer` order is decided at the very top (`@layer base, components;`)—later layers win over earlier layers even if the earlier selector had higher specificity!"
+          ],
+          "legend": [
+            {
+              "label": "container-type: inline-size",
+              "tone": "a"
+            },
+            {
+              "label": "@container layout",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "cq-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": ".slot { container-type: inline-size; }",
+                  "provenanceId": "slot",
+                  "state": "active"
+                },
+                {
+                  "id": "c2",
+                  "label": "@container (min-width: 280px) { .card { flex-direction: row; } }",
+                  "provenanceId": "card",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "flex",
+            "metricPill": "@container (min-width: 280px)",
+            "flex": {
+              "direction": "row",
+              "justifyContent": "flex-start",
+              "alignItems": "center",
+              "wrap": "nowrap",
+              "gap": 10,
+              "containerLabel": ".card inside wide .slot",
+              "provenanceId": "card",
+              "items": [
+                {
+                  "id": "i1",
+                  "label": "Thumb",
+                  "provenanceId": "card"
+                },
+                {
+                  "id": "i2",
+                  "label": "Text (adapts to parent)",
+                  "grow": 1,
+                  "provenanceId": "card",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/container-queries",
+            "statusText": "✓ Card adapts to parent container width",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Wide Slot → Row Card",
+                "badge": "@container",
+                "provenanceId": "card",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "container query",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "container-type",
+              "value": "inline-size",
+              "origin": ".slot",
+              "provenanceId": "slot",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".slot { container-type: inline-size; }",
+              "highlight": true,
+              "provenanceId": "slot"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "@container (min-width: 280px) { .card { flex-direction: row; } }",
+              "highlight": true,
+              "provenanceId": "card"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Resize .slot width (e.g. 220px vs 340px) to see the @container layout flip.",
+        "starterHtml": "<div class=\"slot\">\n  <div class=\"card\"><div class=\"thumb\">IMG</div><div><strong>Adaptive Card</strong><p>Matches parent width.</p></div></div>\n</div>",
+        "starterCss": "@layer base, components;\n@layer components {\n  .slot { container-type: inline-size; width: 320px; border: 1.5px dashed #1f1d1a; padding: 8px; }\n  .card { display: flex; flex-direction: column; gap: 10px; }\n  .thumb { background: #fde6dd; padding: 14px; border-radius: 8px; }\n  @supports (container-type: inline-size) {\n    @container (min-width: 260px) { .card { flex-direction: row; align-items: center; } }\n  }\n}",
+        "exercises": [
+          "Change .slot width between 220px and 340px to flip @container layout.",
+          "Check how @supports wraps container-type safely.",
+          "Observe how @layer components cleanly overrides @layer base."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "container-type: inline-size",
+          "meaning": "Marks an ancestor element as a queryable container for width.",
+          "example": ".slot { container-type: inline-size; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "@container (min-width: ...)",
+          "meaning": "Applies CSS to children based on the parent container's size rather than the full screen.",
+          "example": "@container (min-width: 300px) { .card { flex-direction: row; } }",
+          "kind": "css"
+        },
+        {
+          "syntax": "@supports (prop: val)",
+          "meaning": "Feature query that applies rules only if the browser supports a given CSS property.",
+          "example": "@supports (display: grid) { .layout { display: grid; } }",
+          "kind": "css"
+        },
+        {
+          "syntax": "@layer name",
+          "meaning": "Declares explicit cascade layers so base styles never accidentally override component utilities.",
+          "example": "@layer base, components; @layer base { h1 { margin: 0; } }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Card that adapts to its parent",
+        "prompt": "Set container-type: inline-size on .slot, and add an @container (min-width: 250px) rule switching .card to flex-direction: row.",
+        "hint": "Add container-type: inline-size; on .slot and @container (min-width: 250px) { .card { flex-direction: row; } }.",
+        "starterHtml": "<div class=\"slot\"><div class=\"card\"><div>Media</div><div>Details</div></div></div>",
+        "starterCss": ".slot { width: 320px; }\n.card { display: flex; flex-direction: column; gap: 8px; background: #d7eeea; padding: 10px; }",
+        "solutionHtml": "<div class=\"slot\"><div class=\"card\"><div>Media</div><div>Details</div></div></div>",
+        "solutionCss": ".slot { width: 320px; container-type: inline-size; }\n.card { display: flex; flex-direction: column; gap: 8px; background: #d7eeea; padding: 10px; }\n@container (min-width: 250px) {\n  .card { flex-direction: row; }\n}",
+        "checks": [
+          {
+            "id": "chk-ct",
+            "label": ".slot uses container-type: inline-size",
+            "type": "computed",
+            "selector": ".slot",
+            "property": "container-type",
+            "equals": "inline-size"
+          },
+          {
+            "id": "chk-cq",
+            "label": "Defines @container rule",
+            "type": "cssText",
+            "pattern": "@container\\s*\\("
+          },
+          {
+            "id": "chk-row",
+            "label": ".card resolves to flex-direction: row inside 320px .slot",
+            "type": "computed",
+            "selector": ".card",
+            "property": "flex-direction",
+            "equals": "row"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-17-scrolling",
+      "slug": "scrolling",
+      "chapterId": "ch-17",
+      "chapterNumber": "17",
+      "chapterTitle": "More CSS and HTML",
+      "title": "Scrolling",
+      "summary": "Create smooth, swipe-friendly horizontal carousels that snap cards cleanly into place using CSS scroll-snap—zero JavaScript!",
+      "keywords": [
+        "scroll-snap",
+        "scroll-behavior",
+        "carousel",
+        "smooth"
+      ],
+      "steps": [
+        {
+          "id": "sc-s1",
+          "title": "Snap slides cleanly into view with scroll-snap-type + scroll-snap-align",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Want a sleek horizontal card carousel that stops crisply on every slide—just like mobile app galleries—with zero JavaScript?",
+            "**Small details:** Put `overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;` on the scrollable track, and `scroll-snap-align: start;` on each slide. Whenever the user releases a swipe, the browser glides cleanly to the next slide edge!",
+            "**Beginner tip:** Give slides `flex: 0 0 100%` (or `85%` to peek the next card!) so they never shrink awkwardly inside the flex row."
+          ],
+          "legend": [
+            {
+              "label": "scroll-snap-type: x",
+              "tone": "a"
+            },
+            {
+              "label": "scroll-snap-align",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "sc-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "s1",
+                  "label": ".track { overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; }",
+                  "provenanceId": "trk",
+                  "state": "added"
+                },
+                {
+                  "id": "s2",
+                  "label": ".slide { scroll-snap-align: start; }",
+                  "provenanceId": "sld",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "flex",
+            "metricPill": "scroll-snap-type: x mandatory",
+            "flex": {
+              "direction": "row",
+              "justifyContent": "flex-start",
+              "alignItems": "stretch",
+              "wrap": "nowrap",
+              "gap": 10,
+              "containerLabel": ".carousel-track",
+              "provenanceId": "trk",
+              "items": [
+                {
+                  "id": "i1",
+                  "label": "Slide 1 (snap)",
+                  "basis": "110px",
+                  "provenanceId": "sld",
+                  "highlight": true
+                },
+                {
+                  "id": "i2",
+                  "label": "Slide 2 (snap)",
+                  "basis": "110px",
+                  "provenanceId": "sld",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/carousel",
+            "statusText": "✓ Zero-JS snapping carousel",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "[ Slide 1 ] [ Slide 2 → ]",
+                "badge": "scroll-snap",
+                "provenanceId": "trk",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "scroll-snap",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "scroll-snap-type",
+              "value": "x mandatory",
+              "origin": ".track",
+              "provenanceId": "trk",
+              "state": "changed"
+            },
+            {
+              "property": "scroll-snap-align",
+              "value": "start",
+              "origin": ".slide",
+              "provenanceId": "sld",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; }",
+              "highlight": true,
+              "provenanceId": "trk"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".slide { flex: 0 0 100%; scroll-snap-align: start; }",
+              "highlight": true,
+              "provenanceId": "sld"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Swipe or scroll horizontally inside the carousel preview.",
+        "starterHtml": "<div class=\"carousel\">\n  <div class=\"slide\" style=\"background:#fde6dd\">Slide 1</div>\n  <div class=\"slide\" style=\"background:#d7eeea\">Slide 2</div>\n  <div class=\"slide\" style=\"background:#fbeecf\">Slide 3</div>\n</div>",
+        "starterCss": ".carousel { display: flex; gap: 10px; width: 240px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; }\n.slide { flex: 0 0 220px; height: 110px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; scroll-snap-align: start; }",
+        "exercises": [
+          "Scroll horizontally across the slides and feel scroll-snap-align lock each card.",
+          "Switch scroll-snap-align between start and center.",
+          "Try scroll-snap-type: x proximity vs mandatory."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "scroll-snap-type: x mandatory",
+          "meaning": "Snaps horizontal scrolling cleanly onto child snap points.",
+          "example": "scroll-snap-type: x mandatory;",
+          "kind": "css"
+        },
+        {
+          "syntax": "scroll-snap-align: start / center",
+          "meaning": "Defines which edge of a child snaps into the container.",
+          "example": "scroll-snap-align: start;",
+          "kind": "css"
+        },
+        {
+          "syntax": "scroll-behavior: smooth",
+          "meaning": "Animates programmatic or #anchor scrolling smoothly.",
+          "example": "html { scroll-behavior: smooth; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Image carousel without JavaScript",
+        "prompt": "Build a snapping .carousel with overflow-x: auto, scroll-snap-type: x mandatory, scroll-behavior: smooth, and scroll-snap-align: start on .slide.",
+        "hint": "Set overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; on .carousel and scroll-snap-align: start; on .slide.",
+        "starterHtml": "<div class=\"carousel\"><div class=\"slide\">1</div><div class=\"slide\">2</div><div class=\"slide\">3</div></div>",
+        "starterCss": ".carousel { display: flex; gap: 8px; width: 220px; }\n.slide { flex: 0 0 200px; height: 100px; background: #d7eeea; display: grid; place-items: center; }",
+        "solutionHtml": "<div class=\"carousel\"><div class=\"slide\">1</div><div class=\"slide\">2</div><div class=\"slide\">3</div></div>",
+        "solutionCss": ".carousel {\n  display: flex;\n  gap: 8px;\n  width: 220px;\n  overflow-x: auto;\n  scroll-snap-type: x mandatory;\n  scroll-behavior: smooth;\n}\n.slide {\n  flex: 0 0 200px;\n  height: 100px;\n  background: #d7eeea;\n  display: grid;\n  place-items: center;\n  scroll-snap-align: start;\n}",
+        "checks": [
+          {
+            "id": "chk-sst",
+            "label": ".carousel sets scroll-snap-type: x mandatory",
+            "type": "computed",
+            "selector": ".carousel",
+            "property": "scroll-snap-type",
+            "includes": "mandatory"
+          },
+          {
+            "id": "chk-sb",
+            "label": ".carousel sets scroll-behavior: smooth",
+            "type": "computed",
+            "selector": ".carousel",
+            "property": "scroll-behavior",
+            "equals": "smooth"
+          },
+          {
+            "id": "chk-ssa",
+            "label": ".slide sets scroll-snap-align: start",
+            "type": "computed",
+            "selector": ".slide",
+            "property": "scroll-snap-align",
+            "equals": "start"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-17-embeds-graphics",
+      "slug": "embeds-and-graphics",
+      "chapterId": "ch-17",
+      "chapterNumber": "17",
+      "chapterTitle": "More CSS and HTML",
+      "title": "Embeds and graphics",
+      "summary": "Pick the right graphic tag every time: crisp <svg> vectors, responsive <picture> crops, pixel <canvas>, and <iframe> document embeds.",
+      "keywords": [
+        "iframe",
+        "svg",
+        "canvas",
+        "picture",
+        "graphics"
+      ],
+      "steps": [
+        {
+          "id": "eg-s1",
+          "title": "Choose <svg> for sharp vectors, <picture> for art direction, <canvas> for pixels, <iframe> for embeds",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** Web pages display 4 kinds of visuals—knowing which tag fits best keeps images sharp, fast, and accessible!",
+            "**Small details:** `<svg>` draws mathematical vector icons that never pixelate at any zoom; `<picture>` lets `<source media=\"...\">` serve cropped photos for narrow phones vs wide desktops; `<canvas>` gives JavaScript a live pixel bitmap surface; `<iframe>` safely embeds external maps or videos.",
+            "**Beginner tip:** Always add `title=\"...\"` on `<iframe>` elements so screen reader users know what the embedded frame contains before entering it."
+          ],
+          "legend": [
+            {
+              "label": "Vector <svg> & <picture>",
+              "tone": "a"
+            },
+            {
+              "label": "<canvas> & <iframe>",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "eg-src",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "e1",
+                  "label": "<svg viewBox=\"0 0 40 40\"><circle .../></svg>",
+                  "provenanceId": "svg",
+                  "state": "active"
+                },
+                {
+                  "id": "e2",
+                  "label": "<picture><source ...><img ...></picture>",
+                  "provenanceId": "pic",
+                  "state": "added"
+                },
+                {
+                  "id": "e3",
+                  "label": "<canvas width=\"120\" height=\"60\"></canvas>",
+                  "provenanceId": "cvs",
+                  "state": "idle"
+                },
+                {
+                  "id": "e4",
+                  "label": "<iframe title=\"Map\" src=\"about:blank\"></iframe>",
+                  "provenanceId": "ifr",
+                  "state": "idle"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "svg · picture · canvas · iframe",
+            "root": {
+              "id": "main",
+              "tag": "main",
+              "children": [
+                {
+                  "id": "sv",
+                  "tag": "svg",
+                  "detail": "vector shapes",
+                  "provenanceId": "svg",
+                  "highlight": "active"
+                },
+                {
+                  "id": "pc",
+                  "tag": "picture",
+                  "detail": "source + img",
+                  "provenanceId": "pic"
+                },
+                {
+                  "id": "cv",
+                  "tag": "canvas",
+                  "detail": "bitmap surface",
+                  "provenanceId": "cvs"
+                },
+                {
+                  "id": "if",
+                  "tag": "iframe",
+                  "detail": "nested document",
+                  "provenanceId": "ifr"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/media-mix",
+            "statusText": "✓ Mixed vector, responsive photo & embed",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "SVG + Picture + Canvas + Iframe",
+                "provenanceId": "svg",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "4 embed tags",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "<svg>",
+              "value": "crisp resolution-independent DOM",
+              "origin": "HTML5",
+              "provenanceId": "svg",
+              "state": "changed"
+            },
+            {
+              "property": "<iframe>",
+              "value": "always give title=\"...\"",
+              "origin": "accessibility",
+              "provenanceId": "ifr"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"20\" fill=\"#e8714f\" /></svg>",
+              "highlight": true,
+              "provenanceId": "svg"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<picture><source media=\"(min-width:600px)\" srcset=\"wide.png\" /><img src=\"small.png\" alt=\"Hero\" /></picture>",
+              "provenanceId": "pic"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Edit the SVG circle radius or fill color and inspect the mixed media page.",
+        "starterHtml": "<svg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\">\n  <circle cx=\"30\" cy=\"30\" r=\"22\" fill=\"#e8714f\" />\n</svg>\n<picture>\n  <source media=\"(min-width: 500px)\" srcset=\"/assets/images/card-wide.svg\" />\n  <img src=\"/assets/images/nature-card.svg\" width=\"220\" alt=\"Responsive artwork banner\" />\n</picture>\n<canvas width=\"120\" height=\"40\" style=\"border:1px solid #1f1d1a\"></canvas>",
+        "starterCss": "body { display: flex; flex-direction: column; gap: 10px; }",
+        "exercises": [
+          "Change the <svg> circle radius or fill color.",
+          "Inspect the <picture> artwork and <canvas> box dimensions.",
+          "Verify the <iframe> includes a clear title attribute."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<svg viewBox=\"...\">",
+          "meaning": "Inline scalable vector graphics that stay razor-sharp at any resolution.",
+          "example": "<svg width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"18\" /></svg>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<picture>",
+          "meaning": "Provides multiple <source> image formats or crops above a fallback <img>.",
+          "example": "<picture><source ...><img src=\"...\" alt=\"...\"></picture>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<canvas>",
+          "meaning": "Bitmap drawing surface for 2D/WebGL graphics.",
+          "example": "<canvas width=\"200\" height=\"100\"></canvas>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<iframe title=\"...\">",
+          "meaning": "Embeds another document or map inside a frame.",
+          "example": "<iframe title=\"Embed\" src=\"about:blank\"></iframe>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Mixed media page",
+        "prompt": "Include an inline <svg> with a shape (e.g. <circle> or <rect>), a <picture> wrapping an <img> with alt, a <canvas>, and an <iframe title=\"...\">.",
+        "hint": "Add <svg>...</svg>, <picture><img src=\"...\" alt=\"...\"></picture>, <canvas></canvas>, and <iframe title=\"Preview\"></iframe> inside <main>.",
+        "starterHtml": "<main>\n  <h2>Mixed Media</h2>\n  <svg width=\"40\" height=\"40\"></svg>\n</main>",
+        "starterCss": "main { display: flex; flex-direction: column; gap: 8px; }\ncanvas, iframe { border: 1px solid #d6d0c3; max-width: 240px; height: 60px; }",
+        "solutionHtml": "<main>\n  <h2>Mixed Media</h2>\n  <svg width=\"40\" height=\"40\" viewBox=\"0 0 40 40\"><circle cx=\"20\" cy=\"20\" r=\"16\" fill=\"#e8714f\" /></svg>\n  <picture><img src=\"/assets/images/card-wide.svg\" width=\"200\" alt=\"Responsive card\" /></picture>\n  <canvas width=\"120\" height=\"50\"></canvas>\n  <iframe title=\"Widget\" src=\"about:blank\"></iframe>\n</main>",
+        "solutionCss": "main { display: flex; flex-direction: column; gap: 8px; }\ncanvas, iframe { border: 1px solid #d6d0c3; max-width: 240px; height: 60px; }",
+        "checks": [
+          {
+            "id": "chk-svg",
+            "label": "Includes an <svg> with a shape inside",
+            "type": "selector",
+            "selector": "svg circle, svg rect, svg path"
+          },
+          {
+            "id": "chk-pic",
+            "label": "Includes <picture> with an <img alt>",
+            "type": "selector",
+            "selector": "picture img[alt]"
+          },
+          {
+            "id": "chk-cvs",
+            "label": "Includes a <canvas> element",
+            "type": "selector",
+            "selector": "canvas"
+          },
+          {
+            "id": "chk-ifr",
+            "label": "Includes an <iframe> with a title attribute",
+            "type": "attribute",
+            "selector": "iframe",
+            "attr": "title"
+          }
+        ]
+      }
+    }
+  ]
+}

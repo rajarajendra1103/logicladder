@@ -1,0 +1,1101 @@
+{
+  "id": "ch-11",
+  "number": "11",
+  "title": "Positioning",
+  "description": "Understand display flow modes, relative/absolute coordinates, sticky/fixed bars with z-index, and overflow clipping.",
+  "lessons": [
+    {
+      "id": "css-11-flow",
+      "slug": "flow",
+      "chapterId": "ch-11",
+      "chapterNumber": "11",
+      "chapterTitle": "Positioning",
+      "title": "Display & flow",
+      "summary": "See how elements flow across the page: full-width block, inline words, hybrid inline-block, inline-flex pills, and hiding elements via display: none vs visibility: hidden.",
+      "keywords": [
+        "display",
+        "block",
+        "inline",
+        "inline-block",
+        "display: none",
+        "inline-flex",
+        "visibility",
+        "flow"
+      ],
+      "steps": [
+        {
+          "id": "fl-s1",
+          "title": "inline ignores width/height; inline-block respects both on one line",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** Every element defaults to stacking vertically (`block`) or sitting side-by-side (`inline`). `inline-block` gives you the best of both worlds!",
+            "**Small details:** `block` tags (`<div>`, `<p>`) start on a new line and take full width; `inline` tags (`<span>`) stay on one line but ignore `width` and `height`; `inline-block` stays on the same line **and** obeys `width`, `height`, and top/bottom `padding`.",
+            "**Beginner tip:** Use `inline-block` for nav pills and tags—or switch straight to `inline-flex` when you also want to center an icon next to text."
+          ],
+          "legend": [
+            {
+              "label": "inline-block",
+              "tone": "b"
+            },
+            {
+              "label": "block / inline",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "fl-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "f1",
+                  "label": ".nav-item { display: inline-block; padding: 8px 14px; }",
+                  "provenanceId": "nav",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "flex",
+            "metricPill": "inline-block horizontal flow",
+            "flex": {
+              "direction": "row",
+              "justifyContent": "flex-start",
+              "alignItems": "center",
+              "wrap": "nowrap",
+              "gap": 8,
+              "containerLabel": "nav",
+              "provenanceId": "nav",
+              "items": [
+                {
+                  "id": "i1",
+                  "label": "Home (inline-block)",
+                  "provenanceId": "nav",
+                  "highlight": true
+                },
+                {
+                  "id": "i2",
+                  "label": "Docs (inline-block)",
+                  "provenanceId": "nav",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/flow",
+            "statusText": "✓ Horizontal menu via inline-block",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "a",
+                "text": "Home",
+                "badge": "inline-block",
+                "provenanceId": "nav",
+                "tone": "b"
+              },
+              {
+                "id": "n2",
+                "tag": "a",
+                "text": "Docs",
+                "badge": "inline-block",
+                "provenanceId": "nav",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "display modes",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "display",
+              "value": "inline-block",
+              "origin": ".nav-item",
+              "provenanceId": "nav",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".nav-item { display: inline-block; padding: 8px 14px; }",
+              "highlight": true,
+              "provenanceId": "nav"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "fl-s2",
+          "title": "display: none removes layout space; visibility: hidden keeps the gap",
+          "badge": "WATCH OUT",
+          "narrative": [
+            "**Simple idea:** CSS gives you two completely different ways to hide something—either erase its seat completely, or turn it invisible while keeping its empty chair reserved.",
+            "**Small details:** `display: none` removes the element from layout completely (zero size, neighbors slide up into its space). `visibility: hidden` paints it invisible while **holding** its empty rectangle gap. Meanwhile, `inline-flex` builds tiny compact badge containers.",
+            "**Beginner tip:** Remember: screen readers also skip `display: none` and `visibility: hidden` elements—use `.sr-only` when screen readers still need to hear the text."
+          ],
+          "legend": [
+            {
+              "label": "display: none (collapsed)",
+              "tone": "warn"
+            },
+            {
+              "label": "inline-flex / visibility",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "fl-css-2",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "d1",
+                  "label": ".removed { display: none; }",
+                  "sublabel": "takes 0px space",
+                  "provenanceId": "none",
+                  "state": "warn"
+                },
+                {
+                  "id": "d2",
+                  "label": ".ghost { visibility: hidden; }",
+                  "sublabel": "invisible, keeps space",
+                  "provenanceId": "vis",
+                  "state": "idle"
+                },
+                {
+                  "id": "d3",
+                  "label": ".pill { display: inline-flex; gap: 4px; }",
+                  "provenanceId": "ifx",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "none vs visibility: hidden",
+            "root": {
+              "id": "row",
+              "tag": "div",
+              "children": [
+                {
+                  "id": "n",
+                  "tag": ".removed",
+                  "detail": "display: none (0px box)",
+                  "provenanceId": "none",
+                  "highlight": "warn"
+                },
+                {
+                  "id": "v",
+                  "tag": ".ghost",
+                  "detail": "visibility: hidden (space kept)",
+                  "provenanceId": "vis",
+                  "highlight": "dim"
+                },
+                {
+                  "id": "p",
+                  "tag": ".pill",
+                  "detail": "display: inline-flex",
+                  "provenanceId": "ifx",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/display-none",
+            "statusText": "✓ display: none collapses vs visibility: hidden holds space",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "span",
+                "text": "inline-flex pill",
+                "badge": "visible",
+                "provenanceId": "ifx",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "none vs hidden",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "display: none",
+              "value": "no box generated",
+              "origin": ".removed",
+              "provenanceId": "none",
+              "state": "warn"
+            },
+            {
+              "property": "visibility: hidden",
+              "value": "box kept, paint skipped",
+              "origin": ".ghost",
+              "provenanceId": "vis"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".removed { display: none; } /* removed from layout */",
+              "highlight": true,
+              "provenanceId": "none"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".ghost { visibility: hidden; } /* keeps layout space */",
+              "provenanceId": "vis"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": ".pill { display: inline-flex; align-items: center; gap: 6px; }",
+              "highlight": true,
+              "provenanceId": "ifx"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Switch .link between inline, inline-block, inline-flex, and none.",
+        "starterHtml": "<nav>\n  <a class=\"link\" href=\"#\">Home</a>\n  <a class=\"link\" href=\"#\">Guide</a>\n  <a class=\"link is-hidden\" href=\"#\">Hidden</a>\n</nav>",
+        "starterCss": ".link {\n  display: inline-block;\n  padding: 8px 14px;\n  background: #d7eeea;\n  border-radius: 8px;\n  text-decoration: none;\n  color: #1f1d1a;\n}\n.is-hidden { display: none; }",
+        "exercises": [
+          "Compare display: inline vs inline-block when setting width and height.",
+          "Toggle display: none vs visibility: hidden on the middle box and watch neighbors.",
+          "Align an icon and label cleanly inside display: inline-flex."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "display: block / inline / inline-block",
+          "meaning": "block takes full width; inline flows inside text; inline-block flows inline while honoring width/height.",
+          "example": "display: inline-block;",
+          "kind": "css"
+        },
+        {
+          "syntax": "display: inline-flex / inline-grid",
+          "meaning": "Creates a flex or grid container that flows inline like a button/pill.",
+          "example": "display: inline-flex; gap: 6px;",
+          "kind": "css"
+        },
+        {
+          "syntax": "display: none",
+          "meaning": "Completely hides the element AND removes its space from layout.",
+          "example": ".modal.closed { display: none; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Horizontal menu",
+        "prompt": "Make .menu-link items sit side-by-side using display: inline-block with padding: 8px 14px, and hide .draft using display: none.",
+        "hint": "Add display: inline-block; padding: 8px 14px; to .menu-link and display: none; to .draft.",
+        "starterHtml": "<nav>\n  <a class=\"menu-link\" href=\"#\">Home</a>\n  <a class=\"menu-link\" href=\"#\">Work</a>\n  <a class=\"menu-link draft\" href=\"#\">Draft</a>\n</nav>",
+        "starterCss": ".menu-link { display: block; background: #fde6dd; margin-right: 6px; text-decoration: none; color: #1f1d1a; }",
+        "solutionHtml": "<nav>\n  <a class=\"menu-link\" href=\"#\">Home</a>\n  <a class=\"menu-link\" href=\"#\">Work</a>\n  <a class=\"menu-link draft\" href=\"#\">Draft</a>\n</nav>",
+        "solutionCss": ".menu-link {\n  display: inline-block;\n  padding: 8px 14px;\n  background: #fde6dd;\n  margin-right: 6px;\n  text-decoration: none;\n  color: #1f1d1a;\n}\n.draft { display: none; }",
+        "checks": [
+          {
+            "id": "chk-ib",
+            "label": ".menu-link uses display: inline-block",
+            "type": "computed",
+            "selector": ".menu-link",
+            "property": "display",
+            "equals": "inline-block"
+          },
+          {
+            "id": "chk-pad",
+            "label": ".menu-link has padding-top: 8px",
+            "type": "computed",
+            "selector": ".menu-link",
+            "property": "padding-top",
+            "equals": "8px"
+          },
+          {
+            "id": "chk-none",
+            "label": ".draft is collapsed with display: none",
+            "type": "computed",
+            "selector": ".draft",
+            "property": "display",
+            "equals": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-11-position",
+      "slug": "position",
+      "chapterId": "ch-11",
+      "chapterNumber": "11",
+      "chapterTitle": "Positioning",
+      "title": "Position",
+      "summary": "Pin floating badges, close buttons, and tooltips onto exact corners using position: relative on the parent and position: absolute on the child.",
+      "keywords": [
+        "position",
+        "relative",
+        "absolute",
+        "top",
+        "left",
+        "badge"
+      ],
+      "steps": [
+        {
+          "id": "pos-s1",
+          "title": "Pair position: relative on the card with position: absolute on the badge",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Normally elements sit neatly in page flow. Setting `position: absolute` pulls an item out of normal flow so you can pin it to an exact corner—like a 'NEW' corner badge on a product card!",
+            "**Small details:** An `absolute` child searches upward for the nearest parent with `position: relative` (if none exists, it jumps to the whole screen!). Putting `position: relative` on `.card` anchors `.badge { position: absolute; top: 8px; right: 8px; }` neatly inside that card's top-right corner.",
+            "**Beginner tip:** Whenever a `position: absolute` badge flies off to the top corner of the whole browser window, check that its parent card has `position: relative`!"
+          ],
+          "legend": [
+            {
+              "label": "relative parent",
+              "tone": "a"
+            },
+            {
+              "label": "absolute badge",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "pos-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "p1",
+                  "label": ".card { position: relative; }",
+                  "provenanceId": "card",
+                  "state": "active"
+                },
+                {
+                  "id": "p2",
+                  "label": ".badge { position: absolute; top: 8px; right: 8px; }",
+                  "provenanceId": "badge",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "relative parent → absolute child",
+            "box": {
+              "elementLabel": ".card + .badge (top:8px, right:8px)",
+              "provenanceId": "card",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 220,
+                "height": 84
+              },
+              "padding": {
+                "top": 14,
+                "right": 14,
+                "bottom": 14,
+                "left": 14
+              },
+              "border": {
+                "top": 2,
+                "right": 2,
+                "bottom": 2,
+                "left": 2
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 220
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/badge",
+            "statusText": "✓ Badge anchored to top-right corner of .card",
+            "statusTone": "ok",
+            "containerProvenanceId": "card",
+            "containerStyle": {
+              "position": "relative",
+              "border": "1.5px solid var(--edge)",
+              "borderRadius": "10px",
+              "padding": "12px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Product Card",
+                "provenanceId": "card",
+                "tone": "neutral"
+              },
+              {
+                "id": "n2",
+                "tag": "span",
+                "text": "NEW",
+                "badge": "top:8 right:8",
+                "provenanceId": "badge",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "relative + absolute",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "position (.card)",
+              "value": "relative",
+              "origin": ".card",
+              "provenanceId": "card",
+              "state": "changed"
+            },
+            {
+              "property": "position (.badge)",
+              "value": "absolute (8px, 8px)",
+              "origin": ".badge",
+              "provenanceId": "badge",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".card { position: relative; }",
+              "highlight": true,
+              "provenanceId": "card"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".badge { position: absolute; top: 8px; right: 8px; }",
+              "highlight": true,
+              "provenanceId": "badge"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Move .badge around the corners of .card with top, bottom, left, right.",
+        "starterHtml": "<div class=\"card\">\n  <span class=\"badge\">NEW</span>\n  <h3>Sneakers</h3>\n  <p>$89</p>\n</div>",
+        "starterCss": ".card {\n  position: relative;\n  border: 2px solid #1f1d1a;\n  border-radius: 12px;\n  padding: 16px;\n  width: 200px;\n}\n.badge {\n  position: absolute;\n  top: 10px;\n  right: 10px;\n  background: #e8714f;\n  color: white;\n  padding: 2px 8px;\n  border-radius: 999px;\n  font-size: 11px;\n}",
+        "exercises": [
+          "Move .badge from top: 8px; right: 8px to bottom: 8px; left: 8px.",
+          "Temporarily remove position: relative from .card to see why the badge jumps!",
+          "Use negative top/right values (-6px) to float the badge slightly off the corner."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "position: relative",
+          "meaning": "Keeps element in normal flow while becoming an anchor for absolute children.",
+          "example": ".card { position: relative; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "position: absolute",
+          "meaning": "Removes element from flow and positions it at top/right/bottom/left inside nearest positioned ancestor.",
+          "example": ".badge { position: absolute; top: 8px; left: 8px; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Badge on a card",
+        "prompt": "Give .card position: relative and pin .badge with position: absolute, top: 8px, and left: 8px.",
+        "hint": "Set position: relative; on .card and position: absolute; top: 8px; left: 8px; on .badge.",
+        "starterHtml": "<div class=\"card\">\n  <span class=\"badge\">SALE</span>\n  <h3>Backpack</h3>\n</div>",
+        "starterCss": ".card { border: 2px solid #1f1d1a; padding: 28px 16px 16px; width: 200px; border-radius: 10px; }\n.badge { background: #e8714f; color: white; padding: 2px 8px; border-radius: 6px; font-size: 11px; }",
+        "solutionHtml": "<div class=\"card\">\n  <span class=\"badge\">SALE</span>\n  <h3>Backpack</h3>\n</div>",
+        "solutionCss": ".card { position: relative; border: 2px solid #1f1d1a; padding: 28px 16px 16px; width: 200px; border-radius: 10px; }\n.badge { position: absolute; top: 8px; left: 8px; background: #e8714f; color: white; padding: 2px 8px; border-radius: 6px; font-size: 11px; }",
+        "checks": [
+          {
+            "id": "chk-rel",
+            "label": ".card has position: relative",
+            "type": "computed",
+            "selector": ".card",
+            "property": "position",
+            "equals": "relative"
+          },
+          {
+            "id": "chk-abs",
+            "label": ".badge has position: absolute",
+            "type": "computed",
+            "selector": ".badge",
+            "property": "position",
+            "equals": "absolute"
+          },
+          {
+            "id": "chk-top",
+            "label": ".badge has top: 8px",
+            "type": "computed",
+            "selector": ".badge",
+            "property": "top",
+            "equals": "8px"
+          },
+          {
+            "id": "chk-left",
+            "label": ".badge has left: 8px",
+            "type": "computed",
+            "selector": ".badge",
+            "property": "left",
+            "equals": "8px"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-11-sticking",
+      "slug": "sticking",
+      "chapterId": "ch-11",
+      "chapterNumber": "11",
+      "chapterTitle": "Positioning",
+      "title": "Sticking",
+      "summary": "Keep navigation bars glued to the top while users scroll using position: sticky or fixed, and control which element overlaps on top with z-index.",
+      "keywords": [
+        "fixed",
+        "sticky",
+        "z-index",
+        "navbar"
+      ],
+      "steps": [
+        {
+          "id": "stk-s1",
+          "title": "Pin a navbar with position: sticky; top: 0; z-index: 10;",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Ever noticed a top bar that scrolls normally for a moment, then sticks right to the top of the screen? That's `position: sticky`!",
+            "**Small details:** `position: sticky; top: 0;` acts like a regular block until scrolling hits `0px` from the top, then stays pinned inside its parent container. Setting `z-index: 10` makes sure cards slide *underneath* the navbar instead of overlapping on top of it.",
+            "**Watch out:** `position: sticky` breaks silently if any ancestor above it has `overflow: hidden`—use `overflow-x: clip` or move `sticky` up!"
+          ],
+          "legend": [
+            {
+              "label": "Sticky navbar (z: 10)",
+              "tone": "a"
+            },
+            {
+              "label": "Scrolling content",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "stk-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "s1",
+                  "label": ".navbar { position: sticky; top: 0; z-index: 10; }",
+                  "provenanceId": "nav",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "sticky · top: 0 · z-index: 10",
+            "root": {
+              "id": "page",
+              "tag": "div.scroll-area",
+              "children": [
+                {
+                  "id": "nv",
+                  "tag": "header.navbar",
+                  "detail": "pinned at top: 0 (z: 10)",
+                  "provenanceId": "nav",
+                  "highlight": "active"
+                },
+                {
+                  "id": "ct",
+                  "tag": "main",
+                  "detail": "scrolls beneath (z: auto)",
+                  "provenanceId": "main"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/sticky",
+            "statusText": "✓ Navbar sticks cleanly above scrolling cards",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "header",
+                "text": "Sticky Navbar",
+                "badge": "z-index: 10",
+                "provenanceId": "nav",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "main",
+                "text": "Scrollable page content",
+                "provenanceId": "main",
+                "tone": "neutral"
+              }
+            ]
+          },
+          "inspectorBadge": "sticky + z-index",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "position",
+              "value": "sticky",
+              "origin": ".navbar",
+              "provenanceId": "nav",
+              "state": "changed"
+            },
+            {
+              "property": "top / z-index",
+              "value": "0px / 10",
+              "origin": ".navbar",
+              "provenanceId": "nav"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".navbar { position: sticky; top: 0; z-index: 10; }",
+              "highlight": true,
+              "provenanceId": "nav"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Scroll the preview box to see .navbar stick at top: 0.",
+        "starterHtml": "<div class=\"page\">\n  <header class=\"navbar\">Sticky Nav</header>\n  <div style=\"height: 360px; padding: 12px;\">Scroll down to watch the navbar stick!</div>\n</div>",
+        "starterCss": ".page { height: 180px; overflow-y: auto; border: 1.5px solid #1f1d1a; }\n.navbar { position: sticky; top: 0; z-index: 10; background: #e8714f; color: white; padding: 8px 12px; font-weight: 700; }",
+        "exercises": [
+          "Scroll inside the preview container to see .navbar stick at top: 0.",
+          "Lower z-index on .navbar below a card to observe overlap order.",
+          "Change top: 0 to top: 10px for a floating sticky bar effect."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "position: sticky; top: 0;",
+          "meaning": "Scrolls normally until hitting top: 0, then stays pinned inside its container.",
+          "example": ".nav { position: sticky; top: 0; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "position: fixed",
+          "meaning": "Pins permanently to the browser viewport regardless of scroll.",
+          "example": ".fab { position: fixed; bottom: 16px; right: 16px; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "z-index",
+          "meaning": "Stacking order of positioned elements (higher number sits on top).",
+          "example": "z-index: 10;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Sticky navbar",
+        "prompt": "Make .navbar sticky at top: 0px with z-index: 10.",
+        "hint": "Set position: sticky; top: 0; z-index: 10; on .navbar.",
+        "starterHtml": "<header class=\"navbar\">Site Header</header><p>Content...</p>",
+        "starterCss": ".navbar { background: #1f1d1a; color: white; padding: 10px; }",
+        "solutionHtml": "<header class=\"navbar\">Site Header</header><p>Content...</p>",
+        "solutionCss": ".navbar { position: sticky; top: 0; z-index: 10; background: #1f1d1a; color: white; padding: 10px; }",
+        "checks": [
+          {
+            "id": "chk-st",
+            "label": ".navbar uses position: sticky",
+            "type": "computed",
+            "selector": ".navbar",
+            "property": "position",
+            "equals": "sticky"
+          },
+          {
+            "id": "chk-tp",
+            "label": ".navbar has top: 0px",
+            "type": "computed",
+            "selector": ".navbar",
+            "property": "top",
+            "equals": "0px"
+          },
+          {
+            "id": "chk-zi",
+            "label": ".navbar has z-index: 10",
+            "type": "computed",
+            "selector": ".navbar",
+            "property": "z-index",
+            "equals": "10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "css-11-overflow",
+      "slug": "overflow",
+      "chapterId": "ch-11",
+      "chapterNumber": "11",
+      "chapterTitle": "Positioning",
+      "title": "Overflow",
+      "summary": "Stop overflowing text or cards cleanly with overflow: hidden, scroll, auto, overflow-x/y, and crop gallery images neatly using object-fit: cover.",
+      "keywords": [
+        "overflow",
+        "overflow-x",
+        "overflow-y",
+        "visible",
+        "hidden",
+        "scroll",
+        "auto",
+        "visibility",
+        "object-fit",
+        "gallery"
+      ],
+      "steps": [
+        {
+          "id": "ov-s1",
+          "title": "Compare visible, hidden, scroll, and auto overflow modes",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** When too much text or too many cards sit inside a fixed-height box, `overflow` decides whether extra content spills out, gets cut off, or gets a scrollbar.",
+            "**Small details:** `visible` (default) lets extra content spill outside the border; `hidden` clips it cleanly at the edge; `scroll` shows scrollbar tracks permanently; `auto` adds scrollbars *only* when needed. You can also control axes separately with `overflow-x: auto; overflow-y: hidden;`.",
+            "**Beginner tip:** Horizontal card carousels use `display: flex; overflow-x: auto;` so mobile users can swipe cards sideways without widening the whole page!"
+          ],
+          "legend": [
+            {
+              "label": "overflow-x / overflow-y",
+              "tone": "a"
+            },
+            {
+              "label": "auto / hidden / scroll",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ov-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "o1",
+                  "label": ".clip { overflow: hidden; }",
+                  "sublabel": "clips spilled edges",
+                  "provenanceId": "clip",
+                  "state": "idle"
+                },
+                {
+                  "id": "o2",
+                  "label": ".strip { overflow-x: auto; overflow-y: hidden; }",
+                  "sublabel": "scrolls horizontally",
+                  "provenanceId": "strip",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "visible · hidden · scroll · auto",
+            "box": {
+              "elementLabel": ".strip (overflow-x: auto)",
+              "provenanceId": "strip",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 240,
+                "height": 76
+              },
+              "padding": {
+                "top": 8,
+                "right": 8,
+                "bottom": 8,
+                "left": 8
+              },
+              "border": {
+                "top": 1.5,
+                "right": 1.5,
+                "bottom": 1.5,
+                "left": 1.5
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 240
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/overflow",
+            "statusText": "✓ Horizontal scrollbars only when needed",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "[Card 1] [Card 2] [Card 3 →]",
+                "badge": "overflow-x: auto",
+                "provenanceId": "strip",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "4 overflow modes",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "overflow-x",
+              "value": "auto",
+              "origin": ".strip",
+              "provenanceId": "strip",
+              "state": "changed"
+            },
+            {
+              "property": "overflow-y",
+              "value": "hidden",
+              "origin": ".strip",
+              "provenanceId": "clip"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".clip { overflow: hidden; }",
+              "provenanceId": "clip"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".strip { display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; }",
+              "highlight": true,
+              "provenanceId": "strip"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "ov-s2",
+          "title": "Crop gallery thumbnails cleanly with object-fit: cover",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Forcing a wide photo into a square `100 × 70` box squishes faces like a funhouse mirror—unless you tell CSS how to crop or fit it!",
+            "**Small details:** Adding `object-fit: cover` crops the edges evenly so the photo fills every pixel of the box with zero stretching. Using `object-fit: contain` shrinks the whole photo inside cleanly so nothing gets cut off.",
+            "**Beginner tip:** Pair `object-fit: cover` with `object-position: center top` on portraits so tall photos never slice off people's heads."
+          ],
+          "legend": [
+            {
+              "label": "Scroll container",
+              "tone": "a"
+            },
+            {
+              "label": "object-fit: cover",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ov-css-2",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "o2",
+                  "label": ".thumb { width: 100px; height: 70px; object-fit: cover; }",
+                  "provenanceId": "img",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "object-fit: cover",
+            "box": {
+              "elementLabel": ".thumb (100 × 70px cover)",
+              "provenanceId": "img",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 100,
+                "height": 70
+              },
+              "padding": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "border": {
+                "top": 1.5,
+                "right": 1.5,
+                "bottom": 1.5,
+                "left": 1.5
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 100
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/gallery",
+            "statusText": "✓ Unstretched cover thumbnails",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "img",
+                "text": "Photo Thumbnail",
+                "badge": "object-fit: cover",
+                "provenanceId": "img",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "object-fit: cover",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "object-fit",
+              "value": "cover",
+              "origin": ".thumb",
+              "provenanceId": "img",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".thumb { width: 100px; height: 70px; object-fit: cover; }",
+              "highlight": true,
+              "provenanceId": "img"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Test overflow: hidden vs auto vs scroll on .strip.",
+        "starterHtml": "<div class=\"strip\">\n  <img src=\"/assets/images/mountain-hero.svg\" alt=\"Mountain sunrise\" />\n  <img src=\"/assets/images/nature-card.svg\" alt=\"Coastal landscape\" />\n  <img src=\"/assets/images/card-wide.svg\" alt=\"Gradient artwork\" />\n</div>",
+        "starterCss": ".strip { display: flex; gap: 8px; width: 240px; overflow-x: auto; overflow-y: hidden; border: 1.5px solid #1f1d1a; padding: 8px; }\n.strip img { width: 110px; height: 70px; flex-shrink: 0; object-fit: cover; border-radius: 6px; }",
+        "exercises": [
+          "Scroll horizontally inside .strip to view all cropped photos.",
+          "Switch img object-fit between cover and contain.",
+          "Change overflow-x: auto to hidden to see clipping."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "overflow: visible | hidden | scroll | auto",
+          "meaning": "Controls spilled content: visible overflows, hidden clips, scroll forces bars, auto adds bars only when needed.",
+          "example": "overflow-x: auto;\noverflow-y: hidden;",
+          "kind": "css"
+        },
+        {
+          "syntax": "visibility: hidden",
+          "meaning": "Hides the element visually while still keeping its layout space.",
+          "example": "visibility: hidden;",
+          "kind": "css"
+        },
+        {
+          "syntax": "object-fit: cover",
+          "meaning": "Scales an image to fill its container box while preserving aspect ratio.",
+          "example": "img { object-fit: cover; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Scrollable gallery",
+        "prompt": "Make .gallery horizontally scrollable with overflow-x: auto and overflow-y: hidden, and prevent distortion on .gallery img with object-fit: cover.",
+        "hint": "Set overflow-x: auto; overflow-y: hidden; on .gallery and object-fit: cover; on .gallery img.",
+        "starterHtml": "<div class=\"gallery\">\n  <img src=\"/assets/images/mountain-hero.svg\" alt=\"One\" />\n  <img src=\"/assets/images/nature-card.svg\" alt=\"Two\" />\n  <img src=\"/assets/images/card-wide.svg\" alt=\"Three\" />\n</div>",
+        "starterCss": ".gallery { display: flex; gap: 8px; width: 200px; }\n.gallery img { width: 120px; height: 80px; flex-shrink: 0; }",
+        "solutionHtml": "<div class=\"gallery\">\n  <img src=\"/assets/images/mountain-hero.svg\" alt=\"One\" />\n  <img src=\"/assets/images/nature-card.svg\" alt=\"Two\" />\n  <img src=\"/assets/images/card-wide.svg\" alt=\"Three\" />\n</div>",
+        "solutionCss": ".gallery { display: flex; gap: 8px; width: 200px; overflow-x: auto; overflow-y: hidden; }\n.gallery img { width: 120px; height: 80px; flex-shrink: 0; object-fit: cover; }",
+        "checks": [
+          {
+            "id": "chk-ovx",
+            "label": ".gallery has overflow-x: auto",
+            "type": "computed",
+            "selector": ".gallery",
+            "property": "overflow-x",
+            "equals": "auto"
+          },
+          {
+            "id": "chk-ovy",
+            "label": ".gallery has overflow-y: hidden",
+            "type": "computed",
+            "selector": ".gallery",
+            "property": "overflow-y",
+            "equals": "hidden"
+          },
+          {
+            "id": "chk-of",
+            "label": ".gallery img uses object-fit: cover",
+            "type": "computed",
+            "selector": ".gallery img",
+            "property": "object-fit",
+            "equals": "cover"
+          }
+        ]
+      }
+    }
+  ]
+}

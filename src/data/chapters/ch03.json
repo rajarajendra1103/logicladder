@@ -1,0 +1,1079 @@
+{
+  "id": "ch-03",
+  "number": "03",
+  "title": "Flexbox Layout",
+  "description": "Master flex containers, main/cross axes, alignment, wrapping, and item sizing.",
+  "lessons": [
+    {
+      "id": "flex-01-axes",
+      "slug": "axes",
+      "chapterId": "ch-03",
+      "chapterNumber": "03",
+      "chapterTitle": "Flexbox Layout",
+      "title": "Axes",
+      "summary": "Turn any container into a flexible Flexbox row or column using display: flex and flex-direction so items line up neatly along a main axis.",
+      "keywords": [
+        "flexbox",
+        "display: flex",
+        "flex-direction",
+        "row",
+        "column",
+        "axes"
+      ],
+      "steps": [
+        {
+          "id": "ax-s1",
+          "title": "display: flex lines children along the horizontal row axis",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Putting `display: flex` on a parent box turns its direct children into flexible blocks sitting side-by-side in a row like books on a shelf.",
+            "**Small details:** Flexbox works along two perpendicular tracks: the **main axis** (left-to-right `row` by default) and the **cross axis** (top-to-bottom). Adding `gap: 8px` puts clean breathing room between children without extra margins.",
+            "**Beginner tip:** Only the **direct children** of a `display: flex` container become flex items—grandchildren inside them behave normally unless they also get `display: flex`."
+          ],
+          "legend": [
+            {
+              "label": "Main axis",
+              "tone": "a"
+            },
+            {
+              "label": "Flex container",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ax-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": ".bar { display: flex; flex-direction: row; }",
+                  "provenanceId": "bar",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "flex",
+            "metricPill": "flex-direction: row",
+            "flex": {
+              "direction": "row",
+              "justifyContent": "flex-start",
+              "alignItems": "center",
+              "wrap": "nowrap",
+              "gap": 8,
+              "containerLabel": ".bar",
+              "provenanceId": "bar",
+              "items": [
+                {
+                  "id": "i1",
+                  "label": "Home",
+                  "provenanceId": "item-1",
+                  "highlight": true
+                },
+                {
+                  "id": "i2",
+                  "label": "Docs",
+                  "provenanceId": "item-2",
+                  "highlight": true
+                },
+                {
+                  "id": "i3",
+                  "label": "Blog",
+                  "provenanceId": "item-3",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/axes",
+            "statusText": "✓ Row direction (horizontal main axis)",
+            "statusTone": "ok",
+            "containerProvenanceId": "bar",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "row",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Home",
+                "provenanceId": "item-1",
+                "tone": "b"
+              },
+              {
+                "id": "n2",
+                "tag": "div",
+                "text": "Docs",
+                "provenanceId": "item-2",
+                "tone": "b"
+              },
+              {
+                "id": "n3",
+                "tag": "div",
+                "text": "Blog",
+                "provenanceId": "item-3",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "row axis",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "display",
+              "value": "flex",
+              "origin": ".bar",
+              "provenanceId": "bar",
+              "state": "changed"
+            },
+            {
+              "property": "flex-direction",
+              "value": "row",
+              "origin": ".bar",
+              "provenanceId": "bar"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".bar { display: flex; flex-direction: row; gap: 8px; }",
+              "highlight": true,
+              "provenanceId": "bar"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "ax-s2",
+          "title": "flex-direction: column rotates the main axis vertically",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** Switching `flex-direction: column` flips the shelf sideways into a vertical stack—perfect for sidebars, cards, and mobile menus.",
+            "**Small details:** The **main axis** now runs top-to-bottom (`↓`) and the **cross axis** runs left-to-right (`→`). Because the axes swapped, `justify-content` now controls vertical spacing and `align-items` controls left/right alignment!",
+            "**Beginner tip:** Remember: `justify-content` ALWAYS follows the **main axis**, while `align-items` ALWAYS crosses it."
+          ],
+          "legend": [
+            {
+              "label": "Vertical main axis",
+              "tone": "a"
+            },
+            {
+              "label": "Cross axis (horizontal)",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ax-css-2",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": "flex-direction: column;",
+                  "provenanceId": "bar",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "flex",
+            "metricPill": "flex-direction: column",
+            "flex": {
+              "direction": "column",
+              "justifyContent": "flex-start",
+              "alignItems": "stretch",
+              "wrap": "nowrap",
+              "gap": 8,
+              "containerLabel": ".bar",
+              "provenanceId": "bar",
+              "items": [
+                {
+                  "id": "i1",
+                  "label": "Home",
+                  "provenanceId": "item-1"
+                },
+                {
+                  "id": "i2",
+                  "label": "Docs",
+                  "provenanceId": "item-2"
+                },
+                {
+                  "id": "i3",
+                  "label": "Blog",
+                  "provenanceId": "item-3"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/axes",
+            "statusText": "✓ Column direction (vertical main axis)",
+            "statusTone": "ok",
+            "containerProvenanceId": "bar",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Home",
+                "provenanceId": "item-1",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "div",
+                "text": "Docs",
+                "provenanceId": "item-2",
+                "tone": "a"
+              },
+              {
+                "id": "n3",
+                "tag": "div",
+                "text": "Blog",
+                "provenanceId": "item-3",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "column axis",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "flex-direction",
+              "value": "column",
+              "origin": ".bar",
+              "provenanceId": "bar",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".bar { display: flex; flex-direction: column; gap: 8px; }",
+              "highlight": true,
+              "provenanceId": "bar"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Switch flex-direction between row and column on .menu.",
+        "starterHtml": "<nav class=\"menu\">\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Lessons</a>\n  <a href=\"#\">About</a>\n</nav>",
+        "starterCss": ".menu {\n  display: flex;\n  flex-direction: row;\n  gap: 10px;\n}\n.menu a {\n  background: #fde6dd;\n  padding: 6px 12px;\n  border-radius: 8px;\n  text-decoration: none;\n  color: #1f1d1a;\n}",
+        "exercises": [
+          "Flip flex-direction between row and column in styles.css.",
+          "Change gap from 8px to 16px to open space between items.",
+          "Try row-reverse to reverse the main-axis visual order."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "display: flex",
+          "meaning": "Turns an element into a flex container controlling its direct children.",
+          "example": ".bar { display: flex; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "flex-direction",
+          "meaning": "Sets the main axis direction: row (horizontal) or column (vertical).",
+          "example": "flex-direction: column;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Turn a row into a column",
+        "prompt": "Make .menu a flex container stacked vertically with flex-direction: column and gap: 10px.",
+        "hint": "Set display: flex; flex-direction: column; gap: 10px; on .menu.",
+        "starterHtml": "<div class=\"menu\">\n  <div class=\"item\">One</div>\n  <div class=\"item\">Two</div>\n  <div class=\"item\">Three</div>\n</div>",
+        "starterCss": ".menu {\n  display: flex;\n  flex-direction: row;\n}\n.item { background: #d7eeea; padding: 8px 12px; border-radius: 6px; }",
+        "solutionHtml": "<div class=\"menu\">\n  <div class=\"item\">One</div>\n  <div class=\"item\">Two</div>\n  <div class=\"item\">Three</div>\n</div>",
+        "solutionCss": ".menu {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n.item { background: #d7eeea; padding: 8px 12px; border-radius: 6px; }",
+        "checks": [
+          {
+            "id": "chk-flex",
+            "label": ".menu has display: flex",
+            "type": "computed",
+            "selector": ".menu",
+            "property": "display",
+            "equals": "flex"
+          },
+          {
+            "id": "chk-col",
+            "label": ".menu has flex-direction: column",
+            "type": "computed",
+            "selector": ".menu",
+            "property": "flex-direction",
+            "equals": "column"
+          },
+          {
+            "id": "chk-gap",
+            "label": ".menu has gap: 10px",
+            "type": "computed",
+            "selector": ".menu",
+            "property": "row-gap",
+            "equals": "10px"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flex-02-alignment",
+      "slug": "alignment",
+      "chapterId": "ch-03",
+      "chapterNumber": "03",
+      "chapterTitle": "Flexbox Layout",
+      "title": "Alignment",
+      "summary": "Center and space items across both directions effortlessly with justify-content, align-items, and single-item align-self overrides.",
+      "keywords": [
+        "justify-content",
+        "align-items",
+        "align-self",
+        "center"
+      ],
+      "steps": [
+        {
+          "id": "al-s1",
+          "title": "Center along both axes + override one item with align-self",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Flexbox makes centering dead simple—no tricky hacks needed. One property aligns along the main track, and one aligns across it.",
+            "**Small details:** `justify-content: center` centers items along the main axis (or try `space-between` to push first and last items to opposite edges). `align-items: center` lines items up across the cross axis, while `align-self: flex-end` lets one child break away from the group.",
+            "**Beginner tip:** To center a button or badge perfectly inside a card, just put `display: flex; justify-content: center; align-items: center;` on the parent."
+          ],
+          "legend": [
+            {
+              "label": "Container aligned",
+              "tone": "b"
+            },
+            {
+              "label": "align-self override",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "al-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "a1",
+                  "label": "justify-content: center; align-items: center;",
+                  "provenanceId": "stage",
+                  "state": "added"
+                },
+                {
+                  "id": "a2",
+                  "label": ".pin { align-self: flex-end; }",
+                  "provenanceId": "pin",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "flex",
+            "metricPill": "center + align-self",
+            "flex": {
+              "direction": "row",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "wrap": "nowrap",
+              "gap": 10,
+              "containerLabel": ".stage",
+              "provenanceId": "stage",
+              "items": [
+                {
+                  "id": "i1",
+                  "label": "Box A",
+                  "provenanceId": "stage"
+                },
+                {
+                  "id": "i2",
+                  "label": "Box B",
+                  "provenanceId": "stage"
+                },
+                {
+                  "id": "i3",
+                  "label": ".pin",
+                  "provenanceId": "pin",
+                  "alignSelf": "flex-end",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/align",
+            "statusText": "✓ Centered group + .pin aligned to end",
+            "statusTone": "ok",
+            "containerProvenanceId": "stage",
+            "containerStyle": {
+              "display": "flex",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "gap": "10px",
+              "minHeight": "96px",
+              "border": "1.5px dashed var(--line-2)"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Box A",
+                "provenanceId": "stage",
+                "tone": "b"
+              },
+              {
+                "id": "n2",
+                "tag": "div",
+                "text": ".pin",
+                "badge": "flex-end",
+                "provenanceId": "pin",
+                "tone": "a",
+                "style": {
+                  "alignSelf": "flex-end"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "3 align rules",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "justify-content",
+              "value": "center",
+              "origin": ".stage",
+              "provenanceId": "stage",
+              "state": "changed"
+            },
+            {
+              "property": "align-items",
+              "value": "center",
+              "origin": ".stage",
+              "provenanceId": "stage",
+              "state": "changed"
+            },
+            {
+              "property": "align-self",
+              "value": "flex-end",
+              "origin": ".pin",
+              "provenanceId": "pin",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".stage { display: flex; justify-content: center; align-items: center; }",
+              "highlight": true,
+              "provenanceId": "stage"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".pin { align-self: flex-end; }",
+              "highlight": true,
+              "provenanceId": "pin"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Experiment with justify-content (center, space-between) and align-self on .badge.",
+        "starterHtml": "<div class=\"stage\">\n  <div class=\"card\">Login Box</div>\n  <div class=\"badge\">Help</div>\n</div>",
+        "starterCss": ".stage {\n  display: flex;\n  height: 160px;\n  border: 2px dashed #1f1d1a;\n  justify-content: center;\n  align-items: center;\n  gap: 12px;\n}\n.card { background: #d7eeea; padding: 14px 20px; border-radius: 10px; }\n.badge { background: #fde6dd; padding: 6px 10px; border-radius: 8px; align-self: flex-end; }",
+        "exercises": [
+          "Change justify-content from center to space-between.",
+          "Change align-items between stretch, center, and flex-end.",
+          "Override one item with align-self: flex-start or flex-end."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "justify-content",
+          "meaning": "Aligns items along the main axis (flex-start, center, space-between).",
+          "example": "justify-content: center;",
+          "kind": "css"
+        },
+        {
+          "syntax": "align-items",
+          "meaning": "Aligns all children along the cross axis (center, stretch, flex-start).",
+          "example": "align-items: center;",
+          "kind": "css"
+        },
+        {
+          "syntax": "align-self",
+          "meaning": "Overrides align-items for a single flex child.",
+          "example": ".pin { align-self: flex-end; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Centre a login box",
+        "prompt": "Center .login-box dead-center inside .viewport (200px tall) using Flexbox, and align .help to flex-end via align-self.",
+        "hint": "Set display: flex; justify-content: center; align-items: center; on .viewport, and align-self: flex-end; on .help.",
+        "starterHtml": "<div class=\"viewport\">\n  <div class=\"login-box\">Sign In</div>\n  <span class=\"help\">?</span>\n</div>",
+        "starterCss": ".viewport {\n  height: 200px;\n  border: 2px dashed #1f1d1a;\n}\n.login-box { background: #d7eeea; padding: 16px 24px; border-radius: 10px; }\n.help { background: #fde6dd; padding: 4px 8px; border-radius: 999px; }",
+        "solutionHtml": "<div class=\"viewport\">\n  <div class=\"login-box\">Sign In</div>\n  <span class=\"help\">?</span>\n</div>",
+        "solutionCss": ".viewport {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 10px;\n  height: 200px;\n  border: 2px dashed #1f1d1a;\n}\n.login-box { background: #d7eeea; padding: 16px 24px; border-radius: 10px; }\n.help { align-self: flex-end; background: #fde6dd; padding: 4px 8px; border-radius: 999px; }",
+        "checks": [
+          {
+            "id": "chk-flex",
+            "label": ".viewport uses display: flex",
+            "type": "computed",
+            "selector": ".viewport",
+            "property": "display",
+            "equals": "flex"
+          },
+          {
+            "id": "chk-jc",
+            "label": ".viewport has justify-content: center",
+            "type": "computed",
+            "selector": ".viewport",
+            "property": "justify-content",
+            "equals": "center"
+          },
+          {
+            "id": "chk-ai",
+            "label": ".viewport has align-items: center",
+            "type": "computed",
+            "selector": ".viewport",
+            "property": "align-items",
+            "equals": "center"
+          },
+          {
+            "id": "chk-as",
+            "label": ".help uses align-self: flex-end",
+            "type": "computed",
+            "selector": ".help",
+            "property": "align-self",
+            "equals": "flex-end"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flex-03-wrapping",
+      "slug": "wrapping",
+      "chapterId": "ch-03",
+      "chapterNumber": "03",
+      "chapterTitle": "Flexbox Layout",
+      "title": "Wrapping",
+      "summary": "Prevent overflowing rows by letting Flexbox wrap tags onto multiple lines with flex-wrap: wrap, clean gap spacing, and align-content.",
+      "keywords": [
+        "flex-wrap",
+        "gap",
+        "align-content",
+        "wrap",
+        "tag cloud"
+      ],
+      "steps": [
+        {
+          "id": "wr-s1",
+          "title": "flex-wrap: wrap + align-content controls multi-row flex lines",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** By default, Flexbox squeezes every item onto one cramped single line (`nowrap`). Adding `flex-wrap: wrap` lets extra items drop neatly onto new rows like words wrapping at the margin of a page.",
+            "**Small details:** `gap: 8px` spaces items cleanly both sideways and between wrapped rows. When multiple wrapped rows exist inside a tall container, `align-content: flex-start` (or `center` / `space-between`) packs or spreads those rows vertically.",
+            "**Beginner tip:** Remember the difference: `align-items` aligns items inside *one* row, while `align-content` aligns *multiple wrapped rows* against each other."
+          ],
+          "legend": [
+            {
+              "label": "Wrapped tags",
+              "tone": "b"
+            },
+            {
+              "label": "Gap & lines",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "wr-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "w1",
+                  "label": "flex-wrap: wrap; gap: 8px;",
+                  "provenanceId": "cloud",
+                  "state": "added"
+                },
+                {
+                  "id": "w2",
+                  "label": "align-content: flex-start;",
+                  "provenanceId": "cloud",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "flex",
+            "metricPill": "flex-wrap: wrap · gap: 8px",
+            "flex": {
+              "direction": "row",
+              "justifyContent": "flex-start",
+              "alignItems": "center",
+              "alignContent": "flex-start",
+              "wrap": "wrap",
+              "gap": 8,
+              "containerLabel": ".cloud",
+              "provenanceId": "cloud",
+              "items": [
+                {
+                  "id": "t1",
+                  "label": "HTML",
+                  "basis": "70px",
+                  "provenanceId": "cloud",
+                  "highlight": true
+                },
+                {
+                  "id": "t2",
+                  "label": "Box Model",
+                  "basis": "92px",
+                  "provenanceId": "cloud",
+                  "highlight": true
+                },
+                {
+                  "id": "t3",
+                  "label": "Flexbox",
+                  "basis": "84px",
+                  "provenanceId": "cloud",
+                  "highlight": true
+                },
+                {
+                  "id": "t4",
+                  "label": "CSS Grid",
+                  "basis": "88px",
+                  "provenanceId": "cloud",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/tags",
+            "statusText": "✓ Multi-line tag cloud wraps gracefully",
+            "statusTone": "ok",
+            "containerProvenanceId": "cloud",
+            "containerStyle": {
+              "display": "flex",
+              "flexWrap": "wrap",
+              "alignContent": "flex-start",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "p1",
+                "tag": "span",
+                "text": "HTML",
+                "provenanceId": "cloud",
+                "tone": "b"
+              },
+              {
+                "id": "p2",
+                "tag": "span",
+                "text": "Box Model",
+                "provenanceId": "cloud",
+                "tone": "b"
+              },
+              {
+                "id": "p3",
+                "tag": "span",
+                "text": "Flexbox",
+                "provenanceId": "cloud",
+                "tone": "b"
+              },
+              {
+                "id": "p4",
+                "tag": "span",
+                "text": "CSS Grid",
+                "provenanceId": "cloud",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "wrap + align-content",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "flex-wrap",
+              "value": "wrap",
+              "origin": ".cloud",
+              "provenanceId": "cloud",
+              "state": "changed"
+            },
+            {
+              "property": "gap",
+              "value": "8px",
+              "origin": ".cloud",
+              "provenanceId": "cloud"
+            },
+            {
+              "property": "align-content",
+              "value": "flex-start",
+              "origin": ".cloud",
+              "provenanceId": "cloud",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".cloud { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }",
+              "highlight": true,
+              "provenanceId": "cloud"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Add more tags or change gap and align-content inside .cloud.",
+        "starterHtml": "<div class=\"cloud\">\n  <span>HTML5</span><span>CSS3</span><span>Flexbox</span><span>Grid</span><span>Box Model</span><span>Selectors</span>\n</div>",
+        "starterCss": ".cloud {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  align-content: flex-start;\n  height: 120px;\n  border: 1.5px dashed #1f1d1a;\n  padding: 10px;\n}\n.cloud span { background: #d7eeea; padding: 4px 10px; border-radius: 999px; }",
+        "exercises": [
+          "Add 3 more tag pills inside .cloud so items wrap onto a second row.",
+          "Toggle flex-wrap between wrap and nowrap to see overflow behavior.",
+          "Test align-content: space-between inside a taller flex container."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "flex-wrap: wrap",
+          "meaning": "Allows flex items to wrap onto additional lines instead of squishing onto one line.",
+          "example": "flex-wrap: wrap;",
+          "kind": "css"
+        },
+        {
+          "syntax": "gap",
+          "meaning": "Sets consistent spacing between flex items without extra outer margins.",
+          "example": "gap: 8px;",
+          "kind": "css"
+        },
+        {
+          "syntax": "align-content",
+          "meaning": "Distributes extra cross-axis space between wrapped rows (only applies when wrapped).",
+          "example": "align-content: flex-start;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Tag cloud",
+        "prompt": "Make .tags wrap onto multiple lines with flex-wrap: wrap, gap: 8px, and align-content: center.",
+        "hint": "Set display: flex; flex-wrap: wrap; gap: 8px; align-content: center; on .tags.",
+        "starterHtml": "<div class=\"tags\">\n  <span>HTML</span><span>CSS</span><span>Flex</span><span>Grid</span><span>Layout</span><span>Web</span>\n</div>",
+        "starterCss": ".tags {\n  display: flex;\n  height: 140px;\n  border: 1.5px solid #1f1d1a;\n  padding: 10px;\n}\n.tags span { background: #fde6dd; padding: 4px 10px; border-radius: 999px; }",
+        "solutionHtml": "<div class=\"tags\">\n  <span>HTML</span><span>CSS</span><span>Flex</span><span>Grid</span><span>Layout</span><span>Web</span>\n</div>",
+        "solutionCss": ".tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  align-content: center;\n  height: 140px;\n  border: 1.5px solid #1f1d1a;\n  padding: 10px;\n}\n.tags span { background: #fde6dd; padding: 4px 10px; border-radius: 999px; }",
+        "checks": [
+          {
+            "id": "chk-wrap",
+            "label": ".tags uses flex-wrap: wrap",
+            "type": "computed",
+            "selector": ".tags",
+            "property": "flex-wrap",
+            "equals": "wrap"
+          },
+          {
+            "id": "chk-gap",
+            "label": ".tags has row-gap: 8px",
+            "type": "computed",
+            "selector": ".tags",
+            "property": "row-gap",
+            "equals": "8px"
+          },
+          {
+            "id": "chk-ac",
+            "label": ".tags has align-content: center",
+            "type": "computed",
+            "selector": ".tags",
+            "property": "align-content",
+            "equals": "center"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flex-04-sizing-items",
+      "slug": "sizing-items",
+      "chapterId": "ch-03",
+      "chapterNumber": "03",
+      "chapterTitle": "Flexbox Layout",
+      "title": "Sizing items",
+      "summary": "Make sidebars stay a fixed size while main panels stretch to fill leftover screen width using flex-basis, flex-shrink, flex-grow, and order.",
+      "keywords": [
+        "flex-grow",
+        "flex-shrink",
+        "flex-basis",
+        "order",
+        "sidebar"
+      ],
+      "steps": [
+        {
+          "id": "si-s1",
+          "title": "Fixed sidebar + growing main content with flex-basis & flex-grow",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Think of flex sizing as splitting a pizza: `flex-basis` is everyone's starting slice, `flex-shrink: 0` protects a fixed sidebar from shrinking, and `flex-grow: 1` eats all remaining empty space.",
+            "**Small details:** `.sidebar { flex-basis: 100px; flex-shrink: 0; }` stays 100px wide at all times, while `.main { flex-grow: 1; }` stretches to fill the rest of the screen. You can even change visual display position with `order: -1` without rewriting HTML!",
+            "**Watch out:** Keep `order` for small visual tweaks only—keyboard Tab and screen readers still follow the original HTML order."
+          ],
+          "legend": [
+            {
+              "label": "Fixed basis (shrink: 0)",
+              "tone": "a"
+            },
+            {
+              "label": "Growing (flex-grow: 1)",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "si-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "s1",
+                  "label": ".sidebar { flex-basis: 100px; flex-shrink: 0; }",
+                  "provenanceId": "side",
+                  "state": "active"
+                },
+                {
+                  "id": "s2",
+                  "label": ".main { flex-grow: 1; }",
+                  "provenanceId": "main",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "flex",
+            "metricPill": "basis + grow + shrink",
+            "flex": {
+              "direction": "row",
+              "justifyContent": "flex-start",
+              "alignItems": "stretch",
+              "wrap": "nowrap",
+              "gap": 10,
+              "containerLabel": ".layout",
+              "provenanceId": "layout",
+              "items": [
+                {
+                  "id": "i1",
+                  "label": ".sidebar (100px)",
+                  "basis": "100px",
+                  "grow": 0,
+                  "provenanceId": "side"
+                },
+                {
+                  "id": "i2",
+                  "label": ".main (grow: 1)",
+                  "grow": 1,
+                  "provenanceId": "main",
+                  "highlight": true
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/app",
+            "statusText": "✓ Fixed sidebar + fluid main panel",
+            "statusTone": "ok",
+            "containerProvenanceId": "layout",
+            "containerStyle": {
+              "display": "flex",
+              "gap": "8px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "aside",
+                "text": "Sidebar",
+                "badge": "100px",
+                "provenanceId": "side",
+                "tone": "a",
+                "style": {
+                  "flex": "0 0 92px"
+                }
+              },
+              {
+                "id": "n2",
+                "tag": "main",
+                "text": "Main Content",
+                "badge": "grow: 1",
+                "provenanceId": "main",
+                "tone": "b",
+                "style": {
+                  "flex": "1"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "grow / shrink / basis",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "flex-basis / flex-shrink",
+              "value": "100px / 0",
+              "origin": ".sidebar",
+              "provenanceId": "side",
+              "state": "changed"
+            },
+            {
+              "property": "flex-grow",
+              "value": "1",
+              "origin": ".main",
+              "provenanceId": "main",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".sidebar { flex-basis: 100px; flex-shrink: 0; }",
+              "highlight": true,
+              "provenanceId": "side"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": ".main { flex-grow: 1; }",
+              "highlight": true,
+              "provenanceId": "main"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Try setting order: 1 on .sidebar to move it to the right side without changing HTML.",
+        "starterHtml": "<div class=\"layout\">\n  <aside class=\"sidebar\">Nav</aside>\n  <main class=\"main\">Article</main>\n</div>",
+        "starterCss": ".layout { display: flex; gap: 10px; }\n.sidebar { flex-basis: 95px; flex-shrink: 0; background: #fde6dd; padding: 10px; }\n.main { flex-grow: 1; background: #d7eeea; padding: 10px; }",
+        "exercises": [
+          "Set flex-grow: 1 on .main so it fills all remaining horizontal space.",
+          "Set flex-shrink: 0 on .sidebar so it never shrinks below its flex-basis.",
+          "Try order: -1 on the second item to swap it visually first."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "flex-grow",
+          "meaning": "How much an item expands to absorb leftover space (default 0).",
+          "example": "flex-grow: 1;",
+          "kind": "css"
+        },
+        {
+          "syntax": "flex-shrink",
+          "meaning": "Whether an item shrinks when space is tight (0 prevents shrinking).",
+          "example": "flex-shrink: 0;",
+          "kind": "css"
+        },
+        {
+          "syntax": "flex-basis",
+          "meaning": "Starting main-axis size before growing or shrinking.",
+          "example": "flex-basis: 120px;",
+          "kind": "css"
+        },
+        {
+          "syntax": "order",
+          "meaning": "Visual display order integer (default 0; lower numbers appear first).",
+          "example": "order: -1;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Sidebar and content layout",
+        "prompt": "Make .layout a flex row where .sidebar stays fixed at flex-basis: 120px with flex-shrink: 0, .main fills leftover space with flex-grow: 1, and .sidebar appears second visually using order: 1.",
+        "hint": "Set display: flex on .layout; flex-basis: 120px; flex-shrink: 0; order: 1; on .sidebar; and flex-grow: 1; on .main.",
+        "starterHtml": "<div class=\"layout\">\n  <aside class=\"sidebar\">Sidebar</aside>\n  <main class=\"main\">Content</main>\n</div>",
+        "starterCss": ".layout { display: flex; gap: 10px; }\n.sidebar { background: #fde6dd; padding: 12px; }\n.main { background: #d7eeea; padding: 12px; }",
+        "solutionHtml": "<div class=\"layout\">\n  <aside class=\"sidebar\">Sidebar</aside>\n  <main class=\"main\">Content</main>\n</div>",
+        "solutionCss": ".layout { display: flex; gap: 10px; }\n.sidebar { flex-basis: 120px; flex-shrink: 0; order: 1; background: #fde6dd; padding: 12px; }\n.main { flex-grow: 1; background: #d7eeea; padding: 12px; }",
+        "checks": [
+          {
+            "id": "chk-basis",
+            "label": ".sidebar has flex-basis: 120px",
+            "type": "computed",
+            "selector": ".sidebar",
+            "property": "flex-basis",
+            "equals": "120px"
+          },
+          {
+            "id": "chk-shrink",
+            "label": ".sidebar has flex-shrink: 0",
+            "type": "computed",
+            "selector": ".sidebar",
+            "property": "flex-shrink",
+            "equals": "0"
+          },
+          {
+            "id": "chk-grow",
+            "label": ".main has flex-grow: 1",
+            "type": "computed",
+            "selector": ".main",
+            "property": "flex-grow",
+            "equals": "1"
+          },
+          {
+            "id": "chk-order",
+            "label": ".sidebar has order: 1",
+            "type": "computed",
+            "selector": ".sidebar",
+            "property": "order",
+            "equals": "1"
+          }
+        ]
+      }
+    }
+  ]
+}

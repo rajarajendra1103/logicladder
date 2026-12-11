@@ -1,0 +1,1136 @@
+{
+  "id": "ch-02",
+  "number": "02",
+  "title": "The Box Model",
+  "description": "Master the four layers of every CSS box, min/max sizing limits, box-sizing: border-box, and margin rules.",
+  "lessons": [
+    {
+      "id": "box-01-layers",
+      "slug": "layers",
+      "chapterId": "ch-02",
+      "chapterNumber": "02",
+      "chapterTitle": "The Box Model",
+      "title": "Layers",
+      "summary": "Every HTML element is a 4-layer box: content inside, padding around it, a visible border frame, and outer margin space separating neighbors.",
+      "keywords": [
+        "box model",
+        "content",
+        "padding",
+        "border",
+        "margin",
+        "layers"
+      ],
+      "steps": [
+        {
+          "id": "box-l-s1",
+          "title": "Start with the inner content box",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** Imagine every HTML button or card as a framed picture: at the very center sits the photo itself—that is the **content** box.",
+            "**Small details:** Setting `width: 200px; height: 60px;` sets the size of that inner content area before any padding, border, or outer margin is added around it.",
+            "**Beginner tip:** If an element has no width set, block tags stretch to 100% of their parent, while `inline` tags shrink to fit their text."
+          ],
+          "legend": [
+            {
+              "label": "Content",
+              "tone": "a"
+            },
+            {
+              "label": "Padding",
+              "tone": "b"
+            },
+            {
+              "label": "Margin",
+              "tone": "c"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "box-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": ".btn { width: 200px; height: 60px; }",
+                  "provenanceId": "content",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "layer 1: content",
+            "box": {
+              "elementLabel": ".btn",
+              "provenanceId": "content",
+              "boxSizing": "content-box",
+              "content": {
+                "width": 200,
+                "height": 60
+              },
+              "padding": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "border": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 200
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/button",
+            "statusText": "✓ 200px total width",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "btn",
+                "tag": "button",
+                "text": "Save Changes",
+                "badge": "200px",
+                "provenanceId": "content",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "200 × 60",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "width",
+              "value": "200px",
+              "origin": ".btn",
+              "provenanceId": "content",
+              "state": "changed"
+            },
+            {
+              "property": "padding",
+              "value": "0px",
+              "origin": "initial",
+              "provenanceId": "padding"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".btn { width: 200px; height: 60px; }",
+              "highlight": true,
+              "provenanceId": "content"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "box-l-s2",
+          "title": "Add padding inside and border + margin outside",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Around the inner content sit 3 protective layers: **padding** (soft cushion inside the frame), **border** (the visible picture frame), and **margin** (empty wall space outside the frame).",
+            "**Small details:** `padding: 16px` pushes the border outward while keeping the element's background color; `border: 2px solid` draws a line around the padding; `margin: 12px` pushes neighboring boxes away invisibly.",
+            "**Beginner tip:** Background colors fill content + padding, stop at the border, and NEVER spill into the margin."
+          ],
+          "legend": [
+            {
+              "label": "Content",
+              "tone": "a"
+            },
+            {
+              "label": "Padding",
+              "tone": "b"
+            },
+            {
+              "label": "Margin",
+              "tone": "c"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "box-css-2",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": "padding: 16px;",
+                  "provenanceId": "padding",
+                  "state": "added"
+                },
+                {
+                  "id": "c2",
+                  "label": "border: 2px solid #1f1d1a;",
+                  "provenanceId": "border",
+                  "state": "added"
+                },
+                {
+                  "id": "c3",
+                  "label": "margin: 12px;",
+                  "provenanceId": "margin",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "200 + 32 + 4 = 236px box",
+            "box": {
+              "elementLabel": ".btn",
+              "provenanceId": "content",
+              "boxSizing": "content-box",
+              "content": {
+                "width": 200,
+                "height": 60
+              },
+              "padding": {
+                "top": 16,
+                "right": 16,
+                "bottom": 16,
+                "left": 16
+              },
+              "border": {
+                "top": 2,
+                "right": 2,
+                "bottom": 2,
+                "left": 2
+              },
+              "margin": {
+                "top": 12,
+                "right": 12,
+                "bottom": 12,
+                "left": 12
+              },
+              "activeLayer": "all",
+              "totalRenderedWidth": 236
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/button",
+            "statusText": "✓ 236px box + 12px outer margin",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "btn",
+                "tag": "button",
+                "text": "Save Changes",
+                "badge": "236px",
+                "provenanceId": "border",
+                "tone": "b",
+                "style": {
+                  "padding": "14px",
+                  "border": "2px solid var(--edge)",
+                  "margin": "8px"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "4 layers",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "padding",
+              "value": "16px",
+              "origin": ".btn",
+              "provenanceId": "padding",
+              "state": "changed"
+            },
+            {
+              "property": "border-width",
+              "value": "2px",
+              "origin": ".btn",
+              "provenanceId": "border",
+              "state": "changed"
+            },
+            {
+              "property": "margin",
+              "value": "12px",
+              "origin": ".btn",
+              "provenanceId": "margin",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".btn {",
+              "provenanceId": "content"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "  width: 200px; padding: 16px;",
+              "highlight": true,
+              "provenanceId": "padding"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": "  border: 2px solid #1f1d1a; margin: 12px;",
+              "highlight": true,
+              "provenanceId": "margin"
+            },
+            {
+              "no": 4,
+              "lang": "css",
+              "text": "}",
+              "provenanceId": "content"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Adjust padding, border, and margin on .card and watch the spacing change live.",
+        "starterHtml": "<div class=\"card\">Box Model Card</div>",
+        "starterCss": ".card {\n  background: #fde6dd;\n  padding: 16px;\n  border: 2px solid #1f1d1a;\n  margin: 12px;\n}",
+        "exercises": [
+          "Increase padding from 16px to 24px and notice space grows inside the border.",
+          "Change border width to 4px dashed and watch the outer frame thicken.",
+          "Increase margin to see the box push further away from edges."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "padding",
+          "meaning": "Inner space between content and border (shows the element's background).",
+          "example": "padding: 16px;",
+          "kind": "css"
+        },
+        {
+          "syntax": "border",
+          "meaning": "Visible frame wrapping the padding and content.",
+          "example": "border: 2px solid #1f1d1a;",
+          "kind": "css"
+        },
+        {
+          "syntax": "margin",
+          "meaning": "Transparent outer space pushing neighboring elements away.",
+          "example": "margin: 12px;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Match a card's spacing",
+        "prompt": "Style .card with padding: 20px, a 2px solid border, and margin: 16px.",
+        "hint": "Set padding: 20px; border: 2px solid #1f1d1a; and margin: 16px; inside .card.",
+        "starterHtml": "<div class=\"card\">Card Content</div>",
+        "starterCss": ".card {\n  background: #fbfaf6;\n  padding: 0;\n}",
+        "solutionHtml": "<div class=\"card\">Card Content</div>",
+        "solutionCss": ".card {\n  background: #fbfaf6;\n  padding: 20px;\n  border: 2px solid #1f1d1a;\n  margin: 16px;\n}",
+        "checks": [
+          {
+            "id": "chk-pad",
+            "label": ".card has padding-top of 20px",
+            "type": "computed",
+            "selector": ".card",
+            "property": "padding-top",
+            "equals": "20px"
+          },
+          {
+            "id": "chk-bdr",
+            "label": ".card has border-top-width of 2px",
+            "type": "computed",
+            "selector": ".card",
+            "property": "border-top-width",
+            "equals": "2px"
+          },
+          {
+            "id": "chk-mgn",
+            "label": ".card has margin-top of 16px",
+            "type": "computed",
+            "selector": ".card",
+            "property": "margin-top",
+            "equals": "16px"
+          }
+        ]
+      }
+    },
+    {
+      "id": "box-02-sizing",
+      "slug": "sizing-min-max",
+      "chapterId": "ch-02",
+      "chapterNumber": "02",
+      "chapterTitle": "The Box Model",
+      "title": "Sizing",
+      "summary": "Control element width and height safely using width, min-width, and max-width so cards never get squished on phones or stretched too wide on big screens.",
+      "keywords": [
+        "width",
+        "height",
+        "min-width",
+        "max-width",
+        "sizing"
+      ],
+      "steps": [
+        {
+          "id": "size-s1",
+          "title": "Constrain fluid width with min-width and max-width",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**Simple idea:** Fixed widths like `width: 400px` overflow narrow phone screens, so fluid sizing uses `width: 100%` paired with safety guardrails.",
+            "**Small details:** `width: 100%` lets a card shrink neatly on small screens; `max-width: 320px` stops it from growing wider than 320px on monitors; `min-width: 180px` prevents text from getting squished too narrow.",
+            "**Beginner tip:** Remember: `max-width` always beats `width` if `width` tries to go larger, making `width: 100%; max-width: 600px;` a favorite responsive recipe."
+          ],
+          "legend": [
+            {
+              "label": "Clamped width",
+              "tone": "b"
+            },
+            {
+              "label": "Content area",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "size-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "s1",
+                  "label": "width: 100%;",
+                  "provenanceId": "card",
+                  "state": "idle"
+                },
+                {
+                  "id": "s2",
+                  "label": "min-width: 180px; max-width: 320px;",
+                  "provenanceId": "limit",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "clamped: 180px .. 320px",
+            "box": {
+              "elementLabel": ".card",
+              "provenanceId": "limit",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 288,
+                "height": 80
+              },
+              "padding": {
+                "top": 16,
+                "right": 16,
+                "bottom": 16,
+                "left": 16
+              },
+              "border": {
+                "top": 2,
+                "right": 2,
+                "bottom": 2,
+                "left": 2
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "content",
+              "totalRenderedWidth": 320
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/sizing",
+            "statusText": "✓ Card stops growing at 320px max-width",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "c1",
+                "tag": "div",
+                "text": "Readable Card",
+                "badge": "max 320px",
+                "provenanceId": "limit",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "min/max clamped",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "min-width",
+              "value": "180px",
+              "origin": ".card",
+              "provenanceId": "limit",
+              "state": "changed"
+            },
+            {
+              "property": "max-width",
+              "value": "320px",
+              "origin": ".card",
+              "provenanceId": "limit",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".card {",
+              "provenanceId": "card"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "  width: 100%;",
+              "provenanceId": "card"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": "  min-width: 180px; max-width: 320px;",
+              "highlight": true,
+              "provenanceId": "limit"
+            },
+            {
+              "no": 4,
+              "lang": "css",
+              "text": "}",
+              "provenanceId": "card"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Try changing max-width and min-height on .panel to see how limits constrain the box.",
+        "starterHtml": "<div class=\"panel\">Fluid panel with a comfortable max-width for reading.</div>",
+        "starterCss": ".panel {\n  width: 100%;\n  max-width: 340px;\n  min-height: 90px;\n  padding: 14px;\n  background: #fde6dd;\n  border: 2px solid #1f1d1a;\n}",
+        "exercises": [
+          "Change max-width from 320px to 240px and observe the card shrink safely.",
+          "Lower min-width to 120px to allow narrower cards.",
+          "Try width: 50% alongside max-width to test responsive clamping."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "width / height",
+          "meaning": "Sets the preferred width or height of an element.",
+          "example": "width: 100%; height: 120px;",
+          "kind": "css"
+        },
+        {
+          "syntax": "max-width",
+          "meaning": "Upper cap so an element never grows wider than this value.",
+          "example": "max-width: 320px;",
+          "kind": "css"
+        },
+        {
+          "syntax": "min-width",
+          "meaning": "Lower floor so an element never shrinks narrower than this value.",
+          "example": "min-width: 180px;",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Stop a card from stretching",
+        "prompt": "Keep .card at width: 100%, but cap its max-width at 280px and give it min-width: 160px and height: 100px.",
+        "hint": "Add max-width: 280px; min-width: 160px; and height: 100px; to .card.",
+        "starterHtml": "<div class=\"card\">Keep me under 280px wide!</div>",
+        "starterCss": ".card {\n  width: 100%;\n  padding: 12px;\n  background: #d7eeea;\n  border: 2px solid #1f1d1a;\n}",
+        "solutionHtml": "<div class=\"card\">Keep me under 280px wide!</div>",
+        "solutionCss": ".card {\n  width: 100%;\n  min-width: 160px;\n  max-width: 280px;\n  height: 100px;\n  padding: 12px;\n  background: #d7eeea;\n  border: 2px solid #1f1d1a;\n}",
+        "checks": [
+          {
+            "id": "chk-maxw",
+            "label": ".card has max-width: 280px",
+            "type": "computed",
+            "selector": ".card",
+            "property": "max-width",
+            "equals": "280px"
+          },
+          {
+            "id": "chk-minw",
+            "label": ".card has min-width: 160px",
+            "type": "computed",
+            "selector": ".card",
+            "property": "min-width",
+            "equals": "160px"
+          },
+          {
+            "id": "chk-h",
+            "label": ".card height is 100px",
+            "type": "computed",
+            "selector": ".card",
+            "property": "height",
+            "equals": "100px"
+          }
+        ]
+      }
+    },
+    {
+      "id": "box-03-box-sizing",
+      "slug": "box-sizing",
+      "chapterId": "ch-02",
+      "chapterNumber": "02",
+      "chapterTitle": "The Box Model",
+      "title": "Box sizing",
+      "summary": "Fix the #1 layout headache in CSS: switch from content-box (where padding and border add extra pixels) to border-box so width stays exact.",
+      "keywords": [
+        "box-sizing",
+        "border-box",
+        "content-box",
+        "overflow"
+      ],
+      "steps": [
+        {
+          "id": "bs-s1",
+          "title": "Watch out: content-box overflows a 260px panel",
+          "badge": "WATCH OUT",
+          "narrative": [
+            "**Simple idea:** By default (`box-sizing: content-box`), CSS adds padding and borders *on top* of your `width`—just like a shipping box getting thicker when you wrap bubble wrap around the outside.",
+            "**Small details:** `width: 260px` + `padding: 20px` (left + right = `40px`) + `border: 2px` (left + right = `4px`) equals **304px** total—so the box unexpectedly spills `44px` outside a `260px` container!",
+            "**Watch out:** Almost every unexpected horizontal scrollbar beginners run into happens because default `content-box` grew wider than they expected."
+          ],
+          "legend": [
+            {
+              "label": "Overflowing box",
+              "tone": "warn"
+            },
+            {
+              "label": "Padding + Border",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "box-trap-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "t1",
+                  "label": "box-sizing: content-box;",
+                  "sublabel": "default",
+                  "provenanceId": "sizing",
+                  "state": "warn"
+                },
+                {
+                  "id": "t2",
+                  "label": "width: 260px; padding: 20px; border: 2px;",
+                  "provenanceId": "padding",
+                  "state": "warn"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "260 + 40 + 4 = 304px!",
+            "box": {
+              "elementLabel": ".card (content-box)",
+              "provenanceId": "sizing",
+              "boxSizing": "content-box",
+              "content": {
+                "width": 260,
+                "height": 64
+              },
+              "padding": {
+                "top": 20,
+                "right": 20,
+                "bottom": 20,
+                "left": 20
+              },
+              "border": {
+                "top": 2,
+                "right": 2,
+                "bottom": 2,
+                "left": 2
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "all",
+              "totalRenderedWidth": 304,
+              "overflowWarning": "304px exceeds 260px parent by 44px!"
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/sidebar",
+            "statusText": "⚠ Overflows 260px parent (+44px)",
+            "statusTone": "warn",
+            "containerStyle": {
+              "border": "1.5px dashed var(--warn)",
+              "padding": "6px"
+            },
+            "nodes": [
+              {
+                "id": "card-ov",
+                "tag": "div",
+                "text": "Card (304px)",
+                "badge": "overflow!",
+                "provenanceId": "sizing",
+                "tone": "a",
+                "style": {
+                  "marginRight": "-14px"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "overflow!",
+          "inspectorBadgeTone": "warn",
+          "computedRows": [
+            {
+              "property": "box-sizing",
+              "value": "content-box",
+              "origin": "user-agent",
+              "provenanceId": "sizing",
+              "state": "warn"
+            },
+            {
+              "property": "rendered width",
+              "value": "304px",
+              "origin": "Layout",
+              "provenanceId": "sizing",
+              "state": "warn"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".card { width: 260px; padding: 20px; border: 2px solid; }",
+              "highlight": true,
+              "provenanceId": "sizing"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "bs-s2",
+          "title": "Set box-sizing: border-box to lock outer width",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** `box-sizing: border-box` tells CSS: 'My `width` is the FINAL outer size—keep borders and padding tucked *inside* that measurement.'",
+            "**Small details:** With `border-box`, setting `width: 260px; padding: 20px; border: 2px;` locks the outer box to **260px** exact, automatically adjusting the inner content space down to `216px` (`260 - 40 - 4`).",
+            "**Beginner tip:** Most real-world stylesheets put `*, *::before, *::after { box-sizing: border-box; }` at the very top so every box stays predictable."
+          ],
+          "legend": [
+            {
+              "label": "Locked 260px",
+              "tone": "ok"
+            },
+            {
+              "label": "Padding inside",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "box-fix-css",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "f1",
+                  "label": "box-sizing: border-box;",
+                  "provenanceId": "sizing",
+                  "state": "added"
+                },
+                {
+                  "id": "f2",
+                  "label": "width: 260px; padding: 20px; border: 2px;",
+                  "provenanceId": "padding",
+                  "state": "active"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "216 + 40 + 4 = 260px ✓",
+            "box": {
+              "elementLabel": ".card (border-box)",
+              "provenanceId": "sizing",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 216,
+                "height": 64
+              },
+              "padding": {
+                "top": 20,
+                "right": 20,
+                "bottom": 20,
+                "left": 20
+              },
+              "border": {
+                "top": 2,
+                "right": 2,
+                "bottom": 2,
+                "left": 2
+              },
+              "margin": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "activeLayer": "all",
+              "totalRenderedWidth": 260
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/sidebar",
+            "statusText": "✓ Fits cleanly inside 260px",
+            "statusTone": "ok",
+            "containerStyle": {
+              "border": "1.5px solid var(--ok)",
+              "padding": "6px"
+            },
+            "nodes": [
+              {
+                "id": "card-ok",
+                "tag": "div",
+                "text": "Card (260px exact)",
+                "badge": "border-box",
+                "provenanceId": "sizing",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "260px exact",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "box-sizing",
+              "value": "border-box",
+              "origin": ".card",
+              "provenanceId": "sizing",
+              "state": "changed"
+            },
+            {
+              "property": "rendered width",
+              "value": "260px",
+              "origin": "Layout",
+              "provenanceId": "sizing",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".card {",
+              "provenanceId": "sizing"
+            },
+            {
+              "no": 2,
+              "lang": "css",
+              "text": "  box-sizing: border-box;",
+              "highlight": true,
+              "provenanceId": "sizing"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": "  width: 260px; padding: 20px; border: 2px solid;",
+              "provenanceId": "padding"
+            },
+            {
+              "no": 4,
+              "lang": "css",
+              "text": "}",
+              "provenanceId": "sizing"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Toggle box-sizing between content-box and border-box on the two 50% boxes.",
+        "starterHtml": "<div class=\"row\">\n  <div class=\"half\">Left 50%</div><div class=\"half\">Right 50%</div>\n</div>",
+        "starterCss": ".row { width: 300px; border: 2px dashed #1f1d1a; }\n.half {\n  display: inline-block;\n  width: 50%;\n  padding: 12px;\n  border: 2px solid #2e9387;\n  box-sizing: border-box;\n}",
+        "exercises": [
+          "Switch box-sizing from content-box to border-box in styles.css.",
+          "Increase padding to 30px and verify border-box keeps outer width fixed.",
+          "Compare total width when border-box is removed vs enabled."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "box-sizing: content-box",
+          "meaning": "Default: padding and border are added outside the declared width.",
+          "example": "box-sizing: content-box;",
+          "kind": "css"
+        },
+        {
+          "syntax": "box-sizing: border-box",
+          "meaning": "Declared width includes content + padding + border (prevents unexpected overflow).",
+          "example": "* { box-sizing: border-box; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Fit two boxes in one row",
+        "prompt": "Both .box elements are width: 50% with padding and border. Switch them to box-sizing: border-box so each stays within half the row.",
+        "hint": "Add box-sizing: border-box; inside .box.",
+        "starterHtml": "<div class=\"row\">\n  <div class=\"box\">Box A</div><div class=\"box\">Box B</div>\n</div>",
+        "starterCss": ".row { width: 300px; border: 1.5px solid #1f1d1a; }\n.box {\n  display: inline-block;\n  width: 50%;\n  padding: 16px;\n  border: 2px solid #e8714f;\n  box-sizing: content-box;\n}",
+        "solutionHtml": "<div class=\"row\">\n  <div class=\"box\">Box A</div><div class=\"box\">Box B</div>\n</div>",
+        "solutionCss": ".row { width: 300px; border: 1.5px solid #1f1d1a; }\n.box {\n  display: inline-block;\n  width: 50%;\n  padding: 16px;\n  border: 2px solid #e8714f;\n  box-sizing: border-box;\n}",
+        "checks": [
+          {
+            "id": "chk-bs",
+            "label": ".box uses box-sizing: border-box",
+            "type": "computed",
+            "selector": ".box",
+            "property": "box-sizing",
+            "equals": "border-box"
+          },
+          {
+            "id": "chk-w",
+            "label": ".box total width fits <= 150px",
+            "type": "computed",
+            "selector": ".box",
+            "property": "width",
+            "maxNumericPx": 150
+          }
+        ]
+      }
+    },
+    {
+      "id": "box-04-spacing-rules",
+      "slug": "spacing-rules",
+      "chapterId": "ch-02",
+      "chapterNumber": "02",
+      "chapterTitle": "The Box Model",
+      "title": "Spacing rules",
+      "summary": "Learn why vertical margins between two stacked boxes merge instead of doubling, and how margin: 0 auto centers a sized block horizontally.",
+      "keywords": [
+        "margin: auto",
+        "margin collapse",
+        "center",
+        "spacing"
+      ],
+      "steps": [
+        {
+          "id": "sp-s1",
+          "title": "Vertical margins collapse; margin: auto centers horizontally",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**Simple idea:** Two stacked paragraphs with top and bottom margins don't add their gaps together like two bricks—instead, the smaller margin slides inside the bigger one.",
+            "**Small details:** When a box above has `margin-bottom: 24px` and the box below has `margin-top: 16px`, **margin collapse** keeps the gap at `24px` (not `40px`). Meanwhile, `margin: 24px auto` splits leftover left/right width equally to center a fixed-width block.",
+            "**Beginner tip:** Note that `margin: auto` only centers horizontally if the block has a smaller `width` or `max-width` than its parent—and Flexbox/Grid containers never collapse margins!"
+          ],
+          "legend": [
+            {
+              "label": "Collapsed 24px",
+              "tone": "c"
+            },
+            {
+              "label": "Auto-centered",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "sp-css-1",
+              "title": "styles.css",
+              "tone": "b",
+              "nodes": [
+                {
+                  "id": "m1",
+                  "label": ".panel { width: 220px; margin: 24px auto; }",
+                  "provenanceId": "center",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "box",
+            "metricPill": "left & right auto = equal",
+            "box": {
+              "elementLabel": ".panel",
+              "provenanceId": "center",
+              "boxSizing": "border-box",
+              "content": {
+                "width": 220,
+                "height": 60
+              },
+              "padding": {
+                "top": 12,
+                "right": 12,
+                "bottom": 12,
+                "left": 12
+              },
+              "border": {
+                "top": 2,
+                "right": 2,
+                "bottom": 2,
+                "left": 2
+              },
+              "margin": {
+                "top": 24,
+                "right": 40,
+                "bottom": 24,
+                "left": 40
+              },
+              "activeLayer": "margin",
+              "totalRenderedWidth": 220
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/spacing",
+            "statusText": "✓ Centered horizontally via margin: auto",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "alignItems": "center"
+            },
+            "nodes": [
+              {
+                "id": "p1",
+                "tag": "div",
+                "text": "Centered Panel",
+                "badge": "margin: auto",
+                "provenanceId": "center",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "auto centered",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "margin-left / right",
+              "value": "auto (equal)",
+              "origin": ".panel",
+              "provenanceId": "center",
+              "state": "changed"
+            },
+            {
+              "property": "collapsed vertical gap",
+              "value": "max(24px, 16px) = 24px",
+              "origin": "CSS flow",
+              "provenanceId": "center"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "css",
+              "text": ".panel { width: 220px; margin: 24px auto; }",
+              "highlight": true,
+              "provenanceId": "center"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse CSS",
+            "Cascade",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Center .card horizontally with margin: 20px auto; and give it a fixed width.",
+        "starterHtml": "<div class=\"card\">Centered Box</div>",
+        "starterCss": ".card {\n  width: 220px;\n  margin: 20px auto;\n  padding: 14px;\n  background: #d7eeea;\n  border: 2px solid #1f1d1a;\n}",
+        "exercises": [
+          "Change margin: 24px auto on .panel to margin-inline: auto.",
+          "Adjust top and bottom margins on two stacked boxes to observe margin collapse.",
+          "Shrink width below parent width so horizontal auto centering becomes visible."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "margin: 0 auto;",
+          "meaning": "Centers a block element with a defined width horizontally inside its parent.",
+          "example": ".container { width: 320px; margin: 0 auto; }",
+          "kind": "css"
+        },
+        {
+          "syntax": "Margin collapse",
+          "meaning": "Touching top/bottom margins of vertical blocks merge to the larger value instead of adding.",
+          "example": "p { margin: 16px 0; }",
+          "kind": "css"
+        }
+      ],
+      "challenge": {
+        "title": "Centre a box and fix a gap",
+        "prompt": "Center .card horizontally (with width: 200px and auto left/right margin) and give it margin-top: 24px.",
+        "hint": "Use width: 200px; and margin: 24px auto; on .card.",
+        "starterHtml": "<div class=\"card\">Center Me</div>",
+        "starterCss": ".card {\n  width: 200px;\n  padding: 14px;\n  background: #fde6dd;\n  border: 2px solid #1f1d1a;\n}",
+        "solutionHtml": "<div class=\"card\">Center Me</div>",
+        "solutionCss": ".card {\n  width: 200px;\n  margin: 24px auto;\n  padding: 14px;\n  background: #fde6dd;\n  border: 2px solid #1f1d1a;\n}",
+        "checks": [
+          {
+            "id": "chk-mtop",
+            "label": ".card has margin-top: 24px",
+            "type": "computed",
+            "selector": ".card",
+            "property": "margin-top",
+            "equals": "24px"
+          },
+          {
+            "id": "chk-center",
+            "label": "Left and right margins are equal and > 0px",
+            "type": "computedMatch",
+            "selectorA": ".card",
+            "propertyA": "margin-left",
+            "selectorB": ".card",
+            "propertyB": "margin-right"
+          },
+          {
+            "id": "chk-mleft",
+            "label": "margin-left is greater than 0px",
+            "type": "computed",
+            "selector": ".card",
+            "property": "margin-left",
+            "minNumericPx": 1
+          }
+        ]
+      }
+    }
+  ]
+}

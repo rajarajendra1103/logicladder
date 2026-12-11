@@ -1,0 +1,1337 @@
+{
+  "id": "ch-06",
+  "number": "06",
+  "title": "Lists, Media and Tables",
+  "description": "Organize lists, images with captions and clickable image maps, audio/video/embed media, and accessible tables with colgroup.",
+  "lessons": [
+    {
+      "id": "html-06-lists",
+      "slug": "lists",
+      "chapterId": "ch-06",
+      "chapterNumber": "06",
+      "chapterTitle": "Lists, Media and Tables",
+      "title": "Lists",
+      "summary": "Organize items using bulleted lists (<ul>), numbered step-by-step lists (<ol>), and term-definition glossaries (<dl>, <dt>, <dd>).",
+      "keywords": [
+        "ul",
+        "ol",
+        "li",
+        "dl",
+        "dt",
+        "dd",
+        "lists"
+      ],
+      "steps": [
+        {
+          "id": "ls-s1",
+          "title": "Unordered bullets (<ul>), ordered steps (<ol>), and definitions (<dl>)",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** HTML offers 3 list types depending on whether order matters: bullets (`<ul>`), numbered steps (`<ol>`), or glossary pairs (`<dl>`).",
+            "**Small details:** Put `<li>` items inside `<ul>` for shopping lists or nav menus, inside `<ol>` for ranked rankings or recipes, and pair `<dt>` (term) + `<dd>` (description) inside `<dl>` for FAQs or product specs.",
+            "**Watch out:** Only `<li>` belongs directly inside `<ul>` or `<ol>`—never drop a bare `<p>` or `<h2>` straight inside a list without wrapping it in `<li>`."
+          ],
+          "legend": [
+            {
+              "label": "List container",
+              "tone": "a"
+            },
+            {
+              "label": "List items",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "ls-src",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "l1",
+                  "label": "<ul><li>Flour</li><li>Eggs</li></ul>",
+                  "provenanceId": "ul",
+                  "state": "active"
+                },
+                {
+                  "id": "l2",
+                  "label": "<ol><li>Mix</li><li>Bake</li></ol>",
+                  "provenanceId": "ol",
+                  "state": "added"
+                },
+                {
+                  "id": "l3",
+                  "label": "<dl><dt>Prep</dt><dd>10 min</dd></dl>",
+                  "provenanceId": "dl",
+                  "state": "idle"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "ul · ol · dl",
+            "root": {
+              "id": "root",
+              "tag": "article",
+              "children": [
+                {
+                  "id": "u",
+                  "tag": "ul",
+                  "detail": "2 <li> bullets",
+                  "provenanceId": "ul",
+                  "highlight": "active"
+                },
+                {
+                  "id": "o",
+                  "tag": "ol",
+                  "detail": "2 <li> steps",
+                  "provenanceId": "ol",
+                  "highlight": "active"
+                },
+                {
+                  "id": "d",
+                  "tag": "dl",
+                  "detail": "<dt> + <dd>",
+                  "provenanceId": "dl"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/recipe",
+            "statusText": "✓ Bulleted ingredients + numbered steps",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "ul",
+                "text": "• Flour  • Eggs",
+                "badge": "<ul>",
+                "provenanceId": "ul",
+                "tone": "a"
+              },
+              {
+                "id": "n2",
+                "tag": "ol",
+                "text": "1. Mix  2. Bake",
+                "badge": "<ol>",
+                "provenanceId": "ol",
+                "tone": "b"
+              },
+              {
+                "id": "n3",
+                "tag": "dl",
+                "text": "Prep: 10 min",
+                "badge": "<dl>",
+                "provenanceId": "dl",
+                "tone": "neutral"
+              }
+            ]
+          },
+          "inspectorBadge": "3 list types",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "list-style-type (ul)",
+              "value": "disc",
+              "origin": "user-agent",
+              "provenanceId": "ul"
+            },
+            {
+              "property": "list-style-type (ol)",
+              "value": "decimal",
+              "origin": "user-agent",
+              "provenanceId": "ol",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<ul><li>Flour</li><li>Eggs</li></ul>",
+              "provenanceId": "ul"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<ol><li>Mix</li><li>Bake</li></ol>",
+              "highlight": true,
+              "provenanceId": "ol"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "<dl><dt>Prep</dt><dd>10 min</dd></dl>",
+              "provenanceId": "dl"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Add another ingredient <li> and step <li> to the recipe.",
+        "starterHtml": "<h3>Pancakes</h3>\n<ul>\n  <li>1 cup flour</li>\n  <li>1 egg</li>\n</ul>\n<ol>\n  <li>Whisk batter</li>\n  <li>Cook on pan</li>\n</ol>",
+        "starterCss": "ul, ol { padding-left: 20px; }\nli { margin-bottom: 4px; }",
+        "exercises": [
+          "Add a 4th ingredient inside <ul> and a 3rd numbered step inside <ol>.",
+          "Add a new <dt>/<dd> pair inside the <dl> glossary list.",
+          "Experiment with list-style-type in CSS (e.g. square or upper-roman)."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<ul> + <li>",
+          "meaning": "Bulleted unordered list when item order doesn't matter.",
+          "example": "<ul><li>Milk</li></ul>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<ol> + <li>",
+          "meaning": "Numbered ordered list for sequential steps or rankings.",
+          "example": "<ol><li>First</li></ol>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<dl> + <dt> + <dd>",
+          "meaning": "Description list pairing terms (<dt>) with definitions (<dd>).",
+          "example": "<dl><dt>Prep</dt><dd>10m</dd></dl>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Write a recipe",
+        "prompt": "Create a recipe with a <ul> of at least 2 ingredients, an <ol> of at least 2 steps, and a <dl> containing a <dt> and <dd>.",
+        "hint": "Include <ul> with 2+ <li>, <ol> with 2+ <li>, and <dl><dt>...</dt><dd>...</dd></dl>.",
+        "starterHtml": "<article>\n  <h2>Toast</h2>\n  <ul><li>Bread</li></ul>\n</article>",
+        "starterCss": "article { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; }",
+        "solutionHtml": "<article>\n  <h2>Toast</h2>\n  <ul><li>2 slices bread</li><li>Butter</li></ul>\n  <ol><li>Toast bread</li><li>Spread butter</li></ol>\n  <dl><dt>Time</dt><dd>3 mins</dd></dl>\n</article>",
+        "solutionCss": "article { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; }",
+        "checks": [
+          {
+            "id": "chk-ul",
+            "label": "<ul> has at least 2 <li> items",
+            "type": "selector",
+            "selector": "ul > li",
+            "minCount": 2
+          },
+          {
+            "id": "chk-ol",
+            "label": "<ol> has at least 2 <li> items",
+            "type": "selector",
+            "selector": "ol > li",
+            "minCount": 2
+          },
+          {
+            "id": "chk-dl",
+            "label": "<dl> has <dt> and <dd>",
+            "type": "selector",
+            "selector": "dl > dt, dl > dd",
+            "minCount": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-06-images",
+      "slug": "images",
+      "chapterId": "ch-06",
+      "chapterNumber": "06",
+      "chapterTitle": "Lists, Media and Tables",
+      "title": "Images & image maps",
+      "summary": "Show images safely with helpful alt text, attach captions using <figure> and <figcaption>, and turn parts of an image into clickable hotspots with <map> and <area>.",
+      "keywords": [
+        "img",
+        "alt",
+        "figure",
+        "figcaption",
+        "map",
+        "area",
+        "gallery"
+      ],
+      "steps": [
+        {
+          "id": "im-s1",
+          "title": "Always include alt text and wrap captioned photos in <figure>",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** Every image needs `alt` text describing what's in the photo for blind users (and for when slow internet fails to load the image).",
+            "**Small details:** `<img src=\"...\" alt=\"Snowy mountain\" />` is self-closing. When a photo needs a visible caption underneath, wrap both `<img>` and `<figcaption>` together inside `<figure>` so browsers know they belong as one pair.",
+            "**Beginner tip:** If an icon is purely decorative with no useful meaning, leave `alt=\"\"` empty (not missing!) so screen readers skip announcing the filename."
+          ],
+          "legend": [
+            {
+              "label": "<figure> + <img>",
+              "tone": "a"
+            },
+            {
+              "label": "<figcaption>",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "im-src",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "m1",
+                  "label": "<figure>",
+                  "provenanceId": "fig",
+                  "state": "active",
+                  "indent": 0
+                },
+                {
+                  "id": "m2",
+                  "label": "<img src=\"mountain.svg\" alt=\"Snowy peak\">",
+                  "provenanceId": "img",
+                  "state": "added",
+                  "indent": 1
+                },
+                {
+                  "id": "m3",
+                  "label": "<figcaption>Alpine dawn</figcaption>",
+                  "provenanceId": "cap",
+                  "state": "added",
+                  "indent": 1
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "alt text present ✓",
+            "root": {
+              "id": "fig",
+              "tag": "figure",
+              "provenanceId": "fig",
+              "highlight": "active",
+              "children": [
+                {
+                  "id": "img",
+                  "tag": "img",
+                  "detail": "alt=\"Snowy peak\"",
+                  "provenanceId": "img",
+                  "highlight": "active"
+                },
+                {
+                  "id": "cap",
+                  "tag": "figcaption",
+                  "detail": "\"Alpine dawn\"",
+                  "provenanceId": "cap"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/gallery",
+            "statusText": "✓ Accessible image + caption",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "figure",
+                "text": "[Image: Snowy peak]",
+                "subtext": "Caption: Alpine dawn",
+                "badge": "<figure>",
+                "provenanceId": "fig",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "alt + figure",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "alt",
+              "value": "\"Snowy peak\"",
+              "origin": "<img>",
+              "provenanceId": "img",
+              "state": "changed"
+            },
+            {
+              "property": "display (figure)",
+              "value": "block",
+              "origin": "user-agent",
+              "provenanceId": "fig"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<figure>",
+              "provenanceId": "fig"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "  <img src=\"data:image/svg+xml,...\" alt=\"Snowy peak\">",
+              "highlight": true,
+              "provenanceId": "img"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "  <figcaption>Alpine dawn</figcaption>",
+              "highlight": true,
+              "provenanceId": "cap"
+            },
+            {
+              "no": 4,
+              "lang": "html",
+              "text": "</figure>",
+              "provenanceId": "fig"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "im-s2",
+          "title": "Make regions inside an image clickable with <map> and <area>",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** An **image map** turns different regions inside a single picture (like a room photo or country map) into separate clickable links!",
+            "**Small details:** Give the `<img>` `usemap=\"#desk\"`, create a matching `<map name=\"desk\">`, and place `<area shape=\"rect\" coords=\"0,0,80,80\" href=\"#laptop\" alt=\"Laptop\">` children inside for rectangles, `circle`, or `poly` shapes.",
+            "**Beginner tip:** Every clickable `<area>` must have an `alt` attribute describing where that hotspot takes the user."
+          ],
+          "legend": [
+            {
+              "label": "img[usemap]",
+              "tone": "a"
+            },
+            {
+              "label": "<map> + <area>",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "im-map",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "u1",
+                  "label": "<img src=\"desk.svg\" alt=\"Desk\" usemap=\"#desk\">",
+                  "provenanceId": "img",
+                  "state": "active"
+                },
+                {
+                  "id": "u2",
+                  "label": "<map name=\"desk\"><area shape=\"rect\" coords=\"0,0,80,80\" href=\"#laptop\" alt=\"Laptop\"></map>",
+                  "provenanceId": "map",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "usemap=\"#desk\" ↔ <map name=\"desk\">",
+            "root": {
+              "id": "body",
+              "tag": "div",
+              "children": [
+                {
+                  "id": "i",
+                  "tag": "img[usemap=#desk]",
+                  "provenanceId": "img",
+                  "highlight": "active"
+                },
+                {
+                  "id": "m",
+                  "tag": "map[name=desk]",
+                  "provenanceId": "map",
+                  "highlight": "active",
+                  "children": [
+                    {
+                      "id": "ar",
+                      "tag": "area[shape=rect]",
+                      "detail": "clickable hotspot",
+                      "provenanceId": "map"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/image-map",
+            "statusText": "✓ Clickable hotspot mapped on image",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "div",
+                "text": "Interactive Desk Image",
+                "subtext": "Hotspot [0,0,80,80] → #laptop",
+                "badge": "<map>",
+                "provenanceId": "map",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "<map> + <area>",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "usemap ↔ name",
+              "value": "#desk ↔ desk",
+              "origin": "<img> + <map>",
+              "provenanceId": "map",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<img src=\"desk.svg\" alt=\"Desk\" usemap=\"#desk\" />",
+              "provenanceId": "img"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<map name=\"desk\">",
+              "highlight": true,
+              "provenanceId": "map"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "  <area shape=\"rect\" coords=\"0,0,80,80\" href=\"#laptop\" alt=\"Laptop\" />",
+              "highlight": true,
+              "provenanceId": "map"
+            },
+            {
+              "no": 4,
+              "lang": "html",
+              "text": "</map>",
+              "provenanceId": "map"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Edit the caption, alt text, and test the clickable hotspot areas on the desk map.",
+        "starterHtml": "<figure>\n  <img src=\"/assets/images/desk-map.svg\" alt=\"Desk with laptop and coffee hotspots\" usemap=\"#deskmap\" width=\"240\" height=\"120\" />\n  <figcaption>Click the laptop (left) or coffee (right)</figcaption>\n</figure>\n<map name=\"deskmap\">\n  <area shape=\"rect\" coords=\"10,20,105,110\" href=\"#laptop\" alt=\"Laptop hotspot\" />\n  <area shape=\"circle\" coords=\"200,56,22\" href=\"#coffee\" alt=\"Coffee hotspot\" />\n</map>",
+        "starterCss": "figure { margin: 0; border: 1.5px solid #1f1d1a; padding: 10px; border-radius: 10px; display: inline-block; }\nfigcaption { font-size: 12px; color: #47443e; margin-top: 6px; }",
+        "exercises": [
+          "Edit <figcaption> and the image alt text cleanly.",
+          "Hover or inspect the clickable <area> coordinates inside <map>.",
+          "Try adding a border-radius to img inside styles.css."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<img src=\"...\" alt=\"...\">",
+          "meaning": "Embeds an image; alt describes it for screen readers and broken-image fallback.",
+          "example": "<img src=\"photo.jpg\" alt=\"Sunset beach\">",
+          "kind": "html"
+        },
+        {
+          "syntax": "<figure> + <figcaption>",
+          "meaning": "Groups media with a semantic caption.",
+          "example": "<figure><img ...><figcaption>Note</figcaption></figure>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<map> + <area>",
+          "meaning": "Defines clickable geometric hotspots inside an image linked via usemap=\"#name\".",
+          "example": "<map name=\"m\"><area shape=\"rect\" coords=\"0,0,50,50\" href=\"#a\" alt=\"Box\"></map>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Build a photo gallery",
+        "prompt": "Inside .gallery, create at least 2 <figure> cards (each with <img alt=\"...\"> and <figcaption>) and include a <map name=\"...\"> with an <area>.",
+        "hint": "Add two <figure> blocks inside .gallery, link one <img> via usemap=\"#gal\", and define <map name=\"gal\"><area shape=\"rect\" coords=\"0,0,50,50\" href=\"#item\" alt=\"Hotspot\"></map>.",
+        "starterHtml": "<div class=\"gallery\">\n  <figure>\n    <img src=\"/assets/images/mountain-hero.svg\" width=\"140\" height=\"80\" />\n  </figure>\n</div>",
+        "starterCss": ".gallery { display: flex; gap: 10px; }\nfigure { margin: 0; border: 1px solid #1f1d1a; padding: 8px; border-radius: 8px; }",
+        "solutionHtml": "<div class=\"gallery\">\n  <figure>\n    <img src=\"/assets/images/mountain-hero.svg\" alt=\"Sunrise over mountain peaks\" width=\"140\" height=\"80\" usemap=\"#gal\" />\n    <figcaption>Mountain Dawn</figcaption>\n  </figure>\n  <figure>\n    <img src=\"/assets/images/nature-card.svg\" alt=\"Abstract coastal hills\" width=\"140\" height=\"80\" />\n    <figcaption>Coastal Hills</figcaption>\n  </figure>\n</div>\n<map name=\"gal\">\n  <area shape=\"rect\" coords=\"0,0,140,80\" href=\"#photo1\" alt=\"Open Photo 1\" />\n</map>",
+        "solutionCss": ".gallery { display: flex; gap: 10px; }\nfigure { margin: 0; border: 1px solid #1f1d1a; padding: 8px; border-radius: 8px; }",
+        "checks": [
+          {
+            "id": "chk-figs",
+            "label": "Has at least 2 <figure> cards",
+            "type": "selector",
+            "selector": ".gallery figure",
+            "minCount": 2
+          },
+          {
+            "id": "chk-alt",
+            "label": "<img> includes non-empty alt text",
+            "type": "attribute",
+            "selector": ".gallery figure img",
+            "attr": "alt"
+          },
+          {
+            "id": "chk-caps",
+            "label": "Has at least 2 <figcaption> captions",
+            "type": "selector",
+            "selector": ".gallery figure figcaption",
+            "minCount": 2
+          },
+          {
+            "id": "chk-map",
+            "label": "Includes <map> with clickable <area>",
+            "type": "selector",
+            "selector": "map area[alt]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-06-media",
+      "slug": "audio-and-video",
+      "chapterId": "ch-06",
+      "chapterNumber": "06",
+      "chapterTitle": "Lists, Media and Tables",
+      "title": "Audio, video & embed",
+      "summary": "Add native browser video and audio players with multiple <source> file formats, <track> subtitles, and <embed> for external widgets or documents.",
+      "keywords": [
+        "video",
+        "audio",
+        "source",
+        "track",
+        "embed",
+        "controls"
+      ],
+      "steps": [
+        {
+          "id": "md-s1",
+          "title": "Add controls, <source> formats, and <track> subtitles",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** `<video>` and `<audio>` add built-in play, pause, and volume bars straight inside HTML without third-party plugins.",
+            "**Small details:** Always include the `controls` attribute (otherwise users see a frozen silent box with no Play button!). Nest `<source>` elements so browsers pick the first video format they understand, and add `<track kind=\"captions\">` for subtitles.",
+            "**Beginner tip:** Add `muted` alongside `autoplay` if you ever want a background video to auto-start—browsers block loud autoplaying videos."
+          ],
+          "legend": [
+            {
+              "label": "Media element",
+              "tone": "a"
+            },
+            {
+              "label": "Source & Track",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "md-src",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "m1",
+                  "label": "<video controls width=\"260\">",
+                  "provenanceId": "vid",
+                  "state": "active",
+                  "indent": 0
+                },
+                {
+                  "id": "m2",
+                  "label": "<source src=\"clip.mp4\" type=\"video/mp4\">",
+                  "provenanceId": "src",
+                  "state": "added",
+                  "indent": 1
+                },
+                {
+                  "id": "m3",
+                  "label": "<track kind=\"captions\" srclang=\"en\" src=\"en.vtt\">",
+                  "provenanceId": "trk",
+                  "state": "added",
+                  "indent": 1
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "controls + captions",
+            "root": {
+              "id": "vid",
+              "tag": "video[controls]",
+              "provenanceId": "vid",
+              "highlight": "active",
+              "children": [
+                {
+                  "id": "s",
+                  "tag": "source",
+                  "detail": "video/mp4",
+                  "provenanceId": "src"
+                },
+                {
+                  "id": "t",
+                  "tag": "track",
+                  "detail": "captions (en)",
+                  "provenanceId": "trk",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/player",
+            "statusText": "✓ Native media controls + caption track",
+            "statusTone": "ok",
+            "containerStyle": {
+              "display": "flex",
+              "flexDirection": "column",
+              "gap": "6px"
+            },
+            "nodes": [
+              {
+                "id": "b1",
+                "tag": "div",
+                "text": "▶ Video Player (260px)",
+                "subtext": "CC Captions enabled",
+                "badge": "<video>",
+                "provenanceId": "vid",
+                "tone": "a"
+              },
+              {
+                "id": "b2",
+                "tag": "div",
+                "text": "♪ Audio Track",
+                "badge": "<audio>",
+                "provenanceId": "src",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "media + track",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "controls",
+              "value": "true",
+              "origin": "<video>",
+              "provenanceId": "vid",
+              "state": "changed"
+            },
+            {
+              "property": "track kind",
+              "value": "captions",
+              "origin": "<track>",
+              "provenanceId": "trk",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<video controls width=\"260\">",
+              "highlight": true,
+              "provenanceId": "vid"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "  <source src=\"clip.mp4\" type=\"video/mp4\">",
+              "provenanceId": "src"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "  <track kind=\"captions\" srclang=\"en\" src=\"en.vtt\">",
+              "highlight": true,
+              "provenanceId": "trk"
+            },
+            {
+              "no": 4,
+              "lang": "html",
+              "text": "</video>",
+              "provenanceId": "vid"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "md-s2",
+          "title": "Embed external documents or interactive widgets with <embed>",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** `<embed>` drops an external resource—like an interactive SVG graphic, widget, or PDF viewer—directly inside your web page.",
+            "**Small details:** `<embed type=\"image/svg+xml\" src=\"chart.svg\" width=\"240\" height=\"120\" />` is a void tag requiring `type`, `src`, and clear dimensions.",
+            "**Beginner tip:** Prefer native `<video>`, `<audio>`, `<img>`, or `<iframe>` first when possible, and keep `<embed>` for external MIME plug-ins and embeds."
+          ],
+          "legend": [
+            {
+              "label": "<embed> resource",
+              "tone": "b"
+            },
+            {
+              "label": "MIME type",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "md-emb",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "e1",
+                  "label": "<embed type=\"image/svg+xml\" src=\"chart.svg\" width=\"240\" height=\"120\">",
+                  "provenanceId": "emb",
+                  "state": "added"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "<embed src type>",
+            "root": {
+              "id": "root",
+              "tag": "main",
+              "children": [
+                {
+                  "id": "em",
+                  "tag": "embed",
+                  "detail": "type=\"image/svg+xml\"",
+                  "provenanceId": "emb",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/embed",
+            "statusText": "✓ External SVG/PDF embedded inline",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "b1",
+                "tag": "embed",
+                "text": "Embedded Chart / PDF",
+                "badge": "<embed>",
+                "provenanceId": "emb",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "<embed>",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "type / src",
+              "value": "image/svg+xml",
+              "origin": "<embed>",
+              "provenanceId": "emb",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<embed type=\"image/svg+xml\" src=\"chart.svg\" width=\"240\" height=\"120\" />",
+              "highlight": true,
+              "provenanceId": "emb"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Inspect <video>, <audio>, and <embed> in the live preview.",
+        "starterHtml": "<section>\n  <video controls width=\"240\">\n    <source src=\"demo.mp4\" type=\"video/mp4\" />\n    <track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"subs.vtt\" />\n  </video>\n  <audio controls>\n    <source src=\"podcast.mp3\" type=\"audio/mpeg\" />\n  </audio>\n  <embed type=\"image/svg+xml\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'%3E%3Crect width='160' height='48' fill='%23d7eeea'/%3E%3Ctext x='22' y='28' font-family='sans-serif' font-size='13'%3EEmbedded SVG%3C/text%3E%3C/svg%3E\" width=\"160\" height=\"48\" />\n</section>",
+        "starterCss": "section { display: flex; flex-direction: column; gap: 10px; }",
+        "exercises": [
+          "Verify controls appears on both <video> and <audio>.",
+          "Try adding a second <source> fallback format inside <video>.",
+          "Adjust width and height on the <embed> block."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<video controls> / <audio controls>",
+          "meaning": "Native video and audio players with play, volume, and timeline controls.",
+          "example": "<video controls width=\"320\">...</video>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<source src=\"...\" type=\"...\">",
+          "meaning": "Provides media file options so the browser picks the first supported format.",
+          "example": "<source src=\"clip.mp4\" type=\"video/mp4\">",
+          "kind": "html"
+        },
+        {
+          "syntax": "<track kind=\"captions\">",
+          "meaning": "Attaches WebVTT captions or subtitles to audio/video.",
+          "example": "<track kind=\"captions\" srclang=\"en\" src=\"en.vtt\">",
+          "kind": "html"
+        },
+        {
+          "syntax": "<embed src=\"...\" type=\"...\">",
+          "meaning": "Void element that embeds external media, SVGs, or PDFs directly.",
+          "example": "<embed type=\"application/pdf\" src=\"doc.pdf\" width=\"300\" height=\"200\">",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Make a media player page",
+        "prompt": "Create a <video controls> with a <source> and a <track kind=\"captions\">, an <audio controls> with a <source>, and an <embed> element with src and type.",
+        "hint": "Add <video controls><source ...><track kind=\"captions\" ...></video>, <audio controls><source ...></audio>, and <embed type=\"image/svg+xml\" src=\"...\">.",
+        "starterHtml": "<main>\n  <h2>Media Player</h2>\n  <video width=\"240\"></video>\n</main>",
+        "starterCss": "main { display: flex; flex-direction: column; gap: 10px; }",
+        "solutionHtml": "<main>\n  <h2>Media Player</h2>\n  <video controls width=\"240\">\n    <source src=\"intro.mp4\" type=\"video/mp4\" />\n    <track kind=\"captions\" srclang=\"en\" src=\"intro.vtt\" />\n  </video>\n  <audio controls>\n    <source src=\"audio.mp3\" type=\"audio/mpeg\" />\n  </audio>\n  <embed type=\"image/svg+xml\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Crect width='120' height='40' fill='%23fde6dd'/%3E%3C/svg%3E\" width=\"120\" height=\"40\" />\n</main>",
+        "solutionCss": "main { display: flex; flex-direction: column; gap: 10px; }",
+        "checks": [
+          {
+            "id": "chk-vid",
+            "label": "<video> has controls attribute",
+            "type": "selector",
+            "selector": "video[controls]"
+          },
+          {
+            "id": "chk-vsrc",
+            "label": "<video> contains a <source>",
+            "type": "selector",
+            "selector": "video source"
+          },
+          {
+            "id": "chk-trk",
+            "label": "<video> contains a <track kind=\"captions\">",
+            "type": "selector",
+            "selector": "video track[kind='captions']"
+          },
+          {
+            "id": "chk-aud",
+            "label": "<audio controls> contains a <source>",
+            "type": "selector",
+            "selector": "audio[controls] source"
+          },
+          {
+            "id": "chk-emb",
+            "label": "Includes an <embed src type> element",
+            "type": "selector",
+            "selector": "embed[src][type]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-06-tables",
+      "slug": "tables",
+      "chapterId": "ch-06",
+      "chapterNumber": "06",
+      "chapterTitle": "Lists, Media and Tables",
+      "title": "Tables & colgroup",
+      "summary": "Structure clear data tables with <caption> titles, <thead> headers, <tbody> rows, <tfoot> totals, and column-wide styling via <colgroup> and <col>.",
+      "keywords": [
+        "table",
+        "caption",
+        "thead",
+        "tbody",
+        "tfoot",
+        "tr",
+        "th",
+        "td",
+        "colgroup",
+        "col"
+      ],
+      "steps": [
+        {
+          "id": "tb-s1",
+          "title": "Separate header rows (<thead>) from data rows (<tbody>)",
+          "badge": "MARKUP",
+          "narrative": [
+            "**Simple idea:** Good tables act like tidy spreadsheets: a title on top (`<caption>`), column names (`<thead>`), main rows (`<tbody>`), and a bottom totals row (`<tfoot>`).",
+            "**Small details:** Inside rows (`<tr>`), use bold semantic `<th>` tags for headers and `<td>` for normal data cells. Grouping them into `<thead>`, `<tbody>`, and `<tfoot>` lets browsers repeat headers when printing multi-page tables.",
+            "**Beginner tip:** Use `<table>` strictly for rows and columns of real data—never use tables to lay out a whole page (use Flexbox or CSS Grid for layout!)."
+          ],
+          "legend": [
+            {
+              "label": "<thead> header cells",
+              "tone": "a"
+            },
+            {
+              "label": "<tbody> data cells",
+              "tone": "b"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "tb-src-1",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "t1",
+                  "label": "<table><caption>Schedule</caption>",
+                  "provenanceId": "tbl",
+                  "state": "active"
+                },
+                {
+                  "id": "t2",
+                  "label": "<thead><tr><th>Day</th><th>Class</th></tr></thead>",
+                  "provenanceId": "thead",
+                  "state": "added"
+                },
+                {
+                  "id": "t3",
+                  "label": "<tbody><tr><td>Mon</td><td>HTML</td></tr></tbody>",
+                  "provenanceId": "tbody",
+                  "state": "idle"
+                },
+                {
+                  "id": "t4",
+                  "label": "<tfoot><tr><td>Total</td><td>2 hrs</td></tr></tfoot>",
+                  "provenanceId": "tfoot",
+                  "state": "idle"
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "caption + thead + tbody",
+            "root": {
+              "id": "tbl",
+              "tag": "table",
+              "provenanceId": "tbl",
+              "children": [
+                {
+                  "id": "cap",
+                  "tag": "caption",
+                  "detail": "\"Schedule\"",
+                  "provenanceId": "tbl"
+                },
+                {
+                  "id": "th",
+                  "tag": "thead",
+                  "detail": "tr > th",
+                  "provenanceId": "thead",
+                  "highlight": "active"
+                },
+                {
+                  "id": "tb",
+                  "tag": "tbody",
+                  "detail": "tr > td",
+                  "provenanceId": "tbody"
+                },
+                {
+                  "id": "tf",
+                  "tag": "tfoot",
+                  "detail": "summary row",
+                  "provenanceId": "tfoot"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/timetable",
+            "statusText": "✓ Accessible semantic table",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "table",
+                "text": "Schedule: Mon → HTML",
+                "badge": "<table>",
+                "provenanceId": "thead",
+                "tone": "b"
+              }
+            ]
+          },
+          "inspectorBadge": "thead + tbody",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "display (table)",
+              "value": "table",
+              "origin": "user-agent",
+              "provenanceId": "tbl"
+            },
+            {
+              "property": "font-weight (th)",
+              "value": "bold",
+              "origin": "user-agent",
+              "provenanceId": "thead",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<table><caption>Schedule</caption>",
+              "provenanceId": "tbl"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "  <thead><tr><th>Day</th><th>Class</th></tr></thead>",
+              "highlight": true,
+              "provenanceId": "thead"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "  <tbody><tr><td>Mon</td><td>HTML</td></tr></tbody>",
+              "provenanceId": "tbody"
+            },
+            {
+              "no": 4,
+              "lang": "html",
+              "text": "  <tfoot><tr><td>Total</td><td>1 class</td></tr></tfoot>",
+              "provenanceId": "tfoot"
+            },
+            {
+              "no": 5,
+              "lang": "html",
+              "text": "</table>",
+              "provenanceId": "tbl"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        },
+        {
+          "id": "tb-s2",
+          "title": "Style entire table columns cleanly with <colgroup> and <col>",
+          "badge": "CHANGE",
+          "narrative": [
+            "**Simple idea:** Instead of repeating `class=\"col-hl\"` on 20 separate `<td>` cells down a column, `<colgroup>` lets you style the whole column in one single place!",
+            "**Small details:** Place `<colgroup>` right after `<caption>` and add one `<col />` for each column in order from left to right. Giving the second `<col class=\"col-hl\" />` tints the entire second column at once.",
+            "**Beginner tip:** `<col>` supports `background`, `width`, `border`, and `visibility` cleanly across all rows in that column."
+          ],
+          "legend": [
+            {
+              "label": "<colgroup> + <col>",
+              "tone": "b"
+            },
+            {
+              "label": "Styled column #2",
+              "tone": "a"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "tb-src-2",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": "<colgroup>",
+                  "provenanceId": "colg",
+                  "state": "active",
+                  "indent": 0
+                },
+                {
+                  "id": "c2",
+                  "label": "<col><col class=\"col-hl\">",
+                  "sublabel": "highlights column 2",
+                  "provenanceId": "colg",
+                  "state": "added",
+                  "indent": 1
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "<colgroup> column styling",
+            "root": {
+              "id": "tbl",
+              "tag": "table",
+              "children": [
+                {
+                  "id": "cg",
+                  "tag": "colgroup",
+                  "provenanceId": "colg",
+                  "highlight": "active",
+                  "children": [
+                    {
+                      "id": "c1",
+                      "tag": "col",
+                      "provenanceId": "colg"
+                    },
+                    {
+                      "id": "c2",
+                      "tag": "col.col-hl",
+                      "detail": "column 2 tinted",
+                      "provenanceId": "colg",
+                      "highlight": "active"
+                    }
+                  ]
+                },
+                {
+                  "id": "tb",
+                  "tag": "tbody",
+                  "provenanceId": "tbody"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/colgroup",
+            "statusText": "✓ Entire column 2 tinted via <colgroup>",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "n1",
+                "tag": "table",
+                "text": "Col 1 (plain) | Col 2 (tinted)",
+                "badge": "<colgroup>",
+                "provenanceId": "colg",
+                "tone": "a"
+              }
+            ]
+          },
+          "inspectorBadge": "colgroup",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "background (.col-hl)",
+              "value": "tints whole column",
+              "origin": "<col>",
+              "provenanceId": "colg",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<table><caption>Schedule</caption>",
+              "provenanceId": "tbl"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "  <colgroup><col /><col class=\"col-hl\" /></colgroup>",
+              "highlight": true,
+              "provenanceId": "colg"
+            },
+            {
+              "no": 3,
+              "lang": "css",
+              "text": ".col-hl { background-color: #d7eeea; }",
+              "highlight": true,
+              "provenanceId": "colg"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Parse CSS",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "Change which <col> inside <colgroup> has class=\"col-hl\" to highlight a different column.",
+        "starterHtml": "<table>\n  <caption>Class Timetable</caption>\n  <colgroup>\n    <col />\n    <col class=\"col-hl\" />\n  </colgroup>\n  <thead><tr><th>Day</th><th>Topic</th></tr></thead>\n  <tbody>\n    <tr><td>Mon</td><td>HTML</td></tr>\n    <tr><td>Tue</td><td>CSS</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td>Total</td><td>2 sessions</td></tr>\n  </tfoot>\n</table>",
+        "starterCss": "table { border-collapse: collapse; width: 100%; }\nth, td { border: 1px solid #d6d0c3; padding: 6px 10px; text-align: left; }\n.col-hl { background: #d7eeea; }",
+        "exercises": [
+          "Move class=\"col-hl\" to the first <col /> to tint column 1 instead.",
+          "Add a new <tr> row inside <tbody> with matching <td> cells.",
+          "Update the summary numbers inside <tfoot>."
+        ]
+      },
+      "cheatsheet": [
+        {
+          "syntax": "<table> + <caption>",
+          "meaning": "Table container with an accessible title.",
+          "example": "<table><caption>Prices</caption>...</table>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<colgroup> + <col>",
+          "meaning": "Groups and styles whole table columns without adding classes to every <td>.",
+          "example": "<colgroup><col><col class=\"hl\"></colgroup>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<thead> / <tbody> / <tfoot>",
+          "meaning": "Groups column header rows, main data rows, and summary/totals footer rows.",
+          "example": "<tfoot><tr><td>Total</td><td>$20</td></tr></tfoot>",
+          "kind": "html"
+        },
+        {
+          "syntax": "<tr> / <th> / <td>",
+          "meaning": "Table row (tr), header cell (th), and standard data cell (td).",
+          "example": "<tr><td>Item</td><td>$5</td></tr>",
+          "kind": "html"
+        }
+      ],
+      "challenge": {
+        "title": "Build a class timetable",
+        "prompt": "Build a <table> with a <caption>, a <colgroup> containing at least 2 <col> elements, a <thead> with 2 <th> cells, and a <tbody> with 2 <tr> data rows.",
+        "hint": "Place <colgroup><col /><col class=\"hl\" /></colgroup> right after <caption>, then <thead> and <tbody>.",
+        "starterHtml": "<table>\n  <tr><td>Monday</td><td>Math</td></tr>\n</table>",
+        "starterCss": "table { border-collapse: collapse; width: 100%; }\nth, td { border: 1px solid #1f1d1a; padding: 6px 8px; }\n.hl { background: #d7eeea; }",
+        "solutionHtml": "<table>\n  <caption>Class Timetable</caption>\n  <colgroup>\n    <col />\n    <col class=\"hl\" />\n  </colgroup>\n  <thead>\n    <tr><th>Day</th><th>Subject</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Mon</td><td>HTML</td></tr>\n    <tr><td>Tue</td><td>CSS</td></tr>\n  </tbody>\n</table>",
+        "solutionCss": "table { border-collapse: collapse; width: 100%; }\nth, td { border: 1px solid #1f1d1a; padding: 6px 8px; }\n.hl { background: #d7eeea; }",
+        "checks": [
+          {
+            "id": "chk-cap",
+            "label": "Includes a <caption> inside <table>",
+            "type": "selector",
+            "selector": "table > caption"
+          },
+          {
+            "id": "chk-colg",
+            "label": "Includes <colgroup> with at least 2 <col>",
+            "type": "selector",
+            "selector": "table colgroup col",
+            "minCount": 2
+          },
+          {
+            "id": "chk-th",
+            "label": "<thead> has at least 2 <th> headings",
+            "type": "selector",
+            "selector": "table thead th",
+            "minCount": 2
+          },
+          {
+            "id": "chk-rows",
+            "label": "<tbody> has at least 2 <tr> rows",
+            "type": "selector",
+            "selector": "table tbody tr",
+            "minCount": 2
+          }
+        ]
+      }
+    }
+  ]
+}
