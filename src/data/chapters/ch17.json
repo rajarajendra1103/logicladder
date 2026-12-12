@@ -2,7 +2,7 @@
   "id": "ch-17",
   "number": "17",
   "title": "More CSS and HTML",
-  "description": "Use modern relational selectors (:has, :is, :not, :where), custom form controls, pointer-events/user-select, @container/@supports/@layer, CSS scroll-snap, and SVG/picture embeds.",
+  "description": "Style parent boxes based on what is inside them with :has(), tint native form inputs with one line of CSS, make cards adapt to their parent's width with @container, snap carousels cleanly, and pick the right tag for graphics and embeds.",
   "lessons": [
     {
       "id": "css-17-modern-selectors",
@@ -11,7 +11,7 @@
       "chapterNumber": "17",
       "chapterTitle": "More CSS and HTML",
       "title": "Modern selectors",
-      "summary": "Style parent cards based on what's inside them with :has(), group rules neatly with :is() and zero-specificity :where(), and exclude classes with :not().",
+      "summary": "Style a parent box based on what is inside it using `:has()`, group multiple selectors cleanly with `:is()` and `:where()`, and skip elements using `:not()`.",
       "keywords": [
         ":has",
         ":is",
@@ -25,9 +25,9 @@
           "title": "Style a parent .card based on its children with :has()",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** `:has()` works like a parent detector—letting you style an outer `.card` *only if* a `.badge` or `<img>` lives inside it!",
-            "**Small details:** `.card:has(.badge)` matches the parent `.card` conditionally. Meanwhile `:is(h2, h3)` shortens repetitive comma lists, `:where()` groups selectors with zero specificity weight, and `:not(.plain)` excludes specific elements cleanly.",
-            "**Beginner tip:** Use `:where()` inside base reset stylesheets so project `.classes` can override them effortlessly later."
+            "**In simple words:** Think of `:has()` like a smart mailbox flag that pops up whenever there is a letter inside. Normally CSS only lets you look downward from parent to child, but `:has()` lets you style an outer `.card` *only if* it contains a `.badge` or image inside!",
+            "**How it works:** Writing `.card:has(.badge)` styles only the cards that hold a `.badge` element, leaving plain cards untouched. Meanwhile, `:is(h2, h3)` groups selectors so you don't repeat styles, `:where(h2, h3)` does the same grouping with zero override priority, and `:not(.plain)` skips any element carrying the `.plain` class.",
+            "**Tip:** Use `:where()` in starter/reset rules so your regular `.class` rules can override them effortlessly later without fighting selector priority."
           ],
           "legend": [
             {
@@ -149,13 +149,13 @@
         }
       ],
       "practice": {
-        "instructions": "Add or remove <span class=\"badge\"> inside the second card and watch its border update.",
+        "instructions": "The starter code renders two cards: the first has a `PRO` badge and highlights in coral via `.card:has(.badge)`, while the second stays plain gray. Try editing HTML and CSS to see how `:has()`, `:is()`, and `:not()` react.",
         "starterHtml": "<div class=\"card\"><span class=\"badge\">PRO</span><h3>Pro Plan</h3></div>\n<div class=\"card\"><h3>Free Plan</h3></div>",
         "starterCss": ".card { border: 2px solid #d6d0c3; padding: 10px; border-radius: 8px; margin-bottom: 8px; }\n.card:has(.badge) { border-color: #e8714f; background: #fde6dd; }\n:is(h2, h3):not(.plain) { margin: 4px 0 0; }",
         "exercises": [
-          "Add <span class=\"badge\"> inside the second card and watch :has(.badge) light it up.",
-          "Test grouping headings cleanly with :is(h2, h3).",
-          "Exclude one card using :not(.plain) and check :where() zero specificity."
+          "[HTML] Add `<span class=\"badge\">NEW</span>` inside the second `<div class=\"card\">`—watch its border and background immediately turn coral in the preview thanks to `.card:has(.badge)`.",
+          "[CSS] Add `color: #1e6e64;` inside `:is(h2, h3):not(.plain)`—see both `<h3>` headings turn teal while any heading given `class=\"plain\"` stays dark.",
+          "[CSS] Change `:is(h2, h3)` to `:where(h2, h3)` and add a simple `h3 { color: #e8714f; }` rule below it—notice `h3` wins easily because `:where()` adds zero selector weight."
         ]
       },
       "cheatsheet": [
@@ -180,8 +180,8 @@
       ],
       "challenge": {
         "title": "Style a card based on its content",
-        "prompt": "Use .card:has(.badge) to give cards containing .badge a coral border-color: rgb(232, 113, 79), and use :is() or :not() in your CSS.",
-        "hint": "Write .card:has(.badge) { border-color: rgb(232, 113, 79); } and :is(h2, h3):not(.muted) { color: #1e6e64; }.",
+        "prompt": "In `styles.css`, add a `.card:has(.badge)` rule that sets `border-color: rgb(232, 113, 79);` (leaving `.plain` untouched), and add a grouped rule using `:is()` (or `:where()`) together with `:not()`.",
+        "hint": "Add `.card:has(.badge) { border-color: rgb(232, 113, 79); }` and `:is(h2, h3):not(.muted) { color: #1e6e64; }` to `styles.css`.",
         "starterHtml": "<div class=\"card featured\"><span class=\"badge\">NEW</span><h3>Card A</h3></div>\n<div class=\"card plain\"><h3>Card B</h3></div>",
         "starterCss": ".card { border: 2px solid #d6d0c3; padding: 10px; border-radius: 8px; margin-bottom: 8px; }",
         "solutionHtml": "<div class=\"card featured\"><span class=\"badge\">NEW</span><h3>Card A</h3></div>\n<div class=\"card plain\"><h3>Card B</h3></div>",
@@ -189,7 +189,7 @@
         "checks": [
           {
             "id": "chk-has",
-            "label": ".featured card matches :has(.badge) coral border",
+            "label": "[CSS] Add `.card:has(.badge) { border-color: rgb(232, 113, 79); }` so `.featured` gets a coral border",
             "type": "computed",
             "selector": ".featured",
             "property": "border-top-color",
@@ -197,7 +197,7 @@
           },
           {
             "id": "chk-plain",
-            "label": ".plain card keeps default border color",
+            "label": "[CSS] Keep the `.plain` card's border at its default `rgb(214, 208, 195)`",
             "type": "computed",
             "selector": ".plain",
             "property": "border-top-color",
@@ -205,7 +205,7 @@
           },
           {
             "id": "chk-isnot",
-            "label": "Uses :is() or :where() and :not()",
+            "label": "[CSS] Combine `:is(...)` or `:where(...)` with `:not(...)` in `styles.css`",
             "type": "cssText",
             "pattern": ":(is|where)\\([\\s\\S]*:not\\("
           }
@@ -219,7 +219,7 @@
       "chapterNumber": "17",
       "chapterTitle": "More CSS and HTML",
       "title": "Form styling",
-      "summary": "Customize native checkboxes and sliders in 1 line with accent-color, style :checked / :valid / :invalid states, and use user-select and pointer-events.",
+      "summary": "Recolor built-in checkboxes and sliders in one line with `accent-color`, style `:checked`, `:valid`, and `:invalid` form states, and control clicks and text highlighting with `pointer-events` and `user-select`.",
       "keywords": [
         ":checked",
         ":valid",
@@ -235,9 +235,9 @@
           "title": "Style checked toggles and valid/invalid states with pure CSS",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Styling checkboxes used to take ugly workarounds—now 1 CSS line recolors native controls, and pseudo-classes handle toggle and validation colors automatically!",
-            "**Small details:** `accent-color: #e8714f` tints native checkboxes, radios, and range sliders in 1 line. `input:checked + span` styles labels when ticked; `:valid` / `:invalid` color inputs live; `user-select: none` prevents accidental text highlighting when double-clicking toggles; `pointer-events: none` lets clicks pass cleanly through decorative overlays.",
-            "**Beginner tip:** Pair `input[type='checkbox']:focus-visible` with an outer ring so keyboard users clearly see when a toggle has focus."
+            "**In simple words:** Styling browser checkboxes used to take complicated tricks—now one line of CSS tints them to match your brand, and built-in state selectors react automatically when a user ticks a box or types a valid email!",
+            "**How it works:** `accent-color: #e8714f` recolors checkboxes, radio buttons, and sliders instantly. `input:checked + span` styles the label sitting right next to a ticked box, while `:valid` and `:invalid` color inputs live as the user types. Adding `user-select: none` stops double-clicks from highlighting toggle text, and `pointer-events: none` lets mouse clicks pass straight through a decorative badge overlay to whatever sits behind it.",
+            "**Tip:** Keep `input[type=\"checkbox\"]:focus-visible` clearly outlined so anyone navigating with the `Tab` key can always spot which toggle is active."
           ],
           "legend": [
             {
@@ -304,7 +304,22 @@
                 "text": "[✓] Dark Mode Toggle",
                 "badge": "accent-color",
                 "provenanceId": "acc",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "form",
+                  "controls": [
+                    {
+                      "controlType": "checkbox",
+                      "label": "Dark Mode Toggle (accent-color)",
+                      "checked": true
+                    },
+                    {
+                      "controlType": "input",
+                      "label": "Email (:valid)",
+                      "value": "hi@logicladder.dev"
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -343,13 +358,13 @@
         }
       ],
       "practice": {
-        "instructions": "Toggle the checkbox and type into the email input to test :checked and :valid/:invalid.",
+        "instructions": "The starter code renders a checked coral checkbox next to a bold teal label and a valid green-bordered email box. Interact with the controls in the preview and tweak the CSS rules to see live state feedback.",
         "starterHtml": "<label class=\"toggle\">\n  <input type=\"checkbox\" checked />\n  <span>Notifications enabled</span>\n</label>\n<input type=\"email\" required value=\"hi@site.dev\" />",
         "starterCss": "input { accent-color: #e8714f; }\n.toggle span { user-select: none; }\n.toggle input:checked + span { color: #2e9387; font-weight: 700; }\ninput[type='email']:valid { border: 2px solid #3f9a62; }\ninput[type='email']:invalid { border: 2px solid #d6544a; }\n.badge-overlay { pointer-events: none; }",
         "exercises": [
-          "Toggle the checkbox to trigger input:checked + span styling.",
-          "Clear the email box to see :invalid red border appear live.",
-          "Change accent-color to #2e9387 or #6c47ff."
+          "[HTML] Uncheck the checkbox in the preview (or remove `checked` from `<input type=\"checkbox\" checked />`)—watch `Notifications enabled` switch back from bold teal to plain text.",
+          "[CSS] Change `accent-color: #e8714f;` in `input` to `#2e9387`—see the checkbox fill color update to teal in the preview.",
+          "[HTML] Delete the `@` inside `value=\"hi@site.dev\"` (or clear the email box in the preview)—watch `:invalid` immediately turn the email border red."
         ]
       },
       "cheatsheet": [
@@ -380,8 +395,8 @@
       ],
       "challenge": {
         "title": "Custom toggle switch",
-        "prompt": "Set accent-color: rgb(232, 113, 79) on .switch, style .switch:checked + .label to font-weight: 700, and include :valid / :invalid rules.",
-        "hint": "Use accent-color: rgb(232, 113, 79); on .switch, .switch:checked + .label { font-weight: 700; }, and input:valid / input:invalid.",
+        "prompt": "In `styles.css`, tint `.switch` with `accent-color: rgb(232, 113, 79);`, make `.label` bold (`font-weight: 700;`) when `.switch` is `:checked`, and add `:valid` and `:invalid` border rules for `input`.",
+        "hint": "Add `.switch { accent-color: rgb(232, 113, 79); }`, `.switch:checked + .label { font-weight: 700; }`, and `input:valid` / `input:invalid` rules in `styles.css`.",
         "starterHtml": "<label><input class=\"switch\" type=\"checkbox\" checked /> <span class=\"label\">Enable</span></label>\n<input type=\"email\" required value=\"test@example.com\" />",
         "starterCss": ".label { color: #1f1d1a; }",
         "solutionHtml": "<label><input class=\"switch\" type=\"checkbox\" checked /> <span class=\"label\">Enable</span></label>\n<input type=\"email\" required value=\"test@example.com\" />",
@@ -389,7 +404,7 @@
         "checks": [
           {
             "id": "chk-ac",
-            "label": ".switch uses accent-color rgb(232, 113, 79)",
+            "label": "[CSS] Set `accent-color: rgb(232, 113, 79);` on `.switch`",
             "type": "computed",
             "selector": ".switch",
             "property": "accent-color",
@@ -397,7 +412,7 @@
           },
           {
             "id": "chk-ch",
-            "label": "Checked .label renders bold (700)",
+            "label": "[CSS] Add `.switch:checked + .label { font-weight: 700; }` so `.label` turns bold when checked",
             "type": "computed",
             "selector": ".label",
             "property": "font-weight",
@@ -405,7 +420,7 @@
           },
           {
             "id": "chk-val",
-            "label": "Includes :valid and :invalid rules",
+            "label": "[CSS] Add both `:valid` and `:invalid` rules in `styles.css`",
             "type": "cssText",
             "pattern": ":valid[\\s\\S]*:invalid|:invalid[\\s\\S]*:valid"
           }
@@ -419,7 +434,7 @@
       "chapterNumber": "17",
       "chapterTitle": "More CSS and HTML",
       "title": "Responsive containers",
-      "summary": "Make components adapt to their own parent container's width with @container, guard new CSS with @supports, and manage cascade order with @layer.",
+      "summary": "Make a card adapt to the size of its own parent box with `@container`, check browser support safely with `@supports`, and organize rule priority cleanly using `@layer`.",
       "keywords": [
         "@container",
         "container-type",
@@ -434,9 +449,9 @@
           "title": "Query a component's parent width via container-type: inline-size + @container",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** `@media` queries check the whole browser window—whereas **`@container`** lets a reusable card adapt to the width of *whatever sidebar or main slot holds it*!",
-            "**Small details:** Set `container-type: inline-size` on `.slot`, then write `@container (min-width: 280px) { .card { flex-direction: row; } }` so the card goes horizontal in wide mains and vertical in narrow sidebars! Guard modern features with `@supports (prop: val)` and lock cascade priority order via `@layer base, components;`.",
-            "**Beginner tip:** `@layer` order is decided at the very top (`@layer base, components;`)—later layers win over earlier layers even if the earlier selector had higher specificity!"
+            "**In simple words:** `@media` queries check the size of the whole browser window—like checking the weather for the whole city. **`@container`** checks the width of the specific parent box holding your card, so the exact same card can stack vertically in a narrow sidebar or sit side-by-side in a wide main column!",
+            "**How it works:** First, mark the parent box (`.slot`) with `container-type: inline-size;` so CSS measures its width. Then write `@container (min-width: 280px) { .card { flex-direction: row; } }` to switch the inner card to a horizontal row whenever `.slot` is at least `280px` wide. You can also wrap newer rules inside `@supports (prop: val)` so only supporting browsers run them, and declare `@layer base, components;` to control which group of styles wins.",
+            "**Tip:** With `@layer`, the order you list layer names at the top (`@layer base, components;`) decides priority—any rule in a later layer beats an earlier layer cleanly."
           ],
           "legend": [
             {
@@ -547,13 +562,13 @@
         }
       ],
       "practice": {
-        "instructions": "Resize .slot width (e.g. 220px vs 340px) to see the @container layout flip.",
+        "instructions": "The starter code renders a `320px` wide dashed `.slot` containing an Adaptive Card laid out horizontally (`flex-direction: row`) because `320px` passes the `@container (min-width: 260px)` check. Try shrinking `.slot` or testing `@layer` order in `styles.css`.",
         "starterHtml": "<div class=\"slot\">\n  <div class=\"card\"><div class=\"thumb\">IMG</div><div><strong>Adaptive Card</strong><p>Matches parent width.</p></div></div>\n</div>",
         "starterCss": "@layer base, components;\n@layer components {\n  .slot { container-type: inline-size; width: 320px; border: 1.5px dashed #1f1d1a; padding: 8px; }\n  .card { display: flex; flex-direction: column; gap: 10px; }\n  .thumb { background: #fde6dd; padding: 14px; border-radius: 8px; }\n  @supports (container-type: inline-size) {\n    @container (min-width: 260px) { .card { flex-direction: row; align-items: center; } }\n  }\n}",
         "exercises": [
-          "Change .slot width between 220px and 340px to flip @container layout.",
-          "Check how @supports wraps container-type safely.",
-          "Observe how @layer components cleanly overrides @layer base."
+          "[CSS] Change `width: 320px;` on `.slot` to `220px`—watch the `IMG` box and text immediately stack vertically in the preview because `.slot` dropped below `260px`.",
+          "[CSS] Change `min-width: 260px` inside `@container` to `350px`—see the card switch back to a vertical column even while `.slot` is `320px` wide.",
+          "[CSS] Add `@layer base { .thumb { background: #d7eeea; } }` below `@layer components { ... }`—notice `.thumb` stays peach because `components` comes after `base` in `@layer base, components;`."
         ]
       },
       "cheatsheet": [
@@ -584,8 +599,8 @@
       ],
       "challenge": {
         "title": "Card that adapts to its parent",
-        "prompt": "Set container-type: inline-size on .slot, and add an @container (min-width: 250px) rule switching .card to flex-direction: row.",
-        "hint": "Add container-type: inline-size; on .slot and @container (min-width: 250px) { .card { flex-direction: row; } }.",
+        "prompt": "In `styles.css`, mark `.slot` as a width container using `container-type: inline-size;`, then add an `@container (min-width: 250px)` block that switches `.card` to `flex-direction: row;`.",
+        "hint": "Add `container-type: inline-size;` inside `.slot`, then add `@container (min-width: 250px) { .card { flex-direction: row; } }` below `.card`.",
         "starterHtml": "<div class=\"slot\"><div class=\"card\"><div>Media</div><div>Details</div></div></div>",
         "starterCss": ".slot { width: 320px; }\n.card { display: flex; flex-direction: column; gap: 8px; background: #d7eeea; padding: 10px; }",
         "solutionHtml": "<div class=\"slot\"><div class=\"card\"><div>Media</div><div>Details</div></div></div>",
@@ -593,7 +608,7 @@
         "checks": [
           {
             "id": "chk-ct",
-            "label": ".slot uses container-type: inline-size",
+            "label": "[CSS] Add `container-type: inline-size;` inside `.slot`",
             "type": "computed",
             "selector": ".slot",
             "property": "container-type",
@@ -601,13 +616,13 @@
           },
           {
             "id": "chk-cq",
-            "label": "Defines @container rule",
+            "label": "[CSS] Add an `@container (min-width: 250px)` rule in `styles.css`",
             "type": "cssText",
             "pattern": "@container\\s*\\("
           },
           {
             "id": "chk-row",
-            "label": ".card resolves to flex-direction: row inside 320px .slot",
+            "label": "[CSS] Switch `.card` to `flex-direction: row;` inside your `@container` rule",
             "type": "computed",
             "selector": ".card",
             "property": "flex-direction",
@@ -623,7 +638,7 @@
       "chapterNumber": "17",
       "chapterTitle": "More CSS and HTML",
       "title": "Scrolling",
-      "summary": "Create smooth, swipe-friendly horizontal carousels that snap cards cleanly into place using CSS scroll-snap—zero JavaScript!",
+      "summary": "Build smooth, swipe-friendly horizontal carousels where cards snap cleanly into place using CSS `scroll-snap`—no JavaScript needed.",
       "keywords": [
         "scroll-snap",
         "scroll-behavior",
@@ -636,9 +651,9 @@
           "title": "Snap slides cleanly into view with scroll-snap-type + scroll-snap-align",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Want a sleek horizontal card carousel that stops crisply on every slide—just like mobile app galleries—with zero JavaScript?",
-            "**Small details:** Put `overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;` on the scrollable track, and `scroll-snap-align: start;` on each slide. Whenever the user releases a swipe, the browser glides cleanly to the next slide edge!",
-            "**Beginner tip:** Give slides `flex: 0 0 100%` (or `85%` to peek the next card!) so they never shrink awkwardly inside the flex row."
+            "**In simple words:** Think of a sliding photo album where every swipe clicks gently onto the next picture instead of stopping halfway across two photos. CSS `scroll-snap` gives you that crisp app-like feel with zero JavaScript!",
+            "**How it works:** Put `overflow-x: auto;` (so it scrolls sideways), `scroll-snap-type: x mandatory;`, and `scroll-behavior: smooth;` on the outer `.track` box. Then add `scroll-snap-align: start;` on each `.slide` so its left edge locks cleanly to the front of the box after scrolling.",
+            "**Tip:** Give each slide `flex: 0 0 100%` (or `85%` so the next card peeks in from the right!) so Flexbox never squishes your slides to fit on one screen."
           ],
           "legend": [
             {
@@ -757,13 +772,13 @@
         }
       ],
       "practice": {
-        "instructions": "Swipe or scroll horizontally inside the carousel preview.",
+        "instructions": "The starter code renders a horizontal `.carousel` showing Slide 1 with Slide 2 peeking on the right. Scroll sideways inside the preview to feel each card snap cleanly, then tweak the CSS snap options.",
         "starterHtml": "<div class=\"carousel\">\n  <div class=\"slide\" style=\"background:#fde6dd\">Slide 1</div>\n  <div class=\"slide\" style=\"background:#d7eeea\">Slide 2</div>\n  <div class=\"slide\" style=\"background:#fbeecf\">Slide 3</div>\n</div>",
         "starterCss": ".carousel { display: flex; gap: 10px; width: 240px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; }\n.slide { flex: 0 0 220px; height: 110px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; scroll-snap-align: start; }",
         "exercises": [
-          "Scroll horizontally across the slides and feel scroll-snap-align lock each card.",
-          "Switch scroll-snap-align between start and center.",
-          "Try scroll-snap-type: x proximity vs mandatory."
+          "[CSS] Change `scroll-snap-align: start;` on `.slide` to `center` and change `flex: 0 0 220px;` to `180px`—scroll sideways and watch each slide center itself in the `240px` window.",
+          "[CSS] Switch `scroll-snap-type: x mandatory;` to `x proximity`—notice scrolling only snaps when you stop close to a slide edge instead of forcing a snap every time.",
+          "[HTML] Duplicate one `<div class=\"slide\">` line to add a `Slide 4`—see it append seamlessly to the scrollable row in the preview."
         ]
       },
       "cheatsheet": [
@@ -788,8 +803,8 @@
       ],
       "challenge": {
         "title": "Image carousel without JavaScript",
-        "prompt": "Build a snapping .carousel with overflow-x: auto, scroll-snap-type: x mandatory, scroll-behavior: smooth, and scroll-snap-align: start on .slide.",
-        "hint": "Set overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; on .carousel and scroll-snap-align: start; on .slide.",
+        "prompt": "In `styles.css`, make `.carousel` scroll horizontally and snap cleanly by adding `overflow-x: auto;`, `scroll-snap-type: x mandatory;`, and `scroll-behavior: smooth;`, then add `scroll-snap-align: start;` to `.slide`.",
+        "hint": "Inside `.carousel { ... }`, add `overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;`. Inside `.slide { ... }`, add `scroll-snap-align: start;`.",
         "starterHtml": "<div class=\"carousel\"><div class=\"slide\">1</div><div class=\"slide\">2</div><div class=\"slide\">3</div></div>",
         "starterCss": ".carousel { display: flex; gap: 8px; width: 220px; }\n.slide { flex: 0 0 200px; height: 100px; background: #d7eeea; display: grid; place-items: center; }",
         "solutionHtml": "<div class=\"carousel\"><div class=\"slide\">1</div><div class=\"slide\">2</div><div class=\"slide\">3</div></div>",
@@ -797,7 +812,7 @@
         "checks": [
           {
             "id": "chk-sst",
-            "label": ".carousel sets scroll-snap-type: x mandatory",
+            "label": "[CSS] Add `overflow-x: auto;` and `scroll-snap-type: x mandatory;` inside `.carousel`",
             "type": "computed",
             "selector": ".carousel",
             "property": "scroll-snap-type",
@@ -805,7 +820,7 @@
           },
           {
             "id": "chk-sb",
-            "label": ".carousel sets scroll-behavior: smooth",
+            "label": "[CSS] Add `scroll-behavior: smooth;` inside `.carousel`",
             "type": "computed",
             "selector": ".carousel",
             "property": "scroll-behavior",
@@ -813,7 +828,7 @@
           },
           {
             "id": "chk-ssa",
-            "label": ".slide sets scroll-snap-align: start",
+            "label": "[CSS] Add `scroll-snap-align: start;` inside `.slide`",
             "type": "computed",
             "selector": ".slide",
             "property": "scroll-snap-align",
@@ -829,7 +844,7 @@
       "chapterNumber": "17",
       "chapterTitle": "More CSS and HTML",
       "title": "Embeds and graphics",
-      "summary": "Pick the right graphic tag every time: crisp <svg> vectors, responsive <picture> crops, pixel <canvas>, and <iframe> document embeds.",
+      "summary": "Pick the right HTML tag for every visual: sharp `<svg>` shapes, responsive `<picture>` images, drawable `<canvas>` boxes, and embedded `<iframe>` windows.",
       "keywords": [
         "iframe",
         "svg",
@@ -843,9 +858,9 @@
           "title": "Choose <svg> for sharp vectors, <picture> for art direction, <canvas> for pixels, <iframe> for embeds",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Web pages display 4 kinds of visuals—knowing which tag fits best keeps images sharp, fast, and accessible!",
-            "**Small details:** `<svg>` draws mathematical vector icons that never pixelate at any zoom; `<picture>` lets `<source media=\"...\">` serve cropped photos for narrow phones vs wide desktops; `<canvas>` gives JavaScript a live pixel bitmap surface; `<iframe>` safely embeds external maps or videos.",
-            "**Beginner tip:** Always add `title=\"...\"` on `<iframe>` elements so screen reader users know what the embedded frame contains before entering it."
+            "**In simple words:** Web pages show visuals in four very different ways—like choosing between a rubber stamp, a photo album, a sketchpad, or a window into another room. Picking the right tag keeps your site fast, sharp, and easy to understand!",
+            "**How it works:** `<svg>` draws crisp shapes with math so logos never look blurry when zoomed in. `<picture>` lets `<source media=\"...\">` serve different photo crops for small phones vs wide laptops. `<canvas>` provides an empty pixel box for JavaScript drawings or games, and `<iframe>` embeds another web page or map safely inside yours.",
+            "**Tip:** Always give every `<iframe>` a clear `title=\"...\"` attribute so screen reader users hear what is inside the frame before entering it."
           ],
           "legend": [
             {
@@ -935,7 +950,14 @@
                 "tag": "div",
                 "text": "SVG + Picture + Canvas + Iframe",
                 "provenanceId": "svg",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "graphics",
+                  "showSvg": true,
+                  "showPicture": true,
+                  "showCanvas": true,
+                  "showIframe": true
+                }
               }
             ]
           },
@@ -979,13 +1001,13 @@
         }
       ],
       "practice": {
-        "instructions": "Edit the SVG circle radius or fill color and inspect the mixed media page.",
+        "instructions": "The starter code renders a coral `<svg>` circle, a `<picture>` responsive image banner, and an outlined `<canvas>` drawing box. Try editing the SVG shape, resizing the canvas, or adding an `<iframe>` in `index.html`.",
         "starterHtml": "<svg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\">\n  <circle cx=\"30\" cy=\"30\" r=\"22\" fill=\"#e8714f\" />\n</svg>\n<picture>\n  <source media=\"(min-width: 500px)\" srcset=\"/assets/images/card-wide.svg\" />\n  <img src=\"/assets/images/nature-card.svg\" width=\"220\" alt=\"Responsive artwork banner\" />\n</picture>\n<canvas width=\"120\" height=\"40\" style=\"border:1px solid #1f1d1a\"></canvas>",
         "starterCss": "body { display: flex; flex-direction: column; gap: 10px; }",
         "exercises": [
-          "Change the <svg> circle radius or fill color.",
-          "Inspect the <picture> artwork and <canvas> box dimensions.",
-          "Verify the <iframe> includes a clear title attribute."
+          "[HTML] Change `r=\"22\"` to `r=\"14\"` and `fill=\"#e8714f\"` to `\"#2e9387\"` on `<circle>`—watch the SVG dot shrink and turn teal without losing crispness.",
+          "[HTML] Change `width=\"120\" height=\"40\"` on `<canvas>` to `width=\"220\" height=\"60\"`—see the bordered drawing area expand in the preview.",
+          "[HTML] Add `<iframe title=\"Map preview\" src=\"about:blank\" width=\"220\" height=\"50\"></iframe>` below `<canvas>`—see an embedded frame box appear with an accessible title."
         ]
       },
       "cheatsheet": [
@@ -1016,8 +1038,8 @@
       ],
       "challenge": {
         "title": "Mixed media page",
-        "prompt": "Include an inline <svg> with a shape (e.g. <circle> or <rect>), a <picture> wrapping an <img> with alt, a <canvas>, and an <iframe title=\"...\">.",
-        "hint": "Add <svg>...</svg>, <picture><img src=\"...\" alt=\"...\"></picture>, <canvas></canvas>, and <iframe title=\"Preview\"></iframe> inside <main>.",
+        "prompt": "In `index.html`, put a `<circle>` (or `<rect>`/`<path>`) inside the `<svg>`, then add a `<picture>` containing an `<img>` with `alt`, a `<canvas>`, and an `<iframe>` with a `title` attribute inside `<main>`.",
+        "hint": "Inside `<svg>`, add `<circle cx=\"20\" cy=\"20\" r=\"16\" fill=\"#e8714f\" />`. Then add `<picture><img src=\"/assets/images/card-wide.svg\" alt=\"Card\" /></picture>`, `<canvas></canvas>`, and `<iframe title=\"Widget\" src=\"about:blank\"></iframe>`.",
         "starterHtml": "<main>\n  <h2>Mixed Media</h2>\n  <svg width=\"40\" height=\"40\"></svg>\n</main>",
         "starterCss": "main { display: flex; flex-direction: column; gap: 8px; }\ncanvas, iframe { border: 1px solid #d6d0c3; max-width: 240px; height: 60px; }",
         "solutionHtml": "<main>\n  <h2>Mixed Media</h2>\n  <svg width=\"40\" height=\"40\" viewBox=\"0 0 40 40\"><circle cx=\"20\" cy=\"20\" r=\"16\" fill=\"#e8714f\" /></svg>\n  <picture><img src=\"/assets/images/card-wide.svg\" width=\"200\" alt=\"Responsive card\" /></picture>\n  <canvas width=\"120\" height=\"50\"></canvas>\n  <iframe title=\"Widget\" src=\"about:blank\"></iframe>\n</main>",
@@ -1025,25 +1047,25 @@
         "checks": [
           {
             "id": "chk-svg",
-            "label": "Includes an <svg> with a shape inside",
+            "label": "[HTML] Add a `<circle>`, `<rect>`, or `<path>` shape inside `<svg>` in `index.html`",
             "type": "selector",
             "selector": "svg circle, svg rect, svg path"
           },
           {
             "id": "chk-pic",
-            "label": "Includes <picture> with an <img alt>",
+            "label": "[HTML] Add a `<picture>` element wrapping an `<img>` that has an `alt` attribute",
             "type": "selector",
             "selector": "picture img[alt]"
           },
           {
             "id": "chk-cvs",
-            "label": "Includes a <canvas> element",
+            "label": "[HTML] Add a `<canvas>` element inside `<main>`",
             "type": "selector",
             "selector": "canvas"
           },
           {
             "id": "chk-ifr",
-            "label": "Includes an <iframe> with a title attribute",
+            "label": "[HTML] Add an `<iframe>` with a `title=\"...\"` attribute",
             "type": "attribute",
             "selector": "iframe",
             "attr": "title"

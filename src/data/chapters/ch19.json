@@ -2,7 +2,7 @@
   "id": "ch-19",
   "number": "19",
   "title": "Accessibility & Intermediate HTML",
-  "description": "Build inclusive, production-ready web pages with ARIA, keyboard focus order, native popovers/templates, responsive srcset images, SEO metadata, and complex table/form attributes.",
+  "description": "Make websites usable for everyone: add screen-reader ARIA labels, support keyboard Tab navigation, build zero-JS popovers, serve fast responsive images, add link preview tags, and upgrade tables and mobile forms.",
   "lessons": [
     {
       "id": "html-19-aria",
@@ -11,7 +11,7 @@
       "chapterNumber": "19",
       "chapterTitle": "Accessibility & Intermediate HTML",
       "title": "ARIA & roles",
-      "summary": "Make icons, collapsible menus, and live status alerts accessible to screen readers with aria-label, aria-expanded, aria-hidden, role, and aria-live.",
+      "summary": "Help screen readers describe icon-only buttons, announce collapsible menu states, and read live status messages using `aria-label`, `aria-expanded`, `aria-hidden`, `role`, and `aria-live`.",
       "keywords": [
         "aria",
         "aria-label",
@@ -29,9 +29,9 @@
           "title": "Name icon buttons with aria-label and hide icons with aria-hidden",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Blind visitors rely on screen readers reading HTML aloud. If a close button contains only an `×` symbol, a screen reader speaks 'times, button'—unless ARIA labels explain it clearly!",
-            "**Small details:** Add `aria-label=\"Close dialog\"` on the `<button>` to give it a crystal-clear spoken name, and put `aria-hidden=\"true\"` on the decorative `<span>×</span>` so assistive tech skips the raw symbol.",
-            "**Beginner tip:** Always prefer native tags (`<button>`, `<a>`, `<input>`) first before reaching for ARIA—ARIA enhances semantics when text labels aren't visible."
+            "**In simple words:** Visitors who are blind or have low vision often browse using a **screen reader**—software that reads a web page's HTML out loud. If a close button only holds an `×` symbol, a screen reader might just say 'times, button', leaving the user guessing. **ARIA** attributes act like helpful spoken labels tucked onto your HTML tags!",
+            "**How it works:** Putting `aria-label=\"Close dialog\"` on `<button>` gives the button a clear spoken name even when there is no visible text. Adding `aria-hidden=\"true\"` on the inner `<span>×</span>` tells the screen reader to skip reading the decorative symbol out loud so the user hears one clean label.",
+            "**Tip:** Always start with built-in HTML tags like `<button>`, `<a>`, and `<input>` before adding ARIA—ARIA only fills in missing spoken context when visual icons or custom widgets cannot speak for themselves."
           ],
           "legend": [
             {
@@ -149,9 +149,9 @@
           "title": "Expose state and live announcements with aria-expanded, aria-describedby, role, and aria-live",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** Interactive menus and status alerts change *after* a page loads—ARIA attributes tell screen readers whether menus are open or when a background save finishes!",
-            "**Small details:** `aria-labelledby` points to a heading ID; `aria-describedby` links helpful hint text; `aria-expanded=\"false\"` reports collapsed/open menu state; `role=\"status\" aria-live=\"polite\"` politely announces saved messages without yanking focus away.",
-            "**Beginner tip:** Use `aria-live=\"polite\"` for normal confirmations ('Saved!') and reserve `role=\"alert\"` (`assertive`) only for urgent errors."
+            "**In simple words:** Interactive dropdown menus and 'Saved!' banners change *after* the page has already loaded. Extra ARIA attributes keep screen-reader users in the loop—like a gentle announcer tapping them on the shoulder to say 'Menu is open' or 'Settings saved!'",
+            "**How it works:** `aria-labelledby` connects a section to its heading `id`, while `aria-describedby` links a control to extra hint text. `aria-expanded=\"false\"` reports whether a collapsible menu is closed (`false`) or open (`true`). For live confirmations, `role=\"status\"` paired with `aria-live=\"polite\"` tells the screen reader to speak updated text as soon as the user pauses.",
+            "**Tip:** Use `aria-live=\"polite\"` for calm confirmations like `'Saved!'`, and save `role=\"alert\"` for urgent error warnings that need immediate attention."
           ],
           "legend": [
             {
@@ -287,13 +287,13 @@
         }
       ],
       "practice": {
-        "instructions": "Inspect how ARIA attributes give names, descriptions, and live status announcements without altering visual layout.",
+        "instructions": "The starter code renders a `Notifications` card with a small `×` close button, a helper sentence, and a mint `All caught up!` status banner. Notice how `aria-label`, `aria-hidden`, and `aria-live` guide screen readers quietly behind the scenes—try updating the HTML attributes and text to see what changes.",
         "starterHtml": "<section aria-labelledby=\"sec-title\">\n  <h2 id=\"sec-title\">Notifications</h2>\n  <button type=\"button\" aria-label=\"Close panel\" aria-expanded=\"false\" aria-describedby=\"help-txt\">\n    <span aria-hidden=\"true\">&times;</span>\n  </button>\n  <p id=\"help-txt\">Closes the notification drawer.</p>\n  <div role=\"status\" aria-live=\"polite\">All caught up!</div>\n</section>",
         "starterCss": "section { border: 1.5px solid #d6d0c3; padding: 12px; border-radius: 10px; }\n[role=\"status\"] { background: #d7eeea; padding: 6px 10px; border-radius: 6px; margin-top: 8px; }",
         "exercises": [
-          "Update the icon button's aria-label to describe the exact action.",
-          "Ensure decorative symbols inside buttons have aria-hidden=\"true\".",
-          "Change the live message inside [role=\"status\"][aria-live=\"polite\"]."
+          "[HTML] Change `All caught up!` inside `<div role=\"status\" aria-live=\"polite\">` to `2 unread messages`—watch the mint status box update in the preview while `aria-live=\"polite\"` marks it as a live announcement.",
+          "[HTML] Change `aria-expanded=\"false\"` on `<button>` to `aria-expanded=\"true\"` and add `[aria-expanded=\"true\"] { background: #fde6dd; }` in `styles.css`—watch the button turn peach whenever its open state flips to `true`.",
+          "[HTML] Change `aria-label=\"Close panel\"` on `<button>` to `\"Dismiss notifications\"`—notice the visual `×` button stays identical in the preview while its spoken screen-reader name becomes clearer."
         ]
       },
       "cheatsheet": [
@@ -324,8 +324,8 @@
       ],
       "challenge": {
         "title": "Accessible icon button & live alert",
-        "prompt": "Create a <button> with aria-label and an inner <span aria-hidden=\"true\">, plus an element with role=\"status\" and aria-live=\"polite\".",
-        "hint": "Add <button aria-label=\"Close\"><span aria-hidden=\"true\">×</span></button> and <div role=\"status\" aria-live=\"polite\">Saved</div>.",
+        "prompt": "In `index.html`, give the `<button>` a clear `aria-label` (like `\"Close panel\"`), add `aria-hidden=\"true\"` to the inner `<span>`, and give the `<div>Saved</div>` element `role=\"status\"` and `aria-live=\"polite\"`.",
+        "hint": "Update the first line to `<button aria-label=\"Close\"><span aria-hidden=\"true\">&times;</span></button>` and the second line to `<div role=\"status\" aria-live=\"polite\">Saved</div>`.",
         "starterHtml": "<button><span>&times;</span></button>\n<div>Saved</div>",
         "starterCss": "button { padding: 6px 12px; border-radius: 6px; }\n[role=\"status\"] { margin-top: 8px; padding: 6px 10px; background: #d7eeea; }",
         "solutionHtml": "<button type=\"button\" aria-label=\"Close panel\"><span aria-hidden=\"true\">&times;</span></button>\n<div role=\"status\" aria-live=\"polite\">Saved</div>",
@@ -333,14 +333,14 @@
         "checks": [
           {
             "id": "chk-lbl",
-            "label": "Button has aria-label",
+            "label": "[HTML] Add an `aria-label=\"...\"` attribute on `<button>` in `index.html`",
             "type": "attribute",
             "selector": "button",
             "attr": "aria-label"
           },
           {
             "id": "chk-hid",
-            "label": "Inner icon has aria-hidden=\"true\"",
+            "label": "[HTML] Add `aria-hidden=\"true\"` on the `<span>` inside `<button>`",
             "type": "attribute",
             "selector": "button [aria-hidden]",
             "attr": "aria-hidden",
@@ -348,7 +348,7 @@
           },
           {
             "id": "chk-live",
-            "label": "Includes role=\"status\" and aria-live=\"polite\"",
+            "label": "[HTML] Add `role=\"status\"` and `aria-live=\"polite\"` to the status `<div>`",
             "type": "attribute",
             "selector": "[role='status']",
             "attr": "aria-live",
@@ -364,7 +364,7 @@
       "chapterNumber": "19",
       "chapterTitle": "Accessibility & Intermediate HTML",
       "title": "Keyboard focus & sr-only",
-      "summary": "Support keyboard-only navigation with skip links, tabindex, .sr-only visually hidden helper text, and inert background locking.",
+      "summary": "Make pages smooth to browse with just a keyboard by adding skip links, `tabindex`, hidden screen-reader notes (`.sr-only`), and the `inert` attribute.",
       "keywords": [
         "tabindex",
         "sr-only",
@@ -380,9 +380,9 @@
           "title": "Add skip links, natural tabindex, and the .sr-only pattern",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** Keyboard users navigate entire pages using the `Tab` key! Skip links let them jump straight over 20 navbar links directly into `<main>`.",
-            "**Small details:** Put `<a class=\"skip-link\" href=\"#main\">Skip to content</a>` first inside `<body>`, set `tabindex=\"-1\"` on `<main id=\"main\">` so anchor jumps focus it cleanly, and use `.sr-only` (`clip-path: inset(50%)`) to hide extra screen-reader notes visually.",
-            "**Watch out:** Never use positive numbers like `tabindex=\"5\"`—it scrambles logical reading order and confuses keyboard users."
+            "**In simple words:** Many people browse the web using only the `Tab` key instead of a mouse. Imagine having to press `Tab` twenty times past a huge top menu on every single page just to reach the main article! A **skip link** works like an express elevator straight to `<main>`.",
+            "**How it works:** Place `<a class=\"skip-link\" href=\"#main\">Skip to content</a>` as the very first link inside `<body>`, and put `tabindex=\"-1\"` on `<main id=\"main\">` so clicking or pressing `Enter` moves keyboard focus straight there. Need extra context just for screen readers (like `\"(opens in new tab)\"`)? Wrap it in `.sr-only` using `clip-path: inset(50%)` so it stays invisible on screen while screen readers still read it aloud.",
+            "**Watch out:** Never use positive numbers like `tabindex=\"5\"`—they scramble the natural top-to-bottom `Tab` order and confuse keyboard users. Stick to `tabindex=\"0\"` or `tabindex=\"-1\"`."
           ],
           "legend": [
             {
@@ -524,9 +524,9 @@
           "title": "Lock background sections cleanly using the inert attribute",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** When a modal window opens on top of your app, users shouldn't be able to accidentally Tab or click on buttons hidden underneath it!",
-            "**Small details:** Adding the HTML `inert` attribute to a background wrapper (`<div class=\"page-shell\" inert>`) disables mouse clicks, blocks `Tab` focus, stops text selection, AND hides that background section from screen readers in 1 attribute!",
-            "**Beginner tip:** Native `<dialog>.showModal()` automatically makes everything behind it `inert`—use the `inert` attribute yourself for custom drawers and sidebars."
+            "**In simple words:** When a popup dialog opens over your page, it is like a spotlight on stage—users shouldn't accidentally click or `Tab` onto dim buttons sitting behind the curtain!",
+            "**How it works:** Adding the single HTML word `inert` to a background wrapper (`<div class=\"page-shell\" inert>`) locks that whole section: it blocks mouse clicks, skips it in the `Tab` order, prevents text highlighting, and hides it from screen readers all at once.",
+            "**Tip:** Built-in `<dialog>.showModal()` automatically makes everything behind it `inert`—reach for the `inert` attribute yourself when building custom drawers, sidebars, or locked panels."
           ],
           "legend": [
             {
@@ -645,13 +645,13 @@
         }
       ],
       "practice": {
-        "instructions": "Press Tab inside the preview to focus the skip link, inspect .sr-only, and try clicking the inert button.",
+        "instructions": "The starter code renders a dimmed `inert` button (`Cannot click or Tab`) and a `Read Guide` link whose `(PDF, 2MB)` note is hidden visually by `.sr-only`, while `.skip-link` sits off-screen until focused. Click inside the preview and press `Tab`, then try editing `inert` and `.sr-only`.",
         "starterHtml": "<a class=\"skip-link\" href=\"#main\">Skip to main content</a>\n<div class=\"bg\" inert>\n  <button type=\"button\">Cannot click or Tab (inert)</button>\n</div>\n<main id=\"main\" tabindex=\"-1\">\n  <a href=\"#read\">Read Guide <span class=\"sr-only\">(PDF, 2MB)</span></a>\n</main>",
         "starterCss": ".sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.skip-link { position: absolute; left: -999px; }\n.skip-link:focus { position: static; background: #fbeecf; padding: 6px 10px; border-radius: 6px; }\n.bg[inert] { opacity: 0.45; margin: 10px 0; }",
         "exercises": [
-          "Press Tab inside the preview to reveal the .skip-link at the top.",
-          "Try clicking or tabbing onto the button inside the inert container.",
-          "Confirm .sr-only keeps screen reader text without showing visually."
+          "[HTML] Click in the preview area and press the `Tab` key—watch the gold `Skip to main content` link appear at the top, and notice `Tab` skips right past the dimmed `inert` button straight to `Read Guide`.",
+          "[HTML] Remove `inert` from `<div class=\"bg\" inert>` in `index.html`—watch the button turn full brightness and become clickable and focusable with `Tab` again.",
+          "[CSS] Temporarily remove `clip-path: inset(50%);` and `width: 1px; height: 1px;` from `.sr-only`—see `(PDF, 2MB)` suddenly appear next to `Read Guide` in the preview."
         ]
       },
       "cheatsheet": [
@@ -682,8 +682,8 @@
       ],
       "challenge": {
         "title": "Skip link, sr-only & inert panel",
-        "prompt": "Add a skip link (<a class=\"skip-link\" href=\"#main\">), a <main id=\"main\" tabindex=\"-1\">, a <span class=\"sr-only\"> inside a link, and a section with the inert attribute.",
-        "hint": "Include .skip-link linking to #main, <main id=\"main\" tabindex=\"-1\">, <span class=\"sr-only\">, and an inert container.",
+        "prompt": "In `index.html`, add `<a class=\"skip-link\" href=\"#main\">Skip to content</a>` above `<main>`, add `tabindex=\"-1\"` to `<main id=\"main\">`, add a `<span class=\"sr-only\">` helper note inside the `<a>` link, and add a section or div with the `inert` attribute.",
+        "hint": "Add `<a class=\"skip-link\" href=\"#main\">Skip to content</a>` at the top, `<section inert><button>Locked</button></section>` for the locked area, `tabindex=\"-1\"` on `<main id=\"main\">`, and `<span class=\"sr-only\">(opens guide)</span>` inside `<a href=\"#docs\">`.",
         "starterHtml": "<main id=\"main\">\n  <a href=\"#docs\">Docs</a>\n</main>",
         "starterCss": ".sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }",
         "solutionHtml": "<a class=\"skip-link\" href=\"#main\">Skip to content</a>\n<section class=\"locked\" inert><button>Locked</button></section>\n<main id=\"main\" tabindex=\"-1\">\n  <a href=\"#docs\">Docs <span class=\"sr-only\">(opens guide)</span></a>\n</main>",
@@ -691,7 +691,7 @@
         "checks": [
           {
             "id": "chk-skip",
-            "label": "Has .skip-link pointing to #main",
+            "label": "[HTML] Add `<a class=\"skip-link\" href=\"#main\">` at the top of `index.html`",
             "type": "attribute",
             "selector": "a.skip-link",
             "attr": "href",
@@ -699,7 +699,7 @@
           },
           {
             "id": "chk-tab",
-            "label": "<main id=\"main\"> has tabindex=\"-1\"",
+            "label": "[HTML] Add `tabindex=\"-1\"` to `<main id=\"main\">`",
             "type": "attribute",
             "selector": "main#main",
             "attr": "tabindex",
@@ -707,13 +707,13 @@
           },
           {
             "id": "chk-sr",
-            "label": "Includes .sr-only helper text",
+            "label": "[HTML] Add an element with `class=\"sr-only\"` (such as `<span class=\"sr-only\">`) inside `<main>`",
             "type": "selector",
             "selector": ".sr-only"
           },
           {
             "id": "chk-in",
-            "label": "Includes an inert background element",
+            "label": "[HTML] Add an element with the `inert` attribute (such as `<section inert>...</section>`)",
             "type": "selector",
             "selector": "[inert]"
           }
@@ -727,7 +727,7 @@
       "chapterNumber": "19",
       "chapterTitle": "Accessibility & Intermediate HTML",
       "title": "Dialogs, Popovers & Templates",
-      "summary": "Build zero-JS floating menus with the Popover API, style dimmed modal ::backdrop overlays, and store reusable markup in <template> and <slot>.",
+      "summary": "Create floating popup cards with zero JavaScript using `popover` and `popovertarget`, style dimmed overlay backgrounds with `::backdrop`, and store reusable HTML blueprints in `<template>` and `<slot>`.",
       "keywords": [
         "dialog",
         "::backdrop",
@@ -743,9 +743,9 @@
           "title": "Build zero-JS popovers with popover + popovertarget, and style dialog ::backdrop",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Want dropdown tooltips or menus that float cleanly above everything and close when you press `Esc` or click outside—without writing a single line of JavaScript?",
-            "**Small details:** Add `popover` to a hidden card (`<div id=\"tip\" popover>`) and connect `<button popovertarget=\"tip\">`. Browsers automatically place it in the **Top Layer** above all `z-index` values! For modal `<dialog>`, style the dimmed overlay behind it with `dialog::backdrop`.",
-            "**Beginner tip:** `z-index: 99999` is obsolete for popups—anything in the native Top Layer (`popover` or `showModal()`) always sits cleanly on top!"
+            "**In simple words:** Want a floating info card or dropdown menu that opens on a click and closes automatically when you press `Esc` or click outside—without writing a single line of JavaScript? HTML's `popover` attribute does all of that out of the box!",
+            "**How it works:** Put `popover` on a hidden box (`<div id=\"tip\" popover>`) and link a button to it with `popovertarget=\"tip\"`. When clicked, the browser lifts that card into a special **Top Layer** above everything else on the page. For modal `<dialog>` popups, you can also style the dimmed background sheet behind the popup using `dialog::backdrop`.",
+            "**Tip:** Because `popover` and modal `<dialog>` live in the browser's built-in Top Layer, you never need giant hacks like `z-index: 99999;` to keep them in front."
           ],
           "legend": [
             {
@@ -881,9 +881,9 @@
           "title": "Store reusable markup blueprints inside <template> and <slot>",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** `<template>` acts like a quiet stamp mold hidden inside HTML: the browser checks its tags cleanly without displaying them or downloading images inside it until you clone it!",
-            "**Small details:** Wrap repeatable row or card HTML inside `<template id=\"card-tpl\">...</template>`. Inside Web Components, `<slot name=\"heading\">` marks exact drop-in placeholders where custom child content gets projected.",
-            "**Beginner tip:** Unlike `display: none` divs, `<img src=\"...\">` tags inside `<template>` never fire wasted network requests on initial page load!"
+            "**In simple words:** Think of `<template>` like a cookie cutter stored in a drawer: the browser reads your HTML blueprint so it is ready to stamp onto the page later with JavaScript, without showing anything or downloading images inside it yet!",
+            "**How it works:** Wrap reusable card or row HTML inside `<template id=\"card-tpl\">...</template>`, and nothing inside it renders on initial load. When building reusable components, `<slot name=\"heading\">` acts like an empty picture frame inside the template where custom child HTML can be dropped in.",
+            "**Tip:** Unlike hiding a `<div>` with `display: none;`, putting `<img src=\"...\">` inside `<template>` stops the browser from downloading that image until you actually clone and use the template."
           ],
           "legend": [
             {
@@ -1003,13 +1003,13 @@
         }
       ],
       "practice": {
-        "instructions": "Click the Popover button in the preview and press Escape or click outside to close it automatically.",
+        "instructions": "The starter code renders a `Toggle Popover` button wired to a hidden `#info-pop` card, plus a hidden `<template>` blueprint below it. Click `Toggle Popover` in the preview to see the floating card appear, then click outside or press `Esc` to dismiss it.",
         "starterHtml": "<button type=\"button\" popovertarget=\"info-pop\">Toggle Popover</button>\n<div id=\"info-pop\" popover>Native popover without any JavaScript!</div>\n<template id=\"badge-tpl\">\n  <span class=\"pill\"><slot name=\"label\">Badge</slot></span>\n</template>",
         "starterCss": "[popover] { border: 2px solid #1f1d1a; border-radius: 10px; padding: 12px 16px; background: #fffdf8; }\ndialog::backdrop { background: rgba(31, 29, 26, 0.5); }",
         "exercises": [
-          "Click the popovertarget button and press Esc or click outside to close.",
-          "Edit the dimmed color on dialog::backdrop.",
-          "Confirm content inside <template> stays hidden until cloned."
+          "[HTML] Click `Toggle Popover` in the preview to open `#info-pop`, then click outside it or press `Esc`—watch it close automatically with zero JavaScript.",
+          "[CSS] Add `[popover]::backdrop { background: rgba(31, 29, 26, 0.35); }` in `styles.css` and click `Toggle Popover` again—watch the page behind the open popover dim softly.",
+          "[HTML] Remove the `<template>` opening and closing tags temporarily—watch `Badge` suddenly appear on screen, then put `<template>` back so it hides safely as an unused blueprint again."
         ]
       },
       "cheatsheet": [
@@ -1040,8 +1040,8 @@
       ],
       "challenge": {
         "title": "Native Popover, ::backdrop & Template",
-        "prompt": "Connect a <button popovertarget=\"note-pop\"> to a <div id=\"note-pop\" popover>, style dialog::backdrop in CSS, and add a <template> containing a <slot>.",
-        "hint": "Match popovertarget=\"note-pop\" with id=\"note-pop\" + popover, add dialog::backdrop { background: rgba(0,0,0,0.4); }, and put <slot></slot> inside <template>.",
+        "prompt": "In `index.html`, connect `<button>` to `#note-pop` using `popovertarget=\"note-pop\"`, add the `popover` attribute to `<div id=\"note-pop\">`, and add a `<template>` containing a `<slot>`. In `styles.css`, add a `dialog::backdrop` rule.",
+        "hint": "In `index.html`, update `<button type=\"button\" popovertarget=\"note-pop\">`, `<div id=\"note-pop\" popover>`, and add `<template><slot></slot></template>`. In `styles.css`, add `dialog::backdrop { background: rgba(0, 0, 0, 0.45); }`.",
         "starterHtml": "<button type=\"button\">Open Note</button>\n<div id=\"note-pop\">Saved!</div>",
         "starterCss": "[popover] { padding: 10px; border-radius: 8px; }",
         "solutionHtml": "<button type=\"button\" popovertarget=\"note-pop\">Open Note</button>\n<div id=\"note-pop\" popover>Saved!</div>\n<template id=\"tpl\"><article><slot name=\"body\"></slot></article></template>",
@@ -1049,7 +1049,7 @@
         "checks": [
           {
             "id": "chk-pt",
-            "label": "Button targets #note-pop via popovertarget",
+            "label": "[HTML] Add `popovertarget=\"note-pop\"` on the `<button>` in `index.html`",
             "type": "attribute",
             "selector": "button[popovertarget]",
             "attr": "popovertarget",
@@ -1057,19 +1057,19 @@
           },
           {
             "id": "chk-pop",
-            "label": "#note-pop has popover attribute",
+            "label": "[HTML] Add the `popover` attribute on `<div id=\"note-pop\">`",
             "type": "selector",
             "selector": "#note-pop[popover]"
           },
           {
             "id": "chk-tpl",
-            "label": "Includes <template> and <slot>",
+            "label": "[HTML] Add a `<template>` tag with a `<slot>` inside it",
             "type": "htmlText",
             "pattern": "<template[\\s\\S]*<slot"
           },
           {
             "id": "chk-bk",
-            "label": "Styles ::backdrop in CSS",
+            "label": "[CSS] Add a `dialog::backdrop` rule in `styles.css`",
             "type": "cssText",
             "pattern": "::backdrop"
           }
@@ -1083,7 +1083,7 @@
       "chapterNumber": "19",
       "chapterTitle": "Accessibility & Intermediate HTML",
       "title": "Responsive Images, Performance & SEO",
-      "summary": "Serve fast responsive images with srcset, sizes, and lazy loading, secure external/download links, and add SEO Open Graph and canonical tags.",
+      "summary": "Help pages load fast by letting the browser pick the right image size with `srcset`, `sizes`, and `loading=\"lazy\"`, plus add safe external/download links and social preview tags in `<head>`.",
       "keywords": [
         "srcset",
         "sizes",
@@ -1102,9 +1102,9 @@
           "title": "Serve sharp, fast images with srcset, sizes, loading=\"lazy\", and decoding=\"async\"",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Sending a giant 4000px desktop photo to a small mobile phone wastes data and slows pages down—let the browser pick the ideal file size automatically!",
-            "**Small details:** `srcset=\"sm.jpg 400w, lg.jpg 800w\"` lists image files by their true pixel widths; `sizes=\"(max-width: 600px) 100vw, 50vw\"` tells the browser how wide the slot will render; `loading=\"lazy\"` waits to download off-screen photos until scrolled near; `decoding=\"async\"` keeps scrolling smooth.",
-            "**Beginner tip:** Always write `width` and `height` attributes on `<img>` so the browser reserves empty box height before downloading—zero layout jump!"
+            "**In simple words:** Sending a giant poster-sized photo to a tiny phone screen wastes mobile data and slows down your site—like mailing a full encyclopedia when someone only asked for a postcard. With `srcset` and `sizes`, you hand the browser a small and a large photo and let it automatically download the lightest sharp one!",
+            "**How it works:** `srcset=\"hero-400.png 400w, hero-800.png 800w\"` lists each image file alongside its actual pixel width (`400w`, `800w`). `sizes=\"(max-width: 600px) 100vw, 50vw\"` tells the browser how wide the image will sit on screen (100% of the window on phones, 50% on wider screens). Adding `loading=\"lazy\"` waits to download far-down photos until the user scrolls near them, and `decoding=\"async\"` keeps scrolling smooth while the photo unpacks.",
+            "**Tip:** Always include `width` and `height` attributes on `<img>` so the browser reserves the exact rectangle before the image finishes loading—stopping the page from jumping down suddenly."
           ],
           "legend": [
             {
@@ -1165,7 +1165,17 @@
                 "text": "Hero Photo (800×450 reserved)",
                 "badge": "lazy + srcset",
                 "provenanceId": "lz",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "image",
+                  "src": "/assets/images/mountain-hero.svg",
+                  "alt": "Responsive srcset hero image",
+                  "caption": "srcset 400w / 800w · loading=\"lazy\"",
+                  "imgStyle": {
+                    "height": "86px",
+                    "objectFit": "cover"
+                  }
+                }
               }
             ]
           },
@@ -1220,9 +1230,9 @@
           "title": "Add SEO/Open Graph tags in <head> and secure links with rel=\"noopener\" / download",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Extra tags in `<head>` control how links look when shared on WhatsApp/LinkedIn/Google, while extra link attributes keep external tabs secure.",
-            "**Small details:** `<meta property=\"og:title\">` sets social link preview headlines; `<link rel=\"canonical\">` tells Google the official URL; `<link rel=\"icon\">` sets the tab favicon. On external links (`target=\"_blank\"`), add `rel=\"noopener noreferrer\"` for security, or add `download` to prompt saving a file.",
-            "**Beginner tip:** Add a crisp `<meta name=\"description\">` on every public page—search engines frequently show it right under your page link!"
+            "**In simple words:** Invisible tags inside `<head>` act like your website's business card—controlling the title and preview card people see when your link is shared on Google, WhatsApp, or LinkedIn—while extra link attributes keep external tabs safe and trigger file downloads.",
+            "**How it works:** `<meta property=\"og:title\" content=\"...\">` sets the headline for social share cards, `<link rel=\"canonical\" href=\"...\">` tells search engines which URL is the official main address, and `<link rel=\"icon\" href=\"...\">` sets the tiny icon in the browser tab. On links opening a new tab (`target=\"_blank\"`), adding `rel=\"noopener noreferrer\"` blocks the new tab from peeking back at your page, while `download` tells the browser to save the file instead of opening it.",
+            "**Tip:** Pair `og:title` with a short `<meta name=\"description\" content=\"...\">` so search engines display a clean summary right beneath your link."
           ],
           "legend": [
             {
@@ -1371,13 +1381,13 @@
         }
       ],
       "practice": {
-        "instructions": "Explore srcset/sizes attributes alongside lazy loading and safe target=\"_blank\" links.",
+        "instructions": "The starter code renders a responsive mountain sunrise banner using `srcset`, `sizes`, `loading=\"lazy\"`, and `decoding=\"async\"`, followed by an external `MDN Docs` link and a `Download Artwork` link. Try tweaking the image width, rounding, and link attributes in `index.html` and `styles.css`.",
         "starterHtml": "<img src=\"/assets/images/mountain-hero.svg\" srcset=\"/assets/images/card-wide.svg 400w, /assets/images/mountain-hero.svg 800w\" sizes=\"(max-width: 600px) 100vw, 50vw\" loading=\"lazy\" decoding=\"async\" width=\"260\" alt=\"Mountain sunrise banner\" />\n<p><a href=\"https://developer.mozilla.org\" target=\"_blank\" rel=\"noopener noreferrer\">MDN Docs</a> | <a href=\"/assets/images/mountain-hero.svg\" download=\"mountain-hero.svg\">Download Artwork</a></p>",
         "starterCss": "img { max-width: 100%; border-radius: 8px; }",
         "exercises": [
-          "Check srcset and sizes descriptors on the <img> tag.",
-          "Confirm loading=\"lazy\" and decoding=\"async\" are set.",
-          "Check target=\"_blank\" links include rel=\"noopener noreferrer\"."
+          "[HTML] Change `width=\"260\"` on `<img>` to `width=\"180\"`—watch the image shrink cleanly in the preview while keeping `srcset` and `sizes` ready to pick the right file.",
+          "[CSS] Add `border: 2px solid #2e9387;` inside `img` in `styles.css`—see a teal frame wrap the artwork while `border-radius: 8px;` rounds the corners.",
+          "[HTML] Change `download=\"mountain-hero.svg\"` to `download=\"wallpaper.svg\"` and keep `rel=\"noopener noreferrer\"` on the external `target=\"_blank\"` link—see the saved filename hint update for downloads without changing the link text."
         ]
       },
       "cheatsheet": [
@@ -1408,8 +1418,8 @@
       ],
       "challenge": {
         "title": "SEO document with responsive image & safe links",
-        "prompt": "Write a full HTML document with og:title and link[rel=\"canonical\"] in <head>, an <img> using srcset, sizes, and loading=\"lazy\", plus an external <a> with rel=\"noopener\" and a download link.",
-        "hint": "Put <meta property=\"og:title\" ...> and <link rel=\"canonical\" ...> in <head>, then <img> and two <a> links in <body>.",
+        "prompt": "In `index.html`, add `<meta property=\"og:title\" content=\"...\" />` and `<link rel=\"canonical\" href=\"...\" />` inside `<head>`. Inside `<body>`, give `<img>` `srcset`, `sizes`, and `loading=\"lazy\"`, add an `<a target=\"_blank\" rel=\"noopener noreferrer\">` link, and add a second `<a>` link with the `download` attribute.",
+        "hint": "Inside `<head>`, add `<meta property=\"og:title\" content=\"Guide\" />` and `<link rel=\"canonical\" href=\"https://example.com/guide\" />`. On `<img>`, add `srcset=\"/assets/images/card-wide.svg 400w\" sizes=\"100vw\" loading=\"lazy\"`. Then add `<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">Docs</a>` and `<a href=\"/assets/images/card-wide.svg\" download>Save</a>`.",
         "isFullDocument": true,
         "starterHtml": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Guide</title>\n</head>\n<body>\n  <img src=\"/assets/images/card-wide.svg\" alt=\"Card\" />\n</body>\n</html>",
         "starterCss": "img { max-width: 100%; }",
@@ -1418,19 +1428,19 @@
         "checks": [
           {
             "id": "chk-og",
-            "label": "Includes <meta property=\"og:title\">",
+            "label": "[HTML] Add `<meta property=\"og:title\" content=\"...\" />` inside `<head>` in `index.html`",
             "type": "selector",
             "selector": "head meta[property='og:title']"
           },
           {
             "id": "chk-can",
-            "label": "Includes <link rel=\"canonical\">",
+            "label": "[HTML] Add `<link rel=\"canonical\" href=\"...\" />` inside `<head>`",
             "type": "selector",
             "selector": "head link[rel='canonical']"
           },
           {
             "id": "chk-img",
-            "label": "Image uses srcset, sizes, and loading=\"lazy\"",
+            "label": "[HTML] Add `srcset`, `sizes`, and `loading=\"lazy\"` on `<img>` in `<body>`",
             "type": "attribute",
             "selector": "img[srcset][sizes]",
             "attr": "loading",
@@ -1438,7 +1448,7 @@
           },
           {
             "id": "chk-rel",
-            "label": "Includes external link with rel containing noopener",
+            "label": "[HTML] Add an `<a href=\"...\" target=\"_blank\">` link whose `rel` includes `noopener`",
             "type": "attribute",
             "selector": "a[target='_blank']",
             "attr": "rel",
@@ -1446,7 +1456,7 @@
           },
           {
             "id": "chk-dl",
-            "label": "Includes a link with download attribute",
+            "label": "[HTML] Add an `<a>` link with the `download` attribute",
             "type": "selector",
             "selector": "a[download]"
           }
@@ -1460,7 +1470,7 @@
       "chapterNumber": "19",
       "chapterTitle": "Accessibility & Intermediate HTML",
       "title": "Table Spanning & Smart Forms",
-      "summary": "Span multi-column or multi-row table cells cleanly with colspan, rowspan, and <th scope>, and upgrade forms with autocomplete, inputmode, accept, and formaction.",
+      "summary": "Merge table cells across columns or rows with `colspan`, `rowspan`, and `<th scope>`, and make mobile forms faster with `autocomplete`, `inputmode`, `accept`, and `formaction`.",
       "keywords": [
         "colspan",
         "rowspan",
@@ -1477,9 +1487,9 @@
           "title": "Merge cells with colspan / rowspan and clarify headings via <th scope>",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Real-world schedules and reports sometimes need wide group titles (`colspan`), tall category cells (`rowspan`), and clear header arrows (`scope`) for screen readers!",
-            "**Small details:** `colspan=\"2\"` stretches one header across 2 columns; `rowspan=\"2\"` merges a label down 2 rows; `<th scope=\"col\">` vs `<th scope=\"row\">` clarifies whether a heading labels down a column or across a row.",
-            "**Watch out:** When one row uses `rowspan=\"2\"`, remember the next `<tr>` below needs 1 fewer `<td>` cell because that slot is already occupied!"
+            "**In simple words:** Schedules and scorecards often have one wide heading stretching over two columns, or one tall category label spanning two rows—and screen readers need clear signposts showing whether a header belongs to a column or a row!",
+            "**How it works:** `colspan=\"2\"` stretches a `<th>` or `<td>` across 2 columns horizontally, while `rowspan=\"2\"` stretches it down 2 rows vertically. Adding `scope=\"col\"` or `scope=\"row\"` on `<th>` tells assistive software whether that heading labels the cells below it or to its right.",
+            "**Watch out:** When a cell uses `rowspan=\"2\"`, it already fills that column spot in the next `<tr>` row—so leave out the extra `<td>` in that second row or your columns will shift sideways!"
           ],
           "legend": [
             {
@@ -1561,7 +1571,48 @@
                 "tag": "table",
                 "text": "[Q1 Metrics — colspan=2] / Web (rowspan=2)",
                 "provenanceId": "span",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "table",
+                  "caption": "Colspan & Rowspan Report",
+                  "headers": [
+                    {
+                      "text": "Track"
+                    },
+                    {
+                      "text": "Score (colspan=2)",
+                      "colSpan": 2,
+                      "scope": "col"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "text": "Core (rowspan=2)",
+                          "rowSpan": 2,
+                          "isHeader": true
+                        },
+                        {
+                          "text": "HTML"
+                        },
+                        {
+                          "text": "98%"
+                        }
+                      ]
+                    },
+                    {
+                      "cells": [
+                        {
+                          "text": "CSS"
+                        },
+                        {
+                          "text": "96%"
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -1609,9 +1660,9 @@
           "title": "Boost mobile UX with autocomplete, inputmode, accept, multiple, and formaction",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** Small HTML attributes make mobile forms 10× faster to fill out without needing any JavaScript libraries!",
-            "**Small details:** `autocomplete=\"one-time-code\"` fills SMS verification codes automatically; `inputmode=\"numeric\"` pops a giant phone digit pad; `<input type=\"file\" accept=\"image/*\" multiple>` filters file pickers to photos and allows multi-select; `<button formaction=\"/draft\">` submits to an alternate draft endpoint!",
-            "**Beginner tip:** Prefer `type=\"text\" inputmode=\"numeric\"` over `type=\"number\"` for ZIP codes or PINs—you get a clean digit keypad without unwanted +/- stepper arrows or stripping leading zeros!"
+            "**In simple words:** Small HTML attributes can make forms feel effortless on phones—popping up the big number keypad for PINs, auto-filling SMS codes, filtering file pickers to photos only, and letting two submit buttons save to different places!",
+            "**How it works:** `autocomplete=\"one-time-code\"` lets phones offer to paste verification texts in one tap, while `inputmode=\"numeric\"` opens a clean 0–9 touch keypad. On `<input type=\"file\">`, `accept=\"image/*\"` hides non-image files and `multiple` lets users pick several photos at once. Finally, `<button formaction=\"/draft\">` overrides the `<form>`'s main `action` URL just for that button.",
+            "**Tip:** For ZIP codes, PINs, or credit cards, use `type=\"text\" inputmode=\"numeric\"` instead of `type=\"number\"`—you still get the phone number pad without annoying up/down arrows or accidentally dropping leading zeros like `02139`."
           ],
           "legend": [
             {
@@ -1687,7 +1738,22 @@
                 "tag": "div",
                 "text": "OTP (inputmode=numeric) | Upload (image/*, multiple)",
                 "provenanceId": "ac",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "form",
+                  "controls": [
+                    {
+                      "controlType": "input",
+                      "label": "OTP (inputmode=\"numeric\")",
+                      "value": "482910"
+                    },
+                    {
+                      "controlType": "button",
+                      "label": "Save Draft (formaction)",
+                      "variant": "secondary"
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -1738,13 +1804,13 @@
         }
       ],
       "practice": {
-        "instructions": "Inspect table header scopes, cell spans, mobile keypad hints, and file upload filters.",
+        "instructions": "The starter code renders a spanned report table (`Targets` spanning 2 columns and `Core` spanning 2 rows) above a smart form with a numeric PIN box, a multi-photo file picker, and a `Save Draft` button. Try editing the table spans and form attributes in `index.html`.",
         "starterHtml": "<table>\n  <thead><tr><th scope=\"col\">Dept</th><th scope=\"col\" colspan=\"2\">Targets</th></tr></thead>\n  <tbody>\n    <tr><th scope=\"row\" rowspan=\"2\">Core</th><td>HTML</td><td>100%</td></tr>\n    <tr><td>CSS</td><td>95%</td></tr>\n  </tbody>\n</table>\n<form action=\"/publish\">\n  <label>PIN <input type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" /></label>\n  <label>Photos <input type=\"file\" accept=\"image/*\" multiple /></label>\n  <button type=\"submit\" formaction=\"/draft\">Save Draft</button>\n</form>",
         "starterCss": "table { border-collapse: collapse; margin-bottom: 12px; width: 100%; }\nth, td { border: 1px solid #d6d0c3; padding: 6px; text-align: left; }\nform { display: flex; flex-direction: column; gap: 8px; }",
         "exercises": [
-          "Check colspan=\"2\" and rowspan=\"2\" alignment in the table rows.",
-          "Test inputmode=\"numeric\" and autocomplete attributes on inputs.",
-          "Verify <button formaction=\"/draft\"> overrides the form's default action."
+          "[HTML] Change `Core` text inside `<th scope=\"row\" rowspan=\"2\">Core</th>` or add a second `<tr><td>JS</td><td>90%</td></tr>` and bump `rowspan=\"2\"` to `rowspan=\"3\"`—watch `Core` stretch down to cover all 3 rows cleanly in the preview.",
+          "[HTML] Change `accept=\"image/*\"` on the file `<input>` to `accept=\".pdf\"` and remove `multiple`—notice how the file button updates its picker filter to single PDF files.",
+          "[CSS] Add `th { background: #fde6dd; }` in `styles.css`—watch every column and row `<th>` header highlight in peach so `colspan` and `rowspan` stand out clearly."
         ]
       },
       "cheatsheet": [
@@ -1775,8 +1841,8 @@
       ],
       "challenge": {
         "title": "Spanned table & smart upload form",
-        "prompt": "Build a <table> with <th scope=\"col\" colspan=\"2\"> and <th scope=\"row\" rowspan=\"2\">, plus a <form> with inputmode=\"numeric\", autocomplete, an upload <input type=\"file\" accept multiple>, and a <button formaction=\"...\">.",
-        "hint": "Combine spanned table headers (scope + colspan/rowspan) and a form with numeric inputmode, autocomplete, accept+multiple file input, and formaction.",
+        "prompt": "In `index.html`, upgrade the `<table>` with a `<th scope=\"col\" colspan=\"2\">` column header and a `<th scope=\"row\" rowspan=\"2\">` row header. Then update the `<form>` so `<input type=\"text\">` has `inputmode=\"numeric\"` and `autocomplete`, `<input type=\"file\">` has `accept` and `multiple`, and `<button>` has `formaction`.",
+        "hint": "In `<thead>`, merge Q1 and Q2 into `<th scope=\"col\" colspan=\"2\">Scores</th>`. In `<tbody>`, add `<th scope=\"row\" rowspan=\"2\">Core</th>` with two rows. On the form, add `inputmode=\"numeric\" autocomplete=\"postal-code\"`, `accept=\"image/*\" multiple`, and `formaction=\"/draft\"`.",
         "starterHtml": "<table>\n  <thead><tr><th>Item</th><th>Q1</th><th>Q2</th></tr></thead>\n  <tbody><tr><td>UI</td><td>9</td><td>10</td></tr></tbody>\n</table>\n<form>\n  <input type=\"text\" />\n  <input type=\"file\" />\n  <button type=\"submit\">Draft</button>\n</form>",
         "starterCss": "table { border-collapse: collapse; width: 100%; margin-bottom: 10px; }\nth, td { border: 1px solid #1f1d1a; padding: 6px; }",
         "solutionHtml": "<table>\n  <thead><tr><th scope=\"col\">Track</th><th scope=\"col\" colspan=\"2\">Scores</th></tr></thead>\n  <tbody>\n    <tr><th scope=\"row\" rowspan=\"2\">Core</th><td>HTML</td><td>9</td></tr>\n    <tr><td>CSS</td><td>10</td></tr>\n  </tbody>\n</table>\n<form action=\"/send\">\n  <input type=\"text\" inputmode=\"numeric\" autocomplete=\"postal-code\" />\n  <input type=\"file\" accept=\"image/*\" multiple />\n  <button type=\"submit\" formaction=\"/draft\">Save Draft</button>\n</form>",
@@ -1784,31 +1850,31 @@
         "checks": [
           {
             "id": "chk-colsp",
-            "label": "Table header uses scope=\"col\" and colspan",
+            "label": "[HTML] Add `scope=\"col\"` and `colspan=\"2\"` on a `<th>` in `index.html`",
             "type": "selector",
             "selector": "th[scope='col'][colspan]"
           },
           {
             "id": "chk-rowsp",
-            "label": "Row header uses scope=\"row\" and rowspan",
+            "label": "[HTML] Add `scope=\"row\"` and `rowspan=\"2\"` on a `<th>` in `<tbody>`",
             "type": "selector",
             "selector": "th[scope='row'][rowspan]"
           },
           {
             "id": "chk-inp",
-            "label": "Input uses inputmode and autocomplete",
+            "label": "[HTML] Add both `inputmode` and `autocomplete` attributes to the text `<input>`",
             "type": "selector",
             "selector": "input[inputmode][autocomplete]"
           },
           {
             "id": "chk-file",
-            "label": "File input has accept and multiple",
+            "label": "[HTML] Add `accept` and `multiple` attributes to `<input type=\"file\">`",
             "type": "selector",
             "selector": "input[type='file'][accept][multiple]"
           },
           {
             "id": "chk-fa",
-            "label": "Button sets custom formaction",
+            "label": "[HTML] Add a `formaction=\"...\"` attribute on the `<button>`",
             "type": "selector",
             "selector": "button[formaction]"
           }

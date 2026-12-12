@@ -1,8 +1,10 @@
 import { Fragment, useState } from 'react';
 import type { CodeLine, RenderStage, StepBadgeKind, StepDefinition } from '../data/types';
+import { renderFormattedText } from '../utils/formatBeginnerText';
 
 interface SidebarProps {
   lessonId: string;
+  lessonSummary?: string;
   isBookmarked: boolean;
   noteText: string;
   step: StepDefinition;
@@ -35,23 +37,6 @@ const BADGE_CLASS: Record<StepBadgeKind, string> = {
   CHANGE: 'badge-c',
   'WATCH OUT': 'badge-warn',
 };
-
-function renderNarrativeText(paragraph: string) {
-  const parts = paragraph.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
-  return parts.map((part, i) => {
-    if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
-      return (
-        <code key={i} className="inline-code">
-          {part.slice(1, -1)}
-        </code>
-      );
-    }
-    if (part.startsWith('**') && part.endsWith('**') && part.length >= 4) {
-      return <strong key={i}>{part.slice(2, -2)}</strong>;
-    }
-    return <Fragment key={i}>{part}</Fragment>;
-  });
-}
 
 function renderCodeTokens(line: CodeLine) {
   const text = line.text;
@@ -101,6 +86,7 @@ function renderCodeTokens(line: CodeLine) {
 
 export function Sidebar({
   lessonId,
+  lessonSummary,
   isBookmarked,
   noteText,
   step,
@@ -153,9 +139,16 @@ export function Sidebar({
 
         <h2 className="step-title">{step.title}</h2>
 
+        {lessonSummary && (
+          <div className="lesson-goal-banner">
+            <span className="lesson-goal-label">In short:</span>{' '}
+            <span>{renderFormattedText(lessonSummary)}</span>
+          </div>
+        )}
+
         <div className="step-prose">
           {step.narrative.map((para, idx) => (
-            <p key={idx}>{renderNarrativeText(para)}</p>
+            <p key={idx}>{renderFormattedText(para)}</p>
           ))}
         </div>
 

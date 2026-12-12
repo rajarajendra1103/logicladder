@@ -2,7 +2,7 @@
   "id": "ch-14",
   "number": "14",
   "title": "Gradients",
-  "description": "Paint smooth linear, radial, and conic gradients, repeating patterns, and gradient-clipped text.",
+  "description": "Paint smooth multi-color backgrounds with linear, radial, and conic gradients, weave repeating stripes without image files, and fill bold text with colorful gradients.",
   "lessons": [
     {
       "id": "css-14-linear",
@@ -11,7 +11,7 @@
       "chapterNumber": "14",
       "chapterTitle": "Gradients",
       "title": "Linear",
-      "summary": "Blend colors smoothly across any angle using linear-gradient() and adjustable color stops with interactive live sliders.",
+      "summary": "Blend two or more colors smoothly along any straight direction using `linear-gradient()` and adjustable color stop positions.",
       "keywords": [
         "linear-gradient",
         "angles",
@@ -24,9 +24,9 @@
           "title": "Drag the angle and stop sliders to tune linear-gradient()",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** A linear gradient smoothly blends 2 or more colors along a straight directional line—like a warm sunset sky.",
-            "**Small details:** `linear-gradient(135deg, #e8714f 0%, #f5b971 50%, #2e9387 100%)` tilts diagonally (`135deg`), starts coral at `0%`, passes amber at `50%`, and finishes teal at `100%`. Drag the live Angle and Color Stop sliders in the Engine panel to experiment!",
-            "**Beginner tip:** Place two adjacent color stops at the exact same `%` (e.g. `50%, #2e9387 50%`) whenever you want a razor-sharp stripe instead of a soft blend."
+            "**In simple words:** A linear gradient is like smoothly painting two or more colors across a canvas in a straight line—like a sunset fading from deep dusk at the top into warm coral and golden yellow below.",
+            "**How it works:** Write `background: linear-gradient(135deg, #e8714f 0%, #f5b971 50%, #2e9387 100%);` to tilt the blend diagonally (`135deg`), starting coral at `0%`, reaching amber halfway at `50%`, and finishing teal at `100%`. Try dragging the Angle and Color Stop sliders in the Engine panel to see how each number shifts the blend!",
+            "**Tip:** Want a crisp color stripe with no fade at all? Place two color stops at the exact same percentage—for example, `#e8714f 50%, #2e9387 50%` creates a razor-sharp split down the middle."
           ],
           "legend": [
             {
@@ -122,13 +122,13 @@
         }
       ],
       "practice": {
-        "instructions": "Change the degree angle and color stop percentages on .sunset.",
+        "instructions": "The starter code renders a `.sunset` card filled top-to-bottom (`180deg`) with a three-color sunset gradient from dark navy (`0%`) through coral (`60%`) to warm gold (`100%`). Change the angle and percentage stops in `styles.css` to reshape the sky.",
         "starterHtml": "<div class=\"sunset\">Sunset Horizon</div>",
         "starterCss": ".sunset {\n  height: 140px; border-radius: 12px; padding: 16px; color: white; font-weight: 700;\n  background: linear-gradient(180deg, #2b2d42 0%, #e8714f 60%, #f5b971 100%);\n}",
         "exercises": [
-          "Rotate the gradient angle from 135deg to 90deg or to right.",
-          "Add a 3rd intermediate color stop inside linear-gradient().",
-          "Set two stops to the same percentage (e.g. 50% 50%) for a crisp split."
+          "[CSS] In `.sunset`, change `180deg` to `90deg` (or `to right`)—watch the sunset colors sweep horizontally from left to right instead of top to bottom.",
+          "[CSS] Add a fourth stop `, #2e9387 100%` (and change `#f5b971` from `100%` to `80%`)—watch a teal horizon band fade in at the bottom edge.",
+          "[CSS] Set `#2b2d42 50%, #e8714f 50%, #e8714f 100%` inside `linear-gradient()`—watch the soft fade turn into a crisp, hard horizontal stripe."
         ]
       },
       "cheatsheet": [
@@ -147,8 +147,8 @@
       ],
       "challenge": {
         "title": "Sunset background",
-        "prompt": "Give .sunset a linear-gradient() background with an explicit angle (e.g. 180deg) and at least 3 color stops.",
-        "hint": "Use background: linear-gradient(180deg, #2b2d42 0%, #e8714f 55%, #f5b971 100%); on .sunset.",
+        "prompt": "In `styles.css`, give `.sunset` a `background` using `linear-gradient()` with a degree angle (such as `180deg`) and at least 3 colors.",
+        "hint": "Add `background: linear-gradient(180deg, #2b2d42 0%, #e8714f 55%, #f5b971 100%);` inside `.sunset { ... }` in `styles.css`.",
         "starterHtml": "<div class=\"sunset\">Sunset</div>",
         "starterCss": ".sunset { height: 140px; border-radius: 12px; color: white; padding: 14px; }",
         "solutionHtml": "<div class=\"sunset\">Sunset</div>",
@@ -156,7 +156,7 @@
         "checks": [
           {
             "id": "chk-lg",
-            "label": ".sunset renders a linear-gradient",
+            "label": "[CSS] Give `.sunset` a `background` (or `background-image`) using `linear-gradient(...)` in `styles.css`",
             "type": "computed",
             "selector": ".sunset",
             "property": "background-image",
@@ -164,13 +164,13 @@
           },
           {
             "id": "chk-ang",
-            "label": "Includes an explicit angle (deg)",
+            "label": "[CSS] Start `linear-gradient(...)` with an angle in `deg` (like `180deg`) in `styles.css`",
             "type": "cssText",
             "pattern": "linear-gradient\\(\\s*\\d+deg"
           },
           {
             "id": "chk-stops",
-            "label": "Includes at least 3 color stops",
+            "label": "[CSS] Include at least 3 color stops after the angle inside `linear-gradient(...)` in `styles.css`",
             "type": "cssText",
             "pattern": "linear-gradient\\([^)]*,[^)]*,[^)]*\\)"
           }
@@ -184,7 +184,7 @@
       "chapterNumber": "14",
       "chapterTitle": "Gradients",
       "title": "Radial and conic",
-      "summary": "Paint glowing center spotlights with radial-gradient(), and sweep full-circle pie charts with conic-gradient().",
+      "summary": "Paint glowing circular spotlights with `radial-gradient()`, and sweep full-circle pie charts around a center point with `conic-gradient()`.",
       "keywords": [
         "radial-gradient",
         "conic-gradient",
@@ -196,9 +196,9 @@
           "title": "Radiate from a center point with radial-gradient()",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** While `linear-gradient` blends straight across a box, `radial-gradient()` expands outward in soft circular rings from a center glow!",
-            "**Small details:** `radial-gradient(circle, #fde6dd 0%, #e8714f 65%, #24221f 100%)` keeps rings round (`circle`), glowing warmly in the middle and fading toward the outer edge—perfect for hero spotlights and glowing avatars.",
-            "**Beginner tip:** Swap `circle` for `closest-side` or shift the center (`at top left`) to cast off-center ambient lighting."
+            "**In simple words:** While a linear gradient blends straight across a box, `radial-gradient()` spreads outward in soft rings from a central glow—like a flashlight beam or a warm spotlight shining on a wall.",
+            "**How it works:** Writing `radial-gradient(circle, #fde6dd 0%, #e8714f 65%, #24221f 100%)` draws a round `circle` glow that starts soft peach in the middle (`0%`), shifts to coral (`65%`), and fades into dark charcoal (`100%`) at the outer edge.",
+            "**Tip:** Try shifting where the glow starts—for example `radial-gradient(circle at top left, ...)` casts light from the top-left corner instead of dead center."
           ],
           "legend": [
             {
@@ -260,7 +260,14 @@
                 "text": "Radial Glow Orb",
                 "badge": "radial-gradient",
                 "provenanceId": "rad",
-                "tone": "a"
+                "tone": "a",
+                "style": {
+                  "background": "radial-gradient(circle, #fde6dd 0%, #e8714f 65%, #24221f 100%)",
+                  "color": "#ffffff",
+                  "minHeight": "84px",
+                  "display": "grid",
+                  "placeItems": "center"
+                }
               }
             ]
           },
@@ -294,9 +301,9 @@
           "title": "Sweep color slices around 360° with conic-gradient()",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** `conic-gradient()` sweeps colors clockwise around a center point like hands moving around a clock face!",
-            "**Small details:** By making hard stop edges (`#e8714f 0 40%, #2e9387 40% 100%`) inside a circle (`border-radius: 50%`), a plain single `<div>` turns into a razor-sharp **pure-CSS pie chart**!",
-            "**Beginner tip:** You can even mask out the inner center with a smaller circle to turn a conic pie chart into a donut progress ring."
+            "**In simple words:** `conic-gradient()` sweeps colors in a circle around a center point—just like the hands of a clock moving from 12 o'clock all the way around to 12 again.",
+            "**How it works:** When one color ends at `40%` and the next color starts right at `40%` (`conic-gradient(#e8714f 0 40%, #2e9387 40% 100%)`), there is no blurry fade—just a crisp slice! Add `border-radius: 50%` on a square box, and a single `<div>` becomes a clean CSS pie chart.",
+            "**Tip:** Place a smaller solid circle centered inside your pie chart if you want to turn it into a ring-shaped donut chart."
           ],
           "legend": [
             {
@@ -365,9 +372,20 @@
               {
                 "id": "n1",
                 "tag": "div",
-                "text": "40% / 60% Pie Chart",
+                "text": "40% / 60% Pie",
                 "provenanceId": "pie",
-                "tone": "b"
+                "tone": "b",
+                "style": {
+                  "background": "conic-gradient(#e8714f 0 40%, #2e9387 40% 100%)",
+                  "color": "#ffffff",
+                  "width": "116px",
+                  "height": "116px",
+                  "borderRadius": "50%",
+                  "margin": "0 auto",
+                  "display": "grid",
+                  "placeItems": "center",
+                  "fontSize": "11px"
+                }
               }
             ]
           },
@@ -410,13 +428,13 @@
         }
       ],
       "practice": {
-        "instructions": "Adjust slice percentages in conic-gradient() or test radial-gradient().",
+        "instructions": "The starter code renders a `140px × 140px` round `.pie` circle split into three crisp conic slices (35% coral, 30% gold, 35% teal). Try changing the slice percentages or testing `radial-gradient()` in `styles.css`.",
         "starterHtml": "<div class=\"pie\"></div>",
         "starterCss": ".pie {\n  width: 140px; height: 140px; border-radius: 50%;\n  background: conic-gradient(#e8714f 0 35%, #e0a030 35% 65%, #2e9387 65% 100%);\n}",
         "exercises": [
-          "Move the radial spotlight origin using radial-gradient(circle at top left, ...).",
-          "Adjust pie slice percentages inside conic-gradient().",
-          "Ensure border-radius: 50% turns the conic box into a circle."
+          "[CSS] Inside `conic-gradient()`, change `35%` to `50%` (both where coral ends and gold starts)—watch the coral slice expand to cover the entire right half of the pie chart.",
+          "[CSS] Temporarily remove `border-radius: 50%;` from `.pie`—watch the round pie chart turn into a square showing how `conic-gradient()` fills the whole box before rounding.",
+          "[CSS] Replace `conic-gradient(...)` with `radial-gradient(circle at top left, #fde6dd 0%, #e8714f 60%, #24221f 100%)`—watch the pie slices transform into an off-center glowing sphere."
         ]
       },
       "cheatsheet": [
@@ -435,8 +453,8 @@
       ],
       "challenge": {
         "title": "Draw a pie chart",
-        "prompt": "Turn .pie into a 120px circle (border-radius: 50%) filled with a conic-gradient() showing at least 2 distinct slices.",
-        "hint": "Set width: 120px; height: 120px; border-radius: 50%; and background: conic-gradient(#e8714f 0 45%, #2e9387 45% 100%); on .pie.",
+        "prompt": "In `styles.css`, turn `.pie` into a round circle using `border-radius: 50%`, and fill its `background` with a `conic-gradient()` that shows at least two color slices.",
+        "hint": "Inside `.pie { ... }` in `styles.css`, add `border-radius: 50%;` and replace `background: #fde6dd;` with `background: conic-gradient(#e8714f 0 45%, #2e9387 45% 100%);`.",
         "starterHtml": "<div class=\"pie\"></div>",
         "starterCss": ".pie { width: 120px; height: 120px; background: #fde6dd; }",
         "solutionHtml": "<div class=\"pie\"></div>",
@@ -444,7 +462,7 @@
         "checks": [
           {
             "id": "chk-rad",
-            "label": ".pie has border-radius: 50%",
+            "label": "[CSS] Add `border-radius: 50%` to `.pie` in `styles.css` so it becomes a circle",
             "type": "computed",
             "selector": ".pie",
             "property": "border-top-left-radius",
@@ -452,7 +470,7 @@
           },
           {
             "id": "chk-conic",
-            "label": ".pie uses conic-gradient()",
+            "label": "[CSS] Set `background` (or `background-image`) to `conic-gradient(...)` on `.pie` in `styles.css`",
             "type": "computed",
             "selector": ".pie",
             "property": "background-image",
@@ -468,7 +486,7 @@
       "chapterNumber": "14",
       "chapterTitle": "Gradients",
       "title": "Patterns",
-      "summary": "Generate crisp diagonal stripes and checkerboard backgrounds in pure CSS using repeating-linear-gradient()—zero image files needed!",
+      "summary": "Create crisp diagonal stripes, pin-stripes, and woven plaid patterns in pure CSS using `repeating-linear-gradient()`—with zero image files needed.",
       "keywords": [
         "repeating-linear-gradient",
         "multiple backgrounds",
@@ -481,9 +499,9 @@
           "title": "Repeat crisp color bands using repeating-linear-gradient()",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Want diagonal barber-shop stripes or a subtle grid texture? `repeating-linear-gradient()` loops a tiny gradient pattern infinitely across any box!",
-            "**Small details:** `repeating-linear-gradient(45deg, #fde6dd 0 12px, #fbfaf6 12px 24px)` repeats a `24px` band tile seamlessly at 45 degrees. Layer two comma-separated gradients in one `background` rule to weave crisp checkerboards!",
-            "**Beginner tip:** Keep pattern stop widths crisp (`0 12px`, `12px 24px`) so edges stay sharp rather than blurry."
+            "**In simple words:** Want diagonal candy stripes or graph-paper lines without downloading any image files? `repeating-linear-gradient()` takes one tiny stripe tile and repeats it automatically across the entire box.",
+            "**How it works:** Writing `repeating-linear-gradient(45deg, #fde6dd 0 12px, #fbfaf6 12px 24px)` tilts the stripes at `45deg`, paints peach from `0` to `12px`, and paints cream from `12px` to `24px`, then loops that `24px` pattern endlessly. You can also list two gradients separated by a comma inside `background-image` to layer stripes into a woven plaid or grid!",
+            "**Tip:** Match the ending pixel of the first color with the starting pixel of the second color (`0 12px`, `12px 24px`) so every stripe edge stays sharp instead of blurry."
           ],
           "legend": [
             {
@@ -554,7 +572,11 @@
                 "text": "Striped Surface",
                 "badge": "0px images",
                 "provenanceId": "pat",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<div class=\"mb-stripes\">Repeating 45deg Stripes</div>"
+                }
               }
             ]
           },
@@ -585,13 +607,13 @@
         }
       ],
       "practice": {
-        "instructions": "Layer two repeating-linear-gradients separated by a comma to build a grid or check pattern.",
+        "instructions": "The starter code renders a `.pattern` box filled with two overlapping `repeating-linear-gradient()` layers—vertical coral stripes (`90deg`) crossed by horizontal teal stripes (`0deg`)—creating a soft woven check pattern.",
         "starterHtml": "<div class=\"pattern\"></div>",
         "starterCss": ".pattern {\n  height: 140px; border-radius: 10px; border: 1.5px solid #1f1d1a;\n  background-image:\n    repeating-linear-gradient(90deg, rgba(232,113,79,0.2) 0 16px, transparent 16px 32px),\n    repeating-linear-gradient(0deg, rgba(46,147,135,0.2) 0 16px, transparent 16px 32px);\n}",
         "exercises": [
-          "Change the repeating stripe width from 12px to 8px.",
-          "Tilt stripes from 45deg to -45deg.",
-          "Add a second gradient layer for a subtle grid texture."
+          "[CSS] In the first `repeating-linear-gradient`, change `0 16px, transparent 16px 32px` to `0 8px, transparent 8px 16px`—watch the coral stripes become twice as narrow and dense.",
+          "[CSS] Change `90deg` to `45deg` and `0deg` to `-45deg`—watch the upright grid rotate into a diamond criss-cross pattern.",
+          "[CSS] Delete the second `repeating-linear-gradient(...)` line (and the trailing comma on the first line)—watch the woven check simplify into clean single-direction stripes."
         ]
       },
       "cheatsheet": [
@@ -610,8 +632,8 @@
       ],
       "challenge": {
         "title": "Striped and checked patterns",
-        "prompt": "Style .pattern using at least two comma-separated repeating-linear-gradient() layers to create a woven/checked pattern.",
-        "hint": "Set background-image with two repeating-linear-gradient(...) layers (e.g. 90deg and 0deg) separated by a comma.",
+        "prompt": "In `styles.css`, give `.pattern` a `background-image` made of two `repeating-linear-gradient(...)` layers separated by a comma to weave a checked or grid pattern.",
+        "hint": "Inside `.pattern { ... }` in `styles.css`, add `background-image:` followed by two `repeating-linear-gradient(...)` calls (for example `90deg` and `0deg`) separated by a comma `,`.",
         "starterHtml": "<div class=\"pattern\"></div>",
         "starterCss": ".pattern { height: 140px; border: 1.5px solid #1f1d1a; border-radius: 10px; }",
         "solutionHtml": "<div class=\"pattern\"></div>",
@@ -619,7 +641,7 @@
         "checks": [
           {
             "id": "chk-rep",
-            "label": "Uses repeating-linear-gradient()",
+            "label": "[CSS] Set `background-image` on `.pattern` using `repeating-linear-gradient(...)` in `styles.css`",
             "type": "computed",
             "selector": ".pattern",
             "property": "background-image",
@@ -627,7 +649,7 @@
           },
           {
             "id": "chk-multi",
-            "label": "Layers multiple repeating-linear-gradients",
+            "label": "[CSS] Layer at least two `repeating-linear-gradient(...)` calls separated by a comma `,` in `styles.css`",
             "type": "cssText",
             "pattern": "repeating-linear-gradient[\\s\\S]*,[\\s\\S]*repeating-linear-gradient"
           }
@@ -641,7 +663,7 @@
       "chapterNumber": "14",
       "chapterTitle": "Gradients",
       "title": "Gradient text",
-      "summary": "Turn plain bold headlines into shimmering gradient logos by clipping background-image onto text glyphs with background-clip: text.",
+      "summary": "Turn bold headlines into colorful gradient logos by cookie-cutting a `background-image` into the shape of the letters with `background-clip: text`.",
       "keywords": [
         "background-clip",
         "-webkit-background-clip",
@@ -654,9 +676,9 @@
           "title": "Clip background to text + make text fill transparent",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Normally gradients fill behind text—but with 3 CSS lines you can pour a colorful gradient directly *inside* the letters of a headline!",
-            "**Small details:** Put your gradient in `background-image`, clip the background strictly to the letter outlines (`-webkit-background-clip: text; background-clip: text;`), and set `color: transparent` so the gradient shines straight through!",
-            "**Watch out:** Always include a readable fallback color or keep `-webkit-background-clip: text` prefixed alongside `background-clip: text` for full browser support."
+            "**In simple words:** Normally a background sits behind your text like wallpaper. With three CSS lines, you can turn your letters into a cookie cutter so the colorful gradient fills *only* the inside of the letters!",
+            "**How it works:** First, set your gradient with `background-image: linear-gradient(90deg, #e8714f, #2e9387);`. Next, cookie-cut that background strictly to the letter shapes using `-webkit-background-clip: text; background-clip: text;`. Finally, set `color: transparent;` to erase the solid ink on top so the gradient shines straight through.",
+            "**Watch out:** Always include `-webkit-background-clip: text;` right before `background-clip: text;`—some browsers still require the `-webkit-` prefix for clipped text gradients to show up."
           ],
           "legend": [
             {
@@ -726,7 +748,12 @@
                 "text": "LOGICLADDER",
                 "badge": "text-clip",
                 "provenanceId": "logo",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "effect",
+                  "effectType": "gradText",
+                  "label": "LOGICLADDER"
+                }
               }
             ]
           },
@@ -770,13 +797,13 @@
         }
       ],
       "practice": {
-        "instructions": "Change the gradient colors on .glow-logo.",
+        "instructions": "The starter code renders a bold `GRADIENT LOGO` heading (`.glow-logo`) whose letters are filled with a coral-to-teal gradient using `background-clip: text` and `color: transparent`. Experiment with colors, sizing, or removing a line to see how each part works.",
         "starterHtml": "<h1 class=\"glow-logo\">GRADIENT LOGO</h1>",
         "starterCss": ".glow-logo {\n  font-size: 32px; font-weight: 800;\n  background-image: linear-gradient(90deg, #e8714f, #2e9387);\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n}",
         "exercises": [
-          "Swap the two colors inside background-image: linear-gradient(...).",
-          "Temporarily comment out color: transparent to see why both rules are required.",
-          "Increase font-size to make the gradient shimmer stand out."
+          "[CSS] In `.glow-logo`, swap `#e8714f, #2e9387` inside `linear-gradient(...)` for `#5b5bd6, #e8714f, #f5b971`—watch a purple-coral-gold rainbow fill the letters.",
+          "[CSS] Temporarily comment out `color: transparent;` (or change it to `color: #1f1d1a;`)—watch the gradient vanish behind solid black letters, proving why `color: transparent` is essential.",
+          "[CSS] Change `font-size: 32px` to `48px`—notice how thicker, bigger letters show off the gradient blend much more clearly."
         ]
       },
       "cheatsheet": [
@@ -795,8 +822,8 @@
       ],
       "challenge": {
         "title": "Glowing logo text",
-        "prompt": "Apply a linear-gradient to .logo-text, clip it with -webkit-background-clip: text and background-clip: text, and set color: transparent.",
-        "hint": "Add background-image: linear-gradient(...); -webkit-background-clip: text; background-clip: text; color: transparent; to .logo-text.",
+        "prompt": "In `styles.css`, fill `.logo-text` with a `linear-gradient` via `background-image`, clip it to the letters with `-webkit-background-clip: text` and `background-clip: text`, and set `color: transparent`.",
+        "hint": "Inside `.logo-text { ... }` in `styles.css`, add `background-image: linear-gradient(90deg, #e8714f, #2e9387); -webkit-background-clip: text; background-clip: text; color: transparent;`.",
         "starterHtml": "<h1 class=\"logo-text\">STUDIO</h1>",
         "starterCss": ".logo-text { font-size: 36px; font-weight: 800; }",
         "solutionHtml": "<h1 class=\"logo-text\">STUDIO</h1>",
@@ -804,7 +831,7 @@
         "checks": [
           {
             "id": "chk-grad",
-            "label": ".logo-text has gradient background-image",
+            "label": "[CSS] Give `.logo-text` a `background-image: linear-gradient(...)` in `styles.css`",
             "type": "computed",
             "selector": ".logo-text",
             "property": "background-image",
@@ -812,13 +839,13 @@
           },
           {
             "id": "chk-clip",
-            "label": "Includes -webkit-background-clip: text",
+            "label": "[CSS] Add `-webkit-background-clip: text;` (and `background-clip: text;`) inside `.logo-text` in `styles.css`",
             "type": "cssText",
             "pattern": "-webkit-background-clip:\\s*text"
           },
           {
             "id": "chk-trans",
-            "label": ".logo-text sets color: transparent",
+            "label": "[CSS] Set `color: transparent;` on `.logo-text` in `styles.css` so the gradient shows through",
             "type": "computed",
             "selector": ".logo-text",
             "property": "color",

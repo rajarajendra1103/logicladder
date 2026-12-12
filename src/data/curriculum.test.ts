@@ -40,7 +40,7 @@ describe('Curriculum integrity & updated beginner ordering', () => {
     expect(sorted.map((c) => c.number)).toEqual(['01', '10', '03', '12', '04']);
   });
 
-  it('ensures every lesson across all 20 chapters (85 lessons) includes Learn steps, Practice exercises, and Challenge', () => {
+  it('ensures every lesson across all 20 chapters (86 lessons) includes Learn steps, Practice exercises, and Challenge', () => {
     const lessonIds = new Set<string>();
     const stepIds = new Set<string>();
     let totalLessons = 0;
@@ -65,6 +65,6 @@ describe('Curriculum integrity & updated beginner ordering', () => {
         }
       }
     }
-    expect(totalLessons).toBe(85);
+    expect(totalLessons).toBe(86);
   });
 });

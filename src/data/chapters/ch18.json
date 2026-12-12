@@ -2,7 +2,7 @@
   "id": "ch-18",
   "number": "18",
   "title": "Final Projects",
-  "description": "Combine semantic HTML, Box Model, Flexbox, Grid, gradients, and responsive CSS in three real-world capstone builds.",
+  "description": "Bring everything you have learned together—meaningful HTML page landmarks, Flexbox bars, CSS Grid cards, gradients, and responsive layouts—in three real-world mini projects.",
   "lessons": [
     {
       "id": "proj-01-portfolio",
@@ -11,7 +11,7 @@
       "chapterNumber": "18",
       "chapterTitle": "Final Projects",
       "title": "Portfolio page",
-      "summary": "Put everything together into a real responsive portfolio page combining semantic landmarks, a Flexbox top bar, and a Grid showcase.",
+      "summary": "Put HTML landmarks, a Flexbox header bar, and an auto-wrapping CSS Grid card gallery together into a real responsive portfolio page.",
       "keywords": [
         "portfolio",
         "capstone",
@@ -25,9 +25,9 @@
           "title": "Combine semantic landmarks + Flexbox nav + Grid project cards",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Real websites combine small tools together: Semantic landmarks structure the skeleton, Flexbox aligns top navigation rows, and CSS Grid powers responsive project galleries.",
-            "**Small details:** Wrap the top bar in `<header>` with `display: flex; justify-content: space-between; align-items: center;`, place your project cards inside `<main>` with `repeat(auto-fit, minmax(150px, 1fr))`, and close with a `<footer>`.",
-            "**Beginner tip:** Notice how Flexbox handles the 1D top header row while Grid handles the 2D card gallery—each tool does what it's best at!"
+            "**In simple words:** Real websites are built like LEGO kits—you snap together small layout tools you already know! Meaningful HTML tags form the skeleton, Flexbox lines up the top menu bar, and CSS Grid arranges your project cards neatly below.",
+            "**How it works:** Wrap the top bar in `<header>` with `display: flex; justify-content: space-between; align-items: center;` so your name sits on the left and nav links sit on the right. Inside `<main>`, turn `.projects` into a responsive grid with `repeat(auto-fit, minmax(150px, 1fr))`, and finish with a `<footer>` at the bottom.",
+            "**Tip:** Notice how each tool plays to its strength: Flexbox handles the single horizontal row in `<header>`, while Grid handles the multi-card gallery in `<main>`."
           ],
           "legend": [
             {
@@ -174,13 +174,13 @@
         }
       ],
       "practice": {
-        "instructions": "Customize the portfolio bio, accent colors, and add a 3rd project card.",
+        "instructions": "The starter code renders a complete mini portfolio for `Maya Lin` with a Flexbox header, two Grid project cards (`Weather UI` and `Design System`), and a footer. Try customizing the HTML content and adjusting the Flexbox/Grid rules in `styles.css`.",
         "starterHtml": "<header class=\"top\"><strong>Maya Lin</strong><nav><a href=\"#work\">Work</a> <a href=\"#contact\">Contact</a></nav></header>\n<main>\n  <section class=\"projects\">\n    <article class=\"work\"><h3>Weather UI</h3><p>Grid + SVG</p></article>\n    <article class=\"work\"><h3>Design System</h3><p>CSS Variables</p></article>\n  </section>\n</main>\n<footer>© 2026 Maya Lin</footer>",
         "starterCss": ".top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }\n.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }\n.work { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; background: #fbfaf6; }",
         "exercises": [
-          "Customize the portfolio name and add a 3rd project card inside the grid.",
-          "Adjust Flexbox header alignment with justify-content.",
-          "Check semantic <header>, <main>, and <footer> landmarks."
+          "[HTML] Replace `Maya Lin` with your own name and add a 3rd `<article class=\"work\">` card inside `.projects`—watch Grid automatically fit or wrap the new card in the preview.",
+          "[CSS] Change `justify-content: space-between;` inside `.top` to `center` and add `gap: 16px;`—see the name and navigation links gather together in the center of the top bar.",
+          "[CSS] Add `margin-top: 14px; font-size: 13px; color: #666;` for `footer`—notice the copyright line sit cleanly separated below the project cards."
         ]
       },
       "cheatsheet": [
@@ -193,8 +193,8 @@
       ],
       "challenge": {
         "title": "Portfolio page",
-        "prompt": "Build a portfolio with <header> (display: flex; justify-content: space-between;), <main> containing .projects (display: grid with gap) and at least 2 <article> cards, plus a <footer>.",
-        "hint": "Use <header><nav>...</nav></header>, <main><section class=\"projects\"><article>...</article><article>...</article></section></main>, and <footer>.",
+        "prompt": "In `index.html`, add a 2nd `<article>` card inside `.projects` and a `<footer>` at the bottom. In `styles.css`, give `header` `display: flex; justify-content: space-between;`, and give `.projects` `display: grid;` with a `gap`.",
+        "hint": "In `index.html`, add another `<article>Project 2</article>` inside `<section class=\"projects\">` and `<footer>© 2026</footer>` after `</main>`. In `styles.css`, add `display: flex; justify-content: space-between;` to `header` and `display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;` to `.projects`.",
         "starterHtml": "<header><strong>Your Name</strong><nav><a href=\"#\">Work</a></nav></header>\n<main><section class=\"projects\"><article>Project 1</article></section></main>",
         "starterCss": "header { padding: 8px; }\n.projects { display: block; }\narticle { border: 1.5px solid #1f1d1a; padding: 10px; border-radius: 8px; }",
         "solutionHtml": "<header><strong>Maya Lin</strong><nav><a href=\"#work\">Work</a></nav></header>\n<main>\n  <section class=\"projects\">\n    <article><h3>Design System</h3></article>\n    <article><h3>CSS Sandbox</h3></article>\n  </section>\n</main>\n<footer>© 2026 Maya Lin</footer>",
@@ -202,7 +202,7 @@
         "checks": [
           {
             "id": "chk-hd",
-            "label": "header uses display: flex and justify-content: space-between",
+            "label": "[CSS] Add `display: flex;` and `justify-content: space-between;` inside `header` in `styles.css`",
             "type": "computed",
             "selector": "header",
             "property": "justify-content",
@@ -210,7 +210,7 @@
           },
           {
             "id": "chk-gr",
-            "label": ".projects uses display: grid",
+            "label": "[CSS] Change `.projects` in `styles.css` from `display: block;` to `display: grid;`",
             "type": "computed",
             "selector": ".projects",
             "property": "display",
@@ -218,14 +218,14 @@
           },
           {
             "id": "chk-art",
-            "label": "Includes at least 2 <article> project cards",
+            "label": "[HTML] Add at least 2 `<article>` cards inside `<section class=\"projects\">` in `index.html`",
             "type": "selector",
             "selector": ".projects article",
             "minCount": 2
           },
           {
             "id": "chk-ft",
-            "label": "Includes a <footer>",
+            "label": "[HTML] Add a `<footer>` element below `</main>` in `index.html`",
             "type": "selector",
             "selector": "footer"
           }
@@ -239,7 +239,7 @@
       "chapterNumber": "18",
       "chapterTitle": "Final Projects",
       "title": "Product landing page",
-      "summary": "Build a modern product landing hero with gradient depth, 3-column feature cards, and a polished call-to-action button.",
+      "summary": "Build a modern product landing page with a soft gradient hero banner, a standout action button, and a 3-column feature grid.",
       "keywords": [
         "landing page",
         "hero",
@@ -253,9 +253,9 @@
           "title": "Hero gradient banner + 3-column feature row",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Clean landing pages guide visitors in 3 seconds: an eye-catching hero surface, a primary action button, and 3 crisp feature cards underneath.",
-            "**Small details:** Style `.hero` with a soft diagonal `linear-gradient`, `border-radius`, and gentle `box-shadow`, then line up `.features` below using `display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;`.",
-            "**Beginner tip:** Make your main CTA button stand out with higher contrast so the eye knows immediately where to click."
+            "**In simple words:** Great product pages welcome visitors in three seconds—like a neat storefront window with one colorful hero sign, a clear 'Try It' button, and three quick highlights right underneath.",
+            "**How it works:** Style `.hero` with a soft diagonal `linear-gradient`, rounded corners (`border-radius`), and gentle `padding`, then arrange `.features` below it using `display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;` so the three highlight boxes sit evenly side by side.",
+            "**Tip:** Give your main call-to-action button (`.cta`) a bold, high-contrast color like `#e8714f` with white text so visitors immediately spot where to click."
           ],
           "legend": [
             {
@@ -377,13 +377,13 @@
         }
       ],
       "practice": {
-        "instructions": "Customize the product name, gradient stops, and feature cards.",
+        "instructions": "The starter code renders a gradient hero banner for `NoteFlow` with a coral `Download` button above 3 feature cards (`Fast`, `Local`, `Free`). Try changing the gradient colors, adding button hover polish, or expanding the feature grid.",
         "starterHtml": "<section class=\"hero\"><h1>NoteFlow</h1><p>Calm markdown workspace.</p><a class=\"cta\" href=\"#\">Download</a></section>\n<section class=\"features\"><div>Fast</div><div>Local</div><div>Free</div></section>",
         "starterCss": ".hero { background: linear-gradient(135deg, #fde6dd, #d7eeea); padding: 18px; border-radius: 12px; margin-bottom: 10px; }\n.cta { display: inline-block; background: #e8714f; color: white; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 700; }\n.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.features div { border: 1px solid #d6d0c3; padding: 10px; border-radius: 8px; text-align: center; }",
         "exercises": [
-          "Change the hero linear-gradient angle and color stops.",
-          "Customize the CTA button text and hover transform.",
-          "Add a 3rd feature card inside the grid row."
+          "[CSS] Change `linear-gradient(135deg, #fde6dd, #d7eeea)` on `.hero` to `linear-gradient(90deg, #fbeecf, #fde6dd)`—watch the hero background shift to a left-to-right warm gold-to-peach fade.",
+          "[CSS] Add `.cta:hover { transform: translateY(-2px); }` and `transition: transform 0.2s;` on `.cta`—hover over the `Download` button in the preview and watch it lift slightly.",
+          "[HTML] Add `<div>Open</div>` inside `.features` and change `repeat(3, 1fr)` in `styles.css` to `repeat(2, 1fr)`—watch all 4 feature cards arrange into a clean 2×2 grid."
         ]
       },
       "cheatsheet": [
@@ -396,8 +396,8 @@
       ],
       "challenge": {
         "title": "Product landing page",
-        "prompt": "Build a landing page with a gradient .hero containing an <h1> and .cta button/link, plus a .features CSS Grid containing at least 3 feature cards.",
-        "hint": "Give .hero a linear-gradient background, put <h1> and .cta inside .hero, and give .features display: grid with 3 child elements.",
+        "prompt": "In `index.html`, add a `.cta` link or button inside `.hero` and add a 3rd child card inside `.features`. In `styles.css`, give `.hero` a `linear-gradient` background and turn `.features` into a CSS Grid.",
+        "hint": "In `index.html`, add `<a class=\"cta\" href=\"#\">Get Started</a>` inside `.hero` and `<div>3</div>` inside `.features`. In `styles.css`, add `background: linear-gradient(135deg, #fde6dd, #d7eeea);` to `.hero` and `display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;` to `.features`.",
         "starterHtml": "<section class=\"hero\"><h1>Product</h1></section>\n<section class=\"features\"><div>1</div><div>2</div></section>",
         "starterCss": ".hero { padding: 16px; border-radius: 10px; }\n.features { margin-top: 10px; }",
         "solutionHtml": "<section class=\"hero\">\n  <h1>FocusPad</h1>\n  <a class=\"cta\" href=\"#\">Get Started</a>\n</section>\n<section class=\"features\">\n  <div class=\"feat\">Fast</div>\n  <div class=\"feat\">Private</div>\n  <div class=\"feat\">Offline</div>\n</section>",
@@ -405,7 +405,7 @@
         "checks": [
           {
             "id": "chk-grad",
-            "label": ".hero uses a gradient background",
+            "label": "[CSS] Add a `linear-gradient(...)` background to `.hero` in `styles.css`",
             "type": "computed",
             "selector": ".hero",
             "property": "background-image",
@@ -413,13 +413,13 @@
           },
           {
             "id": "chk-cta",
-            "label": "Includes .cta call-to-action inside .hero",
+            "label": "[HTML] Add an element with `class=\"cta\"` inside `.hero` in `index.html`",
             "type": "selector",
             "selector": ".hero .cta"
           },
           {
             "id": "chk-fg",
-            "label": ".features uses display: grid",
+            "label": "[CSS] Add `display: grid;` to `.features` in `styles.css`",
             "type": "computed",
             "selector": ".features",
             "property": "display",
@@ -427,7 +427,7 @@
           },
           {
             "id": "chk-f3",
-            "label": ".features has at least 3 items",
+            "label": "[HTML] Make sure `.features` contains at least 3 child feature cards in `index.html`",
             "type": "selector",
             "selector": ".features > *",
             "minCount": 3
@@ -442,7 +442,7 @@
       "chapterNumber": "18",
       "chapterTitle": "Final Projects",
       "title": "Dashboard layout",
-      "summary": "Assemble an app dashboard shell using named grid areas, sticky navigation, KPI stat cards, and responsive panels.",
+      "summary": "Assemble a complete app dashboard layout using named `grid-template-areas` for the sidebar, header, and main body, plus a 3-column grid of stat cards inside.",
       "keywords": [
         "dashboard",
         "grid-template-areas",
@@ -455,9 +455,9 @@
           "title": "Named grid areas + inner Flexbox/Grid KPI cards",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Modern app dashboards pair a big outer blueprint (`grid-template-areas`) with smaller inner metric cards (`display: grid` + Flexbox)!",
-            "**Small details:** Sketch `.app` using `grid-template-columns: 110px 1fr; grid-template-areas: \"nav top\" \"nav body\";`, keep `.top` pinned with `position: sticky`, and arrange `.kpis` inside `body` using `repeat(3, 1fr)`.",
-            "**Beginner tip:** On phones (`<= 767px`), switch `grid-template-columns: 1fr` and `grid-template-areas: \"top\" \"nav\" \"body\"` so mobile users don't get squished!"
+            "**In simple words:** Think of an app dashboard like a bento box: one outer grid splits the screen into a left menu (`nav`), top bar (`top`), and main workspace (`body`), while a smaller inner grid lines up your quick stat cards inside that workspace.",
+            "**How it works:** Sketch `.app` using `grid-template-columns: 110px 1fr;` and `grid-template-areas: \"nav top\" \"nav body\";` so the sidebar runs top-to-bottom on the left. Inside the `body` area, give `.kpis` `display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;` to line up three metric boxes neatly side by side.",
+            "**Tip:** On narrow phone screens (`@media (max-width: 767px)`), you can flip `.app` to `grid-template-columns: 1fr;` and `grid-template-areas: \"top\" \"nav\" \"body\";` so nothing gets squeezed horizontally."
           ],
           "legend": [
             {
@@ -622,13 +622,13 @@
         }
       ],
       "practice": {
-        "instructions": "Customize the dashboard areas and KPI cards.",
+        "instructions": "The starter code renders an app dashboard with a peach `Menu` sidebar on the left, an `Analytics` top bar, and three mint stat cards (`Users`, `Revenue`, `Growth`) inside `.body`. Try adjusting the sidebar width, adding a 4th stat card, or keeping `.top` sticky.",
         "starterHtml": "<div class=\"app\">\n  <aside class=\"nav\">Menu</aside>\n  <header class=\"top\">Analytics</header>\n  <main class=\"body\">\n    <div class=\"kpis\"><div>Users: 1.2k</div><div>Revenue: $8k</div><div>Growth: +18%</div></div>\n  </main>\n</div>",
         "starterCss": ".app { display: grid; grid-template-columns: 90px 1fr; grid-template-areas: \"nav top\" \"nav body\"; gap: 8px; }\n.nav { grid-area: nav; background: #fde6dd; padding: 10px; border-radius: 8px; }\n.top { grid-area: top; background: #fbfaf6; border: 1px solid #d6d0c3; padding: 10px; border-radius: 8px; }\n.body { grid-area: body; }\n.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.kpis div { background: #d7eeea; padding: 10px; border-radius: 8px; font-weight: 700; }",
         "exercises": [
-          "Update the grid-template-areas sidebar width from 110px to 140px.",
-          "Add a 4th KPI metric card or adjust repeat(3, 1fr).",
-          "Keep the top header sticky while scrolling long body panels."
+          "[CSS] Change `grid-template-columns: 90px 1fr;` on `.app` to `130px 1fr`—watch the peach `Menu` sidebar widen while the right side adjusts automatically.",
+          "[HTML] Add `<div>Active: 94%</div>` inside `.kpis` and change `repeat(3, 1fr)` in `styles.css` to `repeat(2, 1fr)`—see the four stat cards form a neat 2×2 grid.",
+          "[CSS] Swap `\"nav top\"` to `\"top top\"` in `grid-template-areas`—watch the `Analytics` bar stretch across the full top width above `Menu`."
         ]
       },
       "cheatsheet": [
@@ -641,8 +641,8 @@
       ],
       "challenge": {
         "title": "Dashboard layout",
-        "prompt": "Build .app using grid-template-areas (\"nav top\" \"nav body\") with .nav, .top, and .body placed by grid-area, and put a 3-card .kpis CSS Grid inside .body.",
-        "hint": "Set display: grid; grid-template-areas: \"nav top\" \"nav body\"; on .app, assign grid-area on .nav/.top/.body, and make .kpis display: grid with 3 cards.",
+        "prompt": "In `index.html`, add a 3rd stat card inside `.kpis`. In `styles.css`, give `.app` `grid-template-areas: \"nav top\" \"nav body\";`, place `.nav`, `.top`, and `.body` with `grid-area`, and turn `.kpis` into a 3-column `display: grid;`.",
+        "hint": "In `index.html`, add `<div>3</div>` inside `.kpis`. In `styles.css`, add `grid-template-areas: \"nav top\" \"nav body\";` to `.app`, add `.nav { grid-area: nav; }`, `.top { grid-area: top; }`, `.body { grid-area: body; }`, and add `.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }`.",
         "starterHtml": "<div class=\"app\">\n  <aside class=\"nav\">Nav</aside>\n  <header class=\"top\">Header</header>\n  <main class=\"body\"><div class=\"kpis\"><div>1</div><div>2</div></div></main>\n</div>",
         "starterCss": ".app { display: grid; grid-template-columns: 90px 1fr; gap: 8px; }\n.nav, .top { background: #fde6dd; padding: 8px; border-radius: 6px; }",
         "solutionHtml": "<div class=\"app\">\n  <aside class=\"nav\">Nav</aside>\n  <header class=\"top\">Dashboard</header>\n  <main class=\"body\">\n    <div class=\"kpis\">\n      <div class=\"kpi\">Users</div>\n      <div class=\"kpi\">Sales</div>\n      <div class=\"kpi\">Speed</div>\n    </div>\n  </main>\n</div>",
@@ -650,7 +650,7 @@
         "checks": [
           {
             "id": "chk-gta",
-            "label": ".app defines grid-template-areas",
+            "label": "[CSS] Add `grid-template-areas: \"nav top\" \"nav body\";` inside `.app` in `styles.css`",
             "type": "computed",
             "selector": ".app",
             "property": "grid-template-areas",
@@ -658,7 +658,7 @@
           },
           {
             "id": "chk-kpis",
-            "label": ".kpis uses display: grid",
+            "label": "[CSS] Add `.kpis { display: grid; ... }` in `styles.css`",
             "type": "computed",
             "selector": ".kpis",
             "property": "display",
@@ -666,7 +666,7 @@
           },
           {
             "id": "chk-kpi3",
-            "label": ".kpis contains at least 3 KPI cards",
+            "label": "[HTML] Add at least 3 stat cards inside `<div class=\"kpis\">` in `index.html`",
             "type": "selector",
             "selector": ".kpis > *",
             "minCount": 3

@@ -2,7 +2,7 @@
   "id": "ch-16",
   "number": "16",
   "title": "Advanced Grid",
-  "description": "Master grid-template-areas, responsive auto-fit/minmax(), alignment, dense implicit tracks, and subgrid.",
+  "description": "Learn how to draw full page layouts with named grid areas, build auto-wrapping card rows without media queries, center items cleanly, pack uneven tiles, and line up nested cards using subgrid.",
   "lessons": [
     {
       "id": "css-16-named-areas",
@@ -11,7 +11,7 @@
       "chapterNumber": "16",
       "chapterTitle": "Advanced Grid",
       "title": "Named areas",
-      "summary": "Design full dashboard layouts that read like a visual ASCII map using grid-template-areas and grid-area names.",
+      "summary": "Sketch full dashboard layouts like a simple word map using `grid-template-areas` and `grid-area` names.",
       "keywords": [
         "grid-template-areas",
         "grid-area",
@@ -23,9 +23,9 @@
           "title": "Draw your layout map visually with grid-template-areas",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** `grid-template-areas` lets you sketch a page blueprint using plain English words—just draw rows as quoted strings!",
-            "**Small details:** Writing `grid-template-areas: \"head head\" \"side main\";` defines a 2-column, 2-row map where `head` spans both columns on top, and `side` + `main` sit underneath. Assigning `grid-area: head` snaps `<header>` straight into place.",
-            "**Beginner tip:** Every row string MUST contain the exact same number of column words—and repeating a word (`\"head head\"`) seamlessly merges those cells together."
+            "**In simple words:** Think of `grid-template-areas` like sketching a room floor plan on graph paper using plain English labels. Instead of counting grid line numbers, you write out rows as quoted words!",
+            "**How it works:** Writing `grid-template-areas: \"head head\" \"side main\";` on `.dash` creates a 2-column, 2-row map: `head` stretches across both top columns, while `side` and `main` sit side-by-side below. Then adding `grid-area: head;` on `<header>` snaps it straight into that named zone.",
+            "**Tip:** Every quoted row string must have the exact same number of column words. Repeating a word side-by-side (`\"head head\"`) merges those cells into one wide box, and using a dot (`.`) leaves a cell blank."
           ],
           "legend": [
             {
@@ -200,13 +200,13 @@
         }
       ],
       "practice": {
-        "instructions": "Rearrange the named strings in grid-template-areas (e.g. swap side & main).",
+        "instructions": "The starter code renders a 2-row dashboard with a wide Header across the top, Nav on the bottom-left, and Dashboard on the bottom-right. Try rearranging the area words in `styles.css` to move sections around without touching HTML.",
         "starterHtml": "<div class=\"dash\">\n  <header class=\"hd\">Header</header>\n  <aside class=\"sd\">Nav</aside>\n  <main class=\"mn\">Dashboard</main>\n</div>",
         "starterCss": ".dash { display: grid; grid-template-columns: 100px 1fr; grid-template-areas: \"head head\" \"side main\"; gap: 8px; }\n.hd { grid-area: head; background: #d7eeea; padding: 8px; }\n.sd { grid-area: side; background: #fde6dd; padding: 8px; }\n.mn { grid-area: main; background: #f5f2eb; padding: 8px; }",
         "exercises": [
-          "Make \"side side\" span a row or move \"side\" to the right column (\"main side\").",
-          "Match each element's grid-area name to its area word.",
-          "Use a dot (.) inside grid-template-areas to leave an empty cell."
+          "[CSS] In `.dash`, swap the second row to `\"main side\"` and change `grid-template-columns` to `1fr 100px`—watch the Nav sidebar jump to the right side of the preview.",
+          "[CSS] Replace `\"head head\"` with `\"head .\"` in `grid-template-areas`—see how the dot (`.`) leaves the top-right corner empty and shrinks Header to column 1.",
+          "[CSS] Add a third row string `\"side main\"` or `\"head head\"` to stretch an area vertically, and verify each row still has 2 words so the grid stays valid."
         ]
       },
       "cheatsheet": [
@@ -225,8 +225,8 @@
       ],
       "challenge": {
         "title": "Dashboard layout",
-        "prompt": "Define grid-template-areas on .dash (e.g. \"head head\" \"side main\") and place .hd, .sd, and .mn using grid-area.",
-        "hint": "Add grid-template-areas: \"head head\" \"side main\"; to .dash and grid-area: head / side / main on .hd, .sd, .mn.",
+        "prompt": "In `styles.css`, draw a 2-row map on `.dash` using `grid-template-areas` (such as `\"head head\" \"side main\"`), then place `.hd`, `.sd`, and `.mn` into their matching spots with `grid-area`.",
+        "hint": "Inside `.dash`, add `grid-template-areas: \"head head\" \"side main\";`. Then add `grid-area: head;` to `.hd`, `grid-area: side;` to `.sd`, and `grid-area: main;` to `.mn`.",
         "starterHtml": "<div class=\"dash\"><header class=\"hd\">Top</header><aside class=\"sd\">Nav</aside><main class=\"mn\">Main</main></div>",
         "starterCss": ".dash { display: grid; grid-template-columns: 100px 1fr; gap: 8px; }\n.hd { background: #d7eeea; padding: 8px; }\n.sd { background: #fde6dd; padding: 8px; }\n.mn { background: #fbeecf; padding: 8px; }",
         "solutionHtml": "<div class=\"dash\"><header class=\"hd\">Top</header><aside class=\"sd\">Nav</aside><main class=\"mn\">Main</main></div>",
@@ -234,7 +234,7 @@
         "checks": [
           {
             "id": "chk-gta",
-            "label": ".dash defines grid-template-areas",
+            "label": "[CSS] Add `grid-template-areas` inside `.dash` in `styles.css`",
             "type": "computed",
             "selector": ".dash",
             "property": "grid-template-areas",
@@ -242,13 +242,13 @@
           },
           {
             "id": "chk-ga-h",
-            "label": ".hd uses grid-area",
+            "label": "[CSS] Add `grid-area: head;` inside the `.hd` rule",
             "type": "cssText",
             "pattern": "\\.hd[\\s\\S]*grid-area:"
           },
           {
             "id": "chk-ga-s",
-            "label": ".sd and .mn use grid-area",
+            "label": "[CSS] Add `grid-area: side;` in `.sd` and `grid-area: main;` in `.mn`",
             "type": "cssText",
             "pattern": "\\.sd[\\s\\S]*grid-area:[\\s\\S]*\\.mn[\\s\\S]*grid-area:"
           }
@@ -262,7 +262,7 @@
       "chapterNumber": "16",
       "chapterTitle": "Advanced Grid",
       "title": "Auto layout",
-      "summary": "Build card grids that automatically add or wrap columns to fit any screen width using repeat(auto-fit, minmax())—no media queries required!",
+      "summary": "Build card grids that automatically add or wrap columns to fit any screen width using `repeat(auto-fit, minmax())`—no `@media` queries needed.",
       "keywords": [
         "repeat",
         "auto-fit",
@@ -276,9 +276,9 @@
           "title": "repeat(auto-fit, minmax(140px, 1fr)) adapts columns automatically",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Instead of writing 3 media queries to switch from 4 columns → 2 columns → 1 column, let CSS Grid count how many cards fit automatically!",
-            "**Small details:** `grid-template-columns: repeat(auto-fit, minmax(140px, 1fr))` tells Grid: 'Fit as many columns as you can (`auto-fit`), never let any card drop below `140px`, and stretch leftover space evenly (`1fr`).'",
-            "**Beginner tip:** Use `auto-fit` when you want fewer items to stretch across the full row, and `auto-fill` when you want empty track slots kept open."
+            "**In simple words:** Imagine packing books onto a shelf that automatically widens or wraps onto a second row depending on how wide the room is. Instead of writing separate `@media` screen-size rules for phones, tablets, and laptops, CSS Grid can count how many cards fit on its own!",
+            "**How it works:** Writing `grid-template-columns: repeat(auto-fit, minmax(140px, 1fr))` tells the browser: 'Fit as many columns as can fit (`auto-fit`), never let any card shrink narrower than `140px`, and share any leftover width equally (`1fr`).' When the screen gets too narrow, extra cards wrap neatly to the next row.",
+            "**Tip:** `auto-fit` stretches existing cards to fill an entire wide row when you only have 1 or 2 cards. Switching to `auto-fill` keeps empty invisible column slots open instead so cards stay compact."
           ],
           "legend": [
             {
@@ -403,13 +403,13 @@
         }
       ],
       "practice": {
-        "instructions": "Compare auto-fit vs auto-fill when only 2 cards exist in a wide row.",
+        "instructions": "The starter code renders 4 mint cards in `.cards` that automatically wrap using `repeat(auto-fit, minmax(110px, 1fr))`. Try changing the minimum width or switching `auto-fit` to `auto-fill` to see how column packing behaves.",
         "starterHtml": "<div class=\"cards\"><div>1</div><div>2</div><div>3</div><div>4</div></div>",
         "starterCss": ".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }\n.cards div { background: #d7eeea; padding: 14px; border-radius: 8px; text-align: center; }",
         "exercises": [
-          "Change minmax(140px, 1fr) to minmax(100px, 1fr) to fit more cards per row.",
-          "Compare auto-fit vs auto-fill when only 2 cards exist.",
-          "Adjust gap between auto-wrapped cards."
+          "[CSS] Change `minmax(110px, 1fr)` to `minmax(70px, 1fr)` in `.cards`—watch more cards fit side-by-side on one row in the preview.",
+          "[HTML] Delete cards `<div>3</div>` and `<div>4</div>` so only 2 cards remain, then toggle `auto-fit` vs `auto-fill` in `styles.css`—see `auto-fit` stretch the 2 cards wide while `auto-fill` leaves empty room on the right.",
+          "[CSS] Increase `gap: 8px;` to `gap: 16px;` and notice how the wider spacing can cause the last card to wrap onto a new row sooner."
         ]
       },
       "cheatsheet": [
@@ -434,8 +434,8 @@
       ],
       "challenge": {
         "title": "Responsive cards without media queries",
-        "prompt": "Make .cards a CSS Grid using repeat(auto-fit, minmax(120px, 1fr)) and gap: 10px.",
-        "hint": "Set display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; on .cards.",
+        "prompt": "In `styles.css`, update `.cards` so its columns adapt automatically with `grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));` and add `gap: 10px;` between cards.",
+        "hint": "Keep `display: grid;` on `.cards` and add `grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));` and `gap: 10px;` inside the `.cards { ... }` rule.",
         "starterHtml": "<div class=\"cards\"><div>One</div><div>Two</div><div>Three</div></div>",
         "starterCss": ".cards { display: grid; }\n.cards div { background: #fde6dd; padding: 12px; border-radius: 8px; }",
         "solutionHtml": "<div class=\"cards\"><div>One</div><div>Two</div><div>Three</div></div>",
@@ -443,7 +443,7 @@
         "checks": [
           {
             "id": "chk-g",
-            "label": ".cards uses display: grid",
+            "label": "[CSS] Keep `display: grid;` on `.cards`",
             "type": "computed",
             "selector": ".cards",
             "property": "display",
@@ -451,13 +451,13 @@
           },
           {
             "id": "chk-rep",
-            "label": "Uses repeat(auto-fit, minmax(...)) in CSS",
+            "label": "[CSS] Add `grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));` to `.cards`",
             "type": "cssText",
             "pattern": "repeat\\(\\s*auto-(fit|fill)\\s*,\\s*minmax\\("
           },
           {
             "id": "chk-gap",
-            "label": ".cards sets gap: 10px",
+            "label": "[CSS] Set `gap: 10px;` on `.cards`",
             "type": "computed",
             "selector": ".cards",
             "property": "column-gap",
@@ -473,7 +473,7 @@
       "chapterNumber": "16",
       "chapterTitle": "Advanced Grid",
       "title": "Alignment",
-      "summary": "Center items inside individual grid cells with place-items, or center the whole grid block itself inside a big box with place-content.",
+      "summary": "Center each item inside its own grid cell using `justify-items` and `align-items`, or center the whole grid inside a taller box with `place-content`.",
       "keywords": [
         "justify-items",
         "align-items",
@@ -486,9 +486,9 @@
           "title": "Center items inside cells (place-items) and the grid itself (place-content)",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Grid gives you two separate centering switches: center each item *inside its own box*, OR center the *whole grid* inside a huge parent!",
-            "**Small details:** `place-items: center` is shorthand for `align-items: center; justify-items: center;`—centering items inside each cell. `place-content: center` aligns the entire grid track block inside the container when extra empty container space exists.",
-            "**Beginner tip:** Two-word trick: **`display: grid; place-items: center;`** is the shortest way in CSS to center anything perfectly both horizontally and vertically!"
+            "**In simple words:** Think of an egg carton inside a larger shipping box. You can center each egg inside its little cup (`justify-items` and `align-items`), AND you can center the whole egg carton inside the big box (`place-content`).",
+            "**How it works:** `justify-items: center` centers items left-to-right inside their cells, while `align-items: center` centers them top-to-bottom (the shorthand `place-items: center` sets both at once). When the outer `.grid` container is bigger than the grid tracks themselves, `place-content: center` moves the entire group of cells into the middle.",
+            "**Tip:** `display: grid; place-items: center;` is the shortest two-line trick in CSS to center any box perfectly both horizontally and vertically."
           ],
           "legend": [
             {
@@ -620,13 +620,13 @@
         }
       ],
       "practice": {
-        "instructions": "Experiment with justify-items, align-items, and place-content.",
+        "instructions": "The starter code renders a 2×2 grid inside a tall `180px` dashed box, with items A–D centered inside their cells and the whole 2×2 block centered inside the outer box. Experiment with the alignment properties in `styles.css`.",
         "starterHtml": "<div class=\"grid\"><div>A</div><div>B</div><div>C</div><div>D</div></div>",
         "starterCss": ".grid { display: grid; grid-template-columns: 90px 90px; grid-template-rows: 60px 60px; gap: 8px; height: 180px; border: 1.5px dashed #1f1d1a; justify-items: center; align-items: center; place-content: center; }\n.grid div { background: #d7eeea; padding: 6px 12px; border-radius: 6px; }",
         "exercises": [
-          "Switch place-items between start, center, and end.",
-          "Test place-content: space-between inside a tall fixed-height grid.",
-          "Override one grid cell independently with justify-self."
+          "[CSS] Change `justify-items: center;` and `align-items: center;` to `start` or `end`—watch letters A–D move to the top-left or bottom-right corner of their individual cells.",
+          "[CSS] Change `place-content: center;` on `.grid` to `space-between`—watch the two rows and columns push apart to the outer edges of the dashed box.",
+          "[CSS] Add `.grid div:first-child { justify-self: start; align-self: start; }`—see only box A snap to its corner while B, C, and D stay centered."
         ]
       },
       "cheatsheet": [
@@ -645,8 +645,8 @@
       ],
       "challenge": {
         "title": "Centre items in cells",
-        "prompt": "In .grid (180px tall), center items inside cells with justify-items: center and align-items: center, and center the whole grid with place-content: center.",
-        "hint": "Set justify-items: center; align-items: center; place-content: center; on .grid.",
+        "prompt": "In `styles.css`, center the items inside each `.grid` cell using `justify-items: center;` and `align-items: center;`, and center the entire grid inside the `180px` container using `place-content: center;`.",
+        "hint": "Inside `.grid { ... }`, add three properties: `justify-items: center;`, `align-items: center;`, and `place-content: center;`.",
         "starterHtml": "<div class=\"grid\"><div>1</div><div>2</div></div>",
         "starterCss": ".grid { display: grid; grid-template-columns: 80px 80px; height: 180px; border: 1.5px solid #1f1d1a; gap: 8px; }\n.grid div { background: #fde6dd; padding: 6px 10px; border-radius: 6px; }",
         "solutionHtml": "<div class=\"grid\"><div>1</div><div>2</div></div>",
@@ -654,7 +654,7 @@
         "checks": [
           {
             "id": "chk-ji",
-            "label": ".grid sets justify-items: center",
+            "label": "[CSS] Add `justify-items: center;` inside `.grid`",
             "type": "computed",
             "selector": ".grid",
             "property": "justify-items",
@@ -662,7 +662,7 @@
           },
           {
             "id": "chk-ai",
-            "label": ".grid sets align-items: center",
+            "label": "[CSS] Add `align-items: center;` inside `.grid`",
             "type": "computed",
             "selector": ".grid",
             "property": "align-items",
@@ -670,7 +670,7 @@
           },
           {
             "id": "chk-pc",
-            "label": ".grid sets place-content: center",
+            "label": "[CSS] Add `place-content: center;` inside `.grid`",
             "type": "computed",
             "selector": ".grid",
             "property": "align-content",
@@ -686,7 +686,7 @@
       "chapterNumber": "16",
       "chapterTitle": "Advanced Grid",
       "title": "Implicit grid",
-      "summary": "Control row heights created automatically for extra items with grid-auto-rows, and pack uneven tiles tightly with grid-auto-flow: dense.",
+      "summary": "Set consistent heights on auto-created extra rows with `grid-auto-rows`, and fill empty holes automatically with `grid-auto-flow: dense`.",
       "keywords": [
         "grid-auto-rows",
         "grid-auto-flow",
@@ -699,9 +699,9 @@
           "title": "Backfill awkward gaps with grid-auto-flow: dense",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** What happens when items don't specify row coordinates or one tall tile leaves an awkward empty hole earlier in the grid? Implicit Grid rules tidy them automatically!",
-            "**Small details:** `grid-auto-rows: 60px` enforces uniform `60px` height on any extra auto-created rows. Adding `grid-auto-flow: dense` allows smaller 1×1 tiles later in HTML to jump backward and neatly fill empty gaps!",
-            "**Watch out:** Because `dense` can reorder visual tiles out of HTML sequence, avoid using it on forms or focusable card lists where reading order matters."
+            "**In simple words:** When you add more cards than you wrote rows for, CSS Grid silently creates extra 'implicit' rows for them. And if a wide 2-column card doesn't fit at the end of a row, it drops down and leaves an awkward gap behind—unless you tell Grid to backfill that hole!",
+            "**How it works:** `grid-auto-rows: 60px` gives every auto-created row a neat `60px` height instead of shrinking to fit text. Adding `grid-auto-flow: dense` lets smaller 1-column tiles later in your HTML jump backward into empty gaps so your grid packs tightly like puzzle pieces.",
+            "**Watch out:** Because `dense` rearranges visual tiles out of their HTML order, avoid using it on forms or keyboard-tabbed lists where visual order must match reading order."
           ],
           "legend": [
             {
@@ -838,13 +838,13 @@
         }
       ],
       "practice": {
-        "instructions": "Toggle grid-auto-flow between row and dense to watch item 3 fill the gap.",
+        "instructions": "The starter code renders a 3-column `.wall` where item 2 (`2 (wide)`) spans 2 columns and item 3 jumps backward to fill the open spot next to item 1. Try changing `grid-auto-rows` and `grid-auto-flow` in `styles.css`.",
         "starterHtml": "<div class=\"wall\">\n  <div>1</div>\n  <div class=\"wide\">2 (wide)</div>\n  <div>3 (fills hole)</div>\n</div>",
         "starterCss": ".wall { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 52px; grid-auto-flow: dense; gap: 8px; }\n.wall div { background: #d7eeea; border-radius: 6px; display: grid; place-items: center; }\n.wide { grid-column: span 2; background: #fde6dd !important; }",
         "exercises": [
-          "Change grid-auto-rows height from 60px to 80px.",
-          "Toggle grid-auto-flow: dense off and on to watch small tiles fill gaps.",
-          "Give one card grid-column: span 2 to create an irregular wall."
+          "[CSS] Change `grid-auto-rows: 52px;` to `grid-auto-rows: 80px;` in `.wall`—watch every row grow taller in the preview.",
+          "[CSS] Change `grid-auto-flow: dense;` to `grid-auto-flow: row;`—watch item 3 drop below `2 (wide)` and leave an empty hole in row 1.",
+          "[HTML] Add `<div>4</div>` and `<div>5</div>` inside `.wall` in `index.html`—see the newly created second row automatically adopt the `grid-auto-rows` height."
         ]
       },
       "cheatsheet": [
@@ -863,8 +863,8 @@
       ],
       "challenge": {
         "title": "Masonry-style photo wall",
-        "prompt": "Configure .wall as a 3-column grid with grid-auto-rows: 60px and grid-auto-flow: dense.",
-        "hint": "Add grid-auto-rows: 60px; and grid-auto-flow: dense; on .wall.",
+        "prompt": "In `styles.css`, update `.wall` so every auto-created row is `60px` tall using `grid-auto-rows: 60px;`, and enable gap-filling with `grid-auto-flow: dense;`.",
+        "hint": "Inside `.wall { ... }`, add `grid-auto-rows: 60px;` and `grid-auto-flow: dense;`.",
         "starterHtml": "<div class=\"wall\"><div>1</div><div class=\"wide\">2</div><div>3</div></div>",
         "starterCss": ".wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n.wall div { background: #d7eeea; padding: 10px; }\n.wide { grid-column: span 2; background: #fde6dd !important; }",
         "solutionHtml": "<div class=\"wall\"><div>1</div><div class=\"wide\">2</div><div>3</div></div>",
@@ -872,7 +872,7 @@
         "checks": [
           {
             "id": "chk-ar",
-            "label": ".wall sets grid-auto-rows: 60px",
+            "label": "[CSS] Set `grid-auto-rows: 60px;` inside `.wall`",
             "type": "computed",
             "selector": ".wall",
             "property": "grid-auto-rows",
@@ -880,7 +880,7 @@
           },
           {
             "id": "chk-af",
-            "label": ".wall sets grid-auto-flow: dense",
+            "label": "[CSS] Set `grid-auto-flow: dense;` inside `.wall`",
             "type": "computed",
             "selector": ".wall",
             "property": "grid-auto-flow",
@@ -896,7 +896,7 @@
       "chapterNumber": "16",
       "chapterTitle": "Advanced Grid",
       "title": "Subgrid",
-      "summary": "Line up card headings, descriptions, and footer buttons across neighboring cards perfectly by sharing parent row tracks with subgrid.",
+      "summary": "Line up titles, paragraphs, and buttons across side-by-side cards so every part sits on the same horizontal row using `subgrid`.",
       "keywords": [
         "subgrid",
         "gap",
@@ -908,9 +908,9 @@
           "title": "Inherit parent row tracks inside nested cards via subgrid",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Ever built 3 pricing cards side-by-side where a longer 3-line description pushes its 'Buy' button lower than its neighbors? `subgrid` aligns all internal card rows perfectly!",
-            "**Small details:** Make `.cards` a 2-column grid, tell each `.card` to span 3 row tracks (`grid-row: span 3`), and give `.card` `display: grid; grid-template-rows: subgrid;`—now every card's title row, body row, and button row share identical tracks across siblings!",
-            "**Beginner tip:** When a card uses `grid-template-rows: subgrid`, you can keep a separate `gap` or override `row-gap` cleanly inside the card."
+            "**In simple words:** Imagine two bookshelves standing side by side: if one shelf holds a tall book, normal cards let the lower shelves shift out of alignment. `subgrid` locks both bookshelves onto the exact same horizontal shelf rails so every heading, paragraph, and button lines up straight across!",
+            "**How it works:** Normally, a nested grid (`.card`) invents its own private rows, ignoring its neighbor. When you give `.card` `grid-row: span 3;` (because it has 3 child items: title, text, button) plus `display: grid; grid-template-rows: subgrid;`, each card shares the outer `.cards` row tracks—so a taller title in Card 2 automatically expands the title row in Card 1 too!",
+            "**Tip:** A card using `grid-template-rows: subgrid` inherits row track sizes from its parent, while you can still set a custom inner `gap` (like `gap: 8px;`) just for the pieces inside the card."
           ],
           "legend": [
             {
@@ -1045,13 +1045,13 @@
         }
       ],
       "practice": {
-        "instructions": "Notice how Card 1 and Card 2 align their titles, bodies, and buttons even with unequal text.",
+        "instructions": "The starter code renders two cards side by side where Card 2 has a much longer title and description, yet both `Go` buttons still line up at the bottom thanks to `subgrid`. Try editing the text or toggling `subgrid` to see the alignment lock in action.",
         "starterHtml": "<div class=\"cards\">\n  <article class=\"card\"><h3>Short</h3><p>One line.</p><button>Go</button></article>\n  <article class=\"card\"><h3>A Much Longer Card Title</h3><p>More descriptive text across lines.</p><button>Go</button></article>\n</div>",
         "starterCss": ".cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n.card { grid-row: span 3; display: grid; grid-template-rows: subgrid; gap: 6px; border: 1.5px solid #1f1d1a; padding: 10px; border-radius: 8px; }",
         "exercises": [
-          "Add extra lines of text to Card 1's description and verify both buttons still align!",
-          "Temporarily remove subgrid to see buttons jump out of alignment.",
-          "Verify grid-row: span 3 matches the 3 child parts inside each card."
+          "[HTML] Add a couple of extra sentences inside Card 1's `<p>One line.</p>`—watch Card 2's paragraph row expand automatically so both `Go` buttons stay perfectly level.",
+          "[CSS] Temporarily delete `grid-template-rows: subgrid;` from `.card`—see Card 1's `Go` button immediately jump higher than Card 2's button.",
+          "[CSS] Put `grid-template-rows: subgrid;` back and change `gap: 6px;` on `.card` to `gap: 12px;`—notice how the inner spacing inside both cards updates together."
         ]
       },
       "cheatsheet": [
@@ -1064,8 +1064,8 @@
       ],
       "challenge": {
         "title": "Line up content across cards",
-        "prompt": "Give .card display: grid, grid-row: span 3, grid-template-rows: subgrid, and gap: 8px so titles, text, and buttons align horizontally.",
-        "hint": "Set grid-row: span 3; display: grid; grid-template-rows: subgrid; gap: 8px; on .card.",
+        "prompt": "In `styles.css`, turn `.card` into a nested subgrid by adding `display: grid;`, `grid-row: span 3;`, `grid-template-rows: subgrid;`, and `gap: 8px;` so the headings, paragraphs, and `Buy` buttons align across both cards.",
+        "hint": "Inside `.card { ... }`, add `display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 8px;`.",
         "starterHtml": "<div class=\"cards\">\n  <article class=\"card\"><h3>Short</h3><p>Brief.</p><button>Buy</button></article>\n  <article class=\"card\"><h3>Longer Heading Here</h3><p>Details.</p><button>Buy</button></article>\n</div>",
         "starterCss": ".cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n.card { border: 1.5px solid #1f1d1a; padding: 10px; border-radius: 8px; }",
         "solutionHtml": "<div class=\"cards\">\n  <article class=\"card\"><h3>Short</h3><p>Brief.</p><button>Buy</button></article>\n  <article class=\"card\"><h3>Longer Heading Here</h3><p>Details.</p><button>Buy</button></article>\n</div>",
@@ -1073,13 +1073,13 @@
         "checks": [
           {
             "id": "chk-sg",
-            "label": "Uses grid-template-rows: subgrid on .card",
+            "label": "[CSS] Add `display: grid;` and `grid-template-rows: subgrid;` inside `.card`",
             "type": "cssText",
             "pattern": "grid-template-rows:\\s*subgrid"
           },
           {
             "id": "chk-span",
-            "label": ".card spans 3 rows",
+            "label": "[CSS] Add `grid-row: span 3;` inside `.card`",
             "type": "computed",
             "selector": ".card",
             "property": "grid-row",
@@ -1087,7 +1087,7 @@
           },
           {
             "id": "chk-gap",
-            "label": ".card sets gap: 8px",
+            "label": "[CSS] Set `gap: 8px;` inside `.card`",
             "type": "computed",
             "selector": ".card",
             "property": "row-gap",

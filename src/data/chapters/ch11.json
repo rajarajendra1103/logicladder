@@ -2,7 +2,7 @@
   "id": "ch-11",
   "number": "11",
   "title": "Positioning",
-  "description": "Understand display flow modes, relative/absolute coordinates, sticky/fixed bars with z-index, and overflow clipping.",
+  "description": "Learn how elements line up or stack on a page, pin badges onto card corners, keep bars stuck at the top while scrolling, and neatly handle content that overflows a box.",
   "lessons": [
     {
       "id": "css-11-flow",
@@ -11,7 +11,7 @@
       "chapterNumber": "11",
       "chapterTitle": "Positioning",
       "title": "Display & flow",
-      "summary": "See how elements flow across the page: full-width block, inline words, hybrid inline-block, inline-flex pills, and hiding elements via display: none vs visibility: hidden.",
+      "summary": "See how elements arrange themselves on the page—stacked like blocks, flowing inline like words, sitting side-by-side with `inline-block` or `inline-flex`, or hidden with `display: none` and `visibility: hidden`.",
       "keywords": [
         "display",
         "block",
@@ -28,9 +28,9 @@
           "title": "inline ignores width/height; inline-block respects both on one line",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** Every element defaults to stacking vertically (`block`) or sitting side-by-side (`inline`). `inline-block` gives you the best of both worlds!",
-            "**Small details:** `block` tags (`<div>`, `<p>`) start on a new line and take full width; `inline` tags (`<span>`) stay on one line but ignore `width` and `height`; `inline-block` stays on the same line **and** obeys `width`, `height`, and top/bottom `padding`.",
-            "**Beginner tip:** Use `inline-block` for nav pills and tags—or switch straight to `inline-flex` when you also want to center an icon next to text."
+            "**In simple words:** Think of `block` elements like big moving boxes that always demand their own row, while `inline` elements act like words in a sentence sitting side-by-side. `inline-block` gives you the best of both: items sit on one line *and* you can still give them a custom size and padding.",
+            "**How it works:** Full-width `block` tags like `<div>` and `<p>` start on a new line. Plain `inline` tags like `<span>` or `<a>` stay on the same line, but ignore `width`, `height`, and top/bottom `margin`. Switching to `display: inline-block` keeps links on one horizontal row while respecting `width`, `height`, and `padding` on all four sides.",
+            "**Tip:** Reach for `display: inline-block` when building horizontal menu buttons—or use `display: inline-flex` if you also want to center an icon neatly beside the label."
           ],
           "legend": [
             {
@@ -143,9 +143,9 @@
           "title": "display: none removes layout space; visibility: hidden keeps the gap",
           "badge": "WATCH OUT",
           "narrative": [
-            "**Simple idea:** CSS gives you two completely different ways to hide something—either erase its seat completely, or turn it invisible while keeping its empty chair reserved.",
-            "**Small details:** `display: none` removes the element from layout completely (zero size, neighbors slide up into its space). `visibility: hidden` paints it invisible while **holding** its empty rectangle gap. Meanwhile, `inline-flex` builds tiny compact badge containers.",
-            "**Beginner tip:** Remember: screen readers also skip `display: none` and `visibility: hidden` elements—use `.sr-only` when screen readers still need to hear the text."
+            "**In simple words:** CSS has two very different ways to hide something—either erase its seat at the table completely (`display: none`), or make the person invisible while keeping their empty chair reserved (`visibility: hidden`).",
+            "**How it works:** Setting `display: none` removes the element from the page layout completely, so it takes zero space and its neighbors slide right up to fill the gap. Setting `visibility: hidden` keeps the element's invisible box on the page so nothing shifts around it. Meanwhile, `display: inline-flex` makes a compact pill box that stays inline while flexing its insides.",
+            "**Watch out:** Both `display: none` and `visibility: hidden` hide text from screen readers too—if you only want to hide helper text visually while keeping it readable for assistive tech, use a screen-reader-only class like `.sr-only` instead."
           ],
           "legend": [
             {
@@ -279,13 +279,13 @@
         }
       ],
       "practice": {
-        "instructions": "Switch .link between inline, inline-block, inline-flex, and none.",
+        "instructions": "The starter code renders a `<nav>` with two visible pill links (`Home` and `Guide`) and a third `.is-hidden` link hidden by `display: none`. Try changing `display` values in `styles.css` and adding new rules to see how each mode behaves in the preview.",
         "starterHtml": "<nav>\n  <a class=\"link\" href=\"#\">Home</a>\n  <a class=\"link\" href=\"#\">Guide</a>\n  <a class=\"link is-hidden\" href=\"#\">Hidden</a>\n</nav>",
         "starterCss": ".link {\n  display: inline-block;\n  padding: 8px 14px;\n  background: #d7eeea;\n  border-radius: 8px;\n  text-decoration: none;\n  color: #1f1d1a;\n}\n.is-hidden { display: none; }",
         "exercises": [
-          "Compare display: inline vs inline-block when setting width and height.",
-          "Toggle display: none vs visibility: hidden on the middle box and watch neighbors.",
-          "Align an icon and label cleanly inside display: inline-flex."
+          "[CSS] In `.link`, change `display: inline-block` to `display: inline` and add `width: 120px; height: 50px;`—watch the preview ignore your width and height until you switch back to `inline-block`.",
+          "[CSS] On `.is-hidden`, change `display: none` to `visibility: hidden`, then remove `is-hidden` or place it on `Guide` instead—notice how `visibility: hidden` leaves an empty gap where `Guide` sat while `display: none` pulls `Guide` into its spot.",
+          "[HTML] Add an icon span like `<span>★</span> ` inside the `Home` link, then change `.link` to `display: inline-flex; align-items: center; gap: 6px;` so the star and text sit neatly centered side-by-side."
         ]
       },
       "cheatsheet": [
@@ -310,8 +310,8 @@
       ],
       "challenge": {
         "title": "Horizontal menu",
-        "prompt": "Make .menu-link items sit side-by-side using display: inline-block with padding: 8px 14px, and hide .draft using display: none.",
-        "hint": "Add display: inline-block; padding: 8px 14px; to .menu-link and display: none; to .draft.",
+        "prompt": "In `styles.css`, update `.menu-link` so the links sit side-by-side using `display: inline-block` with `padding: 8px 14px`, and add a rule for `.draft` that hides it completely using `display: none`.",
+        "hint": "In `styles.css`, change `.menu-link`'s `display: block;` to `display: inline-block;` and add `padding: 8px 14px;`. Then add a new rule `.draft { display: none; }` below it.",
         "starterHtml": "<nav>\n  <a class=\"menu-link\" href=\"#\">Home</a>\n  <a class=\"menu-link\" href=\"#\">Work</a>\n  <a class=\"menu-link draft\" href=\"#\">Draft</a>\n</nav>",
         "starterCss": ".menu-link { display: block; background: #fde6dd; margin-right: 6px; text-decoration: none; color: #1f1d1a; }",
         "solutionHtml": "<nav>\n  <a class=\"menu-link\" href=\"#\">Home</a>\n  <a class=\"menu-link\" href=\"#\">Work</a>\n  <a class=\"menu-link draft\" href=\"#\">Draft</a>\n</nav>",
@@ -319,7 +319,7 @@
         "checks": [
           {
             "id": "chk-ib",
-            "label": ".menu-link uses display: inline-block",
+            "label": "[CSS] Set `display: inline-block` on `.menu-link` in `styles.css` so the menu links sit side-by-side",
             "type": "computed",
             "selector": ".menu-link",
             "property": "display",
@@ -327,7 +327,7 @@
           },
           {
             "id": "chk-pad",
-            "label": ".menu-link has padding-top: 8px",
+            "label": "[CSS] Add `padding: 8px 14px` (8px top/bottom padding) to `.menu-link` in `styles.css`",
             "type": "computed",
             "selector": ".menu-link",
             "property": "padding-top",
@@ -335,7 +335,7 @@
           },
           {
             "id": "chk-none",
-            "label": ".draft is collapsed with display: none",
+            "label": "[CSS] Add `.draft { display: none; }` in `styles.css` to remove the Draft link from layout",
             "type": "computed",
             "selector": ".draft",
             "property": "display",
@@ -351,7 +351,7 @@
       "chapterNumber": "11",
       "chapterTitle": "Positioning",
       "title": "Position",
-      "summary": "Pin floating badges, close buttons, and tooltips onto exact corners using position: relative on the parent and position: absolute on the child.",
+      "summary": "Pin floating badges, close buttons, and tooltips onto exact card corners using `position: relative` on the parent box and `position: absolute` on the child.",
       "keywords": [
         "position",
         "relative",
@@ -366,9 +366,9 @@
           "title": "Pair position: relative on the card with position: absolute on the badge",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Normally elements sit neatly in page flow. Setting `position: absolute` pulls an item out of normal flow so you can pin it to an exact corner—like a 'NEW' corner badge on a product card!",
-            "**Small details:** An `absolute` child searches upward for the nearest parent with `position: relative` (if none exists, it jumps to the whole screen!). Putting `position: relative` on `.card` anchors `.badge { position: absolute; top: 8px; right: 8px; }` neatly inside that card's top-right corner.",
-            "**Beginner tip:** Whenever a `position: absolute` badge flies off to the top corner of the whole browser window, check that its parent card has `position: relative`!"
+            "**In simple words:** Think of a bulletin board (`position: relative`) and a sticky note (`position: absolute`). Normally items line up one after another, but `position: absolute` lets you lift a badge out of line and pin it straight onto any corner of its parent card.",
+            "**How it works:** An element with `position: absolute` looks up the HTML tree for the nearest parent that has `position: relative` (if none of its parents have it, the badge flies all the way to the edge of the whole page!). Putting `position: relative` on `.card` tells `.badge { position: absolute; top: 8px; right: 8px; }` to measure `8px` down from the card's top edge and `8px` in from its right edge.",
+            "**Tip:** If your `position: absolute` badge ever shoots off to the corner of the entire screen, check its parent container in `styles.css`—you probably forgot `position: relative;` on the card!"
           ],
           "legend": [
             {
@@ -506,13 +506,13 @@
         }
       ],
       "practice": {
-        "instructions": "Move .badge around the corners of .card with top, bottom, left, right.",
+        "instructions": "The starter code renders a product `.card` for Sneakers with a coral `NEW` `.badge` pinned to the top-right corner. Try moving the badge around using `top`, `bottom`, `left`, and `right` in `styles.css`.",
         "starterHtml": "<div class=\"card\">\n  <span class=\"badge\">NEW</span>\n  <h3>Sneakers</h3>\n  <p>$89</p>\n</div>",
         "starterCss": ".card {\n  position: relative;\n  border: 2px solid #1f1d1a;\n  border-radius: 12px;\n  padding: 16px;\n  width: 200px;\n}\n.badge {\n  position: absolute;\n  top: 10px;\n  right: 10px;\n  background: #e8714f;\n  color: white;\n  padding: 2px 8px;\n  border-radius: 999px;\n  font-size: 11px;\n}",
         "exercises": [
-          "Move .badge from top: 8px; right: 8px to bottom: 8px; left: 8px.",
-          "Temporarily remove position: relative from .card to see why the badge jumps!",
-          "Use negative top/right values (-6px) to float the badge slightly off the corner."
+          "[CSS] In `.badge`, change `top: 10px; right: 10px;` to `bottom: 10px; left: 10px;` and watch the `NEW` pill move to the bottom-left corner of the card.",
+          "[CSS] Temporarily delete `position: relative;` from `.card`—watch the `NEW` badge escape the card border and jump to the corner of the whole preview area, then put `position: relative;` back.",
+          "[CSS] Try negative values like `top: -8px; right: -8px;` on `.badge` so the pill floats slightly outside the card's top-right corner."
         ]
       },
       "cheatsheet": [
@@ -531,8 +531,8 @@
       ],
       "challenge": {
         "title": "Badge on a card",
-        "prompt": "Give .card position: relative and pin .badge with position: absolute, top: 8px, and left: 8px.",
-        "hint": "Set position: relative; on .card and position: absolute; top: 8px; left: 8px; on .badge.",
+        "prompt": "In `styles.css`, turn `.card` into the positioning anchor with `position: relative`, and pin `.badge` to the top-left corner using `position: absolute`, `top: 8px`, and `left: 8px`.",
+        "hint": "Add `position: relative;` inside `.card { ... }`, and add `position: absolute; top: 8px; left: 8px;` inside `.badge { ... }` in `styles.css`.",
         "starterHtml": "<div class=\"card\">\n  <span class=\"badge\">SALE</span>\n  <h3>Backpack</h3>\n</div>",
         "starterCss": ".card { border: 2px solid #1f1d1a; padding: 28px 16px 16px; width: 200px; border-radius: 10px; }\n.badge { background: #e8714f; color: white; padding: 2px 8px; border-radius: 6px; font-size: 11px; }",
         "solutionHtml": "<div class=\"card\">\n  <span class=\"badge\">SALE</span>\n  <h3>Backpack</h3>\n</div>",
@@ -540,7 +540,7 @@
         "checks": [
           {
             "id": "chk-rel",
-            "label": ".card has position: relative",
+            "label": "[CSS] Add `position: relative` to `.card` in `styles.css` so `.badge` stays inside the card",
             "type": "computed",
             "selector": ".card",
             "property": "position",
@@ -548,7 +548,7 @@
           },
           {
             "id": "chk-abs",
-            "label": ".badge has position: absolute",
+            "label": "[CSS] Add `position: absolute` to `.badge` in `styles.css` so it can be pinned to a corner",
             "type": "computed",
             "selector": ".badge",
             "property": "position",
@@ -556,7 +556,7 @@
           },
           {
             "id": "chk-top",
-            "label": ".badge has top: 8px",
+            "label": "[CSS] Set `top: 8px` on `.badge` in `styles.css`",
             "type": "computed",
             "selector": ".badge",
             "property": "top",
@@ -564,7 +564,7 @@
           },
           {
             "id": "chk-left",
-            "label": ".badge has left: 8px",
+            "label": "[CSS] Set `left: 8px` on `.badge` in `styles.css`",
             "type": "computed",
             "selector": ".badge",
             "property": "left",
@@ -580,7 +580,7 @@
       "chapterNumber": "11",
       "chapterTitle": "Positioning",
       "title": "Sticking",
-      "summary": "Keep navigation bars glued to the top while users scroll using position: sticky or fixed, and control which element overlaps on top with z-index.",
+      "summary": "Keep navigation bars glued to the top while users scroll using `position: sticky` or `position: fixed`, and control which overlapping layer sits in front with `z-index`.",
       "keywords": [
         "fixed",
         "sticky",
@@ -593,9 +593,9 @@
           "title": "Pin a navbar with position: sticky; top: 0; z-index: 10;",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Ever noticed a top bar that scrolls normally for a moment, then sticks right to the top of the screen? That's `position: sticky`!",
-            "**Small details:** `position: sticky; top: 0;` acts like a regular block until scrolling hits `0px` from the top, then stays pinned inside its parent container. Setting `z-index: 10` makes sure cards slide *underneath* the navbar instead of overlapping on top of it.",
-            "**Watch out:** `position: sticky` breaks silently if any ancestor above it has `overflow: hidden`—use `overflow-x: clip` or move `sticky` up!"
+            "**In simple words:** Think of `position: sticky` like a bookmark that rides along with the page as you start scrolling, then catches and stays pinned at the top edge of the screen so your navigation bar is always within reach.",
+            "**How it works:** `position: sticky; top: 0;` behaves like a normal element until scrolling reaches `0px` from the top edge, and then locks in place inside its parent container (whereas `position: fixed` pins permanently to the browser window itself). Adding `z-index: 10` raises the bar's stacking layer—like putting a piece of paper on top of a pile—so page cards slide *underneath* the navbar instead of covering it.",
+            "**Watch out:** `position: sticky` silently stops sticking if any parent container wrapping it has `overflow: hidden`—if sticky stops working, check parent containers and remove `overflow: hidden` or switch to `overflow-x: clip`."
           ],
           "legend": [
             {
@@ -707,13 +707,13 @@
         }
       ],
       "practice": {
-        "instructions": "Scroll the preview box to see .navbar stick at top: 0.",
+        "instructions": "The starter code renders a scrollable `.page` box (`height: 180px`) with a coral `Sticky Nav` header and tall text inside. Scroll the preview box, then edit `styles.css` or `index.html` to test `top`, `z-index`, and stacking layers.",
         "starterHtml": "<div class=\"page\">\n  <header class=\"navbar\">Sticky Nav</header>\n  <div style=\"height: 360px; padding: 12px;\">Scroll down to watch the navbar stick!</div>\n</div>",
         "starterCss": ".page { height: 180px; overflow-y: auto; border: 1.5px solid #1f1d1a; }\n.navbar { position: sticky; top: 0; z-index: 10; background: #e8714f; color: white; padding: 8px 12px; font-weight: 700; }",
         "exercises": [
-          "Scroll inside the preview container to see .navbar stick at top: 0.",
-          "Lower z-index on .navbar below a card to observe overlap order.",
-          "Change top: 0 to top: 10px for a floating sticky bar effect."
+          "[CSS] First scroll down inside the preview box to watch `.navbar` stay glued to the top; then change `top: 0` to `top: 10px` and scroll again to see the bar float `10px` below the top edge.",
+          "[HTML] Add `<div style=\"position: relative; z-index: 20; background: #d7eeea; padding: 12px;\">Overlapping card</div>` inside `.page` below `.navbar`, then scroll—notice this card slides *over* `.navbar` because its `z-index` (`20`) is higher than `10`.",
+          "[CSS] Raise `z-index` on `.navbar` from `10` to `30` and scroll again—now `.navbar` stays cleanly on top of the card."
         ]
       },
       "cheatsheet": [
@@ -738,8 +738,8 @@
       ],
       "challenge": {
         "title": "Sticky navbar",
-        "prompt": "Make .navbar sticky at top: 0px with z-index: 10.",
-        "hint": "Set position: sticky; top: 0; z-index: 10; on .navbar.",
+        "prompt": "In `styles.css`, update `.navbar` so it sticks to the top of the screen while scrolling using `position: sticky`, `top: 0`, and `z-index: 10`.",
+        "hint": "Inside `.navbar { ... }` in `styles.css`, add `position: sticky; top: 0; z-index: 10;`.",
         "starterHtml": "<header class=\"navbar\">Site Header</header><p>Content...</p>",
         "starterCss": ".navbar { background: #1f1d1a; color: white; padding: 10px; }",
         "solutionHtml": "<header class=\"navbar\">Site Header</header><p>Content...</p>",
@@ -747,7 +747,7 @@
         "checks": [
           {
             "id": "chk-st",
-            "label": ".navbar uses position: sticky",
+            "label": "[CSS] Add `position: sticky` to `.navbar` in `styles.css`",
             "type": "computed",
             "selector": ".navbar",
             "property": "position",
@@ -755,7 +755,7 @@
           },
           {
             "id": "chk-tp",
-            "label": ".navbar has top: 0px",
+            "label": "[CSS] Set `top: 0` (computed `0px`) on `.navbar` in `styles.css` so it pins at the top edge",
             "type": "computed",
             "selector": ".navbar",
             "property": "top",
@@ -763,7 +763,7 @@
           },
           {
             "id": "chk-zi",
-            "label": ".navbar has z-index: 10",
+            "label": "[CSS] Set `z-index: 10` on `.navbar` in `styles.css` so it stays layered above page text",
             "type": "computed",
             "selector": ".navbar",
             "property": "z-index",
@@ -779,7 +779,7 @@
       "chapterNumber": "11",
       "chapterTitle": "Positioning",
       "title": "Overflow",
-      "summary": "Stop overflowing text or cards cleanly with overflow: hidden, scroll, auto, overflow-x/y, and crop gallery images neatly using object-fit: cover.",
+      "summary": "Keep overflowing text or photo strips neat using `overflow: hidden`, `scroll`, `auto`, and `overflow-x`/`overflow-y`, and crop thumbnails without squishing them using `object-fit: cover`.",
       "keywords": [
         "overflow",
         "overflow-x",
@@ -798,9 +798,9 @@
           "title": "Compare visible, hidden, scroll, and auto overflow modes",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** When too much text or too many cards sit inside a fixed-height box, `overflow` decides whether extra content spills out, gets cut off, or gets a scrollbar.",
-            "**Small details:** `visible` (default) lets extra content spill outside the border; `hidden` clips it cleanly at the edge; `scroll` shows scrollbar tracks permanently; `auto` adds scrollbars *only* when needed. You can also control axes separately with `overflow-x: auto; overflow-y: hidden;`.",
-            "**Beginner tip:** Horizontal card carousels use `display: flex; overflow-x: auto;` so mobile users can swipe cards sideways without widening the whole page!"
+            "**In simple words:** Imagine packing more items into a suitcase than fit inside. The `overflow` property decides what happens to anything that sticks out: let it spill over (`visible`), zip and trim off the extra (`hidden`), always show a scrollbar (`scroll`), or add a scrollbar only when needed (`auto`).",
+            "**How it works:** `overflow: visible` is the default, letting extra content spill outside the box border. `overflow: hidden` clips anything past the border cleanly. `overflow: scroll` always shows scrollbar tracks even if content fits, whereas `overflow: auto` only adds scrollbars when content actually overflows. You can also set left/right (`overflow-x`) and up/down (`overflow-y`) separately, like `overflow-x: auto; overflow-y: hidden;`.",
+            "**Tip:** For horizontal swipeable card rows on mobile, combine `display: flex; overflow-x: auto;` on the container so users can scroll sideways without widening the whole page."
           ],
           "legend": [
             {
@@ -927,9 +927,9 @@
           "title": "Crop gallery thumbnails cleanly with object-fit: cover",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Forcing a wide photo into a square `100 × 70` box squishes faces like a funhouse mirror—unless you tell CSS how to crop or fit it!",
-            "**Small details:** Adding `object-fit: cover` crops the edges evenly so the photo fills every pixel of the box with zero stretching. Using `object-fit: contain` shrinks the whole photo inside cleanly so nothing gets cut off.",
-            "**Beginner tip:** Pair `object-fit: cover` with `object-position: center top` on portraits so tall photos never slice off people's heads."
+            "**In simple words:** Forcing a wide landscape photo into a small thumbnail box (`100px × 70px`) stretches or squishes it like a funhouse mirror—unless you use `object-fit` to tell the browser how to trim or fit the picture nicely.",
+            "**How it works:** Setting `object-fit: cover` zooms the image just enough to fill the entire box and trims the overhanging edges evenly, keeping proportions natural. Setting `object-fit: contain` shrinks the whole image so every part stays visible inside the box, leaving empty space if the shapes don't match.",
+            "**Tip:** On portrait photos, pair `object-fit: cover` with `object-position: center top` so tall photos focus near the top and never slice off anyone's head."
           ],
           "legend": [
             {
@@ -1000,7 +1000,19 @@
                 "text": "Photo Thumbnail",
                 "badge": "object-fit: cover",
                 "provenanceId": "img",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "image",
+                  "src": "/assets/images/nature-card.svg",
+                  "alt": "Cropped thumbnail",
+                  "caption": "width: 110px; height: 70px; object-fit: cover;",
+                  "imgStyle": {
+                    "width": "110px",
+                    "height": "70px",
+                    "objectFit": "cover",
+                    "margin": "0 auto"
+                  }
+                }
               }
             ]
           },
@@ -1032,13 +1044,13 @@
         }
       ],
       "practice": {
-        "instructions": "Test overflow: hidden vs auto vs scroll on .strip.",
+        "instructions": "The starter code renders a `240px`-wide `.strip` container holding three `110px` photos side-by-side, so the third photo overflows to the right with a horizontal scrollbar (`overflow-x: auto`) and neat cropping (`object-fit: cover`).",
         "starterHtml": "<div class=\"strip\">\n  <img src=\"/assets/images/mountain-hero.svg\" alt=\"Mountain sunrise\" />\n  <img src=\"/assets/images/nature-card.svg\" alt=\"Coastal landscape\" />\n  <img src=\"/assets/images/card-wide.svg\" alt=\"Gradient artwork\" />\n</div>",
         "starterCss": ".strip { display: flex; gap: 8px; width: 240px; overflow-x: auto; overflow-y: hidden; border: 1.5px solid #1f1d1a; padding: 8px; }\n.strip img { width: 110px; height: 70px; flex-shrink: 0; object-fit: cover; border-radius: 6px; }",
         "exercises": [
-          "Scroll horizontally inside .strip to view all cropped photos.",
-          "Switch img object-fit between cover and contain.",
-          "Change overflow-x: auto to hidden to see clipping."
+          "[CSS] Scroll sideways inside `.strip` in the preview, then change `overflow-x: auto` to `overflow-x: hidden`—watch the scrollbar disappear and the third photo get clipped at the box edge.",
+          "[CSS] Change `overflow-x: hidden` to `overflow-x: visible`—watch the third photo spill straight past the `.strip` border.",
+          "[CSS] In `.strip img`, change `object-fit: cover` to `object-fit: contain` (and then try removing `object-fit` completely)—watch how `contain` fits the entire image inside `110px × 70px` while removing it squishes the photo."
         ]
       },
       "cheatsheet": [
@@ -1063,8 +1075,8 @@
       ],
       "challenge": {
         "title": "Scrollable gallery",
-        "prompt": "Make .gallery horizontally scrollable with overflow-x: auto and overflow-y: hidden, and prevent distortion on .gallery img with object-fit: cover.",
-        "hint": "Set overflow-x: auto; overflow-y: hidden; on .gallery and object-fit: cover; on .gallery img.",
+        "prompt": "In `styles.css`, make `.gallery` scroll sideways when items overflow (`overflow-x: auto` and `overflow-y: hidden`), and keep `.gallery img` thumbnails unstretched using `object-fit: cover`.",
+        "hint": "Add `overflow-x: auto; overflow-y: hidden;` inside `.gallery { ... }`, and add `object-fit: cover;` inside `.gallery img { ... }` in `styles.css`.",
         "starterHtml": "<div class=\"gallery\">\n  <img src=\"/assets/images/mountain-hero.svg\" alt=\"One\" />\n  <img src=\"/assets/images/nature-card.svg\" alt=\"Two\" />\n  <img src=\"/assets/images/card-wide.svg\" alt=\"Three\" />\n</div>",
         "starterCss": ".gallery { display: flex; gap: 8px; width: 200px; }\n.gallery img { width: 120px; height: 80px; flex-shrink: 0; }",
         "solutionHtml": "<div class=\"gallery\">\n  <img src=\"/assets/images/mountain-hero.svg\" alt=\"One\" />\n  <img src=\"/assets/images/nature-card.svg\" alt=\"Two\" />\n  <img src=\"/assets/images/card-wide.svg\" alt=\"Three\" />\n</div>",
@@ -1072,7 +1084,7 @@
         "checks": [
           {
             "id": "chk-ovx",
-            "label": ".gallery has overflow-x: auto",
+            "label": "[CSS] Add `overflow-x: auto` to `.gallery` in `styles.css` so the photos scroll sideways",
             "type": "computed",
             "selector": ".gallery",
             "property": "overflow-x",
@@ -1080,7 +1092,7 @@
           },
           {
             "id": "chk-ovy",
-            "label": ".gallery has overflow-y: hidden",
+            "label": "[CSS] Add `overflow-y: hidden` to `.gallery` in `styles.css` to prevent vertical scrollbars",
             "type": "computed",
             "selector": ".gallery",
             "property": "overflow-y",
@@ -1088,7 +1100,7 @@
           },
           {
             "id": "chk-of",
-            "label": ".gallery img uses object-fit: cover",
+            "label": "[CSS] Add `object-fit: cover` to `.gallery img` in `styles.css` so photos crop cleanly without squishing",
             "type": "computed",
             "selector": ".gallery img",
             "property": "object-fit",

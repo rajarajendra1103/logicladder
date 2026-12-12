@@ -2,7 +2,7 @@
   "id": "ch-05",
   "number": "05",
   "title": "Text and Links",
-  "description": "Structure headings, paragraphs, text meaning, keyboard/code tags, deleted/inserted edits, bidirectional text, and hyperlinks.",
+  "description": "Write clear headings, paragraphs, highlights, quotes, code blocks, edits, reading directions, and clickable links in HTML.",
   "lessons": [
     {
       "id": "html-05-headings",
@@ -11,7 +11,7 @@
       "chapterNumber": "05",
       "chapterTitle": "Text and Links",
       "title": "Headings and paragraphs",
-      "summary": "Structure articles like a clean book outline using <h1>–<h6> headings, <p> paragraphs, <br> line breaks, <hr> horizontal lines, and CSS vertical dividers.",
+      "summary": "Organize writing like an outline using `<h1>`–`<h6>` headings, `<p>` paragraphs, `<br>` line breaks, `<hr>` topic dividers, and CSS vertical separator lines.",
       "keywords": [
         "h1",
         "h2",
@@ -29,9 +29,9 @@
           "title": "Use <h1>..<h6> for outline levels, not font size",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** Headings (`<h1>` through `<h6>`) act like chapter titles and sub-headings in a book—helping readers, Google, and screen readers skim your page fast.",
-            "**Small details:** Use one `<h1>` for the main page title, `<h2>` for major sections, and `<h3>` for subsections inside those. Never jump straight from `<h1>` to `<h4>` just to get smaller text!",
-            "**Beginner tip:** Pick heading tags for **meaning** and hierarchy; always adjust text size later using CSS `font-size`."
+            "**In simple words:** Think of `<h1>` through `<h6>` like book chapter and section headings—`<h1>` is the book title on the cover, `<h2>` starts major chapters, and `<h3>` creates smaller subtopics underneath.",
+            "**How it works:** Never skip from `<h1>` straight to `<h4>` just to make letters smaller! Search engines and screen readers follow your heading levels in order (`1 → 2 → 3`).",
+            "**Tip:** Always pick heading tags (`<h1>`–`<h6>`) for *outline importance*, then adjust font sizes anytime in CSS with `font-size`!"
           ],
           "legend": [
             {
@@ -162,9 +162,9 @@
           "title": "Separate prose with <p>, <br>, horizontal <hr>, or a vertical CSS line",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Inside text, `<p>` starts a brand-new paragraph block, `<br>` jumps to the next line inside the same paragraph (like in an address or poem), and `<hr>` draws a horizontal divider line.",
-            "**Small details:** `<hr>` stands for Thematic Break—it separates big topic shifts with a horizontal rule. Note that HTML has **no** `<vr>` tag for vertical lines; instead, draw crisp vertical lines with CSS `border-left: 2px solid ...` on a divider `<span>` or flex column.",
-            "**Watch out:** Don't stack `<br><br><br>` just to create vertical gaps—use CSS `margin` or `padding` instead."
+            "**In simple words:** Use `<p>` for every normal paragraph, `<br>` when you want a single line jump (like lines in an address or poem), and `<hr>` for a horizontal divider line between topics.",
+            "**How it works:** To draw a **vertical** divider line between side-by-side words or columns, put `border-left` or `width: 1px` on a slim CSS divider element inside a flex row.",
+            "**Watch out:** Don't stack three empty `<br>` tags to push paragraphs apart—use CSS `margin-bottom` for clean spacing instead."
           ],
           "legend": [
             {
@@ -251,21 +251,33 @@
                 "text": "Line 4 launches.",
                 "subtext": "Trains run 24/7. (after <br>)",
                 "provenanceId": "p1",
-                "tone": "neutral"
+                "tone": "neutral",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<p class=\"mb-p\">Line 4 launches.<br/>Trains run 24/7.</p>"
+                }
               },
               {
                 "id": "b4",
                 "tag": "hr",
                 "text": "────────── <hr> horizontal line ──────────",
                 "provenanceId": "hr",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<hr class=\"mb-hr\" />"
+                }
               },
               {
                 "id": "b5",
                 "tag": "div",
                 "text": "Left  |  Right (vertical border-left)",
                 "provenanceId": "vr",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<div class=\"mb-vr-row\"><span>Left</span><span class=\"mb-vr\"></span><span>Right (border-left)</span></div>"
+                }
               }
             ]
           },
@@ -318,13 +330,13 @@
         }
       ],
       "practice": {
-        "instructions": "Try both the <hr> horizontal line and the CSS .vr vertical line between items.",
+        "instructions": "The starter `<article>` renders a main `<h1>` headline, a `<br>` line jump inside `<p>`, a horizontal `<hr>` rule, and a vertical separator line between `News` and `Tech`. Try tweaking each divider!",
         "starterHtml": "<article>\n  <h1>Morning Brief</h1>\n  <p>First line.<br>Second line after br.</p>\n  <hr>\n  <div class=\"split\">\n    <span>News</span>\n    <span class=\"vr\"></span>\n    <span>Weather</span>\n  </div>\n</article>",
         "starterCss": "article { max-width: 360px; }\nhr { border: 0; border-top: 2px solid #d6d0c3; margin: 12px 0; }\n.split { display: flex; align-items: center; gap: 10px; }\n.vr { border-left: 2px solid #e8714f; height: 18px; }",
         "exercises": [
-          "Add an <h3> subheading below <h2> keeping clean outline order.",
-          "Insert an <hr /> horizontal rule between two sections.",
-          "Adjust the vertical divider .vr height and border-left color."
+          "[HTML] Add a subheading `<h2>Latest Updates</h2>` right below `<hr>` in `index.html` to start a new outline section.",
+          "[HTML] Add a second `<p>` paragraph inside `<article>` with your own `<br>` line break in the middle.",
+          "[CSS] Change `hr` `border-top` color in `styles.css` or make the `.vr` vertical line thicker (`width: 3px;`)."
         ]
       },
       "cheatsheet": [
@@ -355,8 +367,8 @@
       ],
       "challenge": {
         "title": "Structure a news article",
-        "prompt": "Inside <article>, add an <h1> headline, a <p> containing a <br>, an <hr> horizontal line, and an <h2> subheading.",
-        "hint": "Include <h1>, <p> with <br>, <hr>, and <h2> inside <article>.",
+        "prompt": "Build a clean news article inside `<article>` in `index.html`: add an `<h1>` headline, a `<p>` containing a `<br>`, a horizontal `<hr>` divider, and an `<h2>` subheading.",
+        "hint": "Inside `<article>`, write `<h1>Breaking News</h1>`, `<p>Line 1<br>Line 2</p>`, `<hr>`, and `<h2>Details</h2>`.",
         "starterHtml": "<article>\n  <h1>Breaking News</h1>\n  <p>Lead paragraph.</p>\n</article>",
         "starterCss": "article { border: 1.5px solid #1f1d1a; padding: 14px; border-radius: 10px; }",
         "solutionHtml": "<article>\n  <h1>Breaking News</h1>\n  <p>City Center<br>Updated at 9:00 AM</p>\n  <hr>\n  <h2>Full Report</h2>\n  <p>Everything is running smoothly.</p>\n</article>",
@@ -364,25 +376,25 @@
         "checks": [
           {
             "id": "chk-h1",
-            "label": "<article> has an <h1>",
+            "label": "[HTML] Add an `<h1>` headline inside `<article>` in `index.html`",
             "type": "selector",
             "selector": "article h1"
           },
           {
             "id": "chk-h2",
-            "label": "<article> has an <h2>",
+            "label": "[HTML] Add an `<h2>` subheading inside `<article>`",
             "type": "selector",
             "selector": "article h2"
           },
           {
             "id": "chk-br",
-            "label": "Includes a <br> line break",
+            "label": "[HTML] Include a `<br>` line break inside the text",
             "type": "selector",
             "selector": "article br"
           },
           {
             "id": "chk-hr",
-            "label": "Includes an <hr> horizontal line",
+            "label": "[HTML] Include a horizontal `<hr>` divider line",
             "type": "selector",
             "selector": "article hr"
           }
@@ -396,7 +408,7 @@
       "chapterNumber": "05",
       "chapterTitle": "Text and Links",
       "title": "Text meaning",
-      "summary": "Add real meaning to words inside paragraphs: strong importance, em stress, mark highlights, small fine print, abbr tooltips, time dates, sub/sup scripts, wbr breaks, and data values.",
+      "summary": "Give words extra meaning—`<strong>` for urgent warnings, `<em>` for spoken stress, `<mark>` for yellow highlighting, `<small>` for fine print, and `<data>` / `<abbr>` for smart labels.",
       "keywords": [
         "strong",
         "em",
@@ -416,9 +428,9 @@
           "title": "Highlight importance & urgency with <strong>, <em>, <mark>, <small>",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** HTML gives you special inline tags to explain *why* words stand out—not just how they look.",
-            "**Small details:** `<strong>` marks serious, urgent importance (shown bold); `<em>` marks spoken emphasis like *stressing* a word aloud (shown italic); `<mark>` highlights key text like a yellow marker; `<small>` marks legal fine print or disclaimers.",
-            "**Beginner tip:** Screen readers actually change their speaking voice on `<strong>` and `<em>`, whereas plain CSS bold/italic has no spoken meaning."
+            "**In simple words:** Browsers give visual hints *and* extra meaning when you use semantic text tags: `<strong>` warns **\"important!\"**, `<em>` adds spoken emphasis (*really?*), `<mark>` highlights key words in yellow, and `<small>` shrinks legal fine print.",
+            "**How it works:** Unlike plain CSS bold or italic styling, screen readers actually announce `<strong>` and `<em>` with vocal stress so visually impaired visitors catch the same tone.",
+            "**Tip:** Use `<strong>` for real warnings or critical prices, and use CSS `font-weight: 700` when bold text is purely decorative."
           ],
           "legend": [
             {
@@ -505,7 +517,11 @@
                 "text": "Flash Sale: 50% off today",
                 "subtext": "*Terms apply",
                 "provenanceId": "mark",
-                "tone": "c"
+                "tone": "c",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<p class=\"mb-p\"><strong>Flash Sale:</strong> <mark class=\"mb-mark\">50% off</mark> <em>today</em> <small class=\"mb-small\">*Terms apply</small></p>"
+                }
               }
             ]
           },
@@ -553,9 +569,9 @@
           "title": "Attach machine values with <data> and acronyms with <abbr>",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** Some tags look normal to humans while quietly giving clean, exact values to browsers, search engines, and scripts.",
-            "**Small details:** `<data value=\"49.99\">$49.99</data>` pairs readable price text with a clean number; `<time datetime=\"2026-05-01\">May 1</time>` gives machines a standard ISO date; `<abbr title=\"...\">CSS</abbr>` expands acronyms on hover; `<sub>`/`<sup>` render H<sub>2</sub>O and x<sup>2</sup>; `<wbr>` tells long URLs where it's safe to wrap onto a new line.",
-            "**Beginner tip:** `<wbr>` stays completely invisible until a screen gets too narrow—making it great for preventing ugly horizontal scrolling on long words."
+            "**In simple words:** Two bonus helper tags add hidden clarity: `<abbr title=\"...\">` explains short acronyms like `HTML` on hover, and `<data value=\"29.99\">$29.99</data>` attaches a clean machine number behind formatted text.",
+            "**How it works:** Hovering over `<abbr title=\"HyperText Markup Language\">HTML</abbr>` pops up the full phrase, while search bots or scripts can read `value=\"29.99\"` directly from `<data>`.",
+            "**Tip:** Wrapping `<time datetime=\"2026-12-31\">` around human dates works the exact same friendly way!"
           ],
           "legend": [
             {
@@ -629,7 +645,11 @@
                 "text": "$49.99",
                 "badge": "value=49.99",
                 "provenanceId": "data",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<span>Price: <data value=\"49.99\">$49.99</data> · <time datetime=\"2026-05-01\">May 1</time></span>"
+                }
               },
               {
                 "id": "b2",
@@ -637,7 +657,11 @@
                 "text": "CSS",
                 "badge": "dotted underline",
                 "provenanceId": "abbr",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<abbr class=\"mb-abbr\" title=\"Cascading Style Sheets\">CSS</abbr> · H<sub>2</sub>O · 10<sup>2</sup>"
+                }
               }
             ]
           },
@@ -681,13 +705,13 @@
         }
       ],
       "practice": {
-        "instructions": "Combine strong, em, mark, small, abbr, and data in a product notice.",
+        "instructions": "The starter `.banner` shows `<strong>`, `<abbr>` tooltip, `<time>`, `<mark>`, `<em>`, `<data>`, and `<small>`. Hover `HTML` and try editing these text tags!",
         "starterHtml": "<div class=\"banner\">\n  <p><strong>Limited Offer:</strong> <abbr title=\"HyperText Markup Language\">HTML</abbr> Course ends <time datetime=\"2026-05-01\">May 1</time> — now <mark><data value=\"29\">$29</data></mark> <em>today</em>.</p>\n  <p>Formula: H<sub>2</sub>O &middot; 10<sup>2</sup> &middot; well-structured<wbr>-styles.dev</p>\n  <small>*Online access only.</small>\n</div>",
         "starterCss": ".banner { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; }\nmark { background: #fbeecf; padding: 1px 4px; border-radius: 4px; }",
         "exercises": [
-          "Change <time datetime=\"...\"> date and update the <data value=\"...\"> price.",
-          "Hover over <abbr title=\"...\"> to test its acronym tooltip.",
-          "Experiment with <sub>, <sup>, and <wbr> inside a chemical formula or URL."
+          "[HTML] Wrap another word inside `<p>` with `<mark>...</mark>` to highlight it with the soft yellow marker.",
+          "[HTML] Change `title=\"...\"` on `<abbr>` in `index.html` and hover over `HTML` in the preview to see the updated tooltip.",
+          "[CSS] Style `strong` or `mark` with custom `color` and `background` inside `styles.css`."
         ]
       },
       "cheatsheet": [
@@ -730,8 +754,8 @@
       ],
       "challenge": {
         "title": "Highlight a sale notice",
-        "prompt": "Inside .notice, use <strong>, <mark>, <em>, <small>, and a <data value=\"...\"> tag for the price.",
-        "hint": "Wrap the price in <data value=\"29\">$29</data>, plus <strong>, <mark>, <em>, and <small> inside .notice.",
+        "prompt": "Inside `<div class=\"notice\">` in `index.html`, mark up a sale notice using `<strong>`, `<mark>`, `<em>`, `<small>`, and `<data value=\"...\">` for the price.",
+        "hint": "Inside `.notice`, include `<strong>Sale!</strong>`, `<em>today only</em>`, `<mark>50% off</mark>`, `<data value=\"19\">$19</data>`, and `<small>Terms apply</small>`.",
         "starterHtml": "<div class=\"notice\">\n  <p>Weekend Sale: Save 30% ($29) before midnight!</p>\n  <p>Valid on select items.</p>\n</div>",
         "starterCss": ".notice { border: 2px solid #e8714f; padding: 12px; border-radius: 10px; }",
         "solutionHtml": "<div class=\"notice\">\n  <p><strong>Weekend Sale:</strong> Save <mark>30%</mark> (<data value=\"29\">$29</data>) <em>before midnight</em>!</p>\n  <p><small>Valid on select items.</small></p>\n</div>",
@@ -739,31 +763,31 @@
         "checks": [
           {
             "id": "chk-strong",
-            "label": "Uses <strong> inside .notice",
+            "label": "[HTML] Use `<strong>` inside `.notice` in `index.html`",
             "type": "selector",
             "selector": ".notice strong"
           },
           {
             "id": "chk-mark",
-            "label": "Uses <mark> inside .notice",
+            "label": "[HTML] Use `<mark>` inside `.notice` to highlight text",
             "type": "selector",
             "selector": ".notice mark"
           },
           {
             "id": "chk-em",
-            "label": "Uses <em> inside .notice",
+            "label": "[HTML] Use `<em>` inside `.notice` for emphasis",
             "type": "selector",
             "selector": ".notice em"
           },
           {
             "id": "chk-small",
-            "label": "Uses <small> inside .notice",
+            "label": "[HTML] Use `<small>` inside `.notice` for fine print",
             "type": "selector",
             "selector": ".notice small"
           },
           {
             "id": "chk-data",
-            "label": "Uses <data value=\"...\"> for the price",
+            "label": "[HTML] Include a `<data value=\"...\">` tag for the price",
             "type": "attribute",
             "selector": ".notice data",
             "attr": "value"
@@ -778,7 +802,7 @@
       "chapterNumber": "05",
       "chapterTitle": "Text and Links",
       "title": "Quotes, code & keyboard",
-      "summary": "Display quoted opinions properly using <blockquote> and <cite>, preserve code formatting with <code> and <pre>, and style shortcut keys with <kbd>.",
+      "summary": "Format famous quotes (`<blockquote>`, `<cite>`), multi-line code samples (`<pre><code>`), and clickable-looking keyboard keys (`<kbd>`).",
       "keywords": [
         "blockquote",
         "cite",
@@ -794,9 +818,9 @@
           "title": "Wrap multi-line code in <pre><code> and quotes in <blockquote>",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** When sharing someone else's words or showing code snippets on a website, standard `<p>` tags strip extra spaces and hide who said the quote.",
-            "**Small details:** `<blockquote>` indents longer multi-line quotes, while `<cite>` marks the author or source title inside it. Meanwhile, `<code>` switches text to a fixed-width programming font, and `<pre>` preserves every single space, tab, and line break inside it.",
-            "**Beginner tip:** Always nest `<pre><code>...</code></pre>` together for multi-line code blocks so formatting stays intact AND browsers know it's computer code."
+            "**In simple words:** Use `<blockquote>` with `<cite>` when quoting someone's famous words, and put `<code>` inside `<pre>` whenever you want code snippets to keep all spaces and line breaks!",
+            "**How it works:** Normally HTML squishes extra spaces and line breaks into a single space. `<pre>` (\"preformatted\") locks every space and newline in place, while `<code>` displays monospace developer lettering.",
+            "**Tip:** For one short tag inside a sentence (like `<div>`), just use `<code>` alone; use `<pre><code>...</code></pre>` for multi-line code blocks."
           ],
           "legend": [
             {
@@ -876,7 +900,11 @@
                 "text": "\"Design is how it works.\"",
                 "subtext": "— Steve Jobs (<cite>)",
                 "provenanceId": "quote",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<blockquote class=\"mb-quote\">“Design is how it works.” <cite class=\"mb-cite\">— Steve Jobs</cite></blockquote>"
+                }
               },
               {
                 "id": "n2",
@@ -884,7 +912,11 @@
                 "text": ".box { gap: 8px; }",
                 "badge": "<pre><code>",
                 "provenanceId": "pre",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<pre class=\"mb-pre\"><code>.box { gap: 8px; }</code></pre>"
+                }
               }
             ]
           },
@@ -931,9 +963,9 @@
           "title": "Mark keyboard shortcuts cleanly with <kbd>",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** `<kbd>` stands for Keyboard Input—it clearly marks buttons and key combinations users should press on their keyboard.",
-            "**Small details:** Wrapping `<kbd>Ctrl</kbd> + <kbd>K</kbd>` lets both screen readers and CSS style shortcuts cleanly into mini 3D keycaps using border, padding, and rounded corners.",
-            "**Beginner tip:** Pair `<kbd>` inside `<p>` with a bottom shadow (`box-shadow: 0 2px 0 ...`) to make instructions look just like physical keys."
+            "**In simple words:** The `<kbd>` (\"keyboard\") tag wraps shortcut keys like `Ctrl` + `K` so browsers and CSS can style them like miniature physical keycaps.",
+            "**How it works:** Put each individual key inside its own `<kbd>` tag (`<kbd>Ctrl</kbd> + <kbd>S</kbd>`), then style `kbd` with a thin border and subtle drop shadow in CSS.",
+            "**Tip:** Screen readers recognize `<kbd>` right away when reading software instructions aloud!"
           ],
           "legend": [
             {
@@ -995,7 +1027,11 @@
                 "text": "Press [Ctrl] + [K] to search",
                 "badge": "<kbd>",
                 "provenanceId": "kbd",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<span>Press <kbd class=\"mb-kbd\">Ctrl</kbd> + <kbd class=\"mb-kbd\">K</kbd> to open search</span>"
+                }
               }
             ]
           },
@@ -1033,13 +1069,13 @@
         }
       ],
       "practice": {
-        "instructions": "Style the <kbd> shortcuts and add another quote or code block.",
+        "instructions": "The starter preview shows a coral-bordered `<blockquote>` quote and styled `<kbd>` shortcut keys. Practice adding a `<pre><code>` code box too!",
         "starterHtml": "<blockquote>\n  Simplicity is prerequisite for reliability.\n  <cite>— Edsger Dijkstra</cite>\n</blockquote>\n<p>Shortcut: <kbd>Ctrl</kbd> + <kbd>S</kbd></p>\n<pre><code>.card { padding: 16px; }</code></pre>",
         "starterCss": "blockquote { border-left: 3px solid #e8714f; padding-left: 10px; margin: 0 0 10px; }\nkbd { background: #ece8de; border: 1px solid #d6d0c3; padding: 2px 6px; border-radius: 5px; font-family: monospace; }\npre { background: #24221f; color: #ebe5d9; padding: 10px; border-radius: 8px; }",
         "exercises": [
-          "Update the author name inside <cite> within <blockquote>.",
-          "Add a second line inside <pre><code> and see indentation preserved.",
-          "Add another <kbd> key combination like Shift + Enter."
+          "[HTML] Below the `<p>` shortcut line in `index.html`, add `<pre><code>&lt;h1&gt;Hello&lt;/h1&gt;</code></pre>` to render a formatted code block.",
+          "[HTML] Add another keyboard shortcut like `<kbd>Shift</kbd> + <kbd>P</kbd>` inside a paragraph.",
+          "[CSS] Style `pre` in `styles.css` with a dark background (`#1f1d1a`), light text (`#f7f5f0`), and `padding: 10px; border-radius: 8px;`."
         ]
       },
       "cheatsheet": [
@@ -1064,8 +1100,8 @@
       ],
       "challenge": {
         "title": "Build a code snippet card",
-        "prompt": "Inside .snippet-card, include a <blockquote> with <cite>, a <pre> containing <code>, and at least 2 <kbd> shortcut keys.",
-        "hint": "Add <blockquote>...<cite>...</cite></blockquote>, <pre><code>...</code></pre>, and <kbd>Ctrl</kbd> + <kbd>C</kbd> inside .snippet-card.",
+        "prompt": "Inside `.snippet-card` in `index.html`, create a complete code reference card with a `<blockquote>` containing `<cite>`, a `<pre>` wrapping `<code>`, and at least two `<kbd>` shortcut keys.",
+        "hint": "Inside `.snippet-card`, place `<blockquote>...<cite>...</cite></blockquote>`, `<pre><code>const x = 1;</code></pre>`, and `<p><kbd>Ctrl</kbd> + <kbd>K</kbd></p>`.",
         "starterHtml": "<div class=\"snippet-card\">\n  <p>Add quote, code, and keyboard shortcut here.</p>\n</div>",
         "starterCss": ".snippet-card { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; }\nkbd { border: 1px solid #d6d0c3; padding: 2px 5px; border-radius: 4px; }",
         "solutionHtml": "<div class=\"snippet-card\">\n  <blockquote>Keep markup clean. <cite>HTML Guide</cite></blockquote>\n  <p>Copy with <kbd>Ctrl</kbd> + <kbd>C</kbd></p>\n  <pre><code>.box {\n  display: flex;\n}</code></pre>\n</div>",
@@ -1073,25 +1109,25 @@
         "checks": [
           {
             "id": "chk-bq",
-            "label": "Includes a <blockquote>",
+            "label": "[HTML] Add a `<blockquote>` inside `.snippet-card` in `index.html`",
             "type": "selector",
             "selector": ".snippet-card blockquote"
           },
           {
             "id": "chk-cite",
-            "label": "Includes <cite> inside <blockquote>",
+            "label": "[HTML] Put a `<cite>` author/source tag inside `<blockquote>`",
             "type": "selector",
             "selector": ".snippet-card blockquote cite"
           },
           {
             "id": "chk-precode",
-            "label": "Nests <code> inside <pre>",
+            "label": "[HTML] Nest `<code>` directly inside `<pre>` (`<pre><code>...</code></pre>`)",
             "type": "selector",
             "selector": ".snippet-card pre > code"
           },
           {
             "id": "chk-kbd",
-            "label": "Includes at least 2 <kbd> keys",
+            "label": "[HTML] Add at least 2 `<kbd>` keyboard key tags",
             "type": "selector",
             "selector": ".snippet-card kbd",
             "minCount": 2
@@ -1106,7 +1142,7 @@
       "chapterNumber": "05",
       "chapterTitle": "Text and Links",
       "title": "Edits & text direction",
-      "summary": "Track price or document changes visually with <del> and <ins>, and stop right-to-left text (like Arabic or Hebrew) from scrambling punctuation using <bdi> and <bdo>.",
+      "summary": "Show crossed-out edits (`<del>`) and newly added text (`<ins>`), and keep mixed left-to-right / right-to-left names clean with `<bdi>` and `<bdo>`.",
       "keywords": [
         "del",
         "ins",
@@ -1123,9 +1159,9 @@
           "title": "Show deleted (<del>) and inserted (<ins>) edits cleanly",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Showing a price drop or editing an article? `<del>` crosses out old removed text, and `<ins>` underlines newly added text.",
-            "**Small details:** Screen readers announce `<del>` as deleted content and `<ins>` as inserted content—much clearer than faking strikethroughs with CSS alone!",
-            "**Beginner tip:** You can even attach optional `datetime=\"2026-05-01\"` attributes onto `<del>` and `<ins>` to record when an edit was made."
+            "**In simple words:** Think of `<del>` and `<ins>` like visible track-changes on a price tag or document: `<del>` crosses out what was removed (`$50`), and `<ins>` highlights what was added (`$30`).",
+            "**How it works:** Browsers strike a line through `<del>` and underline `<ins>` by default so anyone can compare old vs new values at a glance.",
+            "**Tip:** Pair `<del>` and `<ins>` on sale prices (`<del>$50</del> <ins>$30</ins>`) or changelog updates!"
           ],
           "legend": [
             {
@@ -1187,7 +1223,11 @@
                 "text": "Price: ~$40~ $25",
                 "badge": "<del> + <ins>",
                 "provenanceId": "edit",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<span>Price: <del class=\"mb-del\">$40</del> <ins class=\"mb-ins\">$25</ins></span>"
+                }
               }
             ]
           },
@@ -1227,9 +1267,9 @@
           "title": "Isolate (<bdi>) or override (<bdo>) text reading direction",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** English reads left-to-right (LTR), while Arabic and Hebrew read right-to-left (RTL). Mixing both in one sentence can flip numbers and colons backward!",
-            "**Small details:** `<bdi>` (**Bidirectional Isolate**) safely wraps user-generated names like `<bdi>إيان</bdi>` so their direction never leaks into nearby numbers or punctuation. `<bdo dir=\"rtl\">` (**Bidirectional Override**) forcefully flips reading direction even on English letters.",
-            "**Beginner tip:** Use `<bdi>` whenever showing usernames or comments whose language you don't know ahead of time."
+            "**In simple words:** Some languages like Arabic and Hebrew read right-to-left (`rtl`). `<bdi>` keeps a mixed username safely isolated so numbers beside it don't jump backwards, while `<bdo dir=\"rtl\">` intentionally flips any text direction.",
+            "**How it works:** Wrap unknown user-submitted names inside `<bdi>` (\"Bi-Directional Isolate\") so punctuation like `- Rank #1` stays in order. Use `<bdo dir=\"rtl\">` (\"Override\") when you explicitly want mirrored right-to-left characters.",
+            "**Tip:** Anytime you display names from users around the world next to numbers or colons, `<bdi>` prevents weird scrambled punctuation!"
           ],
           "legend": [
             {
@@ -1304,7 +1344,11 @@
                 "text": "Winner: إيان - 90 pts",
                 "badge": "<bdi>",
                 "provenanceId": "bdi",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<span>Winner: <bdi dir=\"rtl\">إيان</bdi> — 90 pts</span>"
+                }
               },
               {
                 "id": "n2",
@@ -1312,7 +1356,11 @@
                 "text": "dlroW olleH (dir=\"rtl\")",
                 "badge": "<bdo>",
                 "provenanceId": "bdo",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<bdo dir=\"rtl\">Hello World</bdo>"
+                }
               }
             ]
           },
@@ -1358,13 +1406,13 @@
         }
       ],
       "practice": {
-        "instructions": "Test <del>, <ins>, <bdi>, and <bdo dir=\"rtl\"> in the live preview.",
+        "instructions": "The starter preview displays a struck-out sale price (`<del>` / `<ins>`), an isolated Arabic name (`<bdi>`), and a mirrored `<bdo dir=\"rtl\">` word. Edit both text and styles!",
         "starterHtml": "<p>Sale: <del>$50</del> <ins>$30</ins></p>\n<p>Player: <bdi>سارة</bdi> - Rank #1</p>\n<p>Mirror: <bdo dir=\"rtl\">LogicLadder</bdo></p>",
         "starterCss": "del { color: #d6544a; }\nins { color: #3f9a62; font-weight: 700; text-decoration: none; border-bottom: 2px solid #3f9a62; }",
         "exercises": [
-          "Update the <del> old price and <ins> sale price.",
-          "Change <bdo dir=\"rtl\"> to ltr and observe letters flip back.",
-          "Wrap a mixed-language name inside <bdi> to protect surrounding numbers."
+          "[HTML] Change the old price inside `<del>` and new price inside `<ins>` in `index.html`.",
+          "[HTML] Try changing `<bdo dir=\"rtl\">LogicLadder</bdo>` text to your own name and watch the letters display right-to-left.",
+          "[CSS] Change `del` or `ins` colors and underlines in `styles.css`."
         ]
       },
       "cheatsheet": [
@@ -1395,8 +1443,8 @@
       ],
       "challenge": {
         "title": "Price diff & text direction",
-        "prompt": "Build an update notice using <del> for the old value, <ins> for the new value, <bdi> for an isolated username, and <bdo dir=\"rtl\"> for reversed text.",
-        "hint": "Include <del>...</del>, <ins>...</ins>, <bdi>...</bdi>, and <bdo dir=\"rtl\">...</bdo> inside <div class=\"update\">.",
+        "prompt": "In `index.html`, create an update notice showing `<del>` for the removed text, `<ins>` for the new text, `<bdi>` around an isolated username, and `<bdo dir=\"rtl\">` for reversed direction text.",
+        "hint": "Write `<p><del>Old</del> <ins>New</ins></p>`, `<p>User: <bdi>Ali</bdi></p>`, and `<bdo dir=\"rtl\">HTML</bdo>`.",
         "starterHtml": "<div class=\"update\">\n  <p>Old: $99 New: $49</p>\n</div>",
         "starterCss": ".update { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; }",
         "solutionHtml": "<div class=\"update\">\n  <p>Price: <del>$99</del> <ins>$49</ins></p>\n  <p>Reviewer: <bdi>إيان</bdi> · <bdo dir=\"rtl\">Approved</bdo></p>\n</div>",
@@ -1404,25 +1452,25 @@
         "checks": [
           {
             "id": "chk-del",
-            "label": "Includes <del> for deleted text",
+            "label": "[HTML] Use `<del>` for crossed-out removed text in `index.html`",
             "type": "selector",
             "selector": ".update del"
           },
           {
             "id": "chk-ins",
-            "label": "Includes <ins> for inserted text",
+            "label": "[HTML] Use `<ins>` for newly added text",
             "type": "selector",
             "selector": ".update ins"
           },
           {
             "id": "chk-bdi",
-            "label": "Includes <bdi> for isolated text",
+            "label": "[HTML] Use `<bdi>` to safely isolate text direction",
             "type": "selector",
             "selector": ".update bdi"
           },
           {
             "id": "chk-bdo",
-            "label": "Includes <bdo dir=\"rtl\">",
+            "label": "[HTML] Include `<bdo dir=\"rtl\">` for explicit right-to-left direction",
             "type": "selector",
             "selector": ".update bdo[dir='rtl']"
           }
@@ -1436,7 +1484,7 @@
       "chapterNumber": "05",
       "chapterTitle": "Text and Links",
       "title": "Links (<a> & <link>)",
-      "summary": "Create clickable links (<a>) for other pages, new tabs, or #section jumps, and understand how <link> inside <head> quietly loads CSS stylesheets.",
+      "summary": "Connect pages and sections using clickable `<a href=\"...\">` links (`target=\"_blank\"` for new tabs, `#id` for page jumps), and link external stylesheets via `<link>` inside `<head>`.",
       "keywords": [
         "a",
         "link",
@@ -1452,9 +1500,9 @@
           "title": "Clickable <a> hyperlinks vs <head> <link> resources",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Beginners often mix up `<a>` and `<link>` because both sound like 'links'—but one is for **humans to click**, and one is for **browsers to load files**.",
-            "**Small details:** `<a href=\"...\">` goes inside `<body>` for clickable navigation (`href=\"#faq\"` jumps down to `<section id=\"faq\">`, and `target=\"_blank\"` opens a new tab). `<link rel=\"stylesheet\" href=\"styles.css\">` goes inside `<head>` and quietly loads CSS or icons without showing on screen.",
-            "**Beginner tip:** Remember: `<a>` needs a closing `</a>` around clickable words; `<link />` is a void tag with no closing tag."
+            "**In simple words:** Two tags carry the word link, with totally different jobs: `<a>` makes a **clickable button/link** inside `<body>` for visitors, while `<link>` sits unseen inside `<head>` to load CSS or page icons!",
+            "**How it works:** Give `<a>` an `href`: a website URL (`href=\"https://...\"`), `target=\"_blank\"` to open a fresh tab, or `href=\"#about\"` to smoothly jump straight down to any tag matching `id=\"about\"`.",
+            "**Watch out:** Never write `<link>` inside `<body>` expecting something clickable—always use `<a href=\"...\">Text</a>` for clickable links!"
           ],
           "legend": [
             {
@@ -1552,7 +1600,11 @@
                 "text": "Jump to FAQ →",
                 "badge": "#faq",
                 "provenanceId": "jump",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<span class=\"mb-link\">Jump to FAQ ↓</span>"
+                }
               },
               {
                 "id": "n2",
@@ -1560,7 +1612,11 @@
                 "text": "External Docs ↗",
                 "badge": "_blank",
                 "provenanceId": "ext",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<span class=\"mb-link\">External Docs ↗</span>"
+                }
               }
             ]
           },
@@ -1617,13 +1673,13 @@
         }
       ],
       "practice": {
-        "instructions": "Add a second jump link pointing to #contact.",
+        "instructions": "The starter `<nav>` includes a page jump link (`href=\"#about\"`) and a new-tab external link (`target=\"_blank\"`). Try adding another section and jump link!",
         "starterHtml": "<nav>\n  <a href=\"#about\">About</a>\n  <a href=\"https://example.com\" target=\"_blank\">External</a>\n</nav>\n<section id=\"about\" style=\"margin-top: 80px;\"><h2>About</h2></section>",
         "starterCss": "nav { display: flex; gap: 12px; }\na { color: #d65d3b; font-weight: 600; }",
         "exercises": [
-          "Click the #faq jump link in the preview to scroll to the FAQ section.",
-          "Check that external links include target=\"_blank\" rel=\"noopener noreferrer\".",
-          "Add a second section with an id and link to it from the top."
+          "[HTML] Add `<a href=\"#help\">Help</a>` inside `<nav>` and `<section id=\"help\">Help Desk</section>` below `#about` to create another jump target.",
+          "[HTML] Change `target=\"_blank\"` on the external link or add `rel=\"noopener\"` for safe external tab links.",
+          "[CSS] Add `a:hover { text-decoration: none; color: #2e9387; }` in `styles.css` so links react when hovered."
         ]
       },
       "cheatsheet": [
@@ -1654,8 +1710,8 @@
       ],
       "challenge": {
         "title": "Make a page with jump links",
-        "prompt": "Create two jump links inside <nav> pointing to #about and #contact, matching sections with id=\"about\" and id=\"contact\", plus one external link with target=\"_blank\".",
-        "hint": "Use <a href=\"#about\">, <a href=\"#contact\">, matching <section id=\"about\"> / <section id=\"contact\">, and <a href=\"https://example.com\" target=\"_blank\">.",
+        "prompt": "Build working navigation in `index.html`: put two jump links (`href=\"#about\"` and `href=\"#contact\"`) inside `<nav>`, add matching elements with `id=\"about\"` and `id=\"contact\"`, plus an external link with `target=\"_blank\"`.",
+        "hint": "Inside `<nav>`, put `<a href=\"#about\">About</a>`, `<a href=\"#contact\">Contact</a>`, and `<a href=\"https://example.com\" target=\"_blank\">Docs</a>`. Then add `<section id=\"about\">` and `<section id=\"contact\">`.",
         "starterHtml": "<nav>\n  <a href=\"#\">About</a>\n</nav>\n<section><h2>About</h2></section>",
         "starterCss": "nav { display: flex; gap: 10px; }\nsection { margin-top: 24px; padding: 10px; border: 1px solid #d6d0c3; }",
         "solutionHtml": "<nav>\n  <a href=\"#about\">About</a>\n  <a href=\"#contact\">Contact</a>\n  <a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">Docs</a>\n</nav>\n<section id=\"about\"><h2>About</h2></section>\n<section id=\"contact\"><h2>Contact</h2></section>",
@@ -1663,26 +1719,26 @@
         "checks": [
           {
             "id": "chk-about-a",
-            "label": "Has jump link href=\"#about\"",
+            "label": "[HTML] Add a jump link `<a href=\"#about\">` inside `index.html`",
             "type": "selector",
             "selector": "a[href='#about']"
           },
           {
             "id": "chk-contact-a",
-            "label": "Has jump link href=\"#contact\"",
+            "label": "[HTML] Add a jump link `<a href=\"#contact\">`",
             "type": "selector",
             "selector": "a[href='#contact']"
           },
           {
             "id": "chk-ids",
-            "label": "Has matching #about and #contact elements",
+            "label": "[HTML] Include matching `id=\"about\"` and `id=\"contact\"` elements",
             "type": "selector",
             "selector": "#about, #contact",
             "minCount": 2
           },
           {
             "id": "chk-blank",
-            "label": "Includes an external link with target=\"_blank\"",
+            "label": "[HTML] Include an external `<a>` link with `target=\"_blank\"`",
             "type": "selector",
             "selector": "a[target='_blank']"
           }

@@ -2,7 +2,7 @@
   "id": "ch-15",
   "number": "15",
   "title": "Shadows and Effects",
-  "description": "Craft tactile depth with box-shadow sliders, borders and outlines, CSS filters, frosted glass, and clip-path shapes.",
+  "description": "Add real depth and polish to your designs with soft shadows, circular borders and outer rings, photo filters, frosted glass panels, and custom polygon shapes.",
   "lessons": [
     {
       "id": "css-15-shadows",
@@ -11,7 +11,7 @@
       "chapterNumber": "15",
       "chapterTitle": "Shadows and Effects",
       "title": "Shadows",
-      "summary": "Give flat boxes real 3D tactile depth—and even pressed-in button states—using box-shadow, inset shadows, and crisp text-shadow.",
+      "summary": "Lift flat cards off the page—or carve pressed-in button states—using `box-shadow`, `inset` shadows, and subtle `text-shadow` behind letters.",
       "keywords": [
         "box-shadow",
         "inset",
@@ -25,9 +25,9 @@
           "title": "Tune X, Y, blur, spread, and inset with the interactive Shadow Visualizer",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** `box-shadow` adds soft depth beneath floating cards (or carves an `inset` pressed shadow *inside* a clicked button), while `text-shadow` drops subtle crisp depth behind letters.",
-            "**Small details:** Read `box-shadow: x y blur spread color`: **X** shifts right/left, **Y** shifts down/up, **blur** softens edges, **spread** shrinks or grows shadow size, and adding `inset` flips the shadow inside the border! Drag the live Shadow sliders above to feel each one.",
-            "**Beginner tip:** Use semi-transparent `rgba(0,0,0,0.12)` instead of solid gray so shadows blend naturally over any background color."
+            "**In simple words:** `box-shadow` makes flat cards look like they float above the page—or, by adding the word `inset`, turns the shadow inward so a button looks sunken and pressed down. `text-shadow` adds a subtle drop shadow behind letters.",
+            "**How it works:** Read `box-shadow: x y blur spread color;` from left to right: `x` pushes left/right, `y` pushes up/down, `blur` softens the edge, `spread` widens or shrinks the shadow, and `color` sets its tint. Adding `inset` flips that shadow inside the box border. Drag the live Shadow sliders in the Engine panel to see each number in action!",
+            "**Tip:** Use a see-through color like `rgba(0, 0, 0, 0.14)` instead of solid gray so your shadow blends naturally over any background color."
           ],
           "legend": [
             {
@@ -147,13 +147,13 @@
         }
       ],
       "practice": {
-        "instructions": "Click and hold the button to feel the raised → inset shadow press.",
+        "instructions": "The starter code renders a coral `.tactile` `Press Me` button with a solid `4px` bottom ledge (`box-shadow: 0 4px 0 #1f1d1a`) and subtle `text-shadow`. Click and hold the button in the preview to see it switch to an `inset` pressed shadow, then tweak the shadow values in `styles.css`.",
         "starterHtml": "<button class=\"tactile\">Press Me</button>",
         "starterCss": ".tactile {\n  background: #e8714f; color: white; border: 2px solid #1f1d1a;\n  padding: 10px 18px; border-radius: 10px; font-weight: 700;\n  box-shadow: 0 4px 0 #1f1d1a;\n  text-shadow: 0 1px 1px rgba(0,0,0,0.25);\n}\n.tactile:active { box-shadow: inset 0 3px 6px rgba(0,0,0,0.3); transform: translateY(2px); }",
         "exercises": [
-          "Increase blur radius and soften rgba alpha for a subtle card lift.",
-          "Add inset to create a pressed-button sunken look.",
-          "Add a crisp 1px text-shadow behind a light heading."
+          "[CSS] In `.tactile`, change `box-shadow: 0 4px 0 #1f1d1a` to `0 10px 24px rgba(0, 0, 0, 0.22)`—watch the hard comic-book ledge turn into a soft floating elevation shadow.",
+          "[CSS] Add `inset` to the front of `.tactile`'s `box-shadow` (`box-shadow: inset 0 3px 8px rgba(0,0,0,0.3);`)—watch the button look permanently sunken into the page even before clicking.",
+          "[CSS] Strengthen `text-shadow` on `.tactile` to `0 2px 4px rgba(0, 0, 0, 0.5)`—watch the white `Press Me` label pop with deeper contrast against the coral fill."
         ]
       },
       "cheatsheet": [
@@ -178,8 +178,8 @@
       ],
       "challenge": {
         "title": "Raised and pressed buttons",
-        "prompt": "Give .raised an outer box-shadow + text-shadow, and give .pressed an inset box-shadow.",
-        "hint": "Use box-shadow: 0 4px 0 #1f1d1a; text-shadow: 0 1px 1px rgba(0,0,0,0.25); on .raised and box-shadow: inset 0 3px 6px rgba(0,0,0,0.25); on .pressed.",
+        "prompt": "In `styles.css`, give `.raised` an outer `box-shadow` plus a `text-shadow`, and give `.pressed` an `inset` `box-shadow` so it looks sunken.",
+        "hint": "Add `.raised { background: #e8714f; color: white; box-shadow: 0 4px 0 #1f1d1a; text-shadow: 0 1px 1px rgba(0,0,0,0.25); }` and `.pressed { background: #d7eeea; box-shadow: inset 0 3px 6px rgba(0,0,0,0.25); }` in `styles.css`.",
         "starterHtml": "<button class=\"raised\">Raised</button>\n<button class=\"pressed\">Pressed</button>",
         "starterCss": "button { padding: 10px 16px; border-radius: 8px; border: 2px solid #1f1d1a; margin-right: 10px; }",
         "solutionHtml": "<button class=\"raised\">Raised</button>\n<button class=\"pressed\">Pressed</button>",
@@ -187,7 +187,7 @@
         "checks": [
           {
             "id": "chk-rs",
-            "label": ".raised has an outer box-shadow",
+            "label": "[CSS] Add `box-shadow` to `.raised` in `styles.css`",
             "type": "computed",
             "selector": ".raised",
             "property": "box-shadow",
@@ -195,7 +195,7 @@
           },
           {
             "id": "chk-ts",
-            "label": ".raised has text-shadow",
+            "label": "[CSS] Add `text-shadow` to `.raised` in `styles.css`",
             "type": "computed",
             "selector": ".raised",
             "property": "text-shadow",
@@ -203,7 +203,7 @@
           },
           {
             "id": "chk-in",
-            "label": ".pressed uses an inset box-shadow",
+            "label": "[CSS] Add `box-shadow: inset ...` to `.pressed` in `styles.css`",
             "type": "computed",
             "selector": ".pressed",
             "property": "box-shadow",
@@ -219,7 +219,7 @@
       "chapterNumber": "15",
       "chapterTitle": "Shadows and Effects",
       "title": "Borders",
-      "summary": "Turn square avatars into circles with border-radius: 50%, style dashed/dotted borders, and add outer focus rings with outline and outline-offset.",
+      "summary": "Turn square boxes into round avatars with `border-radius: 50%`, try `solid`/`dashed`/`dotted` borders, and draw floating outer rings with `outline` and `outline-offset`.",
       "keywords": [
         "border-radius",
         "border-style",
@@ -233,9 +233,9 @@
           "title": "Pair border-radius: 50% with outline + outline-offset for avatar rings",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** `border` sits *inside* the box footprint, while `outline` draws a second halo ring floating *outside* the border without shifting neighbors even 1 pixel!",
-            "**Small details:** On an equal square (`72px × 72px`), `border-radius: 50%` carves a perfect circle. Pairing `border: 2px dashed` with `outline: 3px solid #e8714f; outline-offset: 4px;` adds a clean floating status ring around avatars.",
-            "**Beginner tip:** Unlike `border`, `outline` NEVER adds width to the Box Model—making it ideal for `:hover` and `:focus-visible` rings that won't wiggle layouts!"
+            "**In simple words:** Think of `border` as a picture frame built directly onto the box edge, while `outline` is a glowing halo floating *outside* the frame—never pushing nearby elements out of place by even a single pixel.",
+            "**How it works:** On a square box (`72px × 72px`), `border-radius: 50%` rounds all four corners into a perfect circle. Adding `outline: 3px solid #e8714f; outline-offset: 4px;` draws a bright coral ring `4px` outside the inner `border`.",
+            "**Tip:** Because `outline` takes up zero layout space, it's the best way to draw hover or keyboard focus rings without making buttons wiggle when selected."
           ],
           "legend": [
             {
@@ -361,13 +361,13 @@
         }
       ],
       "practice": {
-        "instructions": "Try dashed/dotted border-style and adjust outline-offset.",
+        "instructions": "The starter code renders a round `72px × 72px` `.avatar` circle (`TC`) with a dark inner `border` and a coral outer `outline` floating `4px` away. Try changing the corner rounding, border line style, and ring gap in `styles.css`.",
         "starterHtml": "<div class=\"avatar\">TC</div>",
         "starterCss": ".avatar {\n  width: 72px; height: 72px; margin: 14px;\n  display: grid; place-items: center; font-weight: 700;\n  background: #d7eeea; border-radius: 50%;\n  border: 2px solid #1f1d1a;\n  outline: 3px solid #e8714f; outline-offset: 4px;\n}",
         "exercises": [
-          "Set border-radius: 50% on a square avatar image.",
-          "Switch border-style between solid, dashed, and dotted.",
-          "Increase outline-offset from 4px to 8px to float the outer ring wider."
+          "[CSS] In `.avatar`, change `border-radius: 50%` to `16px` (and then back to `50%`)—watch how both the inner border and outer `outline` follow the rounded square or circle shape together.",
+          "[CSS] In `.avatar`'s `border` rule, replace `solid` with `dashed` or `dotted`—watch the inner dark ring switch to dashes or dots.",
+          "[CSS] Increase `outline-offset: 4px` to `outline-offset: 8px`—watch the outer coral halo float farther away from the avatar without shifting the avatar itself."
         ]
       },
       "cheatsheet": [
@@ -392,8 +392,8 @@
       ],
       "challenge": {
         "title": "Circle avatar with ring",
-        "prompt": "Make .avatar an 80×80 circle (border-radius: 50%) with a border and an outer ring using outline + outline-offset: 4px.",
-        "hint": "Add width: 80px; height: 80px; border-radius: 50%; border: 2px solid #1f1d1a; outline: 3px solid #e8714f; outline-offset: 4px; on .avatar.",
+        "prompt": "In `styles.css`, turn `.avatar` into a circle with `border-radius: 50%`, add a `border`, and draw a floating outer ring using `outline` and `outline-offset: 4px`.",
+        "hint": "Inside `.avatar { ... }` in `styles.css`, add `border-radius: 50%; border: 2px solid #1f1d1a; outline: 3px solid #e8714f; outline-offset: 4px;`.",
         "starterHtml": "<div class=\"avatar\">AB</div>",
         "starterCss": ".avatar { width: 80px; height: 80px; margin: 16px; background: #d7eeea; display: grid; place-items: center; font-weight: 700; }",
         "solutionHtml": "<div class=\"avatar\">AB</div>",
@@ -401,7 +401,7 @@
         "checks": [
           {
             "id": "chk-rad",
-            "label": ".avatar has border-radius: 50%",
+            "label": "[CSS] Add `border-radius: 50%` to `.avatar` in `styles.css`",
             "type": "computed",
             "selector": ".avatar",
             "property": "border-top-left-radius",
@@ -409,7 +409,7 @@
           },
           {
             "id": "chk-out",
-            "label": ".avatar has a visible outline",
+            "label": "[CSS] Add an `outline` (like `outline: 3px solid #e8714f;`) to `.avatar` in `styles.css`",
             "type": "computed",
             "selector": ".avatar",
             "property": "outline-style",
@@ -417,7 +417,7 @@
           },
           {
             "id": "chk-off",
-            "label": ".avatar has outline-offset: 4px",
+            "label": "[CSS] Set `outline-offset: 4px` on `.avatar` in `styles.css`",
             "type": "computed",
             "selector": ".avatar",
             "property": "outline-offset",
@@ -433,7 +433,7 @@
       "chapterNumber": "15",
       "chapterTitle": "Shadows and Effects",
       "title": "Filters",
-      "summary": "Soften photos with blur(), boost brightness(), and add shape-following shadows onto transparent icons with drop-shadow().",
+      "summary": "Apply live photo adjustments with `filter`—soften backgrounds with `blur()`, light up images with `brightness()`, and cast shape-hugging shadows with `drop-shadow()`.",
       "keywords": [
         "filter",
         "blur",
@@ -447,9 +447,9 @@
           "title": "Combine blur(), brightness(), and shape-aware drop-shadow()",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** `filter` acts like live Instagram/Photoshop lenses straight inside CSS—softening photos (`blur`), brightening thumbnails (`brightness`), or casting shadows around irregular PNG shapes (`drop-shadow`)!",
-            "**Small details:** `filter: brightness(1.1) drop-shadow(0 6px 10px rgba(0,0,0,0.25))` hugs the actual non-transparent shape of a star or logo icon—whereas `box-shadow` can only draw a plain rectangular box shadow.",
-            "**Beginner tip:** Chain multiple filters in one rule separated by spaces, e.g. `filter: grayscale(100%) contrast(1.1);`."
+            "**In simple words:** `filter` works like built-in photo camera lenses right inside CSS—you can soften an image with `blur()`, make it brighter with `brightness()`, turn it black-and-white with `grayscale()`, or cast a smart `drop-shadow()`.",
+            "**How it works:** Writing `filter: brightness(1.1) drop-shadow(0 6px 10px rgba(0,0,0,0.25))` slightly brightens the image (`1.0` is normal, `1.1` is 10% brighter) and adds a shadow. Unlike `box-shadow`, which only draws a shadow around a rectangular box, `drop-shadow()` hugs the actual visible shape of transparent stickers, stars, or icons!",
+            "**Tip:** You can chain multiple filter effects on one line separated by spaces—for example, `filter: grayscale(100%) contrast(1.1);`."
           ],
           "legend": [
             {
@@ -526,7 +526,18 @@
                 "text": "Filtered Photo",
                 "badge": "brightness(1.1)",
                 "provenanceId": "ph",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "image",
+                  "src": "/assets/images/mountain-hero.svg",
+                  "alt": "Filtered scenic photo",
+                  "caption": "filter: brightness(1.1) drop-shadow(...)",
+                  "imgStyle": {
+                    "height": "86px",
+                    "objectFit": "cover",
+                    "filter": "brightness(1.08) drop-shadow(0 6px 10px rgba(0,0,0,0.28))"
+                  }
+                }
               }
             ]
           },
@@ -563,13 +574,13 @@
         }
       ],
       "practice": {
-        "instructions": "Hover the box and tweak blur() / brightness() values.",
+        "instructions": "The starter code renders a mountain photo (`.photo`) that starts slightly dimmed and softly blurred (`brightness(0.92) blur(1px)`), then snaps into crisp focus with a lifted shadow when you hover over it. Hover the image, then tweak the filters in `styles.css`.",
         "starterHtml": "<img class=\"photo\" src=\"/assets/images/mountain-hero.svg\" alt=\"Scenic mountain sunrise\" />",
         "starterCss": ".photo {\n  width: 220px; height: 130px; object-fit: cover; border-radius: 12px; display: block;\n  filter: brightness(0.92) blur(1px);\n  transition: filter 0.25s ease;\n}\n.photo:hover { filter: brightness(1.08) drop-shadow(0 8px 16px rgba(0,0,0,0.28)); }",
         "exercises": [
-          "Hover over the photo to transition from soft blur(1px) to crisp drop-shadow.",
-          "Try grayscale(100%) on the normal state and grayscale(0%) on :hover.",
-          "Adjust brightness(1.15) to make the hovered photo pop."
+          "[CSS] Hover over the photo in the preview—watch the soft `blur(1px)` clear up smoothly while a soft shadow appears beneath the image.",
+          "[CSS] Replace `filter: brightness(0.92) blur(1px);` on `.photo` with `filter: grayscale(100%);` and hover—watch the photo start in black-and-white and bloom into full color on hover.",
+          "[CSS] In `.photo:hover`, raise `brightness(1.08)` to `brightness(1.3)`—hover again to see the mountain scene glow noticeably brighter."
         ]
       },
       "cheatsheet": [
@@ -594,8 +605,8 @@
       ],
       "challenge": {
         "title": "Photo hover effects",
-        "prompt": "Apply a filter on .photo (using brightness or blur) and a .photo:hover rule using brightness() and drop-shadow().",
-        "hint": "Set filter: brightness(0.95); on .photo and filter: brightness(1.1) drop-shadow(0 6px 12px rgba(0,0,0,0.25)); on .photo:hover.",
+        "prompt": "In `styles.css`, add a `filter` to `.photo` (such as `brightness(0.95)` or `blur(1px)`), and add a `.photo:hover` rule that combines `brightness(...)` and `drop-shadow(...)`.",
+        "hint": "Add `filter: brightness(0.95);` inside `.photo { ... }`, then add `.photo:hover { filter: brightness(1.1) drop-shadow(0 6px 12px rgba(0,0,0,0.25)); }` below it in `styles.css`.",
         "starterHtml": "<div class=\"photo\">Photo Tile</div>",
         "starterCss": ".photo { width: 180px; padding: 20px; background: #d7eeea; border-radius: 10px; transition: filter 0.25s; }",
         "solutionHtml": "<div class=\"photo\">Photo Tile</div>",
@@ -603,7 +614,7 @@
         "checks": [
           {
             "id": "chk-flt",
-            "label": ".photo applies a CSS filter",
+            "label": "[CSS] Add a `filter` rule (such as `filter: brightness(0.95);`) inside `.photo` in `styles.css`",
             "type": "computed",
             "selector": ".photo",
             "property": "filter",
@@ -611,7 +622,7 @@
           },
           {
             "id": "chk-hov",
-            "label": ".photo:hover combines brightness and drop-shadow",
+            "label": "[CSS] Add a `.photo:hover` rule using both `brightness(...)` and `drop-shadow(...)` in `styles.css`",
             "type": "cssText",
             "pattern": "\\.photo:hover[\\s\\S]*brightness\\([\\s\\S]*drop-shadow\\("
           }
@@ -625,7 +636,7 @@
       "chapterNumber": "15",
       "chapterTitle": "Shadows and Effects",
       "title": "Glass and blending",
-      "summary": "Create frosted Apple-style glass UI cards by pairing translucent rgba() surfaces with backdrop-filter: blur() and mix-blend-mode.",
+      "summary": "Build frosted-glass cards by pairing a see-through `rgba()` background with `backdrop-filter: blur()`, and blend overlapping layers with `mix-blend-mode`.",
       "keywords": [
         "backdrop-filter",
         "rgba",
@@ -639,9 +650,9 @@
           "title": "Combine translucent rgba() background + backdrop-filter: blur()",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Frosted-glass UI panels look misty because they blur whatever sits *behind* the card—which means the card itself must be partly see-through!",
-            "**Small details:** `backdrop-filter: blur(10px)` blurs pixels underneath `.glass`, paired with `background: rgba(255, 255, 255, 0.55)` so behind-card colors shine softly through. Meanwhile `mix-blend-mode` blends foreground colors directly with layers below.",
-            "**Watch out:** If you set a solid opaque `background: #ffffff`, `backdrop-filter: blur()` won't show anything behind it—always use translucent `rgba()` or `oklch(... / 0.6)`!"
+            "**In simple words:** Frosted-glass cards look like looking through misty bathroom glass—whatever colors or photos sit *behind* the card still shine through, softly blurred. For that to work, the card itself has to be partly see-through!",
+            "**How it works:** Give `.glass` a semi-transparent background like `background: rgba(255, 255, 255, 0.55);` (where the last number `0.55` sets opacity from `0` invisible to `1` solid), then add `backdrop-filter: blur(10px);` to blur the pixels directly behind the card. You can also use `mix-blend-mode` (such as `multiply`) to blend an element's colors with whatever sits underneath.",
+            "**Watch out:** If your card has a solid opaque background like `#ffffff`, `backdrop-filter: blur()` won't be visible at all—always use a see-through color like `rgba()`."
           ],
           "legend": [
             {
@@ -732,6 +743,11 @@
                 "tone": "neutral",
                 "style": {
                   "background": "rgba(255,255,255,0.6)"
+                },
+                "widget": {
+                  "kind": "effect",
+                  "effectType": "glass",
+                  "label": "Frosted Glass Card"
                 }
               }
             ]
@@ -769,13 +785,13 @@
         }
       ],
       "practice": {
-        "instructions": "Adjust the alpha opacity and blur radius on .glass-card.",
+        "instructions": "The starter code renders a `.glass-card` (`Frosted Glass`) sitting over a mountain photo `.scene`. Its semi-transparent white fill (`rgba(255, 255, 255, 0.45)`) lets the mountain colors peek through while `backdrop-filter: blur(10px)` blurs them softly.",
         "starterHtml": "<div class=\"scene\">\n  <div class=\"glass-card\">Frosted Glass</div>\n</div>",
         "starterCss": ".scene { padding: 28px; background: url(\"/assets/images/mountain-hero.svg\") center / cover no-repeat; border-radius: 12px; }\n.glass-card {\n  padding: 18px; border-radius: 12px;\n  background: rgba(255, 255, 255, 0.45);\n  backdrop-filter: blur(10px);\n  border: 1px solid rgba(255, 255, 255, 0.65);\n  font-weight: 700;\n}",
         "exercises": [
-          "Adjust backdrop-filter: blur(10px) between 4px and 18px.",
-          "Lower background rgba alpha to 0.25 to let more scenery bleed through.",
-          "Test mix-blend-mode: multiply or overlay on a badge inside."
+          "[CSS] In `.glass-card`, change `backdrop-filter: blur(10px)` to `blur(3px)` and then `blur(20px)`—watch the mountain behind the card look lightly hazy at `3px` and creamy-smooth at `20px`.",
+          "[CSS] Lower the transparency number in `rgba(255, 255, 255, 0.45)` from `0.45` to `0.2`—watch more of the mountain colors shine clearly through the glass.",
+          "[CSS] Try adding `mix-blend-mode: overlay;` (or `multiply;`) inside `.glass-card`—watch how the card's text and frosted fill blend directly with the photo tones underneath."
         ]
       },
       "cheatsheet": [
@@ -800,8 +816,8 @@
       ],
       "challenge": {
         "title": "Glass card",
-        "prompt": "Create a frosted .glass card using a semi-transparent rgba(...) background and backdrop-filter: blur(10px).",
-        "hint": "Set background-color: rgba(255, 255, 255, 0.45); and backdrop-filter: blur(10px); on .glass.",
+        "prompt": "In `styles.css`, style `.glass` as a frosted glass card by giving it a see-through `rgba(...)` background and `backdrop-filter: blur(10px)`.",
+        "hint": "Inside `.glass { ... }` in `styles.css`, add `background-color: rgba(255, 255, 255, 0.45);` and `backdrop-filter: blur(10px);`.",
         "starterHtml": "<div class=\"backdrop\"><div class=\"glass\">Frosted Card</div></div>",
         "starterCss": ".backdrop { padding: 24px; background: linear-gradient(135deg, #e8714f, #2e9387); }\n.glass { padding: 16px; border-radius: 12px; }",
         "solutionHtml": "<div class=\"backdrop\"><div class=\"glass\">Frosted Card</div></div>",
@@ -809,7 +825,7 @@
         "checks": [
           {
             "id": "chk-bf",
-            "label": ".glass uses backdrop-filter blur",
+            "label": "[CSS] Add `backdrop-filter: blur(10px)` to `.glass` in `styles.css`",
             "type": "computed",
             "selector": ".glass",
             "property": "backdrop-filter",
@@ -817,7 +833,7 @@
           },
           {
             "id": "chk-rgba",
-            "label": ".glass uses translucent rgba() background",
+            "label": "[CSS] Give `.glass` a semi-transparent `rgba(...)` background in `styles.css` so the backdrop shows through",
             "type": "cssText",
             "pattern": "rgba\\("
           }
@@ -831,7 +847,7 @@
       "chapterNumber": "15",
       "chapterTitle": "Shadows and Effects",
       "title": "Shapes",
-      "summary": "Lock square or widescreen proportions automatically using aspect-ratio, and carve polygons or hexagons cleanly with clip-path.",
+      "summary": "Lock square or widescreen card proportions automatically with `aspect-ratio`, and cut boxes into triangles, diamonds, or hexagons with `clip-path`.",
       "keywords": [
         "clip-path",
         "aspect-ratio",
@@ -844,9 +860,9 @@
           "title": "Lock proportions with aspect-ratio and clip polygons with clip-path",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Keep video boxes 16:9 or thumbnails square automatically with `aspect-ratio`, and slice boxes into triangles, badges, or hexagons with `clip-path`!",
-            "**Small details:** `aspect-ratio: 1 / 1` locks height equal to width at any screen size automatically. `clip-path: polygon(...)` maps X/Y percentage corners (`50% 0%` = top tip) to trim away everything outside the polygon.",
-            "**Beginner tip:** Remember `clip-path` cuts away borders and box-shadows outside its shape—if you want a shadow around a polygon, wrap it in a parent with `filter: drop-shadow(...)`!"
+            "**In simple words:** `aspect-ratio` automatically keeps a box's width and height in an exact shape ratio—like `1 / 1` for a square or `16 / 9` for a widescreen video—while `clip-path` acts like scissors cutting that box into triangles, diamonds, circles, or hexagons.",
+            "**How it works:** Setting `aspect-ratio: 1 / 1;` on a `100px`-wide element automatically sets its height to `100px` too without writing a fixed height. Then `clip-path: polygon(...)` lists `x% y%` corner points around the edges (`50% 0%` is top-center, `100% 25%` is upper-right) and trims away everything outside those lines.",
+            "**Tip:** `clip-path` cuts away any `border` or `box-shadow` outside the shape—if you want a shadow around a clipped hexagon, apply `filter: drop-shadow(...)` on a parent wrapper instead."
           ],
           "legend": [
             {
@@ -923,7 +939,12 @@
                 "text": "⬡ Hexagon Tile",
                 "badge": "clip-path",
                 "provenanceId": "hex",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "effect",
+                  "effectType": "hexagon",
+                  "label": "clip-path: polygon(...)"
+                }
               }
             ]
           },
@@ -967,13 +988,13 @@
         }
       ],
       "practice": {
-        "instructions": "Tweak the polygon points or change aspect-ratio (e.g. 16 / 9 vs 1 / 1).",
+        "instructions": "The starter code renders two coral `.hex` tiles (`1` and `2`) kept square with `aspect-ratio: 1 / 1` and cut into 6-sided hexagons with `clip-path: polygon(...)`. Try changing the ratio or corner points in `styles.css`.",
         "starterHtml": "<div class=\"hex-grid\">\n  <div class=\"hex\">1</div>\n  <div class=\"hex\">2</div>\n</div>",
         "starterCss": ".hex-grid { display: flex; gap: 12px; }\n.hex {\n  width: 96px; aspect-ratio: 1 / 1;\n  background: #e8714f; color: white; display: grid; place-items: center; font-weight: 700;\n  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);\n}",
         "exercises": [
-          "Change aspect-ratio from 1 / 1 to 16 / 9.",
-          "Edit the polygon() corner points inside clip-path to create a diamond or arrow.",
-          "Try circle(45% at center) as a simpler clip-path."
+          "[CSS] In `.hex`, change `aspect-ratio: 1 / 1` to `aspect-ratio: 16 / 9`—watch the tall hexagons stretch into wider widescreen shapes automatically.",
+          "[CSS] Replace the `polygon(...)` coordinates with `polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)`—watch the 6-sided hexagons turn into crisp 4-point diamonds.",
+          "[CSS] Try `clip-path: circle(45% at center);` on `.hex`—watch the polygon points switch to a smooth centered circle."
         ]
       },
       "cheatsheet": [
@@ -992,8 +1013,8 @@
       ],
       "challenge": {
         "title": "Hexagon gallery",
-        "prompt": "Give .hex width: 100px, aspect-ratio: 1 / 1, and a 6-point hexagon clip-path: polygon(...).",
-        "hint": "Add aspect-ratio: 1 / 1; and clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); to .hex.",
+        "prompt": "In `styles.css`, keep `.hex` square with `aspect-ratio: 1 / 1` and carve it into a 6-point hexagon using `clip-path: polygon(...)`.",
+        "hint": "Inside `.hex { ... }` in `styles.css`, add `aspect-ratio: 1 / 1;` and `clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);`.",
         "starterHtml": "<div class=\"gallery\"><div class=\"hex\">A</div><div class=\"hex\">B</div></div>",
         "starterCss": ".gallery { display: flex; gap: 10px; }\n.hex { width: 100px; background: #2e9387; color: white; display: grid; place-items: center; }",
         "solutionHtml": "<div class=\"gallery\"><div class=\"hex\">A</div><div class=\"hex\">B</div></div>",
@@ -1001,7 +1022,7 @@
         "checks": [
           {
             "id": "chk-ar",
-            "label": ".hex sets aspect-ratio: 1 / 1",
+            "label": "[CSS] Add `aspect-ratio: 1 / 1` to `.hex` in `styles.css` so width and height match",
             "type": "computed",
             "selector": ".hex",
             "property": "aspect-ratio",
@@ -1009,7 +1030,7 @@
           },
           {
             "id": "chk-cp",
-            "label": ".hex uses polygon() clip-path",
+            "label": "[CSS] Add `clip-path: polygon(...)` to `.hex` in `styles.css` to cut the hexagon shape",
             "type": "computed",
             "selector": ".hex",
             "property": "clip-path",

@@ -40,7 +40,10 @@ describe('LogicLadder Landing Page, Workspace, Profile & Dashboard', () => {
     const desktopNav = screen.getByRole('navigation', { name: 'Lesson tabs' });
 
     fireEvent.click(within(desktopNav).getByRole('button', { name: 'Learn' }));
+    expect(screen.getByText(/In short:/i)).toBeInTheDocument();
+
     fireEvent.click(within(desktopNav).getByRole('button', { name: 'Practice' }));
+    expect(screen.getByText(/How to practice:/i)).toBeInTheDocument();
     expect(screen.getByLabelText('Practice HTML editor')).toBeInTheDocument();
     expect(screen.getByLabelText('Practice exercises')).toBeInTheDocument();
 
@@ -52,6 +55,7 @@ describe('LogicLadder Landing Page, Workspace, Profile & Dashboard', () => {
     expect(screen.getByRole('button', { name: '375px' })).toHaveAttribute('aria-pressed', 'true');
 
     fireEvent.click(within(desktopNav).getByRole('button', { name: 'Challenge' }));
+    expect(screen.getByText(/What to edit:/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Write a valid page from scratch/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Hint' }));
@@ -95,11 +99,52 @@ describe('LogicLadder Landing Page, Workspace, Profile & Dashboard', () => {
 
     expect(screen.getByRole('heading', { name: /Span across multiple columns and rows/i })).toBeInTheDocument();
     expect(screen.getByLabelText('Column grid line numbers')).toBeInTheDocument();
+    expect(screen.getByRole('toolbar', { name: 'Grid overlay options' })).toBeInTheDocument();
+    expect(screen.getAllByText(/1fr/i).length).toBeGreaterThanOrEqual(1);
 
     const leadPreview = screen.getByText('Lead Story').closest('[data-interactive="true"]');
     expect(leadPreview).not.toBeNull();
     fireEvent.mouseEnter(leadPreview!);
     expect(leadPreview).toHaveClass('is-prov-match');
+  });
+
+  it('renders interactive Gradient Angle Compass + Draggable Stops without duplicate Engine swatch', () => {
+    render(<App />);
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    const searchInput = screen.getByPlaceholderText(/Search HTML tags, box-sizing, flex, grid/i);
+    fireEvent.change(searchInput, { target: { value: 'linear' } });
+    fireEvent.click(screen.getByRole('button', { name: /Linear 14\. Gradients/i }));
+
+    expect(screen.getByText('Angle: 135deg')).toBeInTheDocument();
+    expect(screen.getByText(/Drag color stops along gradient bar/i)).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: 'Gradient angle' })).toHaveValue('135');
+  });
+
+  it('renders Webpage structure wireframe, real <table> in Tables lesson, and real <img> in Images lesson inside RENDERED UI', () => {
+    render(<App />);
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    const search0 = screen.getByPlaceholderText(/Search HTML tags, box-sizing, flex, grid/i);
+    fireEvent.change(search0, { target: { value: 'Webpage structure' } });
+    fireEvent.click(screen.getByRole('button', { name: /Webpage structure/i }));
+    expect(document.querySelector('.browser-viewport .mb-webpage')).not.toBeNull();
+
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    const searchInput = screen.getByPlaceholderText(/Search HTML tags, box-sizing, flex, grid/i);
+    fireEvent.change(searchInput, { target: { value: 'Tables & colgroup' } });
+    fireEvent.click(screen.getByRole('button', { name: /Tables & colgroup/i }));
+
+    expect(document.querySelector('.browser-viewport table.mb-table')).not.toBeNull();
+    expect(document.querySelector('.browser-viewport table.mb-table thead')).not.toBeNull();
+    expect(document.querySelector('.browser-viewport table.mb-table tfoot')).not.toBeNull();
+
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    const searchInput2 = screen.getByPlaceholderText(/Search HTML tags, box-sizing, flex, grid/i);
+    fireEvent.change(searchInput2, { target: { value: 'Images & image maps' } });
+    fireEvent.click(screen.getByRole('button', { name: /Images & image maps/i }));
+
+    const renderedImg = document.querySelector('.browser-viewport img.mb-img') as HTMLImageElement | null;
+    expect(renderedImg).not.toBeNull();
+    expect(renderedImg?.getAttribute('src')).toBe('/assets/images/mountain-hero.svg');
   });
 
   it('locks certificate until 100% completion, rejects forged JSON files, and unlocks only for authentic full progress', async () => {
@@ -152,10 +197,10 @@ describe('LogicLadder Landing Page, Workspace, Profile & Dashboard', () => {
     fireEvent.change(fileInput, { target: { files: [partialFile] } });
 
     expect(await screen.findByText(/2 lessons & 1 challenges updated!/i)).toBeInTheDocument();
-    expect(screen.getByText('2 / 85')).toBeInTheDocument();
+    expect(screen.getByText('2 / 86')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Certificate Locked/i })).toBeDisabled();
 
-    // 3. Authentic signed 100% file (85/85 lessons & challenges) unlocks Official Certificate
+    // 3. Authentic signed 100% file (86/86 lessons & challenges) unlocks Official Certificate
     const allIds = CURRICULUM_CHAPTERS.flatMap((c) => c.lessons.map((l) => l.id));
     const fullSnap = buildProgressSnapshot({
       theme: 'light',
@@ -170,7 +215,7 @@ describe('LogicLadder Landing Page, Workspace, Profile & Dashboard', () => {
     Object.defineProperty(fullFile, 'text', { value: async () => fullPayload });
     fireEvent.change(fileInput, { target: { files: [fullFile] } });
 
-    expect(await screen.findByText(/85 lessons & 85 challenges updated!/i)).toBeInTheDocument();
+    expect(await screen.findByText(/86 lessons & 86 challenges updated!/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Print Certificate' })).toBeEnabled();
     expect(screen.getByText('OFFICIAL CERTIFICATE')).toBeInTheDocument();
   });

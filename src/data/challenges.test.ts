@@ -1,7 +1,7 @@
 import { CURRICULUM_CHAPTERS } from './curriculum';
 import { buildSandboxDocument, evaluateChallengeChecks } from '../utils/sandboxPreview';
 
-describe('All 85 lesson challenges (structural & CSS-rule solution checks)', () => {
+describe('All 86 lesson challenges (structural & CSS-rule solution checks)', () => {
   it('verifies every lesson solution passes all DOM, attribute, doctype, comment, htmlText, and cssText checks', () => {
     const parser = new DOMParser();
 

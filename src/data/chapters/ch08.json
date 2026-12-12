@@ -2,7 +2,7 @@
   "id": "ch-08",
   "number": "08",
   "title": "Semantic HTML",
-  "description": "Replace generic divs with page landmarks, article/section/aside regions, native interactive tags, and proper <head> metadata.",
+  "description": "Replace generic `<div>` wrappers with meaningful page landmarks, organize stories and sidebars, build zero-JavaScript accordions and popups, and configure `<head>` essentials.",
   "lessons": [
     {
       "id": "html-08-page-layout",
@@ -11,7 +11,7 @@
       "chapterNumber": "08",
       "chapterTitle": "Semantic HTML",
       "title": "Page layout",
-      "summary": "Replace plain <div> boxes with meaningful page landmarks (<header>, <nav>, <main>, <footer>) so browsers and screen readers understand your page layout.",
+      "summary": "Replace plain `<div>` boxes with meaningful landmark tags (`<header>`, `<nav>`, `<main>`, `<footer>`) so browsers, search engines, and screen readers understand your page layout.",
       "keywords": [
         "header",
         "nav",
@@ -26,9 +26,9 @@
           "title": "Swap generic <div> wrappers for <header>, <nav>, <main>, <footer>",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Instead of wrapping your entire website in confusing `<div>` boxes, semantic landmark tags tell both humans and screen readers what each area *does*.",
-            "**Small details:** Use `<header>` for your top banner/logo, `<nav>` for main menu links, `<main>` for the unique core content of that page, and `<footer>` for bottom copyright and links.",
-            "**Beginner tip:** All 4 landmark tags behave identically to `<div>` in CSS—so you get better accessibility and SEO completely free."
+            "**In simple words:** Building a whole site out of `<div>` tags is like putting every item in unlabeled cardboard boxes. Landmark tags put clear labels on the boxes so humans, search engines (SEO), and screen readers know what each part of the page does.",
+            "**How it works:** Use `<header>` for your top banner and logo, `<nav>` for your main navigation links, `<main>` for the unique core content of that page (use only one `<main>` per page), and `<footer>` for the bottom copyright and utility links.",
+            "**Tip:** `<header>`, `<nav>`, `<main>`, and `<footer>` behave just like `<div>` when styled with CSS—you get cleaner code and built-in accessibility at zero extra cost."
           ],
           "legend": [
             {
@@ -186,13 +186,13 @@
         }
       ],
       "practice": {
-        "instructions": "Build a clean blog skeleton using header, nav, main, and footer.",
+        "instructions": "The starter code in `index.html` already renders a blog skeleton using `<header>` (with `<nav>` inside), `<main>`, and `<footer>`, each outlined with a rounded border in `styles.css`. Try adding links, updating the content, and tinting the landmarks.",
         "starterHtml": "<header>\n  <h1>Dev Blog</h1>\n  <nav><a href=\"#\">Home</a> · <a href=\"#\">Posts</a></nav>\n</header>\n<main>\n  <p>Welcome to the main reading area.</p>\n</main>\n<footer>© 2026 Dev Blog</footer>",
         "starterCss": "header, main, footer { border: 1px solid #d6d0c3; padding: 10px; border-radius: 8px; margin-bottom: 8px; }",
         "exercises": [
-          "Add a navigation link inside <nav> within <header>.",
-          "Update the main headline inside <main> and copyright year in <footer>.",
-          "Give <header> and <footer> distinct background colors in CSS."
+          "[HTML] In `index.html`, add `· <a href=\"#\">About</a>` inside `<nav>` within `<header>` to watch a third link appear in the top navigation bar.",
+          "[HTML] In `index.html`, replace the `<p>` inside `<main>` with `<h2>First Post</h2><p>Semantic landmarks make pages easy to scan.</p>` and update `2026` in `<footer>` to see both sections update in the preview.",
+          "[CSS] In `styles.css`, add `header { background: #fde6dd; }` and `footer { background: #d7eeea; }` to give the top banner warm peach and the bottom footer soft teal."
         ]
       },
       "cheatsheet": [
@@ -223,8 +223,8 @@
       ],
       "challenge": {
         "title": "Blog skeleton",
-        "prompt": "Replace generic divs with semantic <header>, <nav> (inside <header>), <main>, and <footer> landmarks.",
-        "hint": "Use <header><nav>...</nav></header>, <main>...</main>, and <footer>...</footer>.",
+        "prompt": "In `index.html`, replace the three generic `<div>` elements with semantic landmarks: a `<header>` containing a `<nav>`, a `<main>` for the post body, and a `<footer>` at the bottom.",
+        "hint": "Replace `<div class=\"top\">...</div>` with `<header><h1>Blog</h1><nav><a href=\"#\">Home</a></nav></header>`, `<div class=\"content\">...</div>` with `<main><p>Post body</p></main>`, and `<div class=\"bottom\">...</div>` with `<footer>© 2026</footer>`.",
         "starterHtml": "<div class=\"top\">Blog</div>\n<div class=\"content\">Post body</div>\n<div class=\"bottom\">© 2026</div>",
         "starterCss": "header, main, footer { border: 1.5px solid #1f1d1a; padding: 8px; margin-bottom: 6px; border-radius: 6px; }",
         "solutionHtml": "<header>\n  <h1>Blog</h1>\n  <nav><a href=\"#\">Home</a></nav>\n</header>\n<main>\n  <p>Post body</p>\n</main>\n<footer>© 2026</footer>",
@@ -232,25 +232,25 @@
         "checks": [
           {
             "id": "chk-hdr",
-            "label": "Includes <header> landmark",
+            "label": "[HTML] Add a <header> landmark element in index.html",
             "type": "selector",
             "selector": "header"
           },
           {
             "id": "chk-nav",
-            "label": "Includes <nav> inside <header>",
+            "label": "[HTML] Place a <nav> element inside <header> in index.html",
             "type": "selector",
             "selector": "header nav"
           },
           {
             "id": "chk-main",
-            "label": "Includes <main> landmark",
+            "label": "[HTML] Add a <main> landmark element in index.html",
             "type": "selector",
             "selector": "main"
           },
           {
             "id": "chk-ftr",
-            "label": "Includes <footer> landmark",
+            "label": "[HTML] Add a <footer> landmark element in index.html",
             "type": "selector",
             "selector": "footer"
           }
@@ -264,7 +264,7 @@
       "chapterNumber": "08",
       "chapterTitle": "Semantic HTML",
       "title": "Content areas",
-      "summary": "Tell apart standalone <article> stories, grouped <section> blocks, and helper <aside> sidebars so every part of a page has clear meaning.",
+      "summary": "Tell apart standalone `<article>` items, grouped `<section>` chapters, and supporting `<aside>` sidebars so every content block has the right meaning.",
       "keywords": [
         "section",
         "article",
@@ -277,9 +277,9 @@
           "title": "Choose <article>, <section>, and <aside> by independence",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** Imagine clipping out an article from a newspaper: if it still makes total sense on its own, it's an `<article>`. A themed chapter inside a page is a `<section>`, and a side note is an `<aside>`.",
-            "**Small details:** Use `<article>` for blog posts, product cards, or news stories; use `<section>` to split a page into titled parts (like 'Features' and 'Pricing'); use `<aside>` for sidebars, author bios, or related links.",
-            "**Beginner tip:** Every `<section>` and `<article>` should ideally start with its own `<h2>` or `<h3>` heading."
+            "**In simple words:** Picture a newspaper: if you could cut out a piece and hand it to a friend and it still makes total sense on its own, it is an `<article>`. A themed part of a page (like \"Top News\" or \"Pricing\") is a `<section>`, and a helpful sidebar is an `<aside>`.",
+            "**How it works:** Wrap self-contained items like blog posts, news cards, or user comments in `<article>`. Use `<section>` to group related items under a shared theme, and `<aside>` for sidebars, author bios, or \"Related links\" callouts.",
+            "**Tip:** Give every `<section>` and `<article>` its own heading (`<h2>` or `<h3>`) right at the top—it acts like a chapter title for anyone skimming the page."
           ],
           "legend": [
             {
@@ -405,13 +405,13 @@
         }
       ],
       "practice": {
-        "instructions": "Add a second <article> inside <section>.",
+        "instructions": "The starter code in `index.html` already renders a 2-column layout inside `<main>`: a `<section>` with one `<article>` on the left, and an `<aside>` sidebar on the right, arranged with CSS Grid in `styles.css`. Try adding another story, updating the sidebar, and tweaking the columns.",
         "starterHtml": "<main>\n  <section>\n    <h2>Latest Stories</h2>\n    <article><h3>Story 1</h3><p>Summary...</p></article>\n  </section>\n  <aside><h3>Trending</h3></aside>\n</main>",
         "starterCss": "main { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }\narticle, aside { border: 1px solid #d6d0c3; padding: 8px; border-radius: 8px; }",
         "exercises": [
-          "Add a second standalone <article> inside <section>.",
-          "Update the sidebar note inside <aside>.",
-          "Try putting <main> and <aside> side-by-side with CSS Grid or Flex."
+          "[HTML] In `index.html`, add a second `<article><h3>Story 2</h3><p>Another update.</p></article>` inside `<section>` to watch a second bordered story card stack cleanly in the left column.",
+          "[HTML] Inside `<aside>` in `index.html`, add `<ul><li>HTML Basics</li><li>CSS Grid</li></ul>` below `<h3>Trending</h3>` so the right-hand sidebar shows a list of related links.",
+          "[CSS] In `styles.css`, change `grid-template-columns: 2fr 1fr;` on `main` to `1fr 1fr;` to make the main story column and the sidebar equal width in the preview."
         ]
       },
       "cheatsheet": [
@@ -436,8 +436,8 @@
       ],
       "challenge": {
         "title": "News home page",
-        "prompt": "Inside <main>, include a <section> containing at least 2 <article> stories, plus an <aside> sidebar.",
-        "hint": "Nest two <article> tags inside <section>, alongside an <aside> inside <main>.",
+        "prompt": "In `index.html`, complete the news home page inside `<main>`: keep the `<section>`, add at least 2 `<article>` stories inside it, and add an `<aside>` sidebar inside `<main>`.",
+        "hint": "Inside `<section>` in `index.html`, add two `<article><h3>...</h3></article>` blocks, and right after `</section>` (still inside `<main>`) add `<aside><h3>Trending</h3></aside>`.",
         "starterHtml": "<main>\n  <section><h2>Headlines</h2></section>\n</main>",
         "starterCss": "main { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }",
         "solutionHtml": "<main>\n  <section>\n    <h2>Headlines</h2>\n    <article><h3>Story A</h3></article>\n    <article><h3>Story B</h3></article>\n  </section>\n  <aside><h3>Trending</h3></aside>\n</main>",
@@ -445,20 +445,20 @@
         "checks": [
           {
             "id": "chk-sec",
-            "label": "Has <section> inside <main>",
+            "label": "[HTML] Keep a <section> inside <main> in index.html",
             "type": "selector",
             "selector": "main section"
           },
           {
             "id": "chk-art",
-            "label": "<section> has at least 2 <article> items",
+            "label": "[HTML] Add at least 2 <article> elements inside <main> <section> in index.html",
             "type": "selector",
             "selector": "main section article",
             "minCount": 2
           },
           {
             "id": "chk-asd",
-            "label": "Has <aside> inside <main>",
+            "label": "[HTML] Add an <aside> sidebar inside <main> in index.html",
             "type": "selector",
             "selector": "main aside"
           }
@@ -472,7 +472,7 @@
       "chapterNumber": "08",
       "chapterTitle": "Semantic HTML",
       "title": "Interactive tags",
-      "summary": "Build clickable expand/collapse accordions with <details>/<summary> and native popup windows with <dialog>—with zero JavaScript code needed.",
+      "summary": "Create clickable expand/collapse panels with `<details>` and `<summary>`, plus native popup boxes with `<dialog>`—all with zero JavaScript.",
       "keywords": [
         "details",
         "summary",
@@ -486,9 +486,9 @@
           "title": "<details> + <summary> toggles open/closed with zero JavaScript",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** HTML gives you working interactive widgets—clickable FAQ accordions and popup windows—without writing a single line of JavaScript!",
-            "**Small details:** Put any collapsible answer inside `<details>` and put the clickable arrow title inside `<summary>`. For popups, `<dialog>` creates a native dialog box (add `open` to display it right away).",
-            "**Beginner tip:** `<details>` works great for FAQs, spoiler warnings, and collapsible mobile menus with zero bundle weight."
+            "**In simple words:** You do not need JavaScript just to build a clickable FAQ dropdown or a popup notice! HTML has built-in interactive tags that open and close right out of the box.",
+            "**How it works:** Wrap the hidden answer inside `<details>` and put the clickable question inside `<summary>` as the first tag inside it. Add the `open` attribute (`<details open>`) if you want it expanded when the page loads. For popups or notice boxes, `<dialog>` creates a native dialog box (and `open` makes it visible).",
+            "**Tip:** `<details>` and `<summary>` are perfect for FAQs, spoiler toggles, and \"Show more\" boxes because they work cleanly with keyboards and cost zero script weight."
           ],
           "legend": [
             {
@@ -568,7 +568,13 @@
                 "text": "▾ Is it free?",
                 "subtext": "Yes, 100% free.",
                 "provenanceId": "det",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "details",
+                  "summary": "Is it free?",
+                  "body": "Yes! All 85 interactive lessons are open.",
+                  "open": true
+                }
               },
               {
                 "id": "n2",
@@ -576,7 +582,14 @@
                 "text": "Dialog Popup",
                 "badge": "<dialog>",
                 "provenanceId": "dlg",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "details",
+                  "summary": "Click <summary> above",
+                  "body": "Dialog window rendered natively.",
+                  "open": false,
+                  "dialogText": "Saved changes!"
+                }
               }
             ]
           },
@@ -614,13 +627,13 @@
         }
       ],
       "practice": {
-        "instructions": "Click the <summary> items in the preview to toggle them open and closed.",
+        "instructions": "The starter code in `index.html` already renders two `<details>` FAQ items (the first starts expanded because of `open`, the second starts collapsed), styled with rounded borders and a pointer cursor in `styles.css`. Try clicking them, flipping `open`, and testing `<dialog>`.",
         "starterHtml": "<details open>\n  <summary>Do I need an account?</summary>\n  <p>No login or database is needed.</p>\n</details>\n<details>\n  <summary>Works on mobile?</summary>\n  <p>Yes!</p>\n</details>",
         "starterCss": "details { border: 1px solid #d6d0c3; padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; }\nsummary { font-weight: 700; cursor: pointer; }",
         "exercises": [
-          "Click the <summary> title in the preview to toggle <details> open and closed.",
-          "Add open to <details> by default so it starts expanded.",
-          "Toggle the open attribute on <dialog> to show or hide it."
+          "[HTML] Click `Works on mobile?` in the preview to watch it expand and show `Yes!`, then remove `open` from the first `<details open>` in `index.html` so both questions start closed.",
+          "[HTML] Below the second `</details>` in `index.html`, add `<dialog open>Tip: Click any question above!</dialog>` to watch a native popup box appear in the preview (then remove `open` to see it hide).",
+          "[CSS] In `styles.css`, add `details[open] { background: #f5f2eb; }` to give an FAQ card a warm background tint only while it is expanded."
         ]
       },
       "cheatsheet": [
@@ -639,8 +652,8 @@
       ],
       "challenge": {
         "title": "FAQ page",
-        "prompt": "Build an FAQ page with at least 2 <details> items (each having a <summary>) and one <dialog> element.",
-        "hint": "Write two <details><summary>...</summary><p>...</p></details> blocks and one <dialog open>...</dialog>.",
+        "prompt": "In `index.html`, finish the FAQ page inside `<main>`: include at least 2 `<details>` items (each with its own `<summary>` inside), and add one `<dialog>` element.",
+        "hint": "In `index.html`, add a second `<details><summary>Question 2</summary><p>Answer 2</p></details>` and a `<dialog open>Still need help?</dialog>` inside `<main>`.",
         "starterHtml": "<main>\n  <h1>FAQ</h1>\n  <details><summary>Question 1</summary><p>Answer 1</p></details>\n</main>",
         "starterCss": "details { border: 1px solid #d6d0c3; padding: 8px; border-radius: 6px; margin-bottom: 6px; }\ndialog { position: static; border: 1.5px solid #2e9387; border-radius: 8px; padding: 8px 12px; }",
         "solutionHtml": "<main>\n  <h1>FAQ</h1>\n  <details open><summary>Question 1</summary><p>Answer 1</p></details>\n  <details><summary>Question 2</summary><p>Answer 2</p></details>\n  <dialog open>Still need help? Contact us.</dialog>\n</main>",
@@ -648,21 +661,21 @@
         "checks": [
           {
             "id": "chk-det",
-            "label": "Has at least 2 <details> elements",
+            "label": "[HTML] Include at least 2 <details> elements in index.html",
             "type": "selector",
             "selector": "details",
             "minCount": 2
           },
           {
             "id": "chk-sum",
-            "label": "Each <details> includes <summary>",
+            "label": "[HTML] Put a <summary> directly inside each <details> (at least 2 total)",
             "type": "selector",
             "selector": "details > summary",
             "minCount": 2
           },
           {
             "id": "chk-dlg",
-            "label": "Includes a <dialog> element",
+            "label": "[HTML] Add a <dialog> element in index.html",
             "type": "selector",
             "selector": "dialog"
           }
@@ -676,7 +689,7 @@
       "chapterNumber": "08",
       "chapterTitle": "Semantic HTML",
       "title": "Page head",
-      "summary": "Set up hidden essentials inside <head>: UTF-8 character encoding (for emojis and all languages), mobile viewport sizing, page title, and CSS links.",
+      "summary": "Configure the invisible `<head>` settings every real web page needs: `UTF-8` character support, mobile `viewport` sizing, the tab `<title>`, and a `<link>` to your CSS.",
       "keywords": [
         "head",
         "title",
@@ -691,9 +704,9 @@
           "title": "Essential tags inside <head>: charset, viewport, title, and link",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Every clean HTML page needs 4 invisible setup lines inside `<head>` before any visible content renders properly across phones and browsers.",
-            "**Small details:** `<meta charset=\"UTF-8\" />` supports every language and emoji (`🚀`); `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />` prevents mobile phones from zooming out to tiny desktop size; `<title>` names the tab; `<link rel=\"stylesheet\" href=\"styles.css\" />` loads CSS.",
-            "**Watch out:** Forgetting the `viewport` meta tag makes mobile responsive media queries look tiny and broken on real phones!"
+            "**In simple words:** Think of `<head>` like the backstage crew before a show—visitors never see those tags on screen, yet without them, emojis can turn into weird symbols and your page can look tiny and zoomed-out on phones.",
+            "**How it works:** Put four essentials inside `<head>`: `<meta charset=\"UTF-8\" />` lets the browser display every language and emoji (`🚀`); `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />` tells phones to match the device's real width instead of shrinking a wide desktop view; `<title>` names the browser tab; and `<link rel=\"stylesheet\" href=\"styles.css\" />` loads your CSS file.",
+            "**Watch out:** Forgetting the `viewport` meta tag is the #1 reason responsive CSS looks tiny and broken on real smartphones!"
           ],
           "legend": [
             {
@@ -850,14 +863,14 @@
         }
       ],
       "practice": {
-        "instructions": "Inspect and edit the metadata inside <head>.",
+        "instructions": "The starter code in `index.html` is a full HTML document whose `<head>` already includes `charset=\"UTF-8\"`, the mobile `viewport` tag, `<title>Head Setup</title>`, and `<link rel=\"stylesheet\" href=\"styles.css\" />`, while `<body>` shows a styled paragraph. Try editing the head tags and seeing what stays hidden vs. visible.",
         "isFullDocument": true,
         "starterHtml": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Head Setup</title>\n    <link rel=\"stylesheet\" href=\"styles.css\" />\n  </head>\n  <body><p>Check the <head> tags!</p></body>\n</html>",
         "starterCss": "p { font-weight: 600; color: #1e6e64; }",
         "exercises": [
-          "Change <title> inside <head> and confirm charset=\"UTF-8\" is first.",
-          "Update the meta description content text.",
-          "Verify viewport meta keeps width=device-width, initial-scale=1.0."
+          "[HTML] In `index.html`, change `<title>Head Setup</title>` inside `<head>` to `<title>My Portfolio</title>` and confirm `charset=\"UTF-8\"` stays at the top—notice that changing `<title>` updates the document head without adding extra text inside `<body>`.",
+          "[HTML] Add `<meta name=\"description\" content=\"Learning HTML head setup\" />` inside `<head>` and verify it stays invisible on the page canvas while describing the page for search engines.",
+          "[CSS] In `styles.css`, change `color: #1e6e64;` on `p` to `#e8714f`—because `<link rel=\"stylesheet\" href=\"styles.css\" />` is in `<head>`, the paragraph in `<body>` turns coral immediately."
         ]
       },
       "cheatsheet": [
@@ -882,8 +895,8 @@
       ],
       "challenge": {
         "title": "Fix a broken page head",
-        "prompt": "Fix <head> so it includes <meta charset=\"UTF-8\">, <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">, <title>, and <link rel=\"stylesheet\" href=\"styles.css\">.",
-        "hint": "Place all four tags directly inside <head>...</head>.",
+        "prompt": "In `index.html`, fill in the empty `<head>` with all four essential tags: `<meta charset=\"UTF-8\" />`, `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />`, `<title>...</title>`, and `<link rel=\"stylesheet\" href=\"styles.css\" />`.",
+        "hint": "Inside `<head>...</head>` in `index.html`, paste those four tags: `<meta charset=\"UTF-8\" />`, `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />`, `<title>Fixed Page</title>`, and `<link rel=\"stylesheet\" href=\"styles.css\" />`.",
         "isFullDocument": true,
         "starterHtml": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n  </head>\n  <body><h1>Fixed Head</h1></body>\n</html>",
         "starterCss": "h1 { color: #2e9387; }",
@@ -892,25 +905,25 @@
         "checks": [
           {
             "id": "chk-utf",
-            "label": "Includes <meta charset=\"UTF-8\">",
+            "label": "[HTML] Add <meta charset=\"UTF-8\"> inside <head> in index.html",
             "type": "selector",
             "selector": "head meta[charset]"
           },
           {
             "id": "chk-vp",
-            "label": "Includes <meta name=\"viewport\">",
+            "label": "[HTML] Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> inside <head>",
             "type": "selector",
             "selector": "head meta[name='viewport']"
           },
           {
             "id": "chk-ttl",
-            "label": "Includes <title> in <head>",
+            "label": "[HTML] Add a <title>...</title> inside <head> in index.html",
             "type": "selector",
             "selector": "head title"
           },
           {
             "id": "chk-lnk",
-            "label": "Includes <link rel=\"stylesheet\">",
+            "label": "[HTML] Add <link rel=\"stylesheet\" href=\"styles.css\"> inside <head> in index.html",
             "type": "selector",
             "selector": "head link[rel='stylesheet']"
           }

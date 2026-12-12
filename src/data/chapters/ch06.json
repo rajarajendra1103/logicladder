@@ -2,7 +2,7 @@
   "id": "ch-06",
   "number": "06",
   "title": "Lists, Media and Tables",
-  "description": "Organize lists, images with captions and clickable image maps, audio/video/embed media, and accessible tables with colgroup.",
+  "description": "Build tidy bulleted and numbered lists, display images with captions and clickable areas, embed audio and video players, and organize data into clear tables.",
   "lessons": [
     {
       "id": "html-06-lists",
@@ -11,7 +11,7 @@
       "chapterNumber": "06",
       "chapterTitle": "Lists, Media and Tables",
       "title": "Lists",
-      "summary": "Organize items using bulleted lists (<ul>), numbered step-by-step lists (<ol>), and term-definition glossaries (<dl>, <dt>, <dd>).",
+      "summary": "Group items cleanly using bulleted lists (`<ul>`), numbered step-by-step lists (`<ol>`), and term-and-definition pairs (`<dl>`, `<dt>`, `<dd>`).",
       "keywords": [
         "ul",
         "ol",
@@ -27,9 +27,9 @@
           "title": "Unordered bullets (<ul>), ordered steps (<ol>), and definitions (<dl>)",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** HTML offers 3 list types depending on whether order matters: bullets (`<ul>`), numbered steps (`<ol>`), or glossary pairs (`<dl>`).",
-            "**Small details:** Put `<li>` items inside `<ul>` for shopping lists or nav menus, inside `<ol>` for ranked rankings or recipes, and pair `<dt>` (term) + `<dd>` (description) inside `<dl>` for FAQs or product specs.",
-            "**Watch out:** Only `<li>` belongs directly inside `<ul>` or `<ol>`—never drop a bare `<p>` or `<h2>` straight inside a list without wrapping it in `<li>`."
+            "**In simple words:** Think of HTML lists like different kinds of notes on a fridge: a grocery list uses plain bullet points (`<ul>`) because the order does not matter, a recipe uses numbered steps (`<ol>`) because step 1 must come before step 2, and a mini dictionary uses `<dl>` to pair a label (`<dt>`) with its detail (`<dd>`).",
+            "**How it works:** Inside both `<ul>` (unordered list) and `<ol>` (ordered list), wrap every single item in an `<li>` (list item) tag. For a description list (`<dl>`), pair each `<dt>` (the term, like `Prep`) with a `<dd>` (the explanation, like `10 min`).",
+            "**Watch out:** Only `<li>` tags belong directly inside `<ul>` or `<ol>`—never place a bare `<p>` or heading directly inside a list without putting it inside an `<li>` first."
           ],
           "legend": [
             {
@@ -114,7 +114,19 @@
                 "text": "• Flour  • Eggs",
                 "badge": "<ul>",
                 "provenanceId": "ul",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "list",
+                  "listType": "ul",
+                  "items": [
+                    {
+                      "text": "Flour"
+                    },
+                    {
+                      "text": "Eggs"
+                    }
+                  ]
+                }
               },
               {
                 "id": "n2",
@@ -122,7 +134,19 @@
                 "text": "1. Mix  2. Bake",
                 "badge": "<ol>",
                 "provenanceId": "ol",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "list",
+                  "listType": "ol",
+                  "items": [
+                    {
+                      "text": "Mix"
+                    },
+                    {
+                      "text": "Bake"
+                    }
+                  ]
+                }
               },
               {
                 "id": "n3",
@@ -130,7 +154,17 @@
                 "text": "Prep: 10 min",
                 "badge": "<dl>",
                 "provenanceId": "dl",
-                "tone": "neutral"
+                "tone": "neutral",
+                "widget": {
+                  "kind": "list",
+                  "listType": "dl",
+                  "items": [
+                    {
+                      "term": "Prep",
+                      "text": "10 min"
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -180,13 +214,13 @@
         }
       ],
       "practice": {
-        "instructions": "Add another ingredient <li> and step <li> to the recipe.",
+        "instructions": "The starter code in `index.html` already renders a Pancakes heading, a bulleted `<ul>` list of 2 ingredients, and a numbered `<ol>` list of 2 cooking steps, styled with `padding-left` and spacing in `styles.css`. Try adding more items, creating a `<dl>` glossary, and tweaking the bullet style.",
         "starterHtml": "<h3>Pancakes</h3>\n<ul>\n  <li>1 cup flour</li>\n  <li>1 egg</li>\n</ul>\n<ol>\n  <li>Whisk batter</li>\n  <li>Cook on pan</li>\n</ol>",
         "starterCss": "ul, ol { padding-left: 20px; }\nli { margin-bottom: 4px; }",
         "exercises": [
-          "Add a 4th ingredient inside <ul> and a 3rd numbered step inside <ol>.",
-          "Add a new <dt>/<dd> pair inside the <dl> glossary list.",
-          "Experiment with list-style-type in CSS (e.g. square or upper-roman)."
+          "[HTML] In `index.html`, add another `<li>1 cup milk</li>` inside `<ul>` and a third `<li>Flip and serve</li>` inside `<ol>` to watch a new bullet and number `3.` appear automatically in the preview.",
+          "[HTML] Below `</ol>` in `index.html`, add `<dl><dt>Prep</dt><dd>5 min</dd></dl>` so a neatly indented term-and-value pair appears under the recipe.",
+          "[CSS] In `styles.css`, add `ul { list-style-type: square; }` and `ol { list-style-type: upper-roman; }` to see the round dots turn into squares and the numbers change to Roman numerals (`I.`, `II.`, `III.`)."
         ]
       },
       "cheatsheet": [
@@ -211,8 +245,8 @@
       ],
       "challenge": {
         "title": "Write a recipe",
-        "prompt": "Create a recipe with a <ul> of at least 2 ingredients, an <ol> of at least 2 steps, and a <dl> containing a <dt> and <dd>.",
-        "hint": "Include <ul> with 2+ <li>, <ol> with 2+ <li>, and <dl><dt>...</dt><dd>...</dd></dl>.",
+        "prompt": "In `index.html`, turn the Toast recipe into a complete set of lists: keep `<ul>` with at least 2 `<li>` ingredients, add an `<ol>` with at least 2 `<li>` steps, and add a `<dl>` containing at least one `<dt>` term and one `<dd>` description.",
+        "hint": "Inside `<article>` in `index.html`, add a second `<li>` inside `<ul>`, then add `<ol><li>Toast bread</li><li>Spread butter</li></ol>` and `<dl><dt>Time</dt><dd>3 mins</dd></dl>`.",
         "starterHtml": "<article>\n  <h2>Toast</h2>\n  <ul><li>Bread</li></ul>\n</article>",
         "starterCss": "article { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; }",
         "solutionHtml": "<article>\n  <h2>Toast</h2>\n  <ul><li>2 slices bread</li><li>Butter</li></ul>\n  <ol><li>Toast bread</li><li>Spread butter</li></ol>\n  <dl><dt>Time</dt><dd>3 mins</dd></dl>\n</article>",
@@ -220,21 +254,21 @@
         "checks": [
           {
             "id": "chk-ul",
-            "label": "<ul> has at least 2 <li> items",
+            "label": "[HTML] Add at least 2 <li> items inside <ul> in index.html",
             "type": "selector",
             "selector": "ul > li",
             "minCount": 2
           },
           {
             "id": "chk-ol",
-            "label": "<ol> has at least 2 <li> items",
+            "label": "[HTML] Add an <ol> containing at least 2 <li> steps in index.html",
             "type": "selector",
             "selector": "ol > li",
             "minCount": 2
           },
           {
             "id": "chk-dl",
-            "label": "<dl> has <dt> and <dd>",
+            "label": "[HTML] Add a <dl> with both a <dt> term and a <dd> description in index.html",
             "type": "selector",
             "selector": "dl > dt, dl > dd",
             "minCount": 2
@@ -249,7 +283,7 @@
       "chapterNumber": "06",
       "chapterTitle": "Lists, Media and Tables",
       "title": "Images & image maps",
-      "summary": "Show images safely with helpful alt text, attach captions using <figure> and <figcaption>, and turn parts of an image into clickable hotspots with <map> and <area>.",
+      "summary": "Display images with helpful `alt` descriptions, pair photos with visible captions using `<figure>` and `<figcaption>`, and turn regions of a picture into clickable links with `<map>` and `<area>`.",
       "keywords": [
         "img",
         "alt",
@@ -265,9 +299,9 @@
           "title": "Always include alt text and wrap captioned photos in <figure>",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Every image needs `alt` text describing what's in the photo for blind users (and for when slow internet fails to load the image).",
-            "**Small details:** `<img src=\"...\" alt=\"Snowy mountain\" />` is self-closing. When a photo needs a visible caption underneath, wrap both `<img>` and `<figcaption>` together inside `<figure>` so browsers know they belong as one pair.",
-            "**Beginner tip:** If an icon is purely decorative with no useful meaning, leave `alt=\"\"` empty (not missing!) so screen readers skip announcing the filename."
+            "**In simple words:** Every `<img>` needs an `alt` description—think of it as a spoken caption for someone listening with a screen reader, or a backup label shown on screen if slow Wi-Fi prevents the picture from loading.",
+            "**How it works:** `<img src=\"...\" alt=\"Snowy peak\" />` is a self-closing tag (it needs no `</img>` end tag). When a picture needs a visible caption underneath it, wrap both the `<img>` and a `<figcaption>` inside a `<figure>` container so the browser knows they belong together.",
+            "**Tip:** If an image is purely decorative (like a tiny swirl border) and adds no information, write an empty `alt=\"\"` instead of leaving `alt` out—that tells screen readers to skip it quietly."
           ],
           "legend": [
             {
@@ -346,7 +380,13 @@
                 "subtext": "Caption: Alpine dawn",
                 "badge": "<figure>",
                 "provenanceId": "fig",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "image",
+                  "src": "/assets/images/mountain-hero.svg",
+                  "alt": "Snowy alpine peak at sunrise",
+                  "caption": "Alpine dawn (<figure> + <figcaption>)"
+                }
               }
             ]
           },
@@ -406,9 +446,9 @@
           "title": "Make regions inside an image clickable with <map> and <area>",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** An **image map** turns different regions inside a single picture (like a room photo or country map) into separate clickable links!",
-            "**Small details:** Give the `<img>` `usemap=\"#desk\"`, create a matching `<map name=\"desk\">`, and place `<area shape=\"rect\" coords=\"0,0,80,80\" href=\"#laptop\" alt=\"Laptop\">` children inside for rectangles, `circle`, or `poly` shapes.",
-            "**Beginner tip:** Every clickable `<area>` must have an `alt` attribute describing where that hotspot takes the user."
+            "**In simple words:** Imagine a photo of a desk where clicking the laptop opens one link and clicking the coffee mug opens another. An **image map** lets you draw invisible clickable zones on top of a single picture!",
+            "**How it works:** Connect the `<img>` to a `<map>` by giving the image `usemap=\"#desk\"` and the map a matching `name=\"desk\"`. Inside `<map>`, add `<area>` tags with a `shape` (`rect`, `circle`, or `poly`), `coords` (pixel positions), an `href` destination, and an `alt` label.",
+            "**Tip:** Always include an `alt` attribute on every `<area>` tag so keyboard and screen reader users know what each clickable zone leads to."
           ],
           "legend": [
             {
@@ -483,7 +523,25 @@
                 "subtext": "Hotspot [0,0,80,80] → #laptop",
                 "badge": "<map>",
                 "provenanceId": "map",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "image",
+                  "src": "/assets/images/desk-map.svg",
+                  "alt": "Interactive desk map",
+                  "caption": "Clickable <area> hotspots on desk-map.svg",
+                  "hotspots": [
+                    {
+                      "label": "Laptop",
+                      "leftPct": 24,
+                      "topPct": 48
+                    },
+                    {
+                      "label": "Coffee",
+                      "leftPct": 82,
+                      "topPct": 46
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -533,13 +591,13 @@
         }
       ],
       "practice": {
-        "instructions": "Edit the caption, alt text, and test the clickable hotspot areas on the desk map.",
+        "instructions": "The starter code in `index.html` already renders a desk illustration inside `<figure>` with a `<figcaption>` caption and a `<map name=\"deskmap\">` containing two clickable `<area>` hotspots (one rectangle for the laptop and one circle for the coffee). Try editing the caption, tweaking the hotspot coordinates, and rounding the image corners.",
         "starterHtml": "<figure>\n  <img src=\"/assets/images/desk-map.svg\" alt=\"Desk with laptop and coffee hotspots\" usemap=\"#deskmap\" width=\"240\" height=\"120\" />\n  <figcaption>Click the laptop (left) or coffee (right)</figcaption>\n</figure>\n<map name=\"deskmap\">\n  <area shape=\"rect\" coords=\"10,20,105,110\" href=\"#laptop\" alt=\"Laptop hotspot\" />\n  <area shape=\"circle\" coords=\"200,56,22\" href=\"#coffee\" alt=\"Coffee hotspot\" />\n</map>",
         "starterCss": "figure { margin: 0; border: 1.5px solid #1f1d1a; padding: 10px; border-radius: 10px; display: inline-block; }\nfigcaption { font-size: 12px; color: #47443e; margin-top: 6px; }",
         "exercises": [
-          "Edit <figcaption> and the image alt text cleanly.",
-          "Hover or inspect the clickable <area> coordinates inside <map>.",
-          "Try adding a border-radius to img inside styles.css."
+          "[HTML] In `index.html`, change the text inside `<figcaption>` and update the `alt` attribute on `<img>` to see the new caption appear right below the framed picture.",
+          "[HTML] Inside `<map name=\"deskmap\">`, edit the `href` or `alt` of an `<area>` tag (or add a new `<area shape=\"rect\" ...>`), then hover over the left and right sides of the image in the preview to feel the clickable zones.",
+          "[CSS] In `styles.css`, add `img { border-radius: 8px; display: block; }` to round the image corners and remove any tiny gap beneath the photo."
         ]
       },
       "cheatsheet": [
@@ -564,8 +622,8 @@
       ],
       "challenge": {
         "title": "Build a photo gallery",
-        "prompt": "Inside .gallery, create at least 2 <figure> cards (each with <img alt=\"...\"> and <figcaption>) and include a <map name=\"...\"> with an <area>.",
-        "hint": "Add two <figure> blocks inside .gallery, link one <img> via usemap=\"#gal\", and define <map name=\"gal\"><area shape=\"rect\" coords=\"0,0,50,50\" href=\"#item\" alt=\"Hotspot\"></map>.",
+        "prompt": "In `index.html`, build a 2-card photo gallery inside `.gallery`: make sure there are at least 2 `<figure>` elements (each containing an `<img>` with non-empty `alt` text and a `<figcaption>`), and add a `<map name=\"...\">` with a clickable `<area>` that has `alt` text.",
+        "hint": "In `index.html`, add `alt=\"...\"` and `<figcaption>...</figcaption>` to the first `<figure>`, add a second `<figure>` with `<img src=\"/assets/images/nature-card.svg\" alt=\"...\" />` and `<figcaption>`, add `usemap=\"#gal\"` to one `<img>`, and add `<map name=\"gal\"><area shape=\"rect\" coords=\"0,0,140,80\" href=\"#photo1\" alt=\"Photo 1\" /></map>`.",
         "starterHtml": "<div class=\"gallery\">\n  <figure>\n    <img src=\"/assets/images/mountain-hero.svg\" width=\"140\" height=\"80\" />\n  </figure>\n</div>",
         "starterCss": ".gallery { display: flex; gap: 10px; }\nfigure { margin: 0; border: 1px solid #1f1d1a; padding: 8px; border-radius: 8px; }",
         "solutionHtml": "<div class=\"gallery\">\n  <figure>\n    <img src=\"/assets/images/mountain-hero.svg\" alt=\"Sunrise over mountain peaks\" width=\"140\" height=\"80\" usemap=\"#gal\" />\n    <figcaption>Mountain Dawn</figcaption>\n  </figure>\n  <figure>\n    <img src=\"/assets/images/nature-card.svg\" alt=\"Abstract coastal hills\" width=\"140\" height=\"80\" />\n    <figcaption>Coastal Hills</figcaption>\n  </figure>\n</div>\n<map name=\"gal\">\n  <area shape=\"rect\" coords=\"0,0,140,80\" href=\"#photo1\" alt=\"Open Photo 1\" />\n</map>",
@@ -573,28 +631,28 @@
         "checks": [
           {
             "id": "chk-figs",
-            "label": "Has at least 2 <figure> cards",
+            "label": "[HTML] Add at least 2 <figure> cards inside .gallery in index.html",
             "type": "selector",
             "selector": ".gallery figure",
             "minCount": 2
           },
           {
             "id": "chk-alt",
-            "label": "<img> includes non-empty alt text",
+            "label": "[HTML] Give the <img> inside .gallery figure a non-empty alt=\"...\" attribute",
             "type": "attribute",
             "selector": ".gallery figure img",
             "attr": "alt"
           },
           {
             "id": "chk-caps",
-            "label": "Has at least 2 <figcaption> captions",
+            "label": "[HTML] Add at least 2 <figcaption> captions inside .gallery figure in index.html",
             "type": "selector",
             "selector": ".gallery figure figcaption",
             "minCount": 2
           },
           {
             "id": "chk-map",
-            "label": "Includes <map> with clickable <area>",
+            "label": "[HTML] Add a <map> containing an <area> with an alt=\"...\" attribute",
             "type": "selector",
             "selector": "map area[alt]"
           }
@@ -608,7 +666,7 @@
       "chapterNumber": "06",
       "chapterTitle": "Lists, Media and Tables",
       "title": "Audio, video & embed",
-      "summary": "Add native browser video and audio players with multiple <source> file formats, <track> subtitles, and <embed> for external widgets or documents.",
+      "summary": "Add built-in `<video>` and `<audio>` players with multiple `<source>` file options, `<track>` captions, and `<embed>` for external files or graphics.",
       "keywords": [
         "video",
         "audio",
@@ -623,9 +681,9 @@
           "title": "Add controls, <source> formats, and <track> subtitles",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** `<video>` and `<audio>` add built-in play, pause, and volume bars straight inside HTML without third-party plugins.",
-            "**Small details:** Always include the `controls` attribute (otherwise users see a frozen silent box with no Play button!). Nest `<source>` elements so browsers pick the first video format they understand, and add `<track kind=\"captions\">` for subtitles.",
-            "**Beginner tip:** Add `muted` alongside `autoplay` if you ever want a background video to auto-start—browsers block loud autoplaying videos."
+            "**In simple words:** `<video>` and `<audio>` give your page built-in play, pause, timeline, and volume buttons—no extra plug-ins or custom JavaScript needed.",
+            "**How it works:** Always put the `controls` attribute on `<video>` and `<audio>`, or visitors will only see a still picture with no play button. Inside, list `<source>` tags for different file formats so the browser picks the first one it can play, and add `<track kind=\"captions\">` for readable subtitles.",
+            "**Tip:** Browsers block videos from auto-playing with sound because it surprises visitors—if you ever use `autoplay`, pair it with `muted` so it is allowed to start quietly."
           ],
           "legend": [
             {
@@ -709,7 +767,12 @@
                 "subtext": "CC Captions enabled",
                 "badge": "<video>",
                 "provenanceId": "vid",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "media",
+                  "mediaType": "video",
+                  "title": "Course Intro Video"
+                }
               },
               {
                 "id": "b2",
@@ -717,7 +780,12 @@
                 "text": "♪ Audio Track",
                 "badge": "<audio>",
                 "provenanceId": "src",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "media",
+                  "mediaType": "audio",
+                  "title": "Podcast Track (0:18 / 2:10)"
+                }
               }
             ]
           },
@@ -778,9 +846,9 @@
           "title": "Embed external documents or interactive widgets with <embed>",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** `<embed>` drops an external resource—like an interactive SVG graphic, widget, or PDF viewer—directly inside your web page.",
-            "**Small details:** `<embed type=\"image/svg+xml\" src=\"chart.svg\" width=\"240\" height=\"120\" />` is a void tag requiring `type`, `src`, and clear dimensions.",
-            "**Beginner tip:** Prefer native `<video>`, `<audio>`, `<img>`, or `<iframe>` first when possible, and keep `<embed>` for external MIME plug-ins and embeds."
+            "**In simple words:** `<embed>` works like a built-in display frame that drops an outside file—such as a vector chart (`.svg`) or a PDF document—straight onto your web page.",
+            "**How it works:** `<embed>` is a self-closing tag that needs `src` (where the file lives), `type` (the file format label, such as `image/svg+xml` or `application/pdf`), plus `width` and `height` so the browser knows how much space to reserve.",
+            "**Tip:** Reach for `<video>`, `<audio>`, `<img>`, or `<iframe>` first for everyday media, and save `<embed>` for standalone external documents or special file types."
           ],
           "legend": [
             {
@@ -835,7 +903,13 @@
                 "text": "Embedded Chart / PDF",
                 "badge": "<embed>",
                 "provenanceId": "emb",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "media",
+                  "mediaType": "embed",
+                  "title": "Embedded Vector Widget",
+                  "subtitle": "<embed src=\"chart.svg\" width=\"240\" height=\"120\">"
+                }
               }
             ]
           },
@@ -867,13 +941,13 @@
         }
       ],
       "practice": {
-        "instructions": "Inspect <video>, <audio>, and <embed> in the live preview.",
+        "instructions": "The starter code in `index.html` already renders a `<video controls>` player with a `<source>` and `<track>`, an `<audio controls>` player, and an `<embed>` displaying an inline SVG badge, stacked cleanly with Flexbox in `styles.css`. Try customizing the player attributes and dimensions.",
         "starterHtml": "<section>\n  <video controls width=\"240\">\n    <source src=\"demo.mp4\" type=\"video/mp4\" />\n    <track kind=\"captions\" srclang=\"en\" label=\"English\" src=\"subs.vtt\" />\n  </video>\n  <audio controls>\n    <source src=\"podcast.mp3\" type=\"audio/mpeg\" />\n  </audio>\n  <embed type=\"image/svg+xml\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'%3E%3Crect width='160' height='48' fill='%23d7eeea'/%3E%3Ctext x='22' y='28' font-family='sans-serif' font-size='13'%3EEmbedded SVG%3C/text%3E%3C/svg%3E\" width=\"160\" height=\"48\" />\n</section>",
         "starterCss": "section { display: flex; flex-direction: column; gap: 10px; }",
         "exercises": [
-          "Verify controls appears on both <video> and <audio>.",
-          "Try adding a second <source> fallback format inside <video>.",
-          "Adjust width and height on the <embed> block."
+          "[HTML] In `index.html`, remove `controls` briefly from `<audio controls>` and then put it back—watch the entire audio bar vanish from the preview without `controls` and reappear when restored.",
+          "[HTML] Inside `<video>`, add a second `<source src=\"demo.webm\" type=\"video/webm\" />` line so browsers that prefer WebM have a fallback option without changing the player layout.",
+          "[HTML] On the `<embed>` tag, change `width=\"160\"` to `width=\"220\"` and `height=\"48\"` to `height=\"64\"` to watch the embedded graphic box grow taller and wider in the preview."
         ]
       },
       "cheatsheet": [
@@ -904,8 +978,8 @@
       ],
       "challenge": {
         "title": "Make a media player page",
-        "prompt": "Create a <video controls> with a <source> and a <track kind=\"captions\">, an <audio controls> with a <source>, and an <embed> element with src and type.",
-        "hint": "Add <video controls><source ...><track kind=\"captions\" ...></video>, <audio controls><source ...></audio>, and <embed type=\"image/svg+xml\" src=\"...\">.",
+        "prompt": "In `index.html`, turn the starter `<video>` into a working media page: add `controls`, a `<source>`, and a `<track kind=\"captions\">` inside `<video>`, then add an `<audio controls>` player with a `<source>` and an `<embed>` with both `src` and `type` attributes.",
+        "hint": "In `index.html`, add `controls` to `<video>` and nest `<source src=\"intro.mp4\" type=\"video/mp4\" />` and `<track kind=\"captions\" srclang=\"en\" src=\"intro.vtt\" />` inside it, then add `<audio controls><source src=\"audio.mp3\" type=\"audio/mpeg\" /></audio>` and `<embed type=\"image/svg+xml\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3C/svg%3E\" />`.",
         "starterHtml": "<main>\n  <h2>Media Player</h2>\n  <video width=\"240\"></video>\n</main>",
         "starterCss": "main { display: flex; flex-direction: column; gap: 10px; }",
         "solutionHtml": "<main>\n  <h2>Media Player</h2>\n  <video controls width=\"240\">\n    <source src=\"intro.mp4\" type=\"video/mp4\" />\n    <track kind=\"captions\" srclang=\"en\" src=\"intro.vtt\" />\n  </video>\n  <audio controls>\n    <source src=\"audio.mp3\" type=\"audio/mpeg\" />\n  </audio>\n  <embed type=\"image/svg+xml\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Crect width='120' height='40' fill='%23fde6dd'/%3E%3C/svg%3E\" width=\"120\" height=\"40\" />\n</main>",
@@ -913,31 +987,31 @@
         "checks": [
           {
             "id": "chk-vid",
-            "label": "<video> has controls attribute",
+            "label": "[HTML] Add the controls attribute to <video> in index.html",
             "type": "selector",
             "selector": "video[controls]"
           },
           {
             "id": "chk-vsrc",
-            "label": "<video> contains a <source>",
+            "label": "[HTML] Add a <source> element inside <video> in index.html",
             "type": "selector",
             "selector": "video source"
           },
           {
             "id": "chk-trk",
-            "label": "<video> contains a <track kind=\"captions\">",
+            "label": "[HTML] Add a <track kind=\"captions\"> inside <video> in index.html",
             "type": "selector",
             "selector": "video track[kind='captions']"
           },
           {
             "id": "chk-aud",
-            "label": "<audio controls> contains a <source>",
+            "label": "[HTML] Add an <audio controls> containing a <source> in index.html",
             "type": "selector",
             "selector": "audio[controls] source"
           },
           {
             "id": "chk-emb",
-            "label": "Includes an <embed src type> element",
+            "label": "[HTML] Add an <embed> with both src and type attributes in index.html",
             "type": "selector",
             "selector": "embed[src][type]"
           }
@@ -951,7 +1025,7 @@
       "chapterNumber": "06",
       "chapterTitle": "Lists, Media and Tables",
       "title": "Tables & colgroup",
-      "summary": "Structure clear data tables with <caption> titles, <thead> headers, <tbody> rows, <tfoot> totals, and column-wide styling via <colgroup> and <col>.",
+      "summary": "Organize spreadsheet-style data using `<table>`, a `<caption>` title, `<thead>` headers, `<tbody>` rows, `<tfoot>` summaries, and column-wide styling with `<colgroup>` and `<col>`.",
       "keywords": [
         "table",
         "caption",
@@ -970,9 +1044,9 @@
           "title": "Separate header rows (<thead>) from data rows (<tbody>)",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Good tables act like tidy spreadsheets: a title on top (`<caption>`), column names (`<thead>`), main rows (`<tbody>`), and a bottom totals row (`<tfoot>`).",
-            "**Small details:** Inside rows (`<tr>`), use bold semantic `<th>` tags for headers and `<td>` for normal data cells. Grouping them into `<thead>`, `<tbody>`, and `<tfoot>` lets browsers repeat headers when printing multi-page tables.",
-            "**Beginner tip:** Use `<table>` strictly for rows and columns of real data—never use tables to lay out a whole page (use Flexbox or CSS Grid for layout!)."
+            "**In simple words:** Think of an HTML `<table>` like a clean spreadsheet: `<caption>` is the title across the top, `<thead>` holds the column labels, `<tbody>` holds the main rows of data, and `<tfoot>` holds the summary or total row at the bottom.",
+            "**How it works:** Build each horizontal row with `<tr>` (table row). Inside `<tr>`, use `<th>` (table header) for column names—which browsers make bold by default—and `<td>` (table data) for normal cells. Grouping rows into `<thead>`, `<tbody>`, and `<tfoot>` also helps screen readers announce column names as users move through cells.",
+            "**Tip:** Only use `<table>` for real rows-and-columns data like schedules or price lists—never use tables to position cards or sidebars on a page (CSS Flexbox and Grid are built for layout)."
           ],
           "legend": [
             {
@@ -1064,7 +1138,45 @@
                 "text": "Schedule: Mon → HTML",
                 "badge": "<table>",
                 "provenanceId": "thead",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "table",
+                  "caption": "Schedule",
+                  "headers": [
+                    {
+                      "text": "Day"
+                    },
+                    {
+                      "text": "Class"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "text": "Mon"
+                        },
+                        {
+                          "text": "HTML"
+                        }
+                      ]
+                    },
+                    {
+                      "cells": [
+                        {
+                          "text": "Tue"
+                        },
+                        {
+                          "text": "CSS"
+                        }
+                      ]
+                    }
+                  ],
+                  "footer": [
+                    "Total",
+                    "2 hrs"
+                  ]
+                }
               }
             ]
           },
@@ -1129,9 +1241,9 @@
           "title": "Style entire table columns cleanly with <colgroup> and <col>",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** Instead of repeating `class=\"col-hl\"` on 20 separate `<td>` cells down a column, `<colgroup>` lets you style the whole column in one single place!",
-            "**Small details:** Place `<colgroup>` right after `<caption>` and add one `<col />` for each column in order from left to right. Giving the second `<col class=\"col-hl\" />` tints the entire second column at once.",
-            "**Beginner tip:** `<col>` supports `background`, `width`, `border`, and `visibility` cleanly across all rows in that column."
+            "**In simple words:** If you want to tint an entire vertical column in a 20-row table, adding `class=\"col-hl\"` to 20 separate `<td>` cells is tedious. `<colgroup>` lets you paint a whole column from top to bottom in one line!",
+            "**How it works:** Place `<colgroup>` right after `<caption>` inside `<table>`, and add one `<col />` tag per column from left to right. Putting `class=\"col-hl\"` on the second `<col />` applies its `background-color` down the entire second column.",
+            "**Tip:** `<col>` is meant for column-level styles like `background`, `width`, `border`, and `visibility`—text properties like `color` still belong on `<th>` and `<td>`."
           ],
           "legend": [
             {
@@ -1213,7 +1325,45 @@
                 "text": "Col 1 (plain) | Col 2 (tinted)",
                 "badge": "<colgroup>",
                 "provenanceId": "colg",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "table",
+                  "caption": "Schedule (<colgroup>)",
+                  "colClasses": [
+                    "",
+                    "mb-col-hl"
+                  ],
+                  "headers": [
+                    {
+                      "text": "Day"
+                    },
+                    {
+                      "text": "Class (col 2 tinted)"
+                    }
+                  ],
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "text": "Mon"
+                        },
+                        {
+                          "text": "HTML"
+                        }
+                      ]
+                    },
+                    {
+                      "cells": [
+                        {
+                          "text": "Tue"
+                        },
+                        {
+                          "text": "CSS"
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -1259,13 +1409,13 @@
         }
       ],
       "practice": {
-        "instructions": "Change which <col> inside <colgroup> has class=\"col-hl\" to highlight a different column.",
+        "instructions": "The starter code in `index.html` already renders a Class Timetable table with a `<caption>`, `<colgroup>`, `<thead>`, `<tbody>`, and `<tfoot>`, with the second column highlighted in soft teal by `.col-hl` in `styles.css`. Try shifting the column highlight, adding a row, and updating the total.",
         "starterHtml": "<table>\n  <caption>Class Timetable</caption>\n  <colgroup>\n    <col />\n    <col class=\"col-hl\" />\n  </colgroup>\n  <thead><tr><th>Day</th><th>Topic</th></tr></thead>\n  <tbody>\n    <tr><td>Mon</td><td>HTML</td></tr>\n    <tr><td>Tue</td><td>CSS</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td>Total</td><td>2 sessions</td></tr>\n  </tfoot>\n</table>",
         "starterCss": "table { border-collapse: collapse; width: 100%; }\nth, td { border: 1px solid #d6d0c3; padding: 6px 10px; text-align: left; }\n.col-hl { background: #d7eeea; }",
         "exercises": [
-          "Move class=\"col-hl\" to the first <col /> to tint column 1 instead.",
-          "Add a new <tr> row inside <tbody> with matching <td> cells.",
-          "Update the summary numbers inside <tfoot>."
+          "[HTML] In `index.html`, move `class=\"col-hl\"` from the second `<col />` to the first `<col />` inside `<colgroup>` to watch the teal highlight jump from the Topic column to the Day column in the preview.",
+          "[HTML] Add a third row `<tr><td>Wed</td><td>Layout</td></tr>` inside `<tbody>` and update `2 sessions` to `3 sessions` inside `<tfoot>` to see the new row and updated footer appear cleanly.",
+          "[CSS] In `styles.css`, change `.col-hl { background: #d7eeea; }` to `#fde6dd` to tint the highlighted column warm coral instead of teal."
         ]
       },
       "cheatsheet": [
@@ -1296,8 +1446,8 @@
       ],
       "challenge": {
         "title": "Build a class timetable",
-        "prompt": "Build a <table> with a <caption>, a <colgroup> containing at least 2 <col> elements, a <thead> with 2 <th> cells, and a <tbody> with 2 <tr> data rows.",
-        "hint": "Place <colgroup><col /><col class=\"hl\" /></colgroup> right after <caption>, then <thead> and <tbody>.",
+        "prompt": "In `index.html`, turn the starter table into a full timetable: add a `<caption>`, a `<colgroup>` with at least 2 `<col>` tags, a `<thead>` row with at least 2 `<th>` headings, and a `<tbody>` with at least 2 `<tr>` rows.",
+        "hint": "Inside `<table>` in `index.html`, put `<caption>Class Timetable</caption>` first, then `<colgroup><col /><col class=\"hl\" /></colgroup>`, then `<thead><tr><th>Day</th><th>Subject</th></tr></thead>`, and `<tbody>` with two `<tr><td>...</td><td>...</td></tr>` rows.",
         "starterHtml": "<table>\n  <tr><td>Monday</td><td>Math</td></tr>\n</table>",
         "starterCss": "table { border-collapse: collapse; width: 100%; }\nth, td { border: 1px solid #1f1d1a; padding: 6px 8px; }\n.hl { background: #d7eeea; }",
         "solutionHtml": "<table>\n  <caption>Class Timetable</caption>\n  <colgroup>\n    <col />\n    <col class=\"hl\" />\n  </colgroup>\n  <thead>\n    <tr><th>Day</th><th>Subject</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Mon</td><td>HTML</td></tr>\n    <tr><td>Tue</td><td>CSS</td></tr>\n  </tbody>\n</table>",
@@ -1305,27 +1455,27 @@
         "checks": [
           {
             "id": "chk-cap",
-            "label": "Includes a <caption> inside <table>",
+            "label": "[HTML] Add a <caption> directly inside <table> in index.html",
             "type": "selector",
             "selector": "table > caption"
           },
           {
             "id": "chk-colg",
-            "label": "Includes <colgroup> with at least 2 <col>",
+            "label": "[HTML] Add a <colgroup> with at least 2 <col> elements inside <table>",
             "type": "selector",
             "selector": "table colgroup col",
             "minCount": 2
           },
           {
             "id": "chk-th",
-            "label": "<thead> has at least 2 <th> headings",
+            "label": "[HTML] Add a <thead> with at least 2 <th> heading cells inside <table>",
             "type": "selector",
             "selector": "table thead th",
             "minCount": 2
           },
           {
             "id": "chk-rows",
-            "label": "<tbody> has at least 2 <tr> rows",
+            "label": "[HTML] Add a <tbody> with at least 2 <tr> rows inside <table>",
             "type": "selector",
             "selector": "table tbody tr",
             "minCount": 2

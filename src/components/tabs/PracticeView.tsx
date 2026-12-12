@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { LessonDefinition } from '../../data/types';
 import { downloadStandaloneHtml } from '../../state/progressFile';
 import type { LessonDraftEntry } from '../../state/storage';
+import { extractFilePrefix, renderFormattedText } from '../../utils/formatBeginnerText';
 import { buildSandboxDocument } from '../../utils/sandboxPreview';
 import {
   PreviewViewportBar,
@@ -71,14 +72,34 @@ export function PracticeView({ lesson, draft, onSaveDraft }: PracticeViewProps) 
               {lesson.chapterNumber}. {lesson.chapterTitle} · PRACTICE
             </span>
             <h2 className="tab-heading">{lesson.title}</h2>
-            <p className="tab-sub">{lesson.practice.instructions}</p>
+            <p className="tab-sub">{renderFormattedText(lesson.practice.instructions)}</p>
           </div>
+        </div>
+
+        <div className="beginner-guide-strip">
+          <strong>How to practice:</strong> Pick any task below, edit{' '}
+          <button
+            type="button"
+            className="inline-file-jump is-html"
+            onClick={() => setEditorTab('html')}
+          >
+            index.html
+          </button>{' '}
+          or{' '}
+          <button
+            type="button"
+            className="inline-file-jump is-css"
+            onClick={() => setEditorTab('css')}
+          >
+            styles.css
+          </button>
+          , and watch your changes update live on the right!
         </div>
 
         {exercises.length > 0 && (
           <div className="practice-exercises-box" aria-label="Practice exercises">
             <div className="practice-exercises-head">
-              <span className="practice-exercises-title">Try these exercises:</span>
+              <span className="practice-exercises-title">Try these steps:</span>
               <span className="practice-exercises-count">
                 {checkedTasks.length}/{exercises.length} tried
               </span>
@@ -86,6 +107,7 @@ export function PracticeView({ lesson, draft, onSaveDraft }: PracticeViewProps) 
             <ul className="practice-exercises-list">
               {exercises.map((task, idx) => {
                 const isDone = checkedTasks.includes(idx);
+                const { fileTag, cleanText } = extractFilePrefix(task);
                 return (
                   <li key={idx}>
                     <label className={`practice-ex-item ${isDone ? 'is-done' : ''}`}>
@@ -94,7 +116,21 @@ export function PracticeView({ lesson, draft, onSaveDraft }: PracticeViewProps) 
                         checked={isDone}
                         onChange={() => toggleExercise(idx)}
                       />
-                      <span>{task}</span>
+                      {fileTag && (
+                        <button
+                          type="button"
+                          className={`ex-file-pill ${fileTag === 'HTML' ? 'is-html' : 'is-css'}`}
+                          title={`Open ${fileTag === 'HTML' ? 'index.html' : 'styles.css'}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setEditorTab(fileTag === 'HTML' ? 'html' : 'css');
+                          }}
+                        >
+                          {fileTag}
+                        </button>
+                      )}
+                      <span className="practice-ex-text">{renderFormattedText(cleanText)}</span>
                     </label>
                   </li>
                 );

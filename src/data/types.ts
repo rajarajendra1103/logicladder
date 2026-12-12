@@ -138,6 +138,103 @@ export type EngineDiagram =
 
 /* ---------- Zone 3: Mock Browser Preview ---------- */
 
+export type PreviewWidget =
+  | {
+      kind: 'table';
+      caption?: string;
+      colClasses?: string[];
+      headers?: Array<{ text: string; colSpan?: number; scope?: string }>;
+      rows: Array<{
+        cells: Array<{
+          text: string;
+          colSpan?: number;
+          rowSpan?: number;
+          isHeader?: boolean;
+        }>;
+      }>;
+      footer?: string[];
+    }
+  | {
+      kind: 'image';
+      src: string;
+      alt: string;
+      caption?: string;
+      imgStyle?: Record<string, string | number>;
+      hotspots?: Array<{ label: string; leftPct: number; topPct: number }>;
+    }
+  | {
+      kind: 'rich';
+      html: string;
+    }
+  | {
+      kind: 'list';
+      listType: 'ul' | 'ol' | 'dl';
+      items: Array<{ term?: string; text: string }>;
+    }
+  | {
+      kind: 'media';
+      mediaType: 'video' | 'audio' | 'embed';
+      title: string;
+      subtitle?: string;
+    }
+  | {
+      kind: 'form';
+      controls: Array<{
+        controlType:
+          | 'input'
+          | 'select'
+          | 'radio'
+          | 'checkbox'
+          | 'textarea'
+          | 'fieldset'
+          | 'progress'
+          | 'meter'
+          | 'output'
+          | 'button';
+        label?: string;
+        value?: string;
+        options?: string[];
+        checked?: boolean;
+        variant?: 'primary' | 'secondary';
+      }>;
+    }
+  | {
+      kind: 'details';
+      summary: string;
+      body: string;
+      open?: boolean;
+      dialogText?: string;
+    }
+  | {
+      kind: 'graphics';
+      showSvg?: boolean;
+      showPicture?: boolean;
+      showCanvas?: boolean;
+      showIframe?: boolean;
+    }
+  | {
+      kind: 'effect';
+      effectType: 'spinner' | 'glass' | 'hexagon' | 'gradText' | 'flip3d' | 'maskFade';
+      label?: string;
+    }
+  | {
+      kind: 'webpage';
+      brand: string;
+      navLinks?: string[];
+      heroTitle?: string;
+      heroSubtitle?: string;
+      mainTitle?: string;
+      mainBody?: string;
+      asideTitle?: string;
+      asideBody?: string;
+      footerText?: string;
+      headerProv?: string;
+      heroProv?: string;
+      mainProv?: string;
+      asideProv?: string;
+      footerProv?: string;
+    };
+
 export interface PreviewNode {
   id: string;
   tag: string;
@@ -147,6 +244,7 @@ export interface PreviewNode {
   tone?: EntityTone | 'neutral';
   style?: Record<string, string | number>;
   badge?: string;
+  widget?: PreviewWidget;
   children?: PreviewNode[];
 }
 

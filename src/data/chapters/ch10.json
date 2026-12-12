@@ -2,7 +2,7 @@
   "id": "ch-10",
   "number": "10",
   "title": "Colours and Typography",
-  "description": "Style readable typography, HSL colors, opacity, alignment, and hero backgrounds.",
+  "description": "Pick readable HSL colors, pair crisp fonts and line spacing, style poster headings, and layer images and gradients behind hero banners.",
   "lessons": [
     {
       "id": "css-10-colours",
@@ -11,7 +11,7 @@
       "chapterNumber": "10",
       "chapterTitle": "Colours and Typography",
       "title": "Colours",
-      "summary": "Pick clean foreground and background colors easily using hsl() (hue, saturation, lightness) and control transparency with opacity.",
+      "summary": "Set text `color`, `background-color`, human-friendly `hsl()` color recipes, and subtle `opacity` while keeping text dark and easy to read.",
       "keywords": [
         "color",
         "background-color",
@@ -25,9 +25,9 @@
           "title": "Combine HSL colors with crisp foreground contrast",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** `hsl()` stands for **Hue, Saturation, Lightness**—a super human-friendly color system where picking lighter or darker matching shades takes 1 number tweak.",
-            "**Small details:** Hue (`0–360`) picks the color wheel angle (`173` = teal); Saturation (`0%–100%`) picks richness; Lightness (`0%–100%`) shifts from black to pastel white. Keeping hue locked while changing lightness guarantees harmonious backgrounds and text!",
-            "**Beginner tip:** Always keep high contrast between `background-color` and `color` (light background `90%` + dark text `24%`) so text stays crisp and easy to read."
+            "**In simple words:** **HSL** lets you pick colors the way humans actually think: **H**ue (color wheel 0–360°), **S**aturation (how vivid `0%–100%`), and **L**ightness (`0%` black to `100%` white)!",
+            "**How it works:** Pair a soft light background like `hsl(14, 80%, 93%)` with rich dark text (`hsl(14, 65%, 28%)`) using the exact same hue so the whole card matches effortlessly. Use `opacity: 0.75` for quieter subtitles.",
+            "**Watch out:** Keep plenty of brightness contrast between text and background—pale gray text on white strains readers' eyes!"
           ],
           "legend": [
             {
@@ -174,13 +174,13 @@
         }
       ],
       "practice": {
-        "instructions": "Adjust hue (0-360), lightness, and opacity on .card.",
+        "instructions": "The starter `.card` uses matching warm coral HSL tones for background and text. Tweak the HSL hue, lightness, and `.bio` opacity in `styles.css`!",
         "starterHtml": "<div class=\"card\">\n  <h3>Alex Chen</h3>\n  <p class=\"bio\">UI Engineer</p>\n</div>",
         "starterCss": ".card {\n  background-color: hsl(14, 80%, 93%);\n  color: hsl(14, 65%, 28%);\n  padding: 16px;\n  border-radius: 12px;\n}\n.bio { opacity: 0.8; }",
         "exercises": [
-          "Adjust the first hsl() hue number (0–360) to pick blue (210) or coral (15).",
-          "Lower lightness on background and raise lightness on color for dark cards.",
-          "Test opacity: 0.75 on a badge."
+          "[CSS] Change the first number (`14`) in both `hsl(...)` colors in `styles.css` to `175` (teal) or `220` (blue) so the whole card shifts theme together.",
+          "[CSS] Add `opacity: 0.75;` on `.bio` to soften the subtitle cleanly.",
+          "[CSS] Lower text lightness from `28%` to `20%` and check contrast readability in the preview."
         ]
       },
       "cheatsheet": [
@@ -211,8 +211,8 @@
       ],
       "challenge": {
         "title": "Theme a profile card",
-        "prompt": "Style .profile with an HSL background-color, a dark readable color, and give .subtitle opacity: 0.75.",
-        "hint": "Use background-color: hsl(173, 45%, 90%); color: hsl(173, 55%, 22%); on .profile and opacity: 0.75; on .subtitle.",
+        "prompt": "Theme `.profile` in `styles.css`: give `.profile` an `hsl(...)` `background-color`, set a dark readable text `color`, and give `.subtitle` `opacity: 0.75;`.",
+        "hint": "Inside `.profile`, set `background-color: hsl(175, 55%, 92%); color: #1f1d1a;`, and set `.subtitle { opacity: 0.75; }`.",
         "starterHtml": "<div class=\"profile\">\n  <h2>Samira</h2>\n  <p class=\"subtitle\">Product Designer</p>\n</div>",
         "starterCss": ".profile { padding: 14px; border-radius: 10px; }",
         "solutionHtml": "<div class=\"profile\">\n  <h2>Samira</h2>\n  <p class=\"subtitle\">Product Designer</p>\n</div>",
@@ -220,13 +220,13 @@
         "checks": [
           {
             "id": "chk-bg",
-            "label": ".profile sets an HSL background-color",
+            "label": "[CSS] Give `.profile` an `hsl(...)` `background-color` in `styles.css`",
             "type": "cssText",
             "pattern": "background-color:\\s*hsl\\("
           },
           {
             "id": "chk-col",
-            "label": ".profile sets custom text color",
+            "label": "[CSS] Set a dark readable text `color` on `.profile`",
             "type": "computed",
             "selector": ".profile",
             "property": "color",
@@ -234,7 +234,7 @@
           },
           {
             "id": "chk-op",
-            "label": ".subtitle has opacity: 0.75",
+            "label": "[CSS] Give `.subtitle` `opacity: 0.75` in `styles.css`",
             "type": "computed",
             "selector": ".subtitle",
             "property": "opacity",
@@ -250,7 +250,7 @@
       "chapterNumber": "10",
       "chapterTitle": "Colours and Typography",
       "title": "Fonts",
-      "summary": "Make articles comfortable to read by pairing clean font-family fallback stacks with 16px+ font-size, bold font-weight, and airy line-height.",
+      "summary": "Make articles pleasant to read by choosing `font-family` fallback stacks, comfortable `font-size`, bold `font-weight`, and airy `line-height`.",
       "keywords": [
         "font-family",
         "font-size",
@@ -263,9 +263,9 @@
           "title": "Pair comfortable font-size (16px+) with generous line-height (1.6)",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Great typography feels effortless to read—letters shouldn't feel squished together vertically or depend on one risky font installed on the user's computer.",
-            "**Small details:** `font-family: Georgia, serif` gives a fallback if the primary font fails; `font-size: 16px` gives comfortable body reading size; `line-height: 1.6` adds generous breathing room between wrapped lines.",
-            "**Beginner tip:** Always write `line-height` as a plain unitless number (`1.6`, NOT `1.6px`!) so it scales naturally if headings or text resize."
+            "**In simple words:** Great typography feels effortless to read: pick a clean `font-family` (with a backup like `Georgia, serif`), size paragraphs around `16px–18px`, and give `line-height: 1.6` so lines of text have vertical breathing room!",
+            "**How it works:** Write `line-height` as a plain multiplier like `1.6` (meaning 1.6× your font size) so if you enlarge the text later, spacing scales automatically.",
+            "**Tip:** Always list a fallback keyword at the end of `font-family` (such as `, serif` or `, sans-serif`) in case a custom font isn't installed!"
           ],
           "legend": [
             {
@@ -386,13 +386,13 @@
         }
       ],
       "practice": {
-        "instructions": "Adjust font-size and line-height on .article to test readability.",
+        "instructions": "The starter `.article` uses `Georgia, serif` with `16px` text and `1.6` line-height. Adjust the font sizes and spacing in `styles.css` to feel the difference!",
         "starterHtml": "<article class=\"article\">\n  <h1>Good Typography</h1>\n  <p>Generous line-height gives your reader's eyes room to track smoothly across every line.</p>\n</article>",
         "starterCss": ".article { font-family: Georgia, serif; max-width: 340px; }\n.article p { font-size: 16px; line-height: 1.6; }",
         "exercises": [
-          "Switch font-family between serif (Georgia, serif) and sans-serif stacks.",
-          "Adjust line-height from 1.2 to 1.7 and notice reading comfort.",
-          "Change font-weight between 400 and 700 on headings."
+          "[CSS] Change `line-height: 1.6;` on `.article p` to `1.1` then `1.7`—notice how cramped `1.1` feels compared to `1.7`.",
+          "[CSS] Increase `.article p` `font-size` from `16px` to `18px` for comfortable reading.",
+          "[CSS] Try switching `font-family` on `.article` from `Georgia, serif` to `system-ui, sans-serif`."
         ]
       },
       "cheatsheet": [
@@ -423,8 +423,8 @@
       ],
       "challenge": {
         "title": "Make an article readable",
-        "prompt": "Give .article a Georgia, serif font-family, give .article h1 font-weight: 700, and set .article p to font-size: 18px with line-height: 1.6 (28.8px).",
-        "hint": "Set font-family: Georgia, serif; on .article, font-weight: 700; on .article h1, and font-size: 18px; line-height: 1.6; on .article p.",
+        "prompt": "Style `.article` in `styles.css` for comfortable reading: set `font-family: Georgia, serif;`, give `.article h1` `font-weight: 700;`, and set `.article p` to `font-size: 18px;` and `line-height: 1.6;`.",
+        "hint": "Write `.article { font-family: Georgia, serif; }`, `.article h1 { font-weight: 700; }`, and `.article p { font-size: 18px; line-height: 1.6; }`.",
         "starterHtml": "<article class=\"article\">\n  <h1>Design Notes</h1>\n  <p>Typography shapes how effortless a page feels to read.</p>\n</article>",
         "starterCss": ".article { max-width: 340px; }\n.article p { font-size: 12px; line-height: 1; }",
         "solutionHtml": "<article class=\"article\">\n  <h1>Design Notes</h1>\n  <p>Typography shapes how effortless a page feels to read.</p>\n</article>",
@@ -432,7 +432,7 @@
         "checks": [
           {
             "id": "chk-ff",
-            "label": ".article sets Georgia font-family",
+            "label": "[CSS] Set `font-family: Georgia, serif` on `.article` in `styles.css`",
             "type": "computed",
             "selector": ".article",
             "property": "font-family",
@@ -440,7 +440,7 @@
           },
           {
             "id": "chk-fs",
-            "label": ".article p has font-size: 18px",
+            "label": "[CSS] Set `.article p` `font-size` to `18px`",
             "type": "computed",
             "selector": ".article p",
             "property": "font-size",
@@ -448,7 +448,7 @@
           },
           {
             "id": "chk-lh",
-            "label": ".article p has generous line-height (>= 26px)",
+            "label": "[CSS] Set `.article p` `line-height` to `1.6` (at least `26px` tall)",
             "type": "computed",
             "selector": ".article p",
             "property": "line-height",
@@ -464,7 +464,7 @@
       "chapterNumber": "10",
       "chapterTitle": "Colours and Typography",
       "title": "Text styling",
-      "summary": "Polish headings and paragraphs with text-align, uppercase text-transform, letter-spacing, word-spacing, text-indent, text-decoration, and ... ellipsis truncation.",
+      "summary": "Style bold headings and clean text using `text-align`, `text-transform`, `letter-spacing`, `text-decoration`, and `text-overflow: ellipsis`.",
       "keywords": [
         "text-align",
         "text-transform",
@@ -481,9 +481,9 @@
           "title": "Center, uppercase, and track out poster typography",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Small tweaks to alignment, capitalization, and letter gaps can instantly turn plain text into crisp poster or badge typography.",
-            "**Small details:** `text-align: center` centers text inside its box; `text-transform: uppercase` turns letters into ALL CAPS via CSS without editing HTML; `letter-spacing: 4px` spreads letters neatly apart.",
-            "**Beginner tip:** Add generous `letter-spacing` whenever styling uppercase labels or eyebrows—uppercase letters packed tightly are hard to read."
+            "**In simple words:** You can turn any plain heading into a crisp poster title with three lines: `text-align: center;` centers it, `text-transform: uppercase;` capitalizes it visually, and `letter-spacing: 3px;` adds airy space between letters!",
+            "**How it works:** Writing `text-transform: uppercase` keeps your HTML normal-case while styling it ALL CAPS in CSS.",
+            "**Tip:** Slight `letter-spacing` (`1px–4px`) makes uppercase headings look crisp and balanced."
           ],
           "legend": [
             {
@@ -613,9 +613,9 @@
           "title": "Control text-decoration, word-spacing, text-indent & ellipsis",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** CSS also gives you fine control over underlines, spacing between words, opening paragraph indents, and `...` cutoff on long titles.",
-            "**Small details:** `text-decoration: none` strips default underlines from links; `word-spacing: 2px` widens gaps between words; `text-indent: 24px` indents the first line of a paragraph. To trim overflowing text with `...`, pair `white-space: nowrap; overflow: hidden; text-overflow: ellipsis;`. ",
-            "**Watch out:** `text-overflow: ellipsis` ONLY shows `...` if you also include `white-space: nowrap` and `overflow: hidden`!"
+            "**In simple words:** Remove ugly default link underlines with `text-decoration: none;`, adjust `word-spacing`, or clip long one-line titles neatly with `...` (`text-overflow: ellipsis`).",
+            "**How it works:** To show `...` on a single truncated line, pair 3 properties together: `white-space: nowrap; overflow: hidden; text-overflow: ellipsis;`.",
+            "**Watch out:** When removing underlines from links (`text-decoration: none`), keep links a clear clickable color or restore underline on `:hover`!"
           ],
           "legend": [
             {
@@ -762,13 +762,13 @@
         }
       ],
       "practice": {
-        "instructions": "Tweak text-transform, letter-spacing, text-decoration, and ellipsis truncation.",
+        "instructions": "The starter preview renders a centered `Autumn Jazz` poster headline, a clean un-underlined link, and an ellipsis-clipped line. Experiment with text rules in `styles.css`!",
         "starterHtml": "<h1 class=\"poster-title\">Autumn Jazz</h1>\n<a class=\"clean-link\" href=\"#\">Read Program</a>\n<p class=\"clip\">A very long subtitle that truncates cleanly with an ellipsis.</p>",
         "starterCss": ".poster-title { text-align: center; text-transform: uppercase; letter-spacing: 4px; }\n.clean-link { text-decoration: none; color: #2e9387; font-weight: 700; }\n.clip { width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
         "exercises": [
-          "Change letter-spacing from 4px to 8px on the poster headline.",
-          "Remove underlines on <a> with text-decoration: none.",
-          "Make .clip narrower (140px) to see white-space + text-overflow: ellipsis cut with ...."
+          "[CSS] Change `letter-spacing: 4px;` on `.poster-title` to `8px` and watch the headline widen dramatically.",
+          "[CSS] Add `.clean-link:hover { text-decoration: underline; }` so the link still reacts when hovered.",
+          "[CSS] Lower `.clip` `max-width` to `140px` and see `text-overflow: ellipsis` cut earlier with `...`."
         ]
       },
       "cheatsheet": [
@@ -799,8 +799,8 @@
       ],
       "challenge": {
         "title": "Poster heading",
-        "prompt": "Style .poster-head with text-align: center, text-transform: uppercase, letter-spacing: 3px, and remove the underline from .poster-link with text-decoration: none.",
-        "hint": "Add text-align: center; text-transform: uppercase; letter-spacing: 3px; inside .poster-head and text-decoration: none; inside .poster-link.",
+        "prompt": "Style the poster in `styles.css`: give `.poster-head` `text-align: center;`, `text-transform: uppercase;`, and `letter-spacing: 3px;`, and remove the underline from `.poster-link` (`text-decoration: none;`).",
+        "hint": "Write `.poster-head { text-align: center; text-transform: uppercase; letter-spacing: 3px; }` and `.poster-link { text-decoration: none; }`.",
         "starterHtml": "<h1 class=\"poster-head\">Design Festival</h1>\n<a class=\"poster-link\" href=\"#\">Get Tickets</a>",
         "starterCss": ".poster-head { padding: 16px; border: 2px solid #1f1d1a; }",
         "solutionHtml": "<h1 class=\"poster-head\">Design Festival</h1>\n<a class=\"poster-link\" href=\"#\">Get Tickets</a>",
@@ -808,7 +808,7 @@
         "checks": [
           {
             "id": "chk-ta",
-            "label": ".poster-head has text-align: center",
+            "label": "[CSS] Set `.poster-head` `text-align: center` in `styles.css`",
             "type": "computed",
             "selector": ".poster-head",
             "property": "text-align",
@@ -816,7 +816,7 @@
           },
           {
             "id": "chk-tt",
-            "label": ".poster-head has text-transform: uppercase",
+            "label": "[CSS] Set `.poster-head` `text-transform: uppercase`",
             "type": "computed",
             "selector": ".poster-head",
             "property": "text-transform",
@@ -824,7 +824,7 @@
           },
           {
             "id": "chk-ls",
-            "label": ".poster-head has letter-spacing: 3px",
+            "label": "[CSS] Set `.poster-head` `letter-spacing: 3px`",
             "type": "computed",
             "selector": ".poster-head",
             "property": "letter-spacing",
@@ -832,7 +832,7 @@
           },
           {
             "id": "chk-td",
-            "label": ".poster-link removes underline with text-decoration: none",
+            "label": "[CSS] Remove link underline on `.poster-link` with `text-decoration: none`",
             "type": "computed",
             "selector": ".poster-link",
             "property": "text-decoration-line",
@@ -848,7 +848,7 @@
       "chapterNumber": "10",
       "chapterTitle": "Colours and Typography",
       "title": "Backgrounds",
-      "summary": "Style full surfaces using background-color, smooth gradient background-image layers, soft box-shadow lift, and background-size/position/repeat for photos.",
+      "summary": "Build rich hero banners by combining `background-image` photos or gradients with `background-size: cover`, `background-repeat: no-repeat`, and `box-shadow`.",
       "keywords": [
         "background",
         "background-image",
@@ -864,9 +864,9 @@
           "title": "Layer a gradient background-image and soft box-shadow",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** `background-image` isn't just for `.jpg` photos—it also paints smooth multi-color CSS gradients cleanly without downloading any image files.",
-            "**Small details:** `background-image: linear-gradient(135deg, #fde6dd, #d7eeea)` blends peach into soft mint diagonally, while `box-shadow: 0 12px 24px rgba(...)` adds a soft pillowy drop shadow underneath the banner.",
-            "**Beginner tip:** Setting a solid `background-color` alongside `background-image` guarantees readable text contrast even if a slow photo hasn't loaded yet."
+            "**In simple words:** You can paint rich hero boxes using `background-image`—either a smooth `linear-gradient(...)` color blend or an actual photo (`url(...)`)—finished with a soft `box-shadow`!",
+            "**How it works:** You can even layer a semi-transparent gradient *above* a photo in one `background-image` list so white text stays crisp and easy to read.",
+            "**Tip:** Always put a readable contrast overlay behind white headline text when placing text over busy photos!"
           ],
           "legend": [
             {
@@ -990,9 +990,9 @@
           "title": "Fit background photos cleanly with size, position & repeat",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** By default, a small background image tiles over and over like bathroom wallpaper! Three properties tame how background photos fit inside any card.",
-            "**Small details:** `background-repeat: no-repeat` turns tiling off; `background-position: center` centers the subject; `background-size: cover` fills the entire card cleanly without stretching (cropping edges if needed), while `contain` shrinks so 100% of the photo stays visible.",
-            "**Beginner tip:** Use `cover` for decorative banners/heroes, and `contain` for logos that must never have their edges cropped off."
+            "**In simple words:** Background photos repeat like bathroom tiles unless you tell them not to! Use `background-repeat: no-repeat` and `background-size: cover` to fill the banner cleanly once.",
+            "**How it works:** `background-size: cover` scales the photo up so there are no empty gaps, while `background-position: center` keeps the middle of the photo centered.",
+            "**Tip:** Use `cover` for full-bleed banners, and `contain` when you need to see 100% of a logo without cropping any corner."
           ],
           "legend": [
             {
@@ -1075,7 +1075,17 @@
                 "text": "Cover Banner",
                 "badge": "no-repeat · center",
                 "provenanceId": "bg",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "image",
+                  "src": "/assets/images/mountain-hero.svg",
+                  "alt": "Cover background banner",
+                  "caption": "background-size: cover · background-position: center",
+                  "imgStyle": {
+                    "height": "92px",
+                    "objectFit": "cover"
+                  }
+                }
               }
             ]
           },
@@ -1118,13 +1128,13 @@
         }
       ],
       "practice": {
-        "instructions": "Test background-size (cover vs contain), background-position, and background-repeat on a real landscape backdrop.",
+        "instructions": "The starter `.hero` layers `/assets/images/mountain-hero.svg` cleanly inside a rounded banner. Try layering a gradient + shadow in `styles.css`!",
         "starterHtml": "<section class=\"hero\">\n  <div class=\"hero-overlay\">\n    <h1>Launch Faster</h1>\n    <p>Layered over mountain-hero.svg</p>\n  </div>\n</section>",
         "starterCss": ".hero {\n  padding: 28px;\n  border-radius: 14px;\n  background-image: url(\"/assets/images/mountain-hero.svg\");\n  background-size: cover;\n  background-position: center;\n  background-repeat: no-repeat;\n  box-shadow: 0 12px 24px rgba(31, 29, 26, 0.16);\n}\n.hero-overlay {\n  background: rgba(255, 255, 255, 0.85);\n  padding: 12px 16px;\n  border-radius: 10px;\n}",
         "exercises": [
-          "Switch background-size between cover and contain on .hero-photo.",
-          "Change background-position between center, top, and bottom.",
-          "Toggle background-repeat between no-repeat and repeat on a smaller container."
+          "[CSS] Change `background-size: cover;` on `.hero` to `contain` and notice how `no-repeat` prevents tiling.",
+          "[CSS] Layer a dark tint gradient over the mountain SVG: `background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(\"/assets/images/mountain-hero.svg\");`.",
+          "[CSS] Add a soft `box-shadow: 0 12px 24px rgba(0,0,0,0.16);` onto `.hero` in `styles.css`."
         ]
       },
       "cheatsheet": [
@@ -1155,8 +1165,8 @@
       ],
       "challenge": {
         "title": "Hero banner",
-        "prompt": "Style .hero with a linear-gradient background-image, background-size: cover, background-repeat: no-repeat, and a non-none box-shadow.",
-        "hint": "Add background-image: linear-gradient(135deg, #fde6dd, #d7eeea); background-size: cover; background-repeat: no-repeat; and box-shadow: 0 10px 20px rgba(0,0,0,0.15); on .hero.",
+        "prompt": "Style `.hero` in `styles.css` with a `linear-gradient(...)` `background-image`, `background-size: cover;`, `background-repeat: no-repeat;`, and a soft `box-shadow`.",
+        "hint": "Inside `.hero`, set `background-image: linear-gradient(135deg, #2e9387, #e8714f); background-size: cover; background-repeat: no-repeat; box-shadow: 0 10px 24px rgba(0,0,0,0.18);`.",
         "starterHtml": "<section class=\"hero\"><h1>Hero Banner</h1></section>",
         "starterCss": ".hero { padding: 24px; border-radius: 12px; }",
         "solutionHtml": "<section class=\"hero\"><h1>Hero Banner</h1></section>",
@@ -1164,7 +1174,7 @@
         "checks": [
           {
             "id": "chk-bg",
-            "label": ".hero uses a gradient background-image",
+            "label": "[CSS] Give `.hero` a `linear-gradient(...)` `background-image` in `styles.css`",
             "type": "computed",
             "selector": ".hero",
             "property": "background-image",
@@ -1172,7 +1182,7 @@
           },
           {
             "id": "chk-sz",
-            "label": ".hero uses background-size: cover",
+            "label": "[CSS] Set `background-size: cover` on `.hero`",
             "type": "computed",
             "selector": ".hero",
             "property": "background-size",
@@ -1180,7 +1190,7 @@
           },
           {
             "id": "chk-rp",
-            "label": ".hero uses background-repeat: no-repeat",
+            "label": "[CSS] Set `background-repeat: no-repeat` on `.hero`",
             "type": "computed",
             "selector": ".hero",
             "property": "background-repeat",
@@ -1188,7 +1198,7 @@
           },
           {
             "id": "chk-sh",
-            "label": ".hero has a box-shadow",
+            "label": "[CSS] Add a visible `box-shadow` on `.hero`",
             "type": "computed",
             "selector": ".hero",
             "property": "box-shadow",

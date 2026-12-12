@@ -44,6 +44,36 @@ export function CanvasStage({
   const viewportRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
   const [fitScale, setFitScale] = useState(1);
+  const [flowPhase, setFlowPhase] = useState<'source' | 'engine' | 'browser' | 'done'>('done');
+  const [liveStyleOverride, setLiveStyleOverride] = useState<Record<string, string | number> | null>(
+    null
+  );
+
+  const totalSourceNodes = step.sourceCards.reduce((sum, c) => sum + c.nodes.length, 0);
+
+  useEffect(() => {
+    setLiveStyleOverride(null);
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      setFlowPhase('done');
+      return;
+    }
+
+    const sourceMs = Math.min(Math.max(totalSourceNodes * 140 + 160, 300), 920);
+    setFlowPhase('source');
+    const t1 = window.setTimeout(() => setFlowPhase('engine'), sourceMs);
+    const t2 = window.setTimeout(() => setFlowPhase('browser'), sourceMs + 320);
+    const t3 = window.setTimeout(() => setFlowPhase('done'), sourceMs + 680);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, [step.id, replayNonce, totalSourceNodes]);
 
   const dragRef = useRef<{ active: boolean; startX: number; startY: number; origTx: number; origTy: number }>({
     active: false,
@@ -162,14 +192,25 @@ export function CanvasStage({
         <kbd className="kbd-cap">[</kbd>
       </button>
 
-      {/* Top-right Legend */}
-      <div className="canvas-legend" aria-label="Diagram color legend">
-        {step.legend.map((item) => (
-          <span key={item.label} className="legend-item">
-            <span className={`legend-swatch tone-${item.tone}`} />
-            <span>{item.label}</span>
-          </span>
-        ))}
+      {/* Top-right Legend (color + distinct shape so color alone is never relied on) */}
+      <div className="canvas-legend" aria-label="Diagram color and shape legend">
+        {step.legend.map((item) => {
+          const shapeMap: Record<string, string> = {
+            a: '●',
+            b: '◆',
+            c: '■',
+            ok: '✓',
+            warn: '▲',
+          };
+          return (
+            <span key={item.label} className="legend-item">
+              <span className={`legend-swatch tone-${item.tone}`} aria-hidden="true">
+                {shapeMap[item.tone] ?? '●'}
+              </span>
+              <span>{item.label}</span>
+            </span>
+          );
+        })}
       </div>
 
       {/* Pinned provenance bar (especially helpful on mobile tap-to-inspect) */}
@@ -199,66 +240,96 @@ export function CanvasStage({
       >
         <div
           ref={worldRef}
-          key={`${step.id}-${replayNonce}`}
-          className="sc-world step-enter"
+          className="sc-world"
+          data-flow={flowPhase}
           style={{
             transform: `translate(${panZoom.tx}px, ${panZoom.ty}px) scale(${effectiveScale})`,
           }}
         >
           {/* Zone 1: HTML & CSS Source */}
-          <div className="zone n--zone zone-source">
+          <div
+            className={`zone n--zone zone-source ${
+              flowPhase === 'source' ? 'is-flow-active' : ''
+            }`}
+          >
             <div className="zone-label">SOURCE</div>
             <div className="zone-body source-cards-stack">
-              {step.sourceCards.map((card) => (
-                <div key={card.id} className={`entity-card tone-card-${card.tone}`}>
-                  <div className={`entity-card-head tone-head-${card.tone}`}>
-                    <span>{card.title}</span>
+              {(() => {
+                let globalLineIdx = 0;
+                return step.sourceCards.map((card) => (
+                  <div key={card.id} className={`entity-card tone-card-${card.tone}`}>
+                    <div className={`entity-card-head tone-head-${card.tone}`}>
+                      <span>{card.title}</span>
+                    </div>
+                    <div className="entity-card-rows">
+                      {card.nodes.map((node) => {
+                        const lineOrder = globalLineIdx;
+                        globalLineIdx += 1;
+                        const matches =
+                          activeProvenanceId !== null && node.provenanceId === activeProvenanceId;
+                        const dimmed =
+                          activeProvenanceId !== null &&
+                          node.provenanceId !== undefined &&
+                          node.provenanceId !== activeProvenanceId;
+                        return (
+                          <div
+                            key={`${step.id}-${replayNonce}-${node.id}`}
+                            data-interactive="true"
+                            className={`source-node source-line-typed state-${
+                              node.state ?? 'idle'
+                            } ${matches ? 'is-prov-match' : ''} ${dimmed ? 'is-prov-dim' : ''}`}
+                            style={{
+                              paddingLeft: `${10 + (node.indent ?? 0) * 14}px`,
+                              animationDelay: `${lineOrder * 140}ms`,
+                            }}
+                            onMouseEnter={() =>
+                              node.provenanceId ? onHoverProvenance(node.provenanceId) : undefined
+                            }
+                            onMouseLeave={() => onHoverProvenance(null)}
+                            onClick={() =>
+                              node.provenanceId
+                                ? onTogglePinProvenance(node.provenanceId)
+                                : undefined
+                            }
+                          >
+                            <span className="source-node-label">{node.label}</span>
+                            {node.sublabel && (
+                              <span className="source-node-sub">{node.sublabel}</span>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                  <div className="entity-card-rows">
-                    {card.nodes.map((node) => {
-                      const matches =
-                        activeProvenanceId !== null && node.provenanceId === activeProvenanceId;
-                      const dimmed =
-                        activeProvenanceId !== null &&
-                        node.provenanceId !== undefined &&
-                        node.provenanceId !== activeProvenanceId;
-                      return (
-                        <div
-                          key={node.id}
-                          data-interactive="true"
-                          className={`source-node state-${node.state ?? 'idle'} ${
-                            matches ? 'is-prov-match' : ''
-                          } ${dimmed ? 'is-prov-dim' : ''}`}
-                          style={{ paddingLeft: `${10 + (node.indent ?? 0) * 14}px` }}
-                          onMouseEnter={() =>
-                            node.provenanceId ? onHoverProvenance(node.provenanceId) : undefined
-                          }
-                          onMouseLeave={() => onHoverProvenance(null)}
-                          onClick={() =>
-                            node.provenanceId
-                              ? onTogglePinProvenance(node.provenanceId)
-                              : undefined
-                          }
-                        >
-                          <span className="source-node-label">{node.label}</span>
-                          {node.sublabel && (
-                            <span className="source-node-sub">{node.sublabel}</span>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
+                ));
+              })()}
             </div>
           </div>
 
-          <div className="zone-arrow" aria-hidden="true">
-            <span>→</span>
+          <div
+            className={`zone-arrow zone-flow-arrow ${
+              flowPhase === 'source' || flowPhase === 'engine' ? 'is-flow-active' : ''
+            }`}
+            aria-hidden="true"
+          >
+            <svg width="26" height="16" viewBox="0 0 26 16" fill="none">
+              <path
+                className="flow-arrow-path"
+                d="M1 8H23M18 3L24 8L18 13"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </div>
 
           {/* Zone 2: Browser Engine (DOM / Box Model / Flexbox / Grid) */}
-          <div className="zone n--zone zone-engine">
+          <div
+            className={`zone n--zone zone-engine ${
+              flowPhase === 'engine' ? 'is-flow-active' : ''
+            }`}
+          >
             <div className="zone-label">BROWSER ENGINE</div>
             <div className="zone-body">
               <EngineVisualizer
@@ -266,20 +337,43 @@ export function CanvasStage({
                 activeProvenanceId={activeProvenanceId}
                 onHoverProvenance={onHoverProvenance}
                 onTogglePinProvenance={onTogglePinProvenance}
+                onLiveStyleChange={setLiveStyleOverride}
               />
             </div>
           </div>
 
-          <div className="zone-arrow" aria-hidden="true">
-            <span>→</span>
+          <div
+            className={`zone-arrow zone-flow-arrow ${
+              flowPhase === 'engine' || flowPhase === 'browser' ? 'is-flow-active' : ''
+            }`}
+            aria-hidden="true"
+          >
+            <svg width="26" height="16" viewBox="0 0 26 16" fill="none">
+              <path
+                className="flow-arrow-path"
+                d="M1 8H23M18 3L24 8L18 13"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </div>
 
           {/* Zone 3: Live Mock Browser Preview */}
-          <div className="zone n--zone zone-browser">
+          <div
+            className={`zone n--zone zone-browser ${
+              flowPhase === 'browser' ? 'is-flow-active' : ''
+            }`}
+          >
             <div className="zone-label">RENDERED UI</div>
             <div className="zone-body">
               <MockBrowser
+                lessonId={lesson.id}
+                stepId={step.id}
                 preview={step.browser}
+                gridOverlayData={step.engine.kind === 'grid' ? step.engine.grid : undefined}
+                liveStyleOverride={liveStyleOverride}
                 activeProvenanceId={activeProvenanceId}
                 onHoverProvenance={onHoverProvenance}
                 onTogglePinProvenance={onTogglePinProvenance}

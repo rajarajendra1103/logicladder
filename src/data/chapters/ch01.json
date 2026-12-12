@@ -2,7 +2,7 @@
   "id": "ch-01",
   "number": "01",
   "title": "HTML Structure & DOM",
-  "description": "Start from a blank HTML page skeleton, group content with containers, label elements with attributes, and master nesting & the DOM tree.",
+  "description": "Start from a blank HTML page skeleton, map out a real webpage layout, group boxes with containers, add attributes, nest tags cleanly, and read the DOM tree.",
   "lessons": [
     {
       "id": "html-01-skeleton",
@@ -11,7 +11,7 @@
       "chapterNumber": "01",
       "chapterTitle": "HTML Structure & DOM",
       "title": "Page skeleton",
-      "summary": "Learn the 4 essential building blocks of every web page: <!DOCTYPE html>, <html>, <head> for hidden page settings, and <body> for everything users see on screen.",
+      "summary": "Learn the 4 main parts every webpage starts with: `<!DOCTYPE html>`, `<html>`, `<head>` for behind-the-scenes settings, and `<body>` for everything visitors actually see.",
       "keywords": [
         "doctype",
         "html",
@@ -26,9 +26,9 @@
           "title": "Start with <!DOCTYPE html> and <html>",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** Think of `<!DOCTYPE html>` as the cover note that tells the browser, 'Read this page using modern HTML5 rules!' Without it, older browsers guess and can break spacing.",
-            "**Small details:** Right below that line comes `<html>...</html>`. This is the outer root container that holds your entire web page—nothing (except the doctype) sits outside `<html>`.",
-            "**Beginner tip:** Always put `<!DOCTYPE html>` on line 1 with no spaces or comments above it so every browser starts in clean standards mode."
+            "**In simple words:** Think of `<!DOCTYPE html>` as a quick note at the very top of a page that tells the web browser, \"Please read this page using modern HTML5 rules!\"",
+            "**How it works:** Right below it comes `<html>...</html>`, which works like a big folder holding your whole page together.",
+            "**Tip:** Always put `<!DOCTYPE html>` on line 1 before anything else so every browser displays spacing cleanly."
           ],
           "legend": [
             {
@@ -147,9 +147,9 @@
           "title": "Split into <head> (info) and <body> (visible)",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** An HTML page has two rooms inside `<html>`: `<head>` is the backstage control room, and `<body>` is the visible stage users actually see.",
-            "**Small details:** Put page info like `<title>` (which names the browser tab) and stylesheet links inside `<head>`. Put headings (`<h1>`), text (`<p>`), images, and buttons inside `<body>`.",
-            "**Beginner tip:** If you accidentally type visible paragraphs inside `<head>`, browsers move them out—keep `<head>` strictly for settings and metadata."
+            "**In simple words:** Every page inside `<html>` splits into two rooms: `<head>` is the backstage room (tab title and settings), and `<body>` is the stage visitors actually see on screen.",
+            "**How it works:** Put your page tab name (`<title>`) inside `<head>`, and put visible headings (`<h1>`), text (`<p>`), images, and buttons inside `<body>`.",
+            "**Watch out:** Anything placed inside `<head>` is hidden from the main screen—keep visible content strictly inside `<body>`!"
           ],
           "legend": [
             {
@@ -303,14 +303,14 @@
         }
       ],
       "practice": {
-        "instructions": "Edit the <title> and add a <p> inside <body> to see the live page update.",
+        "instructions": "The starter page in `index.html` already has `<head>` with a `<title>` and `<body>` with a welcome heading (`<h1>`) and paragraph (`<p>`). Try changing them and watch what appears!",
         "isFullDocument": true,
         "starterHtml": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>My First Page</title>\n  </head>\n  <body>\n    <h1>Welcome!</h1>\n    <p>Edit this HTML to experiment.</p>\n  </body>\n</html>",
         "starterCss": "h1 {\n  color: #e8714f;\n}\np {\n  color: #47443e;\n}",
         "exercises": [
-          "Change the text inside <h1> to your own name or site title.",
-          "Update <title> inside <head> and observe how the document head stays invisible.",
-          "Add a short <p> welcome sentence right under <h1> inside <body>."
+          "[HTML] In `index.html`, change the text inside `<h1>` from `Welcome!` to your own name or site title and see the big heading update.",
+          "[HTML] Update `<title>` inside `<head>`—notice that `<head>` stays invisible inside the page preview while changing the browser tab label.",
+          "[HTML] Add a second `<p>` line right below the first paragraph inside `<body>`, then switch to `styles.css` and change `h1` `color` to `#2e9387`."
         ]
       },
       "cheatsheet": [
@@ -341,8 +341,8 @@
       ],
       "challenge": {
         "title": "Write a valid page from scratch",
-        "prompt": "Build a complete HTML5 page skeleton with <!DOCTYPE html>, <html>, <head> containing a <title>, and <body> containing an <h1>.",
-        "hint": "Start line 1 with <!DOCTYPE html>, wrap everything in <html>, then add <head><title>...</title></head> and <body><h1>...</h1></body>.",
+        "prompt": "Build a complete starter page in `index.html`: start line 1 with `<!DOCTYPE html>`, wrap the whole page in `<html>`, add `<head>` with a `<title>`, and add `<body>` with an `<h1>` heading.",
+        "hint": "Write `<!DOCTYPE html>` at the top, wrap `<head><title>My Page</title></head>` and `<body><h1>Hello!</h1></body>` inside `<html>...</html>`.",
         "isFullDocument": true,
         "starterHtml": "<!-- Add <!DOCTYPE html> and build the skeleton -->\n<h1>Almost there</h1>",
         "starterCss": "body {\n  font-family: sans-serif;\n}\nh1 {\n  color: #e8714f;\n}",
@@ -351,26 +351,471 @@
         "checks": [
           {
             "id": "chk-doctype",
-            "label": "Starts with <!DOCTYPE html>",
+            "label": "[HTML] Start line 1 with `<!DOCTYPE html>` in `index.html`",
             "type": "doctype"
           },
           {
             "id": "chk-html",
-            "label": "Includes <html> root element",
+            "label": "[HTML] Wrap the whole document inside `<html>...</html>`",
             "type": "htmlText",
             "pattern": "<html[\\s>]"
           },
           {
             "id": "chk-title",
-            "label": "Includes <title> inside <head>",
+            "label": "[HTML] Put a `<title>` tag inside `<head>`",
             "type": "selector",
             "selector": "head > title"
           },
           {
             "id": "chk-h1",
-            "label": "Includes an <h1> inside <body>",
+            "label": "[HTML] Put an `<h1>` heading inside `<body>`",
             "type": "selector",
             "selector": "body h1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "html-01-webpage-structure",
+      "slug": "webpage-structure",
+      "chapterId": "ch-01",
+      "chapterNumber": "01",
+      "chapterTitle": "HTML Structure & DOM",
+      "title": "Webpage structure",
+      "summary": "See how a real website is organized from top to bottom inside <body>: a top Header bar, Hero intro, Main content with a side Aside, and a bottom Footer.",
+      "keywords": [
+        "webpage",
+        "structure",
+        "layout",
+        "header",
+        "nav",
+        "hero",
+        "main",
+        "aside",
+        "footer"
+      ],
+      "steps": [
+        {
+          "id": "wp-s1",
+          "title": "See the 4 big zones of any webpage",
+          "badge": "CONCEPT",
+          "narrative": [
+            "**In simple words:** Think of a normal website like a newspaper page: it starts with a top banner (`<header>`), puts the big story in the middle (`<main>`), keeps side notes next to it (`<aside>`), and ends with small print at the bottom (`<footer>`).",
+            "**How it works:** All 4 zones sit cleanly one after another inside `<body>`. Using clear section tags helps both visitors and search engines read your page layout immediately.",
+            "**Remember:** Before writing colors or CSS, plan the top-to-bottom blocks of your webpage first!"
+          ],
+          "legend": [
+            {
+              "label": "Top Header & Nav",
+              "tone": "a"
+            },
+            {
+              "label": "Main Story",
+              "tone": "b"
+            },
+            {
+              "label": "Hero Intro",
+              "tone": "c"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "wp-src-1",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "s1",
+                  "label": "<header><nav>Menu</nav></header>",
+                  "sublabel": "top bar",
+                  "provenanceId": "header",
+                  "state": "active",
+                  "indent": 0
+                },
+                {
+                  "id": "s2",
+                  "label": "<section>Welcome Hero</section>",
+                  "sublabel": "intro banner",
+                  "provenanceId": "hero",
+                  "state": "added",
+                  "indent": 0
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Top half of webpage",
+            "root": {
+              "id": "wp-body-1",
+              "tag": "body",
+              "children": [
+                {
+                  "id": "wp-hdr-1",
+                  "tag": "header",
+                  "detail": "brand + menu",
+                  "provenanceId": "header",
+                  "highlight": "active",
+                  "children": [
+                    {
+                      "id": "wp-nav-1",
+                      "tag": "nav",
+                      "detail": "Home · About",
+                      "provenanceId": "header"
+                    }
+                  ]
+                },
+                {
+                  "id": "wp-hero-1",
+                  "tag": "section",
+                  "detail": "hero welcome",
+                  "provenanceId": "hero",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/home",
+            "statusText": "Top header and welcome banner in place",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "wp-b1",
+                "tag": "div",
+                "text": "Top webpage blueprint",
+                "tone": "neutral",
+                "widget": {
+                  "kind": "webpage",
+                  "brand": "MySite",
+                  "navLinks": [
+                    "Home",
+                    "Lessons",
+                    "Contact"
+                  ],
+                  "heroTitle": "Learn Web Building",
+                  "heroSubtitle": "Clear step-by-step HTML & CSS guides.",
+                  "headerProv": "header",
+                  "heroProv": "hero"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "top zones ready",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "<header>",
+              "value": "top navigation bar",
+              "origin": "<body> child #1",
+              "provenanceId": "header",
+              "state": "changed"
+            },
+            {
+              "property": "<section>",
+              "value": "welcome hero area",
+              "origin": "<body> child #2",
+              "provenanceId": "hero",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<body>",
+              "provenanceId": "header"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "  <header><nav>Home · About</nav></header>",
+              "highlight": true,
+              "provenanceId": "header"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "  <section><h1>Welcome!</h1></section>",
+              "highlight": true,
+              "provenanceId": "hero"
+            },
+            {
+              "no": 4,
+              "lang": "html",
+              "text": "</body>",
+              "provenanceId": "header"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout"
+          ]
+        },
+        {
+          "id": "wp-s2",
+          "title": "Add Main Content, Sidebar (<aside>), and Footer",
+          "badge": "LAYOUT",
+          "narrative": [
+            "**In simple words:** Below the welcome banner sits the heart of the page: `<main>` for the main article, `<aside>` for quick side links or tips, and `<footer>` at the very bottom.",
+            "**How it works:** Putting `<main>` and `<aside>` side-by-side (or stacked cleanly on phones) keeps your page easy to scan. Then `<footer>` finishes the page with your copyright notice.",
+            "**Remember:** Only use one `<main>` per page so browsers always know where the main content begins!"
+          ],
+          "legend": [
+            {
+              "label": "Header & Nav",
+              "tone": "a"
+            },
+            {
+              "label": "Main Content",
+              "tone": "b"
+            },
+            {
+              "label": "Hero Section",
+              "tone": "c"
+            }
+          ],
+          "sourceCards": [
+            {
+              "id": "wp-src-2",
+              "title": "index.html",
+              "tone": "a",
+              "nodes": [
+                {
+                  "id": "s1",
+                  "label": "<header><nav>...</nav></header>",
+                  "sublabel": "top bar",
+                  "provenanceId": "header",
+                  "state": "idle",
+                  "indent": 0
+                },
+                {
+                  "id": "s2",
+                  "label": "<section>Hero</section>",
+                  "sublabel": "intro",
+                  "provenanceId": "hero",
+                  "state": "idle",
+                  "indent": 0
+                },
+                {
+                  "id": "s3",
+                  "label": "<main>Main Article</main>",
+                  "sublabel": "core content",
+                  "provenanceId": "main",
+                  "state": "added",
+                  "indent": 0
+                },
+                {
+                  "id": "s4",
+                  "label": "<aside>Quick Links</aside>",
+                  "sublabel": "side column",
+                  "provenanceId": "aside",
+                  "state": "added",
+                  "indent": 0
+                },
+                {
+                  "id": "s5",
+                  "label": "<footer>© 2026</footer>",
+                  "sublabel": "bottom bar",
+                  "provenanceId": "footer",
+                  "state": "added",
+                  "indent": 0
+                }
+              ]
+            }
+          ],
+          "engine": {
+            "kind": "dom",
+            "metricPill": "Complete webpage tree",
+            "root": {
+              "id": "wp-body-2",
+              "tag": "body",
+              "children": [
+                {
+                  "id": "wp-hdr-2",
+                  "tag": "header",
+                  "detail": "nav links",
+                  "provenanceId": "header"
+                },
+                {
+                  "id": "wp-hero-2",
+                  "tag": "section",
+                  "detail": "hero intro",
+                  "provenanceId": "hero"
+                },
+                {
+                  "id": "wp-main-2",
+                  "tag": "main",
+                  "detail": "main story",
+                  "provenanceId": "main",
+                  "highlight": "active"
+                },
+                {
+                  "id": "wp-aside-2",
+                  "tag": "aside",
+                  "detail": "sidebar notes",
+                  "provenanceId": "aside",
+                  "highlight": "active"
+                },
+                {
+                  "id": "wp-foot-2",
+                  "tag": "footer",
+                  "detail": "© 2026 footer",
+                  "provenanceId": "footer",
+                  "highlight": "active"
+                }
+              ]
+            }
+          },
+          "browser": {
+            "url": "my-site.dev/home",
+            "statusText": "✓ Full webpage structure complete",
+            "statusTone": "ok",
+            "nodes": [
+              {
+                "id": "wp-b2",
+                "tag": "div",
+                "text": "Complete webpage layout",
+                "tone": "neutral",
+                "widget": {
+                  "kind": "webpage",
+                  "brand": "MySite",
+                  "navLinks": [
+                    "Home",
+                    "Lessons",
+                    "Contact"
+                  ],
+                  "heroTitle": "Learn Web Building",
+                  "heroSubtitle": "Step-by-step HTML & CSS lessons.",
+                  "mainTitle": "Main Story",
+                  "mainBody": "Today you learned how every real page splits into header, hero, main, aside, and footer.",
+                  "asideTitle": "Sidebar",
+                  "asideBody": "Popular tips & quick links sit here.",
+                  "footerText": "© 2026 MySite",
+                  "headerProv": "header",
+                  "heroProv": "hero",
+                  "mainProv": "main",
+                  "asideProv": "aside",
+                  "footerProv": "footer"
+                }
+              }
+            ]
+          },
+          "inspectorBadge": "full webpage",
+          "inspectorBadgeTone": "ok",
+          "computedRows": [
+            {
+              "property": "<main>",
+              "value": "primary page content",
+              "origin": "1 per page",
+              "provenanceId": "main",
+              "state": "changed"
+            },
+            {
+              "property": "<aside>",
+              "value": "side column / tips",
+              "origin": "complementary",
+              "provenanceId": "aside",
+              "state": "changed"
+            },
+            {
+              "property": "<footer>",
+              "value": "bottom copyright",
+              "origin": "end of page",
+              "provenanceId": "footer",
+              "state": "changed"
+            }
+          ],
+          "codeLines": [
+            {
+              "no": 1,
+              "lang": "html",
+              "text": "<header><nav>Home · Lessons</nav></header>",
+              "provenanceId": "header"
+            },
+            {
+              "no": 2,
+              "lang": "html",
+              "text": "<section>Hero Intro</section>",
+              "provenanceId": "hero"
+            },
+            {
+              "no": 3,
+              "lang": "html",
+              "text": "<main><h2>Main Story</h2></main>",
+              "highlight": true,
+              "provenanceId": "main"
+            },
+            {
+              "no": 4,
+              "lang": "html",
+              "text": "<aside>Quick Tips</aside>",
+              "highlight": true,
+              "provenanceId": "aside"
+            },
+            {
+              "no": 5,
+              "lang": "html",
+              "text": "<footer>© 2026 MySite</footer>",
+              "highlight": true,
+              "provenanceId": "footer"
+            }
+          ],
+          "activeRenderStages": [
+            "Parse HTML",
+            "Layout",
+            "Paint"
+          ]
+        }
+      ],
+      "practice": {
+        "instructions": "See a real starter webpage with a top bar, welcome hero, main area, sidebar, and footer. Try editing each part below!",
+        "starterHtml": "<header>\n  <strong>MySite</strong>\n  <nav>\n    <a href=\"#\">Home</a>\n    <a href=\"#\">Guide</a>\n  </nav>\n</header>\n\n<section class=\"hero\">\n  <h1>Welcome to My Webpage</h1>\n  <p>Clean structure makes pages easy to style.</p>\n</section>\n\n<div class=\"content-grid\">\n  <main>\n    <h2>Main Article</h2>\n    <p>This is where your core page story lives.</p>\n  </main>\n  <aside>\n    <h3>Quick Links</h3>\n    <p>Helpful notes go on the side.</p>\n  </aside>\n</div>\n\n<footer>Made with HTML</footer>",
+        "starterCss": "body { font-family: sans-serif; margin: 12px; color: #1f1d1a; }\nheader { display: flex; justify-content: space-between; padding: 10px 12px; background: #fff3ee; border: 1px solid #e8714f; border-radius: 8px; }\nnav a { margin-left: 10px; color: #e8714f; font-weight: 600; text-decoration: none; }\n.hero { margin-top: 10px; padding: 14px; background: #fdf6e7; border-radius: 8px; }\n.content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 10px; }\nmain { padding: 12px; background: #eef8f6; border-radius: 8px; }\naside { padding: 12px; background: #f4f3ef; border-radius: 8px; }\nfooter { margin-top: 10px; padding: 8px; text-align: center; background: #eceae4; border-radius: 8px; font-size: 12px; }",
+        "exercises": [
+          "[HTML] Add a third `<a href=\"#\">About</a>` link inside `<nav>` and see it appear in the top bar.",
+          "[HTML] Change the `<h1>` text inside `.hero` and update `<footer>` to show your name.",
+          "[CSS] Change `background` color on `header` or adjust `grid-template-columns` on `.content-grid`."
+        ]
+      },
+      "challenge": {
+        "title": "Build a complete webpage structure",
+        "prompt": "Organize a full webpage in `index.html`: put `<nav>` inside `<header>`, add a welcome `<section>`, add a `<main>` and `<aside>` for content + sidebar, and end with `<footer>`.",
+        "hint": "Inside `index.html`, place `<header><nav>...</nav></header>` at the top, `<section>...</section>` next, `<main>...</main>` and `<aside>...</aside>` in the middle, and `<footer>...</footer>` at the bottom.",
+        "starterHtml": "<!-- Turn these empty comments into a real webpage structure -->\n<header>\n  <span>Brand</span>\n</header>\n<p>Replace this with a hero section, main area, sidebar aside, and footer.</p>",
+        "starterCss": "header, section, main, aside, footer {\n  padding: 10px;\n  margin-bottom: 8px;\n  border: 1px solid #d4d0c7;\n  border-radius: 8px;\n}",
+        "solutionHtml": "<header>\n  <span>Brand</span>\n  <nav><a href=\"#\">Home</a></nav>\n</header>\n<section>\n  <h1>Welcome</h1>\n</section>\n<main>\n  <h2>Main Story</h2>\n  <p>Core content here.</p>\n</main>\n<aside>\n  <p>Sidebar notes</p>\n</aside>\n<footer>© 2026 MySite</footer>",
+        "solutionCss": "header, section, main, aside, footer {\n  padding: 10px;\n  margin-bottom: 8px;\n  border: 1px solid #d4d0c7;\n  border-radius: 8px;\n}",
+        "checks": [
+          {
+            "id": "wp-chk-nav",
+            "label": "[HTML] Put `<nav>` inside `<header>` for top menu links",
+            "type": "selector",
+            "selector": "header nav"
+          },
+          {
+            "id": "wp-chk-sec",
+            "label": "[HTML] Add a `<section>` for the hero or page section",
+            "type": "selector",
+            "selector": "section"
+          },
+          {
+            "id": "wp-chk-main",
+            "label": "[HTML] Add `<main>` for the main content",
+            "type": "selector",
+            "selector": "main"
+          },
+          {
+            "id": "wp-chk-aside",
+            "label": "[HTML] Add `<aside>` for the sidebar area",
+            "type": "selector",
+            "selector": "aside"
+          },
+          {
+            "id": "wp-chk-foot",
+            "label": "[HTML] End the page with a `<footer>`",
+            "type": "selector",
+            "selector": "footer"
           }
         ]
       }
@@ -382,7 +827,7 @@
       "chapterNumber": "01",
       "chapterTitle": "HTML Structure & DOM",
       "title": "Containers",
-      "summary": "Discover how invisible boxes organize a page: <div> creates full-width block sections stacked vertically, while <span> wraps small words inline inside a sentence.",
+      "summary": "Group items neatly using two everyday wrappers: `<div>` stacks full-width sections on new lines, while `<span>` highlights single words inline inside a sentence.",
       "keywords": [
         "div",
         "span",
@@ -396,9 +841,9 @@
           "title": "<div> groups elements as a block box",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** `<div>` (short for division) is a plain rectangular box used to group related tags—like wrapping a user's name and job title into one profile card.",
-            "**Small details:** Because `<div>` is a **block** element, it stretches across the full available width and always starts on a fresh new line below whatever came before it.",
-            "**Beginner tip:** When CSS gives `.card` a border or background, every element inside that `<div>` moves and styles together as one unit."
+            "**In simple words:** A `<div>` is like an invisible cardboard box that groups related items (a card heading + description) together so you can border, pad, or move them as one unit.",
+            "**How it works:** Because `<div>` is a **block** box, each `<div>` starts on a fresh line and stretches across the full available width.",
+            "**Tip:** Wrapping a card inside `<div class=\"card\">` lets one simple CSS rule add a border and padding around everything inside it."
           ],
           "legend": [
             {
@@ -546,9 +991,9 @@
           "title": "<span> styles a word without breaking the line",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** `<span>` is like using a highlighter pen on one single word inside a sentence without breaking the sentence onto a new line.",
-            "**Small details:** Because `<span>` is an **inline** element, it stays inside the same text line and takes up only as much width as its own letters.",
-            "**Beginner tip:** Use `<div>` to wrap whole sections or cards, and use `<span>` only to style a small word or badge inside a line of text."
+            "**In simple words:** A `<span>` is like a highlighter pen—it wraps around just one or two words inside a sentence without pushing anything onto a new line.",
+            "**How it works:** Because `<span>` is an **inline** tag, text keeps flowing smoothly left-to-right while your `<span class=\"badge\">` gets its own background color or bold style.",
+            "**Watch out:** Use `<div>` to wrap multi-line blocks, and save `<span>` for styling small words inside a single line of text."
           ],
           "legend": [
             {
@@ -678,13 +1123,13 @@
         }
       ],
       "practice": {
-        "instructions": "Wrap the price or role inside a <span> so it gets its own teal highlight.",
+        "instructions": "The starter preview shows a profile card wrapped in `<div class=\"card\">` with a `Pro` pill styled by `<span class=\"badge\">`. Try adding a block box vs an inline span!",
         "starterHtml": "<div class=\"card\">\n  <h2>Alex Rivera</h2>\n  <p>Plan: <span class=\"badge\">Pro</span></p>\n</div>",
         "starterCss": ".card {\n  border: 2px solid #1f1d1a;\n  border-radius: 10px;\n  padding: 14px;\n}\n.badge {\n  background: #d7eeea;\n  color: #1e6e64;\n  padding: 2px 8px;\n  border-radius: 999px;\n}",
         "exercises": [
-          "Add another <p> inside <div class=\"card\"> to see it stack on a new line.",
-          "Wrap one word inside a sentence with <span class=\"pro\"> to style it inline.",
-          "Change .card background color in styles.css to test grouping."
+          "[HTML] Add another `<p>` sentence inside `<div class=\"card\">` and see it stack cleanly on its own new line.",
+          "[HTML] Wrap one word inside your new `<p>` with `<span class=\"badge\">New</span>` so only that word gets the teal pill without breaking the line.",
+          "[CSS] In `styles.css`, add `background: #fff9f2;` inside `.card` to color the whole container box at once."
         ]
       },
       "cheatsheet": [
@@ -703,8 +1148,8 @@
       ],
       "challenge": {
         "title": "Group a profile card",
-        "prompt": "Create a <div class=\"profile\"> card containing a name heading (<h2>) and a paragraph (<p>) with an inline <span> inside it.",
-        "hint": "Use <div class=\"profile\"> as the outer box, then place <h2>...</h2> and <p>...<span>...</span></p> inside.",
+        "prompt": "Organize the profile card in `index.html`: wrap the `<h2>` and `<p>` inside `<div class=\"profile\">`, and wrap the word `Designer` inside a `<span>` so the highlight rule in `styles.css` lights it up.",
+        "hint": "Wrap both `<h2>` and `<p>` inside `<div class=\"profile\">...</div>`, and change `Designer` to `<span>Designer</span>`.",
         "starterHtml": "<!-- Wrap in <div class=\"profile\"> -->\n<h2>Sam Patel</h2>\n<p>Role: Designer</p>",
         "starterCss": ".profile {\n  border: 2px solid #1f1d1a;\n  border-radius: 10px;\n  padding: 12px;\n}\n.profile span {\n  background: #fde6dd;\n  padding: 2px 6px;\n  border-radius: 6px;\n}",
         "solutionHtml": "<div class=\"profile\">\n  <h2>Sam Patel</h2>\n  <p>Role: <span>Designer</span></p>\n</div>",
@@ -712,19 +1157,19 @@
         "checks": [
           {
             "id": "chk-div",
-            "label": "Has a <div class=\"profile\"> container",
+            "label": "[HTML] Wrap the card inside `<div class=\"profile\">` in `index.html`",
             "type": "selector",
             "selector": "div.profile"
           },
           {
             "id": "chk-h2",
-            "label": "Places <h2> inside .profile",
+            "label": "[HTML] Place the `<h2>` heading inside `.profile`",
             "type": "selector",
             "selector": "div.profile h2"
           },
           {
             "id": "chk-span",
-            "label": "Uses an inline <span> inside <p>",
+            "label": "[HTML] Wrap `Designer` inside an inline `<span>` inside `<p>`",
             "type": "selector",
             "selector": "div.profile p span"
           }
@@ -738,7 +1183,7 @@
       "chapterNumber": "01",
       "chapterTitle": "HTML Structure & DOM",
       "title": "Attributes",
-      "summary": "See how extra details like lang, id, class, and title sit inside an opening HTML tag to name elements, group styles, and improve accessibility.",
+      "summary": "Attach extra information—like `id`, `class`, `title`, and `lang`—right inside an opening HTML tag to name boxes, share styles, and show tooltips.",
       "keywords": [
         "attributes",
         "id",
@@ -752,9 +1197,9 @@
           "title": "Attributes sit inside the opening tag",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** Attributes are sticky notes attached inside an opening tag (`name=\"value\"`) that give extra details without showing extra words on the page.",
-            "**Small details:** `lang=\"en\"` on `<html>` tells screen readers the page language; `id=\"hero\"` gives one unique element a one-of-a-kind name; `class=\"btn\"` groups elements for shared CSS; `title` shows a small tooltip on mouse hover.",
-            "**Beginner tip:** An `id` must never be repeated twice on the same page, whereas a `class` can be reused on dozens of buttons or cards."
+            "**In simple words:** If HTML tags are like boxes, **attributes** are the sticky labels you write on the front of the opening tag (`name=\"value\"`): one says the language (`lang=\"en\"`), one gives a unique name (`id=\"hero\"`), and one shares a group style (`class=\"tag\"`).",
+            "**How it works:** Always write attributes inside the **opening tag** (never on the closing tag like `</p>`): for example `<button title=\"Save note\">Save</button>`.",
+            "**Tip:** Use `id` once per page for a unique section, and reuse `class` on as many matching pills or buttons as you want!"
           ],
           "legend": [
             {
@@ -900,13 +1345,13 @@
         }
       ],
       "practice": {
-        "instructions": "Add a title attribute to the button and share class=\"pill\" across multiple spans.",
+        "instructions": "The starter code shows a `#banner` section with two shared `.pill` tags and a `<button>` that pops up a tooltip when hovered. Try editing those attributes!",
         "starterHtml": "<section id=\"banner\">\n  <span class=\"pill\">HTML</span>\n  <span class=\"pill\">CSS</span>\n  <button class=\"btn\" title=\"Get started\">Start</button>\n</section>",
         "starterCss": "#banner {\n  display: flex;\n  gap: 8px;\n  align-items: center;\n}\n.pill {\n  background: #fbeecf;\n  padding: 4px 10px;\n  border-radius: 999px;\n}\n.btn {\n  background: #e8714f;\n  color: white;\n  border: 0;\n  padding: 6px 12px;\n  border-radius: 8px;\n}",
         "exercises": [
-          "Change the title=\"...\" tooltip text on the button and hover over it in preview.",
-          "Give a second button the same class=\"btn\" to share styling.",
-          "Inspect how id=\"hero\" targets one unique section."
+          "[HTML] Hover over the `Start` button in the preview, then change `title=\"Get started\"` to your own custom message and hover again.",
+          "[HTML] Copy `<span class=\"pill\">JS</span>` right after `CSS` so a third badge automatically shares the exact same `.pill` styling.",
+          "[CSS] In `styles.css`, change `#banner` padding or `.pill` background color to see `id` vs `class` targeting in action."
         ]
       },
       "cheatsheet": [
@@ -937,8 +1382,8 @@
       ],
       "challenge": {
         "title": "Label elements correctly",
-        "prompt": "Give <html lang=\"en\">, add id=\"intro\" on a <section>, give two <p> tags class=\"tag\", and add a title attribute on a <button>.",
-        "hint": "Put lang=\"en\" on <html>, id=\"intro\" on <section>, class=\"tag\" on both <p> tags, and title=\"...\" on <button>.",
+        "prompt": "Add helpful labels in `index.html`: set `lang=\"en\"` on `<html>`, give `<section>` `id=\"intro\"`, add `class=\"tag\"` to both `<p>` elements, and give `<button>` a `title` tooltip.",
+        "hint": "Write `<html lang=\"en\">`, `<section id=\"intro\">`, two `<p class=\"tag\">` lines, and `<button title=\"Click for help\">Help</button>`.",
         "isFullDocument": true,
         "starterHtml": "<!DOCTYPE html>\n<html>\n  <head><title>Attributes</title></head>\n  <body>\n    <section>\n      <p>HTML</p>\n      <p>CSS</p>\n      <button>Help</button>\n    </section>\n  </body>\n</html>",
         "starterCss": "#intro { border: 1.5px solid #1f1d1a; padding: 10px; border-radius: 8px; }\n.tag { display: inline-block; background: #d7eeea; padding: 2px 8px; border-radius: 6px; margin-right: 6px; }",
@@ -947,7 +1392,7 @@
         "checks": [
           {
             "id": "chk-lang",
-            "label": "<html> has lang=\"en\"",
+            "label": "[HTML] Set `lang=\"en\"` on `<html>` in `index.html`",
             "type": "attribute",
             "selector": "html",
             "attr": "lang",
@@ -955,20 +1400,20 @@
           },
           {
             "id": "chk-id",
-            "label": "<section> has id=\"intro\"",
+            "label": "[HTML] Give `<section>` the attribute `id=\"intro\"`",
             "type": "selector",
             "selector": "section#intro"
           },
           {
             "id": "chk-class",
-            "label": "At least 2 <p class=\"tag\"> elements",
+            "label": "[HTML] Give at least 2 `<p>` elements `class=\"tag\"`",
             "type": "selector",
             "selector": "p.tag",
             "minCount": 2
           },
           {
             "id": "chk-title",
-            "label": "<button> has a non-empty title attribute",
+            "label": "[HTML] Add a non-empty `title=\"...\"` attribute on `<button>`",
             "type": "attribute",
             "selector": "button",
             "attr": "title"
@@ -983,7 +1428,7 @@
       "chapterNumber": "01",
       "chapterTitle": "HTML Structure & DOM",
       "title": "Nesting",
-      "summary": "Master how tags fit inside other tags cleanly (last opened, first closed) and avoid the classic beginner trap of putting block elements like <div> inside <p>.",
+      "summary": "Place HTML tags cleanly inside other tags (Russian-doll rule: open last, close first) and avoid mixing overlapping closing tags or blocks inside paragraphs.",
       "keywords": [
         "nesting",
         "parent",
@@ -997,9 +1442,9 @@
           "title": "Watch out: overlapping tags or <div> inside <p>",
           "badge": "WATCH OUT",
           "narrative": [
-            "**Simple idea:** HTML tags work like Russian nesting dolls—the smaller inner box must close completely before the bigger outer box closes.",
-            "**Small details:** `<p>` is meant strictly for inline text. The moment an HTML parser spots a block box like `<div>` inside `<p>`, it panic-closes `<p>` early and turns `<div>` into a separate sibling, leaving a broken empty `</p>` behind.",
-            "**Watch out:** Never put `<div>`, `<h1>`–`<h6>`, or `<ul>` inside `<p>`. If you need a highlighted word inside `<p>`, use `<span>` or `<strong>` instead."
+            "**In simple words:** Think of nesting HTML tags like stacking Russian dolls or zipping up jackets: whichever tag you open **last** must always close **first** (`<p>Hello <strong>friend</strong></p>`).",
+            "**How it works:** If closing tags cross paths (`<p><strong>text</p></strong>`), or if you put a big block `<div>` inside a `<p>`, the browser tries to repair your markup and often breaks your layout!",
+            "**Watch out:** Never nest a block element like `<div>` inside `<p>`—keep them side by side as siblings inside an outer wrapper."
           ],
           "legend": [
             {
@@ -1140,9 +1585,9 @@
           "title": "Close inner tags first and keep siblings cleanly separated",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** Clean nesting means always closing the last-opened tag first, and keeping block elements (`<p>` and `<div>`) stacked side-by-side instead of crammed together.",
-            "**Small details:** Here `<strong>` sits safely inside `<p>` (opening second, closing first), while `<div class=\"note\">` sits cleanly right underneath `</p>` as a sibling.",
-            "**Beginner tip:** Indent child tags by 2 spaces inside their parent—clean indentation makes unclosed or mismatched tags jump straight out at your eyes."
+            "**In simple words:** When inner tags close before outer tags and sibling boxes stay beside each other (not tangled inside `<p>`), your page tree stays clean and predictable.",
+            "**How it works:** Inside `<div class=\"card\">`, place `<p>Read <strong>carefully</strong></p>` followed by a separate `<div class=\"note\">...</div>` sibling.",
+            "**Tip:** Indent child tags by 2 spaces inside their parent tag so broken nesting stands out immediately!"
           ],
           "legend": [
             {
@@ -1272,13 +1717,13 @@
         }
       ],
       "practice": {
-        "instructions": "Practice proper nesting inside a card: wrap <strong> inside <p> and close tags in reverse order.",
+        "instructions": "The starter code shows a properly nested `.box` containing an `<h2>` and `<p>` with `<strong>`. Practice adding cleanly nested tags inside!",
         "starterHtml": "<div class=\"box\">\n  <h2>Nesting</h2>\n  <p>Always close <strong>inner tags</strong> first.</p>\n</div>",
         "starterCss": ".box { border: 2px solid #1f1d1a; padding: 12px; border-radius: 10px; }\nstrong { color: #e8714f; }",
         "exercises": [
-          "Fix any overlapping closing tag order so the inner tag closes before the outer tag.",
-          "Make sure <div> stays outside <p> as a clean sibling.",
-          "Wrap one word inside <p> with <strong> and check its clean nesting."
+          "[HTML] Wrap another word inside `<p>` with `<em>` and make sure `</em>` closes before `</p>`.",
+          "[HTML] Add a second `<div class=\"note\">` right below `</p>` (inside `.box`, NOT inside `<p>`) so it stays a clean sibling.",
+          "[CSS] Add `.note { background: #d7eeea; padding: 6px; margin-top: 8px; border-radius: 6px; }` in `styles.css` to style your new sibling."
         ]
       },
       "cheatsheet": [
@@ -1297,8 +1742,8 @@
       ],
       "challenge": {
         "title": "Fix wrongly nested tags",
-        "prompt": "Fix the broken markup so <div class=\"card\"> wraps both a properly closed <p> with <strong> inside it AND a sibling <div class=\"note\">.",
-        "hint": "Move <div class=\"note\"> outside of <p>, and close </strong> before </p>.",
+        "prompt": "Fix two nesting mistakes in `index.html`: close `</strong>` before `</p>`, and move `<div class=\"note\">` outside `<p>` so both `<p>` and `<div class=\"note\">` sit cleanly inside `<div class=\"card\">`.",
+        "hint": "Write `<p>Read <strong>carefully</strong></p>` first, then put `<div class=\"note\">Fixed!</div>` right after it inside `<div class=\"card\">`.",
         "starterHtml": "<div class=\"card\">\n  <p>Read <strong>carefully</p></strong>\n  <p>Details:\n    <div class=\"note\">Fixed!</div>\n  </p>\n</div>",
         "starterCss": ".card { border: 2px solid #1f1d1a; padding: 12px; border-radius: 10px; }\n.note { background: #d7eeea; padding: 6px 10px; border-radius: 6px; margin-top: 8px; }",
         "solutionHtml": "<div class=\"card\">\n  <p>Read <strong>carefully</strong></p>\n  <p>Details:</p>\n  <div class=\"note\">Fixed!</div>\n</div>",
@@ -1306,19 +1751,19 @@
         "checks": [
           {
             "id": "chk-strong",
-            "label": "<strong> is properly nested inside <p>",
+            "label": "[HTML] Nest `<strong>` cleanly inside `<p>` in `index.html`",
             "type": "selector",
             "selector": ".card p > strong"
           },
           {
             "id": "chk-note",
-            "label": "<div class=\"note\"> is a direct child of .card",
+            "label": "[HTML] Place `<div class=\"note\">` directly inside `.card` (outside `<p>`)",
             "type": "selector",
             "selector": ".card > div.note"
           },
           {
             "id": "chk-order",
-            "label": "Closes </strong> before </p>",
+            "label": "[HTML] Close `</strong>` before `</p>` with no overlapping tags",
             "type": "htmlText",
             "pattern": "<strong>[\\s\\S]*?</strong>[\\s\\S]*?</p>"
           }
@@ -1332,7 +1777,7 @@
       "chapterNumber": "01",
       "chapterTitle": "HTML Structure & DOM",
       "title": "DOM tree",
-      "summary": "Understand how browsers turn HTML text into a live family tree (the DOM) made of element nodes, text nodes, and hidden developer comments.",
+      "summary": "See how a browser reads your HTML file like a family tree (called the DOM)—turning tags into branches, text into words, and `<!-- comments -->` into hidden notes.",
       "keywords": [
         "dom",
         "nodes",
@@ -1346,9 +1791,9 @@
           "title": "Elements, text nodes, and comments all live in the DOM",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** When a browser reads your HTML text, it builds a live family tree in memory called the **DOM** (Document Object Model) made of parent, child, and sibling nodes.",
-            "**Small details:** Tags like `<section>` and `<h2>` become **element nodes**; the actual words inside them (`\"Title\"`) become **text nodes**; and `<!-- ... -->` becomes a **comment node** that developers can read in source code but users never see.",
-            "**Beginner tip:** CSS and JavaScript both inspect and modify this live DOM tree—not your raw `.html` file on disk."
+            "**In simple words:** When a browser loads your HTML file, it reads every tag and draws an invisible upside-down family tree called the **DOM** (Document Object Model).",
+            "**How it works:** Outer tags like `<section>` are **parents**, tags inside them (`<h2>`, `<p>`) are **children**, words inside tags become text nodes, and `<!-- notes -->` are developer comments invisible to visitors.",
+            "**Tip:** Leave short `<!-- Section name -->` comments above big blocks to stay organized without changing what visitors see on screen!"
           ],
           "legend": [
             {
@@ -1509,13 +1954,13 @@
         }
       ],
       "practice": {
-        "instructions": "Add an HTML comment above <section> and add a <p> text node inside it.",
+        "instructions": "The starter code already has a hidden `<!-- Main intro -->` comment above a `<section>` containing an `<h2>` and `<p>`. Watch how comments stay invisible in the preview!",
         "starterHtml": "<!-- Main intro -->\n<section>\n  <h2>DOM Tree</h2>\n  <p>Every word becomes a #text node.</p>\n</section>",
         "starterCss": "section { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; }",
         "exercises": [
-          "Add a <!-- Developer note --> HTML comment and verify it stays hidden in preview.",
-          "Add a second child element inside <section> and trace the tree mentally.",
-          "Edit the text node inside <h2> and see it update immediately."
+          "[HTML] Add a second hidden comment `<!-- Footer note -->` below `</section>` and verify nothing extra appears in the live preview.",
+          "[HTML] Add another `<p>` child inside `<section>` and trace in your mind how `<section>` now has 3 child tags.",
+          "[HTML] Edit the text inside `<h2>` and watch the rendered title update immediately."
         ]
       },
       "cheatsheet": [
@@ -1540,8 +1985,8 @@
       ],
       "challenge": {
         "title": "Build HTML that matches a given tree",
-        "prompt": "Match this DOM tree: an HTML comment at the top, followed by <section> containing an <h2> heading and two <p> children.",
-        "hint": "Write <!-- Header -->, then <section> with <h2>...</h2> and two <p>...</p> elements inside.",
+        "prompt": "Build HTML in `index.html` that matches this tree: start with a hidden `<!-- comment -->`, then add a `<section>` parent holding one `<h2>` heading and two `<p>` paragraphs.",
+        "hint": "Write `<!-- My section -->` on line 1, then `<section><h2>Title</h2><p>One</p><p>Two</p></section>`.",
         "starterHtml": "<!-- Add the matching DOM tree -->\n<section>\n  <h2>Nodes</h2>\n</section>",
         "starterCss": "section { border: 2px solid #2e9387; padding: 12px; border-radius: 8px; }",
         "solutionHtml": "<!-- Lesson card tree -->\n<section>\n  <h2>Nodes</h2>\n  <p>Element nodes form structure.</p>\n  <p>Text nodes hold words.</p>\n</section>",
@@ -1549,18 +1994,18 @@
         "checks": [
           {
             "id": "chk-comment",
-            "label": "Includes an HTML <!-- comment --> node",
+            "label": "[HTML] Add an HTML comment (`<!-- ... -->`) in `index.html`",
             "type": "comment"
           },
           {
             "id": "chk-h2",
-            "label": "<section> contains an <h2>",
+            "label": "[HTML] Place an `<h2>` inside `<section>`",
             "type": "selector",
             "selector": "section > h2"
           },
           {
             "id": "chk-p2",
-            "label": "<section> contains at least 2 <p> children",
+            "label": "[HTML] Place at least 2 `<p>` children directly inside `<section>`",
             "type": "selector",
             "selector": "section > p",
             "minCount": 2

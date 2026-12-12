@@ -246,6 +246,7 @@ export function App() {
 
                 <Sidebar
                   lessonId={activeLesson.id}
+                  lessonSummary={activeLesson.summary}
                   isBookmarked={store.bookmarkedLessonIds.includes(activeLesson.id)}
                   noteText={store.lessonNotes[activeLesson.id] ?? ''}
                   step={activeStep}

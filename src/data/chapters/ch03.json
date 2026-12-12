@@ -2,7 +2,7 @@
   "id": "ch-03",
   "number": "03",
   "title": "Flexbox Layout",
-  "description": "Master flex containers, main/cross axes, alignment, wrapping, and item sizing.",
+  "description": "Arrange navigation bars, center boxes dead-center, wrap tag lists cleanly, and size flexible sidebars in 1D rows or columns with Flexbox.",
   "lessons": [
     {
       "id": "flex-01-axes",
@@ -11,7 +11,7 @@
       "chapterNumber": "03",
       "chapterTitle": "Flexbox Layout",
       "title": "Axes",
-      "summary": "Turn any container into a flexible Flexbox row or column using display: flex and flex-direction so items line up neatly along a main axis.",
+      "summary": "Turn any parent container into a Flexbox shelf (`display: flex`) and flip items between a horizontal `row` and a vertical `column` using `flex-direction`.",
       "keywords": [
         "flexbox",
         "display: flex",
@@ -26,9 +26,9 @@
           "title": "display: flex lines children along the horizontal row axis",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Putting `display: flex` on a parent box turns its direct children into flexible blocks sitting side-by-side in a row like books on a shelf.",
-            "**Small details:** Flexbox works along two perpendicular tracks: the **main axis** (left-to-right `row` by default) and the **cross axis** (top-to-bottom). Adding `gap: 8px` puts clean breathing room between children without extra margins.",
-            "**Beginner tip:** Only the **direct children** of a `display: flex` container become flex items—grandchildren inside them behave normally unless they also get `display: flex`."
+            "**In simple words:** Adding `display: flex` on a parent container turns its direct children into neat cards sitting side-by-side in a horizontal row—like books lined up on a shelf.",
+            "**How it works:** Flexbox moves along two lines: the **main axis** (left-to-right when `flex-direction: row`) and the **cross axis** (top-to-bottom). Adding `gap: 8px` puts equal space between each item.",
+            "**Tip:** Only the **direct children** inside a `display: flex` box line up together—items nested deeper inside keep their normal behavior."
           ],
           "legend": [
             {
@@ -160,9 +160,9 @@
           "title": "flex-direction: column rotates the main axis vertically",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** Switching `flex-direction: column` flips the shelf sideways into a vertical stack—perfect for sidebars, cards, and mobile menus.",
-            "**Small details:** The **main axis** now runs top-to-bottom (`↓`) and the **cross axis** runs left-to-right (`→`). Because the axes swapped, `justify-content` now controls vertical spacing and `align-items` controls left/right alignment!",
-            "**Beginner tip:** Remember: `justify-content` ALWAYS follows the **main axis**, while `align-items` ALWAYS crosses it."
+            "**In simple words:** Changing `flex-direction: column` rotates that main line vertically so items stack from top to bottom like a mobile menu.",
+            "**How it works:** When the main axis turns vertical (`column`), `gap` puts breathing room between the stacked rows automatically.",
+            "**Tip:** Watch the rotating arrow in the Browser Engine panel whenever `flex-direction` flips between `row` and `column`!"
           ],
           "legend": [
             {
@@ -282,13 +282,13 @@
         }
       ],
       "practice": {
-        "instructions": "Switch flex-direction between row and column on .menu.",
+        "instructions": "The starter `<nav class=\"menu\">` lines up 3 links horizontally using `display: flex` and `flex-direction: row`. Edit `styles.css` to test flipping axes and gaps!",
         "starterHtml": "<nav class=\"menu\">\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Lessons</a>\n  <a href=\"#\">About</a>\n</nav>",
         "starterCss": ".menu {\n  display: flex;\n  flex-direction: row;\n  gap: 10px;\n}\n.menu a {\n  background: #fde6dd;\n  padding: 6px 12px;\n  border-radius: 8px;\n  text-decoration: none;\n  color: #1f1d1a;\n}",
         "exercises": [
-          "Flip flex-direction between row and column in styles.css.",
-          "Change gap from 8px to 16px to open space between items.",
-          "Try row-reverse to reverse the main-axis visual order."
+          "[CSS] In `styles.css`, change `flex-direction: row;` to `column` on `.menu` and watch the 3 buttons stack vertically.",
+          "[CSS] Try `flex-direction: row-reverse;` to reverse the horizontal order without touching HTML.",
+          "[CSS] Change `gap: 10px;` to `20px` and see space grow evenly between every menu link."
         ]
       },
       "cheatsheet": [
@@ -307,8 +307,8 @@
       ],
       "challenge": {
         "title": "Turn a row into a column",
-        "prompt": "Make .menu a flex container stacked vertically with flex-direction: column and gap: 10px.",
-        "hint": "Set display: flex; flex-direction: column; gap: 10px; on .menu.",
+        "prompt": "Turn `.menu` in `styles.css` into a vertical stack using `display: flex`, `flex-direction: column`, and `gap: 10px`.",
+        "hint": "Inside `.menu { ... }` in `styles.css`, write `display: flex; flex-direction: column; gap: 10px;`.",
         "starterHtml": "<div class=\"menu\">\n  <div class=\"item\">One</div>\n  <div class=\"item\">Two</div>\n  <div class=\"item\">Three</div>\n</div>",
         "starterCss": ".menu {\n  display: flex;\n  flex-direction: row;\n}\n.item { background: #d7eeea; padding: 8px 12px; border-radius: 6px; }",
         "solutionHtml": "<div class=\"menu\">\n  <div class=\"item\">One</div>\n  <div class=\"item\">Two</div>\n  <div class=\"item\">Three</div>\n</div>",
@@ -316,7 +316,7 @@
         "checks": [
           {
             "id": "chk-flex",
-            "label": ".menu has display: flex",
+            "label": "[CSS] Set `display: flex` on `.menu` in `styles.css`",
             "type": "computed",
             "selector": ".menu",
             "property": "display",
@@ -324,7 +324,7 @@
           },
           {
             "id": "chk-col",
-            "label": ".menu has flex-direction: column",
+            "label": "[CSS] Set `flex-direction: column` on `.menu`",
             "type": "computed",
             "selector": ".menu",
             "property": "flex-direction",
@@ -332,7 +332,7 @@
           },
           {
             "id": "chk-gap",
-            "label": ".menu has gap: 10px",
+            "label": "[CSS] Set `gap: 10px` on `.menu`",
             "type": "computed",
             "selector": ".menu",
             "property": "row-gap",
@@ -348,7 +348,7 @@
       "chapterNumber": "03",
       "chapterTitle": "Flexbox Layout",
       "title": "Alignment",
-      "summary": "Center and space items across both directions effortlessly with justify-content, align-items, and single-item align-self overrides.",
+      "summary": "Line items up along the main axis with `justify-content`, align them across the cross axis with `align-items`, or override one item using `align-self`.",
       "keywords": [
         "justify-content",
         "align-items",
@@ -361,9 +361,9 @@
           "title": "Center along both axes + override one item with align-self",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Flexbox makes centering dead simple—no tricky hacks needed. One property aligns along the main track, and one aligns across it.",
-            "**Small details:** `justify-content: center` centers items along the main axis (or try `space-between` to push first and last items to opposite edges). `align-items: center` lines items up across the cross axis, while `align-self: flex-end` lets one child break away from the group.",
-            "**Beginner tip:** To center a button or badge perfectly inside a card, just put `display: flex; justify-content: center; align-items: center;` on the parent."
+            "**In simple words:** Think of `justify-content` as sliding items left, center, or spread apart along the main line, while `align-items` nudges them up, center, or down across the opposite line.",
+            "**How it works:** Writing `justify-content: center; align-items: center;` inside a tall flex box centers everything dead-center! Adding `align-self: flex-end` on a single child lets just that one item drop to the bottom.",
+            "**Tip:** Need to center a login card inside the middle of the screen? `display: flex; justify-content: center; align-items: center;` does it in 3 lines!"
           ],
           "legend": [
             {
@@ -512,13 +512,13 @@
         }
       ],
       "practice": {
-        "instructions": "Experiment with justify-content (center, space-between) and align-self on .badge.",
+        "instructions": "The starter `.stage` centers a `.card` and pins `.badge` to the bottom using `align-self: flex-end`. Experiment with alignment values in `styles.css`!",
         "starterHtml": "<div class=\"stage\">\n  <div class=\"card\">Login Box</div>\n  <div class=\"badge\">Help</div>\n</div>",
         "starterCss": ".stage {\n  display: flex;\n  height: 160px;\n  border: 2px dashed #1f1d1a;\n  justify-content: center;\n  align-items: center;\n  gap: 12px;\n}\n.card { background: #d7eeea; padding: 14px 20px; border-radius: 10px; }\n.badge { background: #fde6dd; padding: 6px 10px; border-radius: 8px; align-self: flex-end; }",
         "exercises": [
-          "Change justify-content from center to space-between.",
-          "Change align-items between stretch, center, and flex-end.",
-          "Override one item with align-self: flex-start or flex-end."
+          "[CSS] Change `justify-content: center;` on `.stage` to `space-between` and watch the items push toward opposite edges.",
+          "[CSS] Change `align-self: flex-end;` on `.badge` to `flex-start` so it jumps to the top corner instead.",
+          "[CSS] Set `align-items: stretch;` on `.stage` (and remove `align-self`) to see items stretch vertically."
         ]
       },
       "cheatsheet": [
@@ -543,8 +543,8 @@
       ],
       "challenge": {
         "title": "Centre a login box",
-        "prompt": "Center .login-box dead-center inside .viewport (200px tall) using Flexbox, and align .help to flex-end via align-self.",
-        "hint": "Set display: flex; justify-content: center; align-items: center; on .viewport, and align-self: flex-end; on .help.",
+        "prompt": "In `styles.css`, center `.login-box` dead-center inside `.viewport` using `display: flex`, `justify-content: center`, and `align-items: center`, then push `.help` to the bottom using `align-self: flex-end`.",
+        "hint": "Give `.viewport` `display: flex; justify-content: center; align-items: center;` and give `.help` `align-self: flex-end;`.",
         "starterHtml": "<div class=\"viewport\">\n  <div class=\"login-box\">Sign In</div>\n  <span class=\"help\">?</span>\n</div>",
         "starterCss": ".viewport {\n  height: 200px;\n  border: 2px dashed #1f1d1a;\n}\n.login-box { background: #d7eeea; padding: 16px 24px; border-radius: 10px; }\n.help { background: #fde6dd; padding: 4px 8px; border-radius: 999px; }",
         "solutionHtml": "<div class=\"viewport\">\n  <div class=\"login-box\">Sign In</div>\n  <span class=\"help\">?</span>\n</div>",
@@ -552,7 +552,7 @@
         "checks": [
           {
             "id": "chk-flex",
-            "label": ".viewport uses display: flex",
+            "label": "[CSS] Set `display: flex` on `.viewport` in `styles.css`",
             "type": "computed",
             "selector": ".viewport",
             "property": "display",
@@ -560,7 +560,7 @@
           },
           {
             "id": "chk-jc",
-            "label": ".viewport has justify-content: center",
+            "label": "[CSS] Set `justify-content: center` on `.viewport`",
             "type": "computed",
             "selector": ".viewport",
             "property": "justify-content",
@@ -568,7 +568,7 @@
           },
           {
             "id": "chk-ai",
-            "label": ".viewport has align-items: center",
+            "label": "[CSS] Set `align-items: center` on `.viewport`",
             "type": "computed",
             "selector": ".viewport",
             "property": "align-items",
@@ -576,7 +576,7 @@
           },
           {
             "id": "chk-as",
-            "label": ".help uses align-self: flex-end",
+            "label": "[CSS] Set `align-self: flex-end` on `.help`",
             "type": "computed",
             "selector": ".help",
             "property": "align-self",
@@ -592,7 +592,7 @@
       "chapterNumber": "03",
       "chapterTitle": "Flexbox Layout",
       "title": "Wrapping",
-      "summary": "Prevent overflowing rows by letting Flexbox wrap tags onto multiple lines with flex-wrap: wrap, clean gap spacing, and align-content.",
+      "summary": "Let crowded Flexbox items wrap onto clean new rows with `flex-wrap: wrap`, space rows with `gap`, and position grouped rows using `align-content`.",
       "keywords": [
         "flex-wrap",
         "gap",
@@ -606,9 +606,9 @@
           "title": "flex-wrap: wrap + align-content controls multi-row flex lines",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** By default, Flexbox squeezes every item onto one cramped single line (`nowrap`). Adding `flex-wrap: wrap` lets extra items drop neatly onto new rows like words wrapping at the margin of a page.",
-            "**Small details:** `gap: 8px` spaces items cleanly both sideways and between wrapped rows. When multiple wrapped rows exist inside a tall container, `align-content: flex-start` (or `center` / `space-between`) packs or spreads those rows vertically.",
-            "**Beginner tip:** Remember the difference: `align-items` aligns items inside *one* row, while `align-content` aligns *multiple wrapped rows* against each other."
+            "**In simple words:** By default, Flexbox squeezes every item onto a single cramped line (`nowrap`). Turning on `flex-wrap: wrap` lets tags drop nicely onto new lines whenever they run out of room!",
+            "**How it works:** Once items wrap onto 2 or more rows inside a tall container, `align-content: center` packs those whole rows together in the vertical middle, and `gap` spaces rows and columns evenly.",
+            "**Tip:** Always add `flex-wrap: wrap` on skill pills, tag clouds, or responsive button groups so nothing gets squished off-screen!"
           ],
           "legend": [
             {
@@ -769,13 +769,13 @@
         }
       ],
       "practice": {
-        "instructions": "Add more tags or change gap and align-content inside .cloud.",
+        "instructions": "The starter `.cloud` displays 6 rounded skill tags wrapping cleanly inside a dashed box. Try toggling wrap and row alignment in `styles.css`!",
         "starterHtml": "<div class=\"cloud\">\n  <span>HTML5</span><span>CSS3</span><span>Flexbox</span><span>Grid</span><span>Box Model</span><span>Selectors</span>\n</div>",
         "starterCss": ".cloud {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  align-content: flex-start;\n  height: 120px;\n  border: 1.5px dashed #1f1d1a;\n  padding: 10px;\n}\n.cloud span { background: #d7eeea; padding: 4px 10px; border-radius: 999px; }",
         "exercises": [
-          "Add 3 more tag pills inside .cloud so items wrap onto a second row.",
-          "Toggle flex-wrap between wrap and nowrap to see overflow behavior.",
-          "Test align-content: space-between inside a taller flex container."
+          "[CSS] Change `flex-wrap: wrap;` on `.cloud` to `nowrap` and see all 6 tags squeeze onto one tight line.",
+          "[CSS] Put `wrap` back and change `align-content: flex-start;` to `center` so the rows center vertically inside `.cloud`.",
+          "[HTML] Add two more `<span>` tags inside `.cloud` in `index.html` and watch them flow onto the next line automatically."
         ]
       },
       "cheatsheet": [
@@ -800,8 +800,8 @@
       ],
       "challenge": {
         "title": "Tag cloud",
-        "prompt": "Make .tags wrap onto multiple lines with flex-wrap: wrap, gap: 8px, and align-content: center.",
-        "hint": "Set display: flex; flex-wrap: wrap; gap: 8px; align-content: center; on .tags.",
+        "prompt": "In `styles.css`, make `.tags` wrap onto multiple lines with `flex-wrap: wrap`, space them with `gap: 8px`, and group the rows in the middle with `align-content: center`.",
+        "hint": "Inside `.tags`, write `display: flex; flex-wrap: wrap; gap: 8px; align-content: center;`.",
         "starterHtml": "<div class=\"tags\">\n  <span>HTML</span><span>CSS</span><span>Flex</span><span>Grid</span><span>Layout</span><span>Web</span>\n</div>",
         "starterCss": ".tags {\n  display: flex;\n  height: 140px;\n  border: 1.5px solid #1f1d1a;\n  padding: 10px;\n}\n.tags span { background: #fde6dd; padding: 4px 10px; border-radius: 999px; }",
         "solutionHtml": "<div class=\"tags\">\n  <span>HTML</span><span>CSS</span><span>Flex</span><span>Grid</span><span>Layout</span><span>Web</span>\n</div>",
@@ -809,7 +809,7 @@
         "checks": [
           {
             "id": "chk-wrap",
-            "label": ".tags uses flex-wrap: wrap",
+            "label": "[CSS] Set `flex-wrap: wrap` on `.tags` in `styles.css`",
             "type": "computed",
             "selector": ".tags",
             "property": "flex-wrap",
@@ -817,7 +817,7 @@
           },
           {
             "id": "chk-gap",
-            "label": ".tags has row-gap: 8px",
+            "label": "[CSS] Set `gap: 8px` (or `row-gap: 8px`) on `.tags`",
             "type": "computed",
             "selector": ".tags",
             "property": "row-gap",
@@ -825,7 +825,7 @@
           },
           {
             "id": "chk-ac",
-            "label": ".tags has align-content: center",
+            "label": "[CSS] Set `align-content: center` on `.tags`",
             "type": "computed",
             "selector": ".tags",
             "property": "align-content",
@@ -841,7 +841,7 @@
       "chapterNumber": "03",
       "chapterTitle": "Flexbox Layout",
       "title": "Sizing items",
-      "summary": "Make sidebars stay a fixed size while main panels stretch to fill leftover screen width using flex-basis, flex-shrink, flex-grow, and order.",
+      "summary": "Control how individual flex items start (`flex-basis`), grow to fill leftover room (`flex-grow`), refuse to shrink (`flex-shrink`), or swap visual position (`order`).",
       "keywords": [
         "flex-grow",
         "flex-shrink",
@@ -855,9 +855,9 @@
           "title": "Fixed sidebar + growing main content with flex-basis & flex-grow",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Think of flex sizing as splitting a pizza: `flex-basis` is everyone's starting slice, `flex-shrink: 0` protects a fixed sidebar from shrinking, and `flex-grow: 1` eats all remaining empty space.",
-            "**Small details:** `.sidebar { flex-basis: 100px; flex-shrink: 0; }` stays 100px wide at all times, while `.main { flex-grow: 1; }` stretches to fill the rest of the screen. You can even change visual display position with `order: -1` without rewriting HTML!",
-            "**Watch out:** Keep `order` for small visual tweaks only—keyboard Tab and screen readers still follow the original HTML order."
+            "**In simple words:** Inside a flex row, `flex-basis` sets a starting size (like a `120px` sidebar), `flex-shrink: 0` stops it from ever getting squished, `flex-grow: 1` tells the main panel to soak up all remaining space, and `order` changes visual order without moving HTML.",
+            "**How it works:** Give `.sidebar` `flex-basis: 120px; flex-shrink: 0;` and give `.main` `flex-grow: 1;`. Setting `order: 1` on `.sidebar` flips it to the right side visually!",
+            "**Watch out:** Remember `order` only changes *visual* placement—keyboard Tab order still follows your original HTML."
           ],
           "legend": [
             {
@@ -996,13 +996,13 @@
         }
       ],
       "practice": {
-        "instructions": "Try setting order: 1 on .sidebar to move it to the right side without changing HTML.",
+        "instructions": "The starter `.layout` pairs a fixed `95px` `.sidebar` beside a growing `.main` article. Try changing their flex growth and visual order in `styles.css`!",
         "starterHtml": "<div class=\"layout\">\n  <aside class=\"sidebar\">Nav</aside>\n  <main class=\"main\">Article</main>\n</div>",
         "starterCss": ".layout { display: flex; gap: 10px; }\n.sidebar { flex-basis: 95px; flex-shrink: 0; background: #fde6dd; padding: 10px; }\n.main { flex-grow: 1; background: #d7eeea; padding: 10px; }",
         "exercises": [
-          "Set flex-grow: 1 on .main so it fills all remaining horizontal space.",
-          "Set flex-shrink: 0 on .sidebar so it never shrinks below its flex-basis.",
-          "Try order: -1 on the second item to swap it visually first."
+          "[CSS] Change `.sidebar` `flex-basis: 95px;` to `140px` and watch `.main` automatically shrink to fit the leftover space.",
+          "[CSS] Add `order: 1;` inside `.sidebar` to move the navigation panel to the right side of `.main` without editing HTML.",
+          "[CSS] Add a third item in `index.html` with `flex-grow: 2;` and watch it take twice as much extra room as `flex-grow: 1`."
         ]
       },
       "cheatsheet": [
@@ -1033,8 +1033,8 @@
       ],
       "challenge": {
         "title": "Sidebar and content layout",
-        "prompt": "Make .layout a flex row where .sidebar stays fixed at flex-basis: 120px with flex-shrink: 0, .main fills leftover space with flex-grow: 1, and .sidebar appears second visually using order: 1.",
-        "hint": "Set display: flex on .layout; flex-basis: 120px; flex-shrink: 0; order: 1; on .sidebar; and flex-grow: 1; on .main.",
+        "prompt": "In `styles.css`, style `.sidebar` with `flex-basis: 120px`, `flex-shrink: 0`, and `order: 1`, and give `.main` `flex-grow: 1` so it stretches across the rest of `.layout`.",
+        "hint": "Set `flex-basis: 120px; flex-shrink: 0; order: 1;` on `.sidebar`, and `flex-grow: 1;` on `.main`.",
         "starterHtml": "<div class=\"layout\">\n  <aside class=\"sidebar\">Sidebar</aside>\n  <main class=\"main\">Content</main>\n</div>",
         "starterCss": ".layout { display: flex; gap: 10px; }\n.sidebar { background: #fde6dd; padding: 12px; }\n.main { background: #d7eeea; padding: 12px; }",
         "solutionHtml": "<div class=\"layout\">\n  <aside class=\"sidebar\">Sidebar</aside>\n  <main class=\"main\">Content</main>\n</div>",
@@ -1042,7 +1042,7 @@
         "checks": [
           {
             "id": "chk-basis",
-            "label": ".sidebar has flex-basis: 120px",
+            "label": "[CSS] Set `.sidebar` `flex-basis: 120px` in `styles.css`",
             "type": "computed",
             "selector": ".sidebar",
             "property": "flex-basis",
@@ -1050,7 +1050,7 @@
           },
           {
             "id": "chk-shrink",
-            "label": ".sidebar has flex-shrink: 0",
+            "label": "[CSS] Set `.sidebar` `flex-shrink: 0` in `styles.css`",
             "type": "computed",
             "selector": ".sidebar",
             "property": "flex-shrink",
@@ -1058,7 +1058,7 @@
           },
           {
             "id": "chk-grow",
-            "label": ".main has flex-grow: 1",
+            "label": "[CSS] Set `.main` `flex-grow: 1` in `styles.css`",
             "type": "computed",
             "selector": ".main",
             "property": "flex-grow",
@@ -1066,7 +1066,7 @@
           },
           {
             "id": "chk-order",
-            "label": ".sidebar has order: 1",
+            "label": "[CSS] Set `.sidebar` `order: 1` in `styles.css`",
             "type": "computed",
             "selector": ".sidebar",
             "property": "order",

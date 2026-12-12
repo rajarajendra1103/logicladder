@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { LessonDefinition } from '../../data/types';
 import { downloadStandaloneHtml } from '../../state/progressFile';
 import type { LessonDraftEntry } from '../../state/storage';
+import { extractFilePrefix, renderFormattedText } from '../../utils/formatBeginnerText';
 import {
   buildSandboxDocument,
   evaluateChallengeChecks,
@@ -29,9 +30,13 @@ export function ChallengeView({
   onChallengePassed,
 }: ChallengeViewProps) {
   const { challenge } = lesson;
+  const needsHtml = challenge.solutionHtml.trim() !== challenge.starterHtml.trim();
+  const needsCss = challenge.solutionCss.trim() !== challenge.starterCss.trim();
+  const defaultTab: 'html' | 'css' = needsHtml ? 'html' : needsCss ? 'css' : 'html';
+
   const [html, setHtml] = useState(draft?.challengeHtml ?? challenge.starterHtml);
   const [css, setCss] = useState(draft?.challengeCss ?? challenge.starterCss);
-  const [editorTab, setEditorTab] = useState<'html' | 'css'>('html');
+  const [editorTab, setEditorTab] = useState<'html' | 'css'>(defaultTab);
   const [splitView, setSplitView] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [previewTab, setPreviewTab] = useState<'yours' | 'target'>('yours');
@@ -45,7 +50,7 @@ export function ChallengeView({
   useEffect(() => {
     setHtml(draft?.challengeHtml ?? challenge.starterHtml);
     setCss(draft?.challengeCss ?? challenge.starterCss);
-    setEditorTab('html');
+    setEditorTab(needsHtml ? 'html' : needsCss ? 'css' : 'html');
     setShowHint(false);
     setPreviewTab('yours');
     setResults(challenge.checks.map((c) => ({ id: c.id, label: c.label, passed: false })));
@@ -92,13 +97,39 @@ export function ChallengeView({
               {lesson.chapterNumber}. {lesson.chapterTitle} · CHALLENGE
             </span>
             <h2 className="tab-heading">{challenge.title}</h2>
-            <p className="tab-sub">{challenge.prompt}</p>
+            <p className="tab-sub">{renderFormattedText(challenge.prompt)}</p>
           </div>
+        </div>
+
+        <div className="beginner-guide-strip">
+          <strong>What to edit:</strong>{' '}
+          {needsHtml && (
+            <button
+              type="button"
+              className="inline-file-jump is-html"
+              onClick={() => setEditorTab('html')}
+            >
+              index.html
+            </button>
+          )}
+          {needsHtml && needsCss && ' and '}
+          {needsCss && (
+            <button
+              type="button"
+              className="inline-file-jump is-css"
+              onClick={() => setEditorTab('css')}
+            >
+              styles.css
+            </button>
+          )}
+          {!needsHtml && !needsCss && 'index.html or styles.css'}{' '}
+          — Checks tick off automatically as you code. Stuck? Try{' '}
+          <strong>Target Preview</strong> or <strong>Hint</strong>!
         </div>
 
         {showHint && (
           <div className="challenge-hint-box" role="note">
-            <strong>Hint:</strong> {challenge.hint}
+            <strong>Hint:</strong> {renderFormattedText(challenge.hint)}
           </div>
         )}
 
@@ -180,15 +211,33 @@ export function ChallengeView({
             </span>
           </div>
 
+          <p className="checks-guide-sub">
+            Auto-checked live. Compare with <strong>Target Preview</strong> below.
+          </p>
+
+          {allPassed && (
+            <div className="challenge-success-banner" role="status">
+              Nice work! Every check passed — challenge complete.
+            </div>
+          )}
+
           <ul className="checklist">
-            {results.map((item) => (
-              <li key={item.id} className={`check-item ${item.passed ? 'is-pass' : ''}`}>
-                <span className="check-mark" aria-hidden="true">
-                  {item.passed ? '✓' : '○'}
-                </span>
-                <span>{item.label}</span>
-              </li>
-            ))}
+            {results.map((item) => {
+              const { fileTag, cleanText } = extractFilePrefix(item.label);
+              return (
+                <li key={item.id} className={`check-item ${item.passed ? 'is-pass' : ''}`}>
+                  <span className="check-mark" aria-hidden="true">
+                    {item.passed ? '✓' : '○'}
+                  </span>
+                  {fileTag && (
+                    <span className={`ex-file-pill is-static ${fileTag === 'HTML' ? 'is-html' : 'is-css'}`}>
+                      {fileTag}
+                    </span>
+                  )}
+                  <span className="check-item-text">{renderFormattedText(cleanText)}</span>
+                </li>
+              );
+            })}
           </ul>
         </div>
 

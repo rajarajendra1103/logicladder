@@ -2,7 +2,7 @@
   "id": "ch-13",
   "number": "13",
   "title": "Motion",
-  "description": "Animate interfaces smoothly at 60fps with CSS transforms, transitions, and @keyframes animations.",
+  "description": "Bring buttons, cards, and loaders to life with smooth CSS motion—shifting elements with `transform`, gliding hover states with `transition`, and looping motion with `@keyframes`.",
   "lessons": [
     {
       "id": "css-13-transforms",
@@ -11,7 +11,7 @@
       "chapterNumber": "13",
       "chapterTitle": "Motion",
       "title": "Transforms",
-      "summary": "Slide, rotate, and scale elements smoothly on the GPU using transform without pushing or shifting surrounding cards.",
+      "summary": "Slide, tilt, and zoom elements smoothly using `transform` without pushing or knocking neighboring cards out of place.",
       "keywords": [
         "transform",
         "translate",
@@ -25,9 +25,9 @@
           "title": "Transform moves or rotates elements on the GPU without shifting neighbors",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** `transform` lets you slide, spin, or zoom a card visually *without* bumping or pushing any nearby cards out of place.",
-            "**Small details:** `translate(8px, -4px)` nudges X/Y pixels; `rotate(3deg)` tilts clockwise; `scale(1.05)` zooms 5% larger. Because transforms skip Layout recalculation and run directly on the GPU, animations stay silky 60fps!",
-            "**Beginner tip:** Separate multiple transform functions with spaces (NOT commas!)—for example: `transform: translateY(-4px) scale(1.03);`."
+            "**In simple words:** `transform` lets you visually nudge, tilt, or zoom an element—like picking up a sticker on a page and turning it slightly—without pushing any nearby cards or text out of their spots.",
+            "**How it works:** Use `translate(8px, -4px)` to slide right/left and up/down, `rotate(3deg)` to tilt by degrees, and `scale(1.05)` to grow slightly larger (`1.0` is normal size). Because the browser handles `transform` on its fast graphics layer without recalculating the whole page layout, animations stay silky smooth.",
+            "**Tip:** Separate multiple transform actions on one line with spaces, never commas—for example: `transform: translateY(-4px) scale(1.03);`."
           ],
           "legend": [
             {
@@ -132,13 +132,13 @@
         }
       ],
       "practice": {
-        "instructions": "Hover the card to see rotateY(180deg) or scale() transforms.",
+        "instructions": "The starter code renders a peach `.flip-card` box that tilts and grows slightly when you hover over it (`transform: rotate(6deg) scale(1.06)`). Try adding `translate()` or testing other angles in `styles.css`.",
         "starterHtml": "<div class=\"flip-card\">Hover to Rotate &amp; Scale</div>",
         "starterCss": ".flip-card {\n  width: 180px; padding: 20px; background: #fde6dd;\n  border: 2px solid #1f1d1a; border-radius: 10px;\n  transition: transform 0.4s ease;\n}\n.flip-card:hover { transform: rotate(6deg) scale(1.06); }",
         "exercises": [
-          "Change translate(8px, -4px) values and confirm neighboring elements stay fixed.",
-          "Test rotate(-5deg) and scale(1.1) on hover.",
-          "Combine translate, rotate, and scale separated by spaces."
+          "[CSS] In `.flip-card:hover`, add `translate(8px, -4px)` before `rotate(6deg)` and hover the card—watch it glide diagonally while tilting and growing.",
+          "[CSS] Change `rotate(6deg) scale(1.06)` to `rotate(-5deg) scale(1.15)` and hover again—watch the card tilt left and zoom larger.",
+          "[HTML] Add `<p>Neighbor text</p>` right below `.flip-card`, then hover the card—notice how the paragraph underneath never jumps or gets pushed while the card transforms."
         ]
       },
       "cheatsheet": [
@@ -163,8 +163,8 @@
       ],
       "challenge": {
         "title": "Card flip",
-        "prompt": "Apply a transform using rotateY(180deg) or rotate(...) and scale(1.05) on .card (and on .card:hover).",
-        "hint": "Set transform: rotateY(180deg) scale(1.05); on .card (or hover) and transition: transform 0.5s;",
+        "prompt": "In `styles.css`, apply a `transform` directly on `.card` combining `rotateY(180deg)` (or `rotate(...)`) and `scale(1.05)` separated by a space.",
+        "hint": "Inside `.card { ... }` in `styles.css`, add `transform: rotateY(180deg) scale(1.05);` (you can also add `transition: transform 0.5s ease;`).",
         "starterHtml": "<div class=\"card\">Flip Card</div>",
         "starterCss": ".card { width: 160px; padding: 18px; background: #d7eeea; border-radius: 10px; }",
         "solutionHtml": "<div class=\"card\">Flip Card</div>",
@@ -172,7 +172,7 @@
         "checks": [
           {
             "id": "chk-tf",
-            "label": ".card has an active transform matrix",
+            "label": "[CSS] Add `transform` directly inside the `.card` rule in `styles.css`",
             "type": "computed",
             "selector": ".card",
             "property": "transform",
@@ -180,7 +180,7 @@
           },
           {
             "id": "chk-rot",
-            "label": "Uses rotate / rotateY and scale in CSS",
+            "label": "[CSS] Combine `rotate(...)` or `rotateY(...)` with `scale(...)` in `styles.css`",
             "type": "cssText",
             "pattern": "rotate[XY]?\\([\\s\\S]*scale\\("
           }
@@ -194,7 +194,7 @@
       "chapterNumber": "13",
       "chapterTitle": "Motion",
       "title": "Transitions",
-      "summary": "Make hover and focus changes glide smoothly over time instead of snapping abruptly using transition duration and easing curves.",
+      "summary": "Make hover color and position changes glide smoothly over time instead of snapping instantly, using `transition` duration and easing.",
       "keywords": [
         "transition",
         "duration",
@@ -208,9 +208,9 @@
           "title": "Put transition on the base rule so hover-in and hover-out both glide",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** Without `transition`, `:hover` colors snap abruptly in 1 frame. Adding `transition` acts like a dimmer switch that smoothly fades between old and new states.",
-            "**Small details:** Write `transition: transform 0.2s ease-out, background-color 0.2s ease` on the **base selector** (`.btn`), NOT inside `.btn:hover`! Putting it on `.btn` ensures BOTH hovering in AND moving the mouse away glide smoothly.",
-            "**Beginner tip:** Keep UI button transitions fast (`0.15s–0.25s`)—anything slower than `0.5s` feels sluggish when clicking."
+            "**In simple words:** Without `transition`, hovering over a button flips its color like a sudden light switch. Adding `transition` works like a dimmer knob that smoothly fades from the starting look to the hover look.",
+            "**How it works:** Write `transition: transform 0.2s ease-out, background-color 0.2s ease;` on the base rule (`.btn`)—not inside `.btn:hover`. That way, moving your mouse *onto* the button glides smoothly, and moving your mouse *away* glides smoothly back too. The time (`0.2s`) sets how long it takes, and the speed style (`ease-out`) starts quick and slows gently at the end.",
+            "**Tip:** Keep button hover transitions snappy (`0.15s` to `0.25s`)—anything longer than `0.5s` starts to feel sluggish to click."
           ],
           "legend": [
             {
@@ -330,13 +330,13 @@
         }
       ],
       "practice": {
-        "instructions": "Hover the button and experiment with ease, linear, or cubic-bezier.",
+        "instructions": "The starter code renders a coral `Save Changes` button (`.cta`) that smoothly lifts up and darkens on hover over `0.25s`. Hover the button in the preview, then adjust the duration, speed curve, or properties in `styles.css`.",
         "starterHtml": "<button class=\"cta\">Save Changes</button>",
         "starterCss": ".cta {\n  background: #e8714f; color: white; border: 0;\n  padding: 10px 18px; border-radius: 10px; font-weight: 700;\n  transition: transform 0.25s ease-out, background-color 0.25s ease;\n}\n.cta:hover { background: #d65d3b; transform: translateY(-3px); }",
         "exercises": [
-          "Hover over the button and adjust transition duration (0.15s vs 0.6s).",
-          "Compare ease, linear, and cubic-bezier(0.2, 0.8, 0.2, 1).",
-          "Add color or box-shadow to the list of transitioned properties."
+          "[CSS] In `.cta`, change `0.25s` to `1s` (and then `0.15s`) and hover the button—feel how `1s` feels slow and dreamy while `0.15s` feels instant and crisp.",
+          "[CSS] Swap `ease-out` for `linear` or `cubic-bezier(0.2, 0.8, 0.2, 1)` on `.cta`—hover on and off to compare steady speed vs a gentle springy slowdown.",
+          "[CSS] Add `, box-shadow 0.25s ease` to `transition` on `.cta` and add `box-shadow: 0 6px 14px rgba(0,0,0,0.2);` inside `.cta:hover`—watch a soft shadow fade in smoothly under the lifted button."
         ]
       },
       "cheatsheet": [
@@ -355,8 +355,8 @@
       ],
       "challenge": {
         "title": "Animated button",
-        "prompt": "Give .btn a transition with duration (e.g. 0.25s) and easing (ease-out), plus a .btn:hover rule that changes transform or background-color.",
-        "hint": "Add transition: transform 0.25s ease-out, background-color 0.25s ease-out; to .btn and style .btn:hover.",
+        "prompt": "In `styles.css`, add a `transition` (for example `transition: transform 0.25s ease-out, background-color 0.25s ease-out;`) inside `.btn`, and add a `.btn:hover` rule that changes `transform` or `background-color`.",
+        "hint": "Add `transition: transform 0.25s ease-out, background-color 0.25s ease-out;` inside `.btn { ... }`, then add `.btn:hover { background-color: #d65d3b; transform: translateY(-2px); }` below it in `styles.css`.",
         "starterHtml": "<button class=\"btn\">Click Me</button>",
         "starterCss": ".btn { background: #e8714f; color: white; border: 0; padding: 10px 18px; border-radius: 8px; }",
         "solutionHtml": "<button class=\"btn\">Click Me</button>",
@@ -364,7 +364,7 @@
         "checks": [
           {
             "id": "chk-dur",
-            "label": ".btn sets a non-zero transition-duration",
+            "label": "[CSS] Add a `transition` with a duration (like `0.25s`) inside `.btn` in `styles.css`",
             "type": "computed",
             "selector": ".btn",
             "property": "transition-duration",
@@ -372,7 +372,7 @@
           },
           {
             "id": "chk-hov",
-            "label": "Defines a .btn:hover state",
+            "label": "[CSS] Add a `.btn:hover { ... }` rule in `styles.css` to define the hover look",
             "type": "cssText",
             "pattern": "\\.btn:hover\\s*\\{"
           }
@@ -386,7 +386,7 @@
       "chapterNumber": "13",
       "chapterTitle": "Motion",
       "title": "Animations",
-      "summary": "Create continuous looping motion—like loading spinners or gentle pulses—using @keyframes timelines and animation properties.",
+      "summary": "Build automatic, repeating motion—like loading spinners or gentle pulses—using `@keyframes` steps and the `animation` property.",
       "keywords": [
         "@keyframes",
         "animation",
@@ -399,9 +399,9 @@
           "title": "Loop continuous motion with @keyframes + animation",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** `transition` waits for a user event like `:hover`, while `@keyframes` + `animation` plays multi-step motion automatically in a loop—like a spinning loader.",
-            "**Small details:** `@keyframes spin { to { transform: rotate(360deg); } }` defines the animation steps. Applying `animation: spin 1s linear infinite` on `.spinner` runs one full spin every second forever (`infinite`) at a steady constant speed (`linear`).",
-            "**Beginner tip:** Use `linear` easing for continuous spinning wheels, and `ease-in-out` for bouncing or pulsing badges."
+            "**In simple words:** A `transition` waits for you to hover or click, while `@keyframes` + `animation` plays a short flipbook movie all by itself—and can loop forever like a spinning loading wheel.",
+            "**How it works:** First, define the flipbook steps with `@keyframes spin { to { transform: rotate(360deg); } }`, which tells CSS to rotate all the way around to `360deg`. Next, attach it to `.spinner` with `animation: spin 1s linear infinite;`: `spin` is the name, `1s` is how long one full turn takes, `linear` keeps the speed steady without pausing, and `infinite` makes it loop endlessly.",
+            "**Tip:** Use `linear` timing for continuous spinning wheels so every rotation connects seamlessly, and use `ease-in-out` for gentle bouncing or pulsing badges."
           ],
           "legend": [
             {
@@ -478,7 +478,12 @@
                 "text": "⟳ Loading Spinner",
                 "badge": "@keyframes",
                 "provenanceId": "sp",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "effect",
+                  "effectType": "spinner",
+                  "label": "@keyframes spin 1s infinite"
+                }
               }
             ]
           },
@@ -522,13 +527,13 @@
         }
       ],
       "practice": {
-        "instructions": "Adjust animation speed (e.g. 0.6s vs 2s) in the live spinner.",
+        "instructions": "The starter code renders a round `.spinner` ring with a coral top border spinning smoothly (`animation: spin 1s linear infinite`). Try changing the speed, timing style, or keyframes in `styles.css`.",
         "starterHtml": "<div class=\"spinner\" aria-label=\"Loading\"></div>",
         "starterCss": "@keyframes spin {\n  to { transform: rotate(360deg); }\n}\n.spinner {\n  width: 36px; height: 36px;\n  border: 4px solid #e5e0d5;\n  border-top-color: #e8714f;\n  border-radius: 50%;\n  animation: spin 1s linear infinite;\n}",
         "exercises": [
-          "Change animation duration from 1s to 2s on .spinner.",
-          "Swap linear easing for ease-in-out and watch the spin rhythm.",
-          "Add a second color stop inside @keyframes."
+          "[CSS] In `.spinner`, change `1s` to `2s` (and then `0.5s`) inside `animation: spin 1s linear infinite;`—watch the ring spin half as fast or twice as fast.",
+          "[CSS] Replace `linear` with `ease-in-out` inside `animation`—watch the spinner speed up and slow down on every single turn instead of spinning smoothly.",
+          "[CSS] Change `@keyframes spin` to include `50% { transform: rotate(180deg) scale(1.2); border-top-color: #2e9387; } 100% { transform: rotate(360deg); }`—watch the ring pulse bigger and flash teal halfway through each spin."
         ]
       },
       "cheatsheet": [
@@ -547,8 +552,8 @@
       ],
       "challenge": {
         "title": "Loading spinner",
-        "prompt": "Define @keyframes spin rotating 360deg and apply animation: spin 1s linear infinite on .spinner.",
-        "hint": "Write @keyframes spin { to { transform: rotate(360deg); } } and add animation: spin 1s linear infinite; on .spinner.",
+        "prompt": "In `styles.css`, create `@keyframes spin` that rotates to `360deg`, and apply `animation: spin 1s linear infinite` inside `.spinner`.",
+        "hint": "Write `@keyframes spin { to { transform: rotate(360deg); } }` above `.spinner`, then add `animation: spin 1s linear infinite;` inside `.spinner { ... }` in `styles.css`.",
         "starterHtml": "<div class=\"spinner\"></div>",
         "starterCss": ".spinner {\n  width: 36px; height: 36px;\n  border: 4px solid #e5e0d5;\n  border-top-color: #2e9387;\n  border-radius: 50%;\n}",
         "solutionHtml": "<div class=\"spinner\"></div>",
@@ -556,13 +561,13 @@
         "checks": [
           {
             "id": "chk-kf",
-            "label": "Defines @keyframes rule",
+            "label": "[CSS] Define a `@keyframes spin` (or named `@keyframes`) rule in `styles.css`",
             "type": "cssText",
             "pattern": "@keyframes\\s+\\w+"
           },
           {
             "id": "chk-name",
-            "label": ".spinner runs named animation",
+            "label": "[CSS] Apply `animation: spin ...` to `.spinner` in `styles.css`",
             "type": "computed",
             "selector": ".spinner",
             "property": "animation-name",
@@ -570,7 +575,7 @@
           },
           {
             "id": "chk-inf",
-            "label": ".spinner loops infinitely",
+            "label": "[CSS] Include `infinite` in `.spinner`'s `animation` rule in `styles.css` so it loops forever",
             "type": "computed",
             "selector": ".spinner",
             "property": "animation-iteration-count",

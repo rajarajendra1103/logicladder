@@ -2,7 +2,7 @@
   "id": "ch-12",
   "number": "12",
   "title": "Responsive Design",
-  "description": "Adapt layouts to any viewport using relative units, @media breakpoints, fluid clamp(), and CSS variables.",
+  "description": "Make pages look great on every screen size—from phones to wide monitors—using flexible units, `@media` screen rules, smooth `clamp()` sizing, and reusable CSS variables.",
   "lessons": [
     {
       "id": "css-12-units",
@@ -11,7 +11,7 @@
       "chapterNumber": "12",
       "chapterTitle": "Responsive Design",
       "title": "Units",
-      "summary": "Replace rigid px measurements with flexible %, vw screen percentages, and user-respecting rem units so layouts look great on phones and monitors.",
+      "summary": "Swap rigid pixel (`px`) sizes for flexible `%`, screen-based `vw`, and user-friendly `rem` units so layouts adapt naturally on both phones and wide monitors.",
       "keywords": [
         "px",
         "%",
@@ -25,9 +25,9 @@
           "title": "Use % and vw for layout widths, and rem for typography/spacing",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** Pixel values (`px`) stay frozen no matter what device the user opens. Relative units (`%`, `vw`, `rem`) let your site breathe and stretch naturally on any screen!",
-            "**Small details:** `%` measures relative to the parent container's width; `vw` measures `%` of the whole browser window (`1vw = 1%` of screen width); `rem` scales relative to the root `<html>` font size (usually `16px`, so `1.5rem = 24px`).",
-            "**Beginner tip:** Use `rem` for font sizes and spacing—if a user bumps their browser zoom/default text size for easier reading, `rem` scales up respectfully while `px` stays stubborn."
+            "**In simple words:** Fixed pixel (`px`) sizes are like a rigid wooden ruler that never stretches, whether someone visits on a tiny phone or a huge monitor. Relative units (`%`, `vw`, `rem`) act like a stretchy measuring tape that adjusts automatically to fit the screen.",
+            "**How it works:** Percentage (`%`) scales based on the parent box's width (`width: 90%` leaves breathing room on the sides). Viewport width (`vw`) scales based on the whole browser window (`1vw` equals 1% of the window width). Root `em` (`rem`) scales based on the root `<html>` text size—usually `16px`, so `2rem` equals `32px`.",
+            "**Tip:** Use `rem` for font sizes and padding—if a visitor increases their browser's default text size for easier reading, `rem` scales up with their preference while `px` stays locked."
           ],
           "legend": [
             {
@@ -150,13 +150,13 @@
         }
       ],
       "practice": {
-        "instructions": "Experiment with % widths and rem font sizes.",
+        "instructions": "The starter code renders a `.wrap` mint card (`width: 90%`, `max-width: 30rem`, `padding: 1.25rem`) with an `h1` heading (`1.75rem`) and a paragraph. Try changing the `%`, `vw`, and `rem` values in `styles.css` to see how the box and text resize.",
         "starterHtml": "<div class=\"wrap\"><h1>Responsive Units</h1><p>This box uses 90% width and 1.25rem padding.</p></div>",
         "starterCss": ".wrap { width: 90%; max-width: 30rem; padding: 1.25rem; background: #d7eeea; border-radius: 10px; }\nh1 { font-size: 1.75rem; margin: 0 0 0.5rem; }",
         "exercises": [
-          "Change .container width between 90% and 70vw.",
-          "Scale heading font-size with rem (e.g. 1.5rem vs 2.2rem).",
-          "Compare how rem padding responds consistently compared to px."
+          "[CSS] In `.wrap`, change `width: 90%` to `width: 60%` and then try `width: 50vw`—watch the mint card shrink to match a percentage of its container or the preview window.",
+          "[CSS] In `h1`, change `font-size: 1.75rem` to `2.5rem` (and then `1.2rem`)—watch the heading scale smoothly relative to the `16px` root font size.",
+          "[CSS] In `.wrap`, increase `padding: 1.25rem` to `2.5rem`—watch the inner space around the heading and paragraph double evenly."
         ]
       },
       "cheatsheet": [
@@ -181,8 +181,8 @@
       ],
       "challenge": {
         "title": "Convert a fixed layout",
-        "prompt": "Convert .panel from fixed px to responsive units: width: 90%, max-width: 30rem, and padding: 1.5rem.",
-        "hint": "Replace fixed px with width: 90%; max-width: 30rem; and padding: 1.5rem;.",
+        "prompt": "In `styles.css`, convert `.panel` from fixed pixels to responsive units: set `width: 90%`, `max-width: 30rem`, and `padding: 1.5rem`.",
+        "hint": "Inside `.panel { ... }` in `styles.css`, replace `width: 600px;` with `width: 90%; max-width: 30rem;` and replace `padding: 24px;` with `padding: 1.5rem;`.",
         "starterHtml": "<div class=\"panel\">Convert me from rigid px!</div>",
         "starterCss": ".panel { width: 600px; padding: 24px; background: #fde6dd; border: 1.5px solid #1f1d1a; }",
         "solutionHtml": "<div class=\"panel\">Convert me from rigid px!</div>",
@@ -190,19 +190,19 @@
         "checks": [
           {
             "id": "chk-pct",
-            "label": "Uses % width in CSS",
+            "label": "[CSS] Set `width: 90%` on `.panel` in `styles.css` instead of `600px`",
             "type": "cssText",
             "pattern": "width:\\s*90%"
           },
           {
             "id": "chk-rem",
-            "label": "Uses rem for max-width and padding",
+            "label": "[CSS] Add `max-width: 30rem` and `padding: 1.5rem` on `.panel` in `styles.css`",
             "type": "cssText",
             "pattern": "30rem[\\s\\S]*1\\.5rem|1\\.5rem[\\s\\S]*30rem"
           },
           {
             "id": "chk-pad",
-            "label": "Computed padding-top is 24px (1.5rem)",
+            "label": "[CSS] Make sure `.panel` computes to `24px` top padding (`1.5rem`) in `styles.css`",
             "type": "computed",
             "selector": ".panel",
             "property": "padding-top",
@@ -218,7 +218,7 @@
       "chapterNumber": "12",
       "chapterTitle": "Responsive Design",
       "title": "Media queries",
-      "summary": "Change layouts cleanly at specific screen width breakpoints using @media (max-width) and @media (min-width) without disturbing desktop designs.",
+      "summary": "Change your page layout automatically at specific screen widths using `@media (max-width)` and `@media (min-width)` rules so narrow mobile screens stay neat without breaking desktop designs.",
       "keywords": [
         "@media",
         "max-width",
@@ -232,9 +232,9 @@
           "title": "Switch a horizontal navbar to a vertical stack below 768px",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Media queries act like 'if' statements in CSS: 'IF the screen is narrow like a phone, stack these links vertically instead of squeezing them side-by-side.'",
-            "**Small details:** Rules wrapped inside `@media (max-width: 767px) { ... }` apply **only** when the browser viewport is `767px` wide or narrower, leaving Desktop (`>=1024px`) and Tablet (`768px–1023px`) completely untouched!",
-            "**Beginner tip:** Put your `@media` overrides *after* your default styles so matching screen sizes cleanly override earlier rules."
+            "**In simple words:** Think of `@media` rules like weather rules for your layout: \"If the screen is narrow like a phone, stack these menu buttons vertically instead of cramming them onto one tight row.\"",
+            "**How it works:** Anything wrapped inside `@media (max-width: 767px) { ... }` turns on *only* when the browser window is `767px` wide or smaller, leaving wider tablets and desktops untouched. On the flip side, `@media (min-width: 768px) { ... }` turns on only when the screen reaches `768px` or wider.",
+            "**Tip:** Always place your `@media` rules *below* your regular CSS rules in `styles.css` so that when the screen size matches, the breakpoint styles cleanly override the defaults."
           ],
           "legend": [
             {
@@ -350,13 +350,13 @@
         }
       ],
       "practice": {
-        "instructions": "Adjust the @media max-width breakpoint or mobile styles.",
+        "instructions": "The starter code renders a horizontal `.nav` bar with three mint links (`Home`, `Lessons`, `Contact`) and a `@media (max-width: 500px)` rule that stacks them vertically on narrow screens. Try adjusting the screen width cutoff or adding extra mobile styles in `styles.css`.",
         "starterHtml": "<nav class=\"nav\">\n  <a href=\"#\">Home</a>\n  <a href=\"#\">Lessons</a>\n  <a href=\"#\">Contact</a>\n</nav>",
         "starterCss": ".nav { display: flex; gap: 10px; }\n.nav a { background: #d7eeea; padding: 6px 12px; border-radius: 8px; text-decoration: none; color: #1f1d1a; }\n@media (max-width: 500px) {\n  .nav { flex-direction: column; }\n}",
         "exercises": [
-          "Change the @media breakpoint pixel width to see .nav switch between row and column.",
-          "Add a background-color change inside the @media rule.",
-          "Practice writing a min-width query for desktop screens."
+          "[CSS] Change `@media (max-width: 500px)` to `@media (max-width: 900px)`—if your preview pane is narrower than `900px`, watch `.nav` immediately switch from a horizontal row into a vertical column.",
+          "[CSS] Inside the `@media` block, add `.nav a { background: #fde6dd; }`—watch the links turn soft peach whenever the media query is active.",
+          "[CSS] Try writing a `@media (min-width: 400px) { .nav { gap: 20px; } }` rule below the first `@media` block—watch the spacing between links widen on screens `400px` and wider."
         ]
       },
       "cheatsheet": [
@@ -375,8 +375,8 @@
       ],
       "challenge": {
         "title": "Mobile navbar",
-        "prompt": "Keep .nav as a horizontal flex row by default, and add a @media (max-width: 600px) rule that switches .nav to flex-direction: column.",
-        "hint": "Write @media (max-width: 600px) { .nav { flex-direction: column; } } below .nav { display: flex; }.",
+        "prompt": "Keep `.nav` as a horizontal flex row by default in `styles.css`, and add a `@media (max-width: 600px)` rule below it that switches `.nav` to `flex-direction: column`.",
+        "hint": "Below the existing `.nav a` rule in `styles.css`, add `@media (max-width: 600px) { .nav { flex-direction: column; } }`.",
         "starterHtml": "<nav class=\"nav\"><a href=\"#\">Home</a><a href=\"#\">Docs</a><a href=\"#\">Blog</a></nav>",
         "starterCss": ".nav { display: flex; gap: 8px; }\n.nav a { background: #fde6dd; padding: 6px 12px; border-radius: 6px; text-decoration: none; color: #1f1d1a; }",
         "solutionHtml": "<nav class=\"nav\"><a href=\"#\">Home</a><a href=\"#\">Docs</a><a href=\"#\">Blog</a></nav>",
@@ -384,7 +384,7 @@
         "checks": [
           {
             "id": "chk-flex",
-            "label": ".nav defaults to display: flex",
+            "label": "[CSS] Keep `display: flex` on `.nav` in `styles.css`",
             "type": "computed",
             "selector": ".nav",
             "property": "display",
@@ -392,13 +392,13 @@
           },
           {
             "id": "chk-mq",
-            "label": "Defines @media (max-width: 600px)",
+            "label": "[CSS] Add a `@media (max-width: 600px)` block in `styles.css`",
             "type": "cssText",
             "pattern": "@media\\s*\\(\\s*max-width:\\s*600px\\s*\\)"
           },
           {
             "id": "chk-col",
-            "label": "Switches flex-direction: column inside media query",
+            "label": "[CSS] Set `.nav { flex-direction: column; }` inside your `@media (max-width: 600px)` block in `styles.css`",
             "type": "cssText",
             "pattern": "flex-direction:\\s*column"
           }
@@ -412,7 +412,7 @@
       "chapterNumber": "12",
       "chapterTitle": "Responsive Design",
       "title": "Fluid sizing",
-      "summary": "Scale font sizes and card widths smoothly between minimum and maximum limits with clamp(), min(), and max()—no media queries needed!",
+      "summary": "Let font sizes and card widths grow and shrink smoothly between a safe minimum and maximum using `clamp()`, `min()`, and `max()`—often without needing any `@media` rules.",
       "keywords": [
         "clamp",
         "min",
@@ -425,9 +425,9 @@
           "title": "Scale headings fluidly with clamp(min, preferred, max)",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** `clamp()` gives headings a smart cruise-control range: never shrink smaller than a comfortable minimum, grow smoothly with the screen in the middle, and stop at a neat maximum!",
-            "**Small details:** `font-size: clamp(1.5rem, 4vw, 3rem)` keeps text >= `1.5rem` on tiny phones, tracks `4vw` on tablets, and caps at `3rem` on huge monitors. Similarly, `width: min(90%, 400px)` automatically picks whichever value is smaller at that moment.",
-            "**Beginner tip:** Always include a `rem` base inside `clamp()`'s middle value (like `1rem + 2vw`) in real sites so users can still zoom text smoothly."
+            "**In simple words:** Think of `clamp()` like automatic cruise control with safety limits: your heading text never shrinks too tiny to read on a phone, grows smoothly with the screen size in the middle, and stops growing at a comfortable maximum on huge monitors.",
+            "**How it works:** Write `clamp(minimum, preferred, maximum)` with three values separated by commas. For example, `font-size: clamp(1.5rem, 4vw, 3rem)` keeps text at least `1.5rem` on narrow phones, tracks `4vw` (4% of the window width) on medium screens, and caps at `3rem` on wide desktops. Similarly, `width: min(90%, 400px)` picks whichever value is smaller—staying `90%` wide on phones and stopping at `400px` on desktops.",
+            "**Tip:** In real projects, mix `rem` with `vw` in the middle value of `clamp()` (such as `1rem + 2vw`) so users who zoom their browser text can still resize headings comfortably."
           ],
           "legend": [
             {
@@ -543,13 +543,13 @@
         }
       ],
       "practice": {
-        "instructions": "Edit the clamp() minimum, viewport vw, and maximum on .fluid-title.",
+        "instructions": "The starter code renders a single `<h1 class=\"fluid-title\">` heading whose `font-size` uses `clamp(1.4rem, 5vw, 2.75rem)` and whose `width` uses `min(92%, 420px)`. Tweak those numbers in `styles.css` to see how the limits work.",
         "starterHtml": "<h1 class=\"fluid-title\">Fluid Typography</h1>",
         "starterCss": ".fluid-title {\n  font-size: clamp(1.4rem, 5vw, 2.75rem);\n  width: min(92%, 420px);\n}",
         "exercises": [
-          "Adjust the minimum and maximum limits inside clamp(1.2rem, 4vw, 2.5rem).",
-          "Try width: min(92%, 380px) on a card.",
-          "Try max(200px, 40%) to enforce a floor width."
+          "[CSS] In `.fluid-title`, change `clamp(1.4rem, 5vw, 2.75rem)` to `clamp(1.8rem, 8vw, 3.5rem)`—watch the heading grow larger in the preview while staying safely inside your new floor and ceiling.",
+          "[CSS] Add `background: #d7eeea; padding: 12px;` to `.fluid-title`, then change `width: min(92%, 420px)` to `width: min(92%, 220px)`—watch the mint box cap at `220px` wide.",
+          "[CSS] Try `width: max(200px, 50%)` on `.fluid-title`—notice how `max()` enforces a minimum floor of `200px` even on narrow screens."
         ]
       },
       "cheatsheet": [
@@ -568,8 +568,8 @@
       ],
       "challenge": {
         "title": "Fluid headings",
-        "prompt": "Set .hero-title font-size using clamp() (e.g. clamp(1.5rem, 5vw, 3rem)) and set .card width using min(90%, 360px).",
-        "hint": "Use font-size: clamp(1.5rem, 5vw, 3rem); on .hero-title and width: min(90%, 360px); on .card.",
+        "prompt": "In `styles.css`, give `.hero-title` a fluid `font-size` using `clamp()` (for example `clamp(1.5rem, 5vw, 3rem)`), and set `.card` to `width: min(90%, 360px)`.",
+        "hint": "Add `font-size: clamp(1.5rem, 5vw, 3rem);` inside `.hero-title { ... }` and `width: min(90%, 360px);` inside `.card { ... }` in `styles.css`.",
         "starterHtml": "<div class=\"card\"><h1 class=\"hero-title\">Fluid Heading</h1></div>",
         "starterCss": ".card { padding: 14px; background: #d7eeea; }\n.hero-title { margin: 0; }",
         "solutionHtml": "<div class=\"card\"><h1 class=\"hero-title\">Fluid Heading</h1></div>",
@@ -577,13 +577,13 @@
         "checks": [
           {
             "id": "chk-clamp",
-            "label": "Uses clamp() for .hero-title font-size",
+            "label": "[CSS] Set `font-size: clamp(...)` on `.hero-title` in `styles.css`",
             "type": "cssText",
             "pattern": "font-size:\\s*clamp\\("
           },
           {
             "id": "chk-min",
-            "label": "Uses min() for .card width",
+            "label": "[CSS] Set `width: min(...)` on `.card` in `styles.css`",
             "type": "cssText",
             "pattern": "width:\\s*min\\("
           }
@@ -597,7 +597,7 @@
       "chapterNumber": "12",
       "chapterTitle": "Responsive Design",
       "title": "Variables",
-      "summary": "Store reusable theme colors and spacing in CSS custom properties (--var), read them with var(), and do live math with calc().",
+      "summary": "Save reusable theme colors and spacing in CSS custom properties (`--name`), read them anywhere with `var()`, and combine values on the fly with `calc()`.",
       "keywords": [
         "custom properties",
         "var",
@@ -611,9 +611,9 @@
           "title": "Define --tokens on :root and override them for dark themes",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** CSS Variables (`--tokens`) work like saved color swatches: define `--bg: #fbfaf6` once at the top, and reuse `var(--bg)` in 50 places across your app!",
-            "**Small details:** Putting `--bg`, `--ink`, and `--pad` inside `:root` makes them available everywhere. Pair variables with `calc(var(--pad) + 4px)` for dynamic math, or swap values inside `[data-theme='dark']` to power Light & Dark modes instantly!",
-            "**Beginner tip:** Custom property names ALWAYS start with double hyphens (`--`) and are case-sensitive (`--Ink` ≠ `--ink`)."
+            "**In simple words:** CSS variables work like named paint swatches for your whole site: pick a color once (like `--bg: #fbfaf6;`) at the top of `styles.css`, and reuse `var(--bg)` everywhere so changing one line updates the entire theme.",
+            "**How it works:** Putting custom properties inside `:root { ... }` makes them available to every element on the page. You read a saved value with `var(--pad)`, or do live math with `calc(var(--pad) + 4px)` (just remember to leave spaces around `+`, `-`, `*`, and `/`). To create a Dark Mode, simply redefine the same variable names inside a `.dark` or `[data-theme='dark']` rule!",
+            "**Watch out:** Every CSS variable name must start with two dashes (`--`), and uppercase/lowercase letters matter (`--Ink` and `--ink` are treated as two completely different variables)."
           ],
           "legend": [
             {
@@ -717,13 +717,13 @@
         }
       ],
       "practice": {
-        "instructions": "Toggle .dark on the wrapper or edit --bg and --accent variables.",
+        "instructions": "The starter code renders a `.card` with class `dark` (`Theme Card`). `:root` defines light `--bg`, `--ink`, and `--space` variables, `.dark` overrides `--bg` and `--ink` for dark mode, and `.card` reads them using `var()` and `calc()`.",
         "starterHtml": "<div class=\"card dark\">\n  <h3>Theme Card</h3>\n  <p>Powered by CSS variables and calc().</p>\n</div>",
         "starterCss": ":root { --bg: #fbfaf6; --ink: #1f1d1a; --space: 10px; }\n.dark { --bg: #1c1b18; --ink: #f1ede5; }\n.card {\n  background: var(--bg);\n  color: var(--ink);\n  padding: calc(var(--space) * 1.5);\n  border-radius: 10px;\n}",
         "exercises": [
-          "Change --brand or --bg color inside :root and watch every element update together.",
-          "Update calc(var(--pad) + 8px) inside styles.css.",
-          "Add a new --radius variable and apply it via var(--radius)."
+          "[HTML] Remove `dark` from `<div class=\"card dark\">` so it reads `<div class=\"card\">`—watch the card switch instantly from dark mode to the warm light colors defined in `:root`.",
+          "[CSS] In `:root`, change `--space: 10px` to `--space: 20px`—watch `.card` padding grow from `15px` to `30px` automatically because `calc(var(--space) * 1.5)` recalculates live.",
+          "[CSS] Add `--radius: 24px;` inside `:root` and update `.card` to `border-radius: var(--radius);`—watch the card corners become much rounder."
         ]
       },
       "cheatsheet": [
@@ -748,8 +748,8 @@
       ],
       "challenge": {
         "title": "Light and dark theme",
-        "prompt": "Define --bg and --ink on :root, override them inside .theme-dark, and apply them to .card using var() along with a calc() padding.",
-        "hint": "Set :root { --bg: #fbfaf6; --ink: #1f1d1a; --unit: 8px; }, .theme-dark { --bg: #1c1b18; --ink: #f1ede5; }, and .card { background-color: var(--bg); color: var(--ink); padding: calc(var(--unit) * 2); }.",
+        "prompt": "In `styles.css`, define `--bg`, `--ink`, and a spacing variable (like `--unit: 8px`) inside `:root`, override `--bg: #1c1b18` and `--ink: #f1ede5` inside `.theme-dark`, and style `.card` using `var()` plus `calc()` so its padding equals `16px`.",
+        "hint": "Add `:root { --bg: #fbfaf6; --ink: #1f1d1a; --unit: 8px; }`, `.theme-dark { --bg: #1c1b18; --ink: #f1ede5; }`, and inside `.card` set `background-color: var(--bg); color: var(--ink); padding: calc(var(--unit) * 2);`.",
         "starterHtml": "<div class=\"card theme-dark\">Dark Mode Card</div>",
         "starterCss": ".card { border-radius: 10px; }",
         "solutionHtml": "<div class=\"card theme-dark\">Dark Mode Card</div>",
@@ -757,13 +757,13 @@
         "checks": [
           {
             "id": "chk-vars",
-            "label": "Uses var(--...) and calc(...) in CSS",
+            "label": "[CSS] Use both `var(--...)` and `calc(...)` on `.card` in `styles.css`",
             "type": "cssText",
             "pattern": "var\\(--[\\s\\S]*calc\\("
           },
           {
             "id": "chk-bg",
-            "label": ".card resolves dark background rgb(28, 27, 24)",
+            "label": "[CSS] Make `.card` resolve to dark background `#1c1b18` (`rgb(28, 27, 24)`) via `.theme-dark` overriding `--bg`",
             "type": "computed",
             "selector": ".card",
             "property": "background-color",
@@ -771,7 +771,7 @@
           },
           {
             "id": "chk-pad",
-            "label": ".card padding resolves to 16px",
+            "label": "[CSS] Make `.card` padding compute to `16px` using `calc(...)` in `styles.css`",
             "type": "computed",
             "selector": ".card",
             "property": "padding-top",

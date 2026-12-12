@@ -2,7 +2,7 @@
   "id": "ch-09",
   "number": "09",
   "title": "Selectors",
-  "description": "Learn the three methods of adding CSS (inline, internal, external), basic selectors, combinators, pseudo-selectors, and specificity.",
+  "description": "Connect CSS to HTML in 3 ways, pick elements by tag/class/id, target parent/sibling relationships, style hover/focus states, and resolve rule clashes.",
   "lessons": [
     {
       "id": "css-09-methods",
@@ -11,7 +11,7 @@
       "chapterNumber": "09",
       "chapterTitle": "Selectors",
       "title": "Methods of CSS",
-      "summary": "Compare all 3 ways to add CSS to HTML—Inline style attributes, Internal <style> blocks, and External .css files—and learn which one wins when they clash.",
+      "summary": "Learn the 3 ways to attach CSS to HTML: **Inline** (`style=\"...\"` on one tag), **Internal** (`<style>` inside `<head>`), and **External** (`<link rel=\"stylesheet\">` linking a shared `.css` file).",
       "keywords": [
         "methods of css",
         "inline css",
@@ -26,9 +26,9 @@
           "title": "1. Inline CSS adds style=\"...\" directly on a single tag",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** There are 3 ways to put CSS on a page. Method #1 (**Inline CSS**) writes `style=\"...\"` straight inside a single HTML tag—fast for tiny tests, messy for real websites.",
-            "**Small details:** Inline styles apply to ONLY that one tag and ignore reusable classes. Because inline CSS sits directly on the element, it overrides normal external and internal stylesheets.",
-            "**Beginner tip:** Save inline `style=\"...\"` for quick one-off tweaks or dynamic JS values—keep regular styling in CSS files."
+            "**In simple words:** You can paint HTML in 3 ways. **Inline CSS** writes `style=\"...\"` right inside a single opening HTML tag—great for quick one-off tests, messy for whole websites.",
+            "**How it works:** Writing `<p style=\"color: #e8714f;\">Hi</p>` styles only that one tag and beats external stylesheets because it lives right on the element.",
+            "**Tip:** Avoid putting `style=\"...\"` on every tag—keeping styles in one separate `.css` file makes updating colors 100× faster!"
           ],
           "legend": [
             {
@@ -119,9 +119,9 @@
           "title": "2. Internal CSS puts <style> inside <head> for one page",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Method #2 (**Internal CSS**) puts all CSS rules inside a single `<style>...</style>` block in the page's `<head>`.",
-            "**Small details:** Writing `h1 { color: #2e9387; }` once inside `<style>` automatically styles *every* `<h1>` on that single HTML file—no copy-pasting onto every tag!",
-            "**Beginner tip:** Great for single-page demos or email templates, though multi-page websites would still have to copy `<style>` into every HTML file."
+            "**In simple words:** **Internal CSS** puts a single `<style>...</style>` block inside `<head>` so all your rules stay organized in one place for that single page.",
+            "**How it works:** Inside `<head><style>.banner { background: #fbeecf; }</style></head>`, CSS rules match tags inside `<body>` automatically.",
+            "**Tip:** Internal `<style>` works great for single standalone demo pages, though multi-page websites need external `.css` files."
           ],
           "legend": [
             {
@@ -230,9 +230,9 @@
           "title": "3. External CSS links a shared .css file across your whole site",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Method #3 (**External CSS**) keeps all design rules in a separate `styles.css` file connected via `<link rel=\"stylesheet\" href=\"styles.css\" />`.",
-            "**Small details:** Your HTML stays clean and readable, browsers cache `styles.css` so pages load faster, and editing 1 color updates 100 pages at once!",
-            "**Beginner tip:** Always use External CSS for real multi-page projects—if rules have equal strength, whichever `<style>` or `<link>` appears last in `<head>` wins."
+            "**In simple words:** **External CSS** puts all your styling in a separate `styles.css` file and loads it inside `<head>` with `<link rel=\"stylesheet\" href=\"styles.css\">`—so 50 pages can share the exact same design!",
+            "**How it works:** Editing one color inside `styles.css` updates your header, buttons, and cards across every HTML page linked to it at once.",
+            "**Tip:** External CSS is the professional standard for almost every real website!"
           ],
           "legend": [
             {
@@ -353,14 +353,14 @@
         }
       ],
       "practice": {
-        "instructions": "Compare inline style=\"...\", internal <style>, and external styles.css.",
+        "instructions": "The starter document shows Internal `<style>` in `<head>` plus an `.inline` box. Watch how changing `<style>`, inline `style=\"...\"`, or external CSS changes each box!",
         "isFullDocument": true,
         "starterHtml": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <style>\n      .internal { color: #2e9387; font-weight: 700; }\n    </style>\n  </head>\n  <body>\n    <p style=\"color: #e8714f;\">1. Inline CSS (style attribute)</p>\n    <p class=\"internal\">2. Internal CSS (&lt;style&gt; in &lt;head&gt;)</p>\n    <p class=\"external\">3. External CSS (styles.css)</p>\n  </body>\n</html>",
         "starterCss": ".external { color: #1f1d1a; background: #d7eeea; padding: 6px 10px; border-radius: 6px; }",
         "exercises": [
-          "Change the inline style color attribute on the heading directly in HTML.",
-          "Edit the internal <style> color rule inside <head>.",
-          "Update the external styles.css tab color rule and compare priority."
+          "[HTML] Edit the inline `style=\"...\"` color on `<p class=\"inline\">` in `index.html` and see only that paragraph update.",
+          "[HTML] Inside `<head><style>...</style></head>`, change `.internal` background color to `#fbeecf`.",
+          "[HTML] Add `<link rel=\"stylesheet\" href=\"styles.css\">` inside `<head>` and style `.external` in `styles.css`."
         ]
       },
       "cheatsheet": [
@@ -385,8 +385,8 @@
       ],
       "challenge": {
         "title": "Use all 3 methods of CSS",
-        "prompt": "In the document, include an internal <style> inside <head> styling .internal, an inline style=\"...\" on .inline, and a <link rel=\"stylesheet\" href=\"styles.css\"> inside <head>.",
-        "hint": "Put <style>.internal { color: rgb(46, 147, 135); }</style> and <link rel=\"stylesheet\" href=\"styles.css\" /> in <head>, and style=\"color: rgb(232, 113, 79);\" on .inline.",
+        "prompt": "Demonstrate all 3 CSS methods in `index.html`: keep `<style>` inside `<head>` styling `.internal`, add `<link rel=\"stylesheet\" href=\"styles.css\">` inside `<head>`, and give `.inline` an inline `style=\"...\"` attribute.",
+        "hint": "Inside `<head>`, keep `<style>.internal { ... }</style>` AND add `<link rel=\"stylesheet\" href=\"styles.css\">`. On `<p class=\"inline\">`, add `style=\"color: #2e9387;\"`.",
         "isFullDocument": true,
         "starterHtml": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head><title>Methods</title></head>\n  <body>\n    <p class=\"inline\">Inline</p>\n    <p class=\"internal\">Internal</p>\n    <p class=\"external\">External</p>\n  </body>\n</html>",
         "starterCss": ".external { font-weight: 700; }",
@@ -395,20 +395,20 @@
         "checks": [
           {
             "id": "chk-inl",
-            "label": ".inline uses inline style attribute",
+            "label": "[HTML] Add an inline `style=\"...\"` attribute on `.inline` in `index.html`",
             "type": "attribute",
             "selector": ".inline",
             "attr": "style"
           },
           {
             "id": "chk-int",
-            "label": "Includes internal <style> in <head>",
+            "label": "[HTML] Keep an internal `<style>` block inside `<head>`",
             "type": "selector",
             "selector": "head style"
           },
           {
             "id": "chk-ext",
-            "label": "Includes external <link rel=\"stylesheet\"> in <head>",
+            "label": "[HTML] Add `<link rel=\"stylesheet\" href=\"styles.css\">` inside `<head>`",
             "type": "selector",
             "selector": "head link[rel='stylesheet']"
           }
@@ -422,7 +422,7 @@
       "chapterNumber": "09",
       "chapterTitle": "Selectors",
       "title": "Basic selectors",
-      "summary": "Pick which HTML elements get styled: select every tag by name (p), shared groups by .class, or one single element by #id.",
+      "summary": "Target exactly the HTML elements you want using **tag names** (`li`), reusable **classes** (`.sale`), and unique **IDs** (`#vip`).",
       "keywords": [
         "selectors",
         "element",
@@ -435,9 +435,9 @@
           "title": "Element vs .class vs #id targeting",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** CSS selectors decide *who* gets painted: tag names pick every matching tag, `.classes` pick reusable groups, and `#ids` pick one unique star.",
-            "**Small details:** `li` matches all list items; `.featured` matches anything with `class=\"featured\"` (note the dot `.`); `#special` matches only `id=\"special\"` (note the hash `#`).",
-            "**Beginner tip:** Style mostly with `.class` selectors—they are reusable and easy to override cleanly without specificity wars."
+            "**In simple words:** CSS selectors act like mailing addresses: a **tag selector** (`li`) hits *every* list item on the page, a **class selector** (`.sale` with a dot) hits *every item carrying `class=\"sale\"`*, and an **ID selector** (`#vip` with `#`) points to *one unique badge*!",
+            "**How it works:** Because `#vip` is the most specific and `.sale` is more specific than plain `li`, special rules override general tag rules automatically.",
+            "**Tip:** Prefer `.class` selectors for styling 95% of the time—they stay reusable without overpowering future rules!"
           ],
           "legend": [
             {
@@ -608,13 +608,13 @@
         }
       ],
       "practice": {
-        "instructions": "Style .pick and #top differently from regular <li> items.",
+        "instructions": "The starter code renders a 3-item list where regular `<li>`, `.sale`, and `#vip` each get different colors. Tweak their selectors in `styles.css`!",
         "starterHtml": "<ul>\n  <li>Milk</li>\n  <li class=\"pick\">Coffee</li>\n  <li id=\"top\">Matcha</li>\n</ul>",
         "starterCss": "li { padding: 4px 8px; }\n.pick { background: #d7eeea; }\n#top { background: #fde6dd; font-weight: 700; }",
         "exercises": [
-          "Style all <li> elements with a soft bottom border.",
-          "Change .featured color to see shared class items update together.",
-          "Target #special to override one unique element cleanly."
+          "[CSS] Change `li` color in `styles.css` and see how plain list items update while `#vip` keeps its own color.",
+          "[CSS] Add `font-weight: 700;` to `.sale` to highlight all sale items together.",
+          "[HTML] Add `class=\"sale\"` to another `<li>` in `index.html` and watch it pick up the `.sale` styling right away."
         ]
       },
       "cheatsheet": [
@@ -639,8 +639,8 @@
       ],
       "challenge": {
         "title": "Colour only the right items",
-        "prompt": "Give all <li> elements color: rgb(31, 29, 26), give .sale background-color: rgb(253, 230, 221), and give #vip color: rgb(46, 147, 135).",
-        "hint": "Write li { color: rgb(31, 29, 26); }, .sale { background-color: rgb(253, 230, 221); }, and #vip { color: rgb(46, 147, 135); }.",
+        "prompt": "In `styles.css`, style all `<li>` items with `color: rgb(31, 29, 26);`, give `.sale` `background-color: rgb(253, 230, 221);`, and make `#vip` `color: rgb(46, 147, 135);`.",
+        "hint": "Write three rules in `styles.css`: `li { color: rgb(31, 29, 26); }`, `.sale { background-color: rgb(253, 230, 221); }`, and `#vip { color: rgb(46, 147, 135); }`.",
         "starterHtml": "<ul>\n  <li>Notebook</li>\n  <li class=\"sale\">Pen Set</li>\n  <li id=\"vip\">Fountain Pen</li>\n</ul>",
         "starterCss": "li { padding: 4px 8px; }",
         "solutionHtml": "<ul>\n  <li>Notebook</li>\n  <li class=\"sale\">Pen Set</li>\n  <li id=\"vip\">Fountain Pen</li>\n</ul>",
@@ -648,7 +648,7 @@
         "checks": [
           {
             "id": "chk-li",
-            "label": "Regular <li> uses rgb(31, 29, 26)",
+            "label": "[CSS] Style plain `<li>` items with `color: rgb(31, 29, 26)` in `styles.css`",
             "type": "computed",
             "selector": "li:first-child",
             "property": "color",
@@ -656,7 +656,7 @@
           },
           {
             "id": "chk-sale",
-            "label": ".sale has warm coral background",
+            "label": "[CSS] Give `.sale` `background-color: rgb(253, 230, 221)`",
             "type": "computed",
             "selector": ".sale",
             "property": "background-color",
@@ -664,7 +664,7 @@
           },
           {
             "id": "chk-vip",
-            "label": "#vip uses teal color rgb(46, 147, 135)",
+            "label": "[CSS] Give `#vip` teal `color: rgb(46, 147, 135)`",
             "type": "computed",
             "selector": "#vip",
             "property": "color",
@@ -680,7 +680,7 @@
       "chapterNumber": "09",
       "chapterTitle": "Selectors",
       "title": "Combinators",
-      "summary": "Target elements based on their family position: nested descendants (space), direct children (>), immediate next siblings (+), and general siblings (~).",
+      "summary": "Target elements based on their family relationships: **descendants** (`space`), **direct children** (`>`), **next sibling** (`+`), and **later siblings** (`~`).",
       "keywords": [
         "combinators",
         "descendant",
@@ -695,9 +695,9 @@
           "title": "Target direct children (>) vs nested descendants (space)",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Combinators look at how elements relate to each other—parent-child, ancestor-descendant, or next-door neighbor!",
-            "**Small details:** A space (`.menu a`) finds links nested **any depth** inside `.menu`; `>` (`.menu > li`) picks **only direct children** one level deep; `+` (`h2 + p`) picks only the `<p>` directly touching after `<h2>`; `~` (`h2 ~ p`) picks *all* `<p>` siblings after `<h2>`.",
-            "**Beginner tip:** Use `>` on navigation menus so top-bar styles don't accidentally leak down into nested dropdown sub-menus."
+            "**In simple words:** Combinators connect two selectors by family tree relationship: `.menu li` targets *any* `<li>` inside `.menu` (even grandkids), while `.menu > li` picks **only direct children** one level deep! Meanwhile `.title + p` targets just the **first `<p>` right next door** to `.title`.",
+            "**How it works:** In a nested menu (`ul.menu > li > ul > li`), `.menu > li` bolds top menu headings without accidentally bolding the smaller sub-links nested inside.",
+            "**Tip:** Need a card to style just the paragraph immediately after a heading? `h2 + p` is cleaner than adding extra classes!"
           ],
           "legend": [
             {
@@ -826,13 +826,13 @@
         }
       ],
       "practice": {
-        "instructions": "Notice how .menu > li skips the nested submenu <li>.",
+        "instructions": "The starter `<ul class=\"menu\">` has bold top links (`.menu > li`) and normal nested sub-links (`.menu ul li`). Try targeting children and siblings in `styles.css`!",
         "starterHtml": "<ul class=\"menu\">\n  <li>Products\n    <ul><li>Shoes</li><li>Hats</li></ul>\n  </li>\n  <li>About</li>\n</ul>",
         "starterCss": ".menu > li { font-weight: 700; color: #d65d3b; }\n.menu ul li { font-weight: 400; color: #1f1d1a; }",
         "exercises": [
-          "Switch .menu > li to .menu li and see nested submenu items change too.",
-          "Change h2 + p to h2 ~ p so all following paragraphs match.",
-          "Add another direct child link to verify > selector precision."
+          "[CSS] Change `.menu > li` `color` in `styles.css` and notice nested sub-items keep their own color.",
+          "[CSS] Add `.menu > li + li { margin-top: 6px; }` to space out every top-level menu item except the very first.",
+          "[HTML] Add another `<li>` inside `<ul>` under `Products` and verify it inherits sub-menu weight."
         ]
       },
       "cheatsheet": [
@@ -863,8 +863,8 @@
       ],
       "challenge": {
         "title": "Style a nested menu",
-        "prompt": "Using combinators, give direct .menu > li items font-weight: 700, give nested .menu li li items font-weight: 400, and style .title + p with color: rgb(46, 147, 135).",
-        "hint": "Use .menu > li { font-weight: 700; }, .menu li li { font-weight: 400; }, and .title + p { color: rgb(46, 147, 135); }.",
+        "prompt": "In `styles.css`, give direct `.menu > li` items `font-weight: 700;`, keep nested `.menu li li` items at `font-weight: 400;`, and give `.title + p` `color: rgb(46, 147, 135);`.",
+        "hint": "Write `.menu > li { font-weight: 700; }`, `.menu li li { font-weight: 400; }`, and `.title + p { color: rgb(46, 147, 135); }`.",
         "starterHtml": "<h2 class=\"title\">Menu</h2>\n<p class=\"lead\">Choose a category:</p>\n<ul class=\"menu\">\n  <li class=\"top\">Clothes<ul><li class=\"sub\">Shirts</li></ul></li>\n</ul>",
         "starterCss": "ul { list-style: none; padding-left: 14px; }",
         "solutionHtml": "<h2 class=\"title\">Menu</h2>\n<p class=\"lead\">Choose a category:</p>\n<ul class=\"menu\">\n  <li class=\"top\">Clothes<ul><li class=\"sub\">Shirts</li></ul></li>\n</ul>",
@@ -872,7 +872,7 @@
         "checks": [
           {
             "id": "chk-top",
-            "label": ".menu > li has font-weight 700",
+            "label": "[CSS] Give direct `.menu > li` items `font-weight: 700` in `styles.css`",
             "type": "computed",
             "selector": ".menu > li",
             "property": "font-weight",
@@ -880,7 +880,7 @@
           },
           {
             "id": "chk-sub",
-            "label": "Nested .sub item stays font-weight 400",
+            "label": "[CSS] Keep nested `.sub` (`li li`) items at `font-weight: 400`",
             "type": "computed",
             "selector": ".sub",
             "property": "font-weight",
@@ -888,7 +888,7 @@
           },
           {
             "id": "chk-sib",
-            "label": ".title + p turns teal rgb(46, 147, 135)",
+            "label": "[CSS] Style the adjacent `.title + p` sibling with `color: rgb(46, 147, 135)`",
             "type": "computed",
             "selector": ".lead",
             "property": "color",
@@ -904,7 +904,7 @@
       "chapterNumber": "09",
       "chapterTitle": "Selectors",
       "title": "Pseudo-selectors & states",
-      "summary": "Style elements when users hover or focus (:hover, :focus, :nth-child), and target special inner pieces like ::before, ::after, ::first-letter, ::placeholder, and ::selection.",
+      "summary": "React when users interact (`:hover`, `:focus`), stripe table rows (`:nth-child(even)`), and style specific parts of text (`::first-letter`, `::placeholder`, `::selection`).",
       "keywords": [
         "pseudo-selectors",
         ":hover",
@@ -921,9 +921,9 @@
           "title": "Pseudo-classes (:) target states like :hover, :focus & :nth-child",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Single-colon **pseudo-classes (`:`)** act like automatic sensors—activating styles when a user hovers, clicks into an input, or lands on an even table row.",
-            "**Small details:** `tr:nth-child(even)` zebra-stripes alternating table rows automatically; `tr:hover` highlights rows under the mouse pointer; `input:focus` shows a bright outline ring when typing or tabbing.",
-            "**Beginner tip:** Remember `:hover` goes on interactive links, cards, and buttons, and always keep `:focus` visible for keyboard users!"
+            "**In simple words:** A single colon (`:`) checks an element's **moment or position**: `:hover` triggers when a mouse floats over a row, `:focus` triggers when typing inside an input, and `:nth-child(even)` picks rows 2, 4, 6 for zebra striping!",
+            "**How it works:** Try hovering over the preview rows or clicking inside the input—no JavaScript is required for interactive hover/focus polish.",
+            "**Tip:** Always add clear `:focus` rings on inputs and links so keyboard Tab users see where they are!"
           ],
           "legend": [
             {
@@ -1072,9 +1072,9 @@
           "title": "Pseudo-elements (::) style parts like ::first-letter, ::placeholder & ::selection",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** Double-colon **pseudo-elements (`::`)** let you style tiny sub-parts inside an element—even without adding extra `<span>` tags to HTML!",
-            "**Small details:** `p::first-letter` enlarges the opening letter into a magazine drop cap; `input::placeholder` recolors faint hint text inside inputs; `::selection` customizes the highlight background when users drag-select text.",
-            "**Beginner tip:** Notice the rule of thumb: 1 colon (`:`) = element state (`:hover`), 2 colons (`::`) = sub-part (`::first-letter`, `::before`)."
+            "**In simple words:** A double colon (`::`) styles a **slice inside** an element without needing extra `<span>` tags—like making the opening drop-cap bigger (`::first-letter`), tinting input hints (`::placeholder`), or coloring highlighted text (`::selection`).",
+            "**How it works:** Writing `.intro::first-letter { font-size: 26px; color: #e8714f; }` turns the first letter into a magazine drop-cap automatically.",
+            "**Watch out:** Remember single colon `:` = state (`:hover`), double colon `::` = element part (`::before`, `::first-letter`)."
           ],
           "legend": [
             {
@@ -1153,7 +1153,11 @@
                 "text": "Once upon a time...",
                 "badge": "::first-letter",
                 "provenanceId": "fl",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "rich",
+                  "html": "<p class=\"mb-dropcap\">Once upon a time, the opening letter stood twice as tall automatically.</p>"
+                }
               }
             ]
           },
@@ -1204,13 +1208,13 @@
         }
       ],
       "practice": {
-        "instructions": "Hover rows, focus the input, and select text to see :hover, :focus, ::first-letter, ::placeholder, and ::selection.",
+        "instructions": "The starter preview includes a search input, an `.intro` paragraph, and a table. Hover rows, focus the input, and select text while editing `styles.css`!",
         "starterHtml": "<input placeholder=\"Search items...\" />\n<p class=\"intro\">Typography makes content inviting.</p>\n<table>\n  <tbody>\n    <tr><td>Row 1</td><td>Alpha</td></tr>\n    <tr><td>Row 2</td><td>Beta</td></tr>\n    <tr><td>Row 3</td><td>Gamma</td></tr>\n    <tr><td>Row 4</td><td>Delta</td></tr>\n  </tbody>\n</table>",
         "starterCss": "table { width: 100%; border-collapse: collapse; margin-top: 8px; }\ntd { padding: 6px 8px; border: 1px solid #d6d0c3; }\ntr:nth-child(even) { background: #f5f2eb; }\ntr:hover { background: #fde6dd; }\ninput:focus { outline: 2px solid #e8714f; }\ninput::placeholder { color: #898478; }\n.intro::first-letter { font-size: 1.8em; font-weight: 700; color: #e8714f; }\n::selection { background: #d7eeea; }",
         "exercises": [
-          "Hover over table rows and focus the input field in preview.",
-          "Select text in preview with your mouse to see ::selection colors.",
-          "Adjust p::first-letter font-size or color for a magazine drop-cap look."
+          "[CSS] Add `tbody tr:hover { background: #fde6dd; }` in `styles.css` and hover over table rows in the preview.",
+          "[CSS] Add `input:focus { outline: 2px solid #2e9387; }` and click inside the input box to test.",
+          "[CSS] Style `input::placeholder` or `.intro::first-letter` in `styles.css` with a bright accent color."
         ]
       },
       "cheatsheet": [
@@ -1241,8 +1245,8 @@
       ],
       "challenge": {
         "title": "Zebra table with hover & pseudo-elements",
-        "prompt": "Stripe even <tbody> <tr> rows with background-color: rgb(245, 242, 235) using :nth-child(even), add :hover and :focus rules, plus ::first-letter or ::placeholder.",
-        "hint": "Add tbody tr:nth-child(even) { background-color: rgb(245, 242, 235); }, tbody tr:hover { ... }, input:focus { ... }, and input::placeholder { ... }.",
+        "prompt": "Style states and pseudo-elements in `styles.css`: give even table rows `tbody tr:nth-child(even)` `background-color: rgb(245, 242, 235);`, add `:hover` and `:focus` rules, and add a `::placeholder` or `::first-letter` rule.",
+        "hint": "Include `tbody tr:nth-child(even) { background-color: rgb(245, 242, 235); }`, a `:hover` rule, a `:focus` rule, and `input::placeholder { color: #8c857b; }`.",
         "starterHtml": "<input placeholder=\"Filter\" />\n<table><tbody><tr><td>A</td></tr><tr><td>B</td></tr><tr><td>C</td></tr><tr><td>D</td></tr></tbody></table>",
         "starterCss": "table { width: 100%; border-collapse: collapse; margin-top: 8px; }\ntd { padding: 6px; border: 1px solid #d6d0c3; }",
         "solutionHtml": "<input placeholder=\"Filter\" />\n<table><tbody><tr><td>A</td></tr><tr><td>B</td></tr><tr><td>C</td></tr><tr><td>D</td></tr></tbody></table>",
@@ -1250,7 +1254,7 @@
         "checks": [
           {
             "id": "chk-even",
-            "label": "Even row has zebra stripe rgb(245, 242, 235)",
+            "label": "[CSS] Stripe `tbody tr:nth-child(even)` with `background-color: rgb(245, 242, 235)`",
             "type": "computed",
             "selector": "tbody tr:nth-child(2)",
             "property": "background-color",
@@ -1258,19 +1262,19 @@
           },
           {
             "id": "chk-hover",
-            "label": "Includes a :hover CSS rule",
+            "label": "[CSS] Add at least one `:hover` rule in `styles.css`",
             "type": "cssText",
             "pattern": ":hover\\s*\\{"
           },
           {
             "id": "chk-focus",
-            "label": "Includes a :focus CSS rule",
+            "label": "[CSS] Add at least one `:focus` rule in `styles.css`",
             "type": "cssText",
             "pattern": ":focus\\s*\\{"
           },
           {
             "id": "chk-pe",
-            "label": "Includes a ::placeholder or ::first-letter rule",
+            "label": "[CSS] Include a `::placeholder` or `::first-letter` rule in `styles.css`",
             "type": "cssText",
             "pattern": "::(placeholder|first-letter)"
           }
@@ -1284,7 +1288,7 @@
       "chapterNumber": "09",
       "chapterTitle": "Selectors",
       "title": "Specificity",
-      "summary": "Learn how CSS breaks ties when two rules target the same element (#id beats .class, .class beats tag name) and how ::before/::after add virtual badges.",
+      "summary": "Understand how CSS settles rule clashes (**#id beats .class, .class beats tag**) and add decorative icons or labels via `::before` and `::after`.",
       "keywords": [
         "specificity",
         "cascade",
@@ -1298,9 +1302,9 @@
           "title": "Higher specificity (#id > .class > tag) wins clashes",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** When two CSS rules disagree about an element's color, CSS keeps score using **Specificity**—just like rock-paper-scissors where `#id` beats `.class` and `.class` beats `tag`!",
-            "**Small details:** Count `(IDs, Classes, Tags)`: `#hero` scores `(1,0,0)`, `.btn` scores `(0,1,0)`, and `button` scores `(0,0,1)`—so `button.btn` `(0,1,1)` beats plain `button` `(0,0,1)` even if placed earlier! You can also insert virtual prefix stars with `.btn::before { content: \"★ \"; }`.",
-            "**Watch out:** Avoid abusing `!important` to fix clashes—fixing selector specificity keeps your stylesheet clean and maintainable."
+            "**In simple words:** When two CSS rules try to give the same element different colors, CSS scores who wins by **specificity**: an `#id` rule is heavyweight, a `.class` rule is middleweight, and a plain tag rule (`p`) is lightweight!",
+            "**How it works:** If `#panel p` beats a plain `.alert`, writing `#panel .alert` (ID + class) wins cleanly without reaching for `!important`. And `::before` / `::after` can insert a crisp `\"!\"` badge in pure CSS (`content: \"!\";`).",
+            "**Watch out:** Avoid abusing `!important`—combining cleaner selectors makes your stylesheet much easier to maintain!"
           ],
           "legend": [
             {
@@ -1370,7 +1374,17 @@
                 "text": "★ Save",
                 "badge": "(0,1,1) wins",
                 "provenanceId": "win",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "form",
+                  "controls": [
+                    {
+                      "controlType": "button",
+                      "label": "★ Save",
+                      "variant": "primary"
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -1428,13 +1442,13 @@
         }
       ],
       "practice": {
-        "instructions": "See how .card p beats p, and add ::after text.",
+        "instructions": "The starter code shows a paragraph styled by `.card .lead` overriding a general `p` rule. Experiment with selector strength and `::before` in `styles.css`!",
         "starterHtml": "<div class=\"card\">\n  <p class=\"lead\">Specificity wins!</p>\n</div>",
         "starterCss": ".card { color: #1f1d1a; font-family: sans-serif; }\n.card .lead { color: #2e9387; font-weight: 700; }\np { color: gray; }\n.lead::before { content: \"★ \"; }",
         "exercises": [
-          "Compare button vs button.btn vs #hero specificity in styles.css.",
-          "Edit the .btn::before content symbol (e.g. \"★ \" -> \"→ \").",
-          "Add a rule with higher specificity without using !important."
+          "[CSS] Add `p { color: #d6544a; }` below `.card .lead` in `styles.css`—notice `.card .lead` STILL wins because 2 classes beat 1 tag!",
+          "[CSS] Add `.card .lead::before { content: \"★ \"; }` in `styles.css` to insert a star automatically in CSS.",
+          "[CSS] Try writing `.lead` alone vs `.card .lead` to see which selector holds more weight."
         ]
       },
       "cheatsheet": [
@@ -1459,8 +1473,8 @@
       ],
       "challenge": {
         "title": "Fix clashing rules",
-        "prompt": "Make .alert win over #panel p or element rules so .alert has color: rgb(214, 84, 74) and a ::before pseudo-element.",
-        "hint": "Increase selector specificity on .alert (e.g. #panel .alert) and add .alert::before { content: \"! \"; }.",
+        "prompt": "In `styles.css`, make `.alert` beat competing rules so it displays in alert red `color: rgb(214, 84, 74);`, and add a `::before` or `::after` pseudo-element badge on `.alert`.",
+        "hint": "Use a stronger selector like `#panel .alert { color: rgb(214, 84, 74); }` and add `.alert::before { content: \"! \"; }`.",
         "starterHtml": "<div id=\"panel\">\n  <p class=\"alert\">System notice</p>\n</div>",
         "starterCss": "#panel p { color: gray; }\n.alert { font-weight: 700; color: rgb(214, 84, 74); }",
         "solutionHtml": "<div id=\"panel\">\n  <p class=\"alert\">System notice</p>\n</div>",
@@ -1468,7 +1482,7 @@
         "checks": [
           {
             "id": "chk-col",
-            "label": ".alert text renders in alert red rgb(214, 84, 74)",
+            "label": "[CSS] Make `.alert` render in `color: rgb(214, 84, 74)` in `styles.css`",
             "type": "computed",
             "selector": ".alert",
             "property": "color",
@@ -1476,7 +1490,7 @@
           },
           {
             "id": "chk-pseudo",
-            "label": "Includes ::before or ::after pseudo-element",
+            "label": "[CSS] Add a `::before` or `::after` pseudo-element rule in `styles.css`",
             "type": "cssText",
             "pattern": "::(before|after)"
           }

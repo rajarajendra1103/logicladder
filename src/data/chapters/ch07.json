@@ -2,7 +2,7 @@
   "id": "ch-07",
   "number": "07",
   "title": "Forms",
-  "description": "Build accessible interactive forms with labels, submit/reset buttons, dropdown optgroups, datalist autocomplete, fieldsets, and validation.",
+  "description": "Build user-friendly forms with paired labels, submit and reset buttons, dropdowns and choices, grouped fieldsets, and automatic browser checks.",
   "lessons": [
     {
       "id": "html-07-basic-form",
@@ -11,7 +11,7 @@
       "chapterNumber": "07",
       "chapterTitle": "Forms",
       "title": "Basic form & buttons",
-      "summary": "Build accessible forms by matching <label for> to <input id>, and learn the difference between submit, reset, and plain button actions.",
+      "summary": "Connect `<label>` tags to `<input>` boxes using matching `for` and `id` attributes, and pick the right `<button>` type (`submit`, `reset`, or `button`).",
       "keywords": [
         "form",
         "label",
@@ -27,9 +27,9 @@
           "title": "Pair every <input> with a matching <label for>",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** `<label>` is the name tag glued to an input box. Linking them properly means clicking the word 'Email' jumps the typing cursor right into the Email box!",
-            "**Small details:** Match `<label for=\"email\">` to `<input id=\"email\">` using the exact same ID string. Inside `<form>`, clicking a submit button sends all named field values together.",
-            "**Beginner tip:** Never replace `<label>` with `placeholder` text alone—placeholders vanish the moment you start typing, leaving users guessing what box they're editing."
+            "**In simple words:** Think of `<label>` as a sticky name tag attached to a typing box. When they are properly linked, clicking the word **Email** automatically puts your typing cursor inside the Email box—and screen readers announce what the box is for.",
+            "**How it works:** Wrap your inputs inside a `<form>` container, then match the `<label>`'s `for=\"email\"` attribute to the `<input>`'s `id=\"email\"` using the exact same word. Setting `type=\"email\"` also brings up an `@` keyboard on phones.",
+            "**Watch out:** Never use `placeholder` text as a replacement for `<label>`—placeholder hints disappear the second someone starts typing, leaving them unsure which box they are filling out."
           ],
           "legend": [
             {
@@ -126,7 +126,17 @@
                 "text": "Email: [ you@site.dev ]",
                 "badge": "paired",
                 "provenanceId": "email",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "form",
+                  "controls": [
+                    {
+                      "controlType": "input",
+                      "label": "Email",
+                      "value": "you@site.dev"
+                    }
+                  ]
+                }
               },
               {
                 "id": "n2",
@@ -134,7 +144,17 @@
                 "text": "Log in",
                 "badge": "submit",
                 "provenanceId": "btn",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "form",
+                  "controls": [
+                    {
+                      "controlType": "button",
+                      "label": "Log in",
+                      "variant": "primary"
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -200,9 +220,9 @@
           "title": "Compare submit, reset, and plain button types",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** Not all buttons inside a `<form>` should send data! HTML gives buttons 3 distinct jobs via the `type` attribute.",
-            "**Small details:** `type=\"submit\"` (or `<input type=\"submit\">`) sends the form; `type=\"reset\"` wipes inputs back to their starting values; `type=\"button\"` does nothing by itself so JavaScript can attach custom clicks safely.",
-            "**Watch out:** Inside a `<form>`, a `<button>` with NO `type` attribute automatically defaults to `type=\"submit\"`! Always add `type=\"button\"` if you don't want it submitting."
+            "**In simple words:** Not every button inside a form should send your answers! Using the `type` attribute lets you give each `<button>` a clear job—send, clear, or run a custom action.",
+            "**How it works:** `type=\"submit\"` (or `<input type=\"submit\">`) sends the form data; `type=\"reset\"` wipes every input back to what it started with; `type=\"button\"` does nothing on its own so JavaScript can attach a custom click behavior safely.",
+            "**Watch out:** If you forget to add `type` on a `<button>` inside a `<form>`, the browser treats it as `type=\"submit\"` automatically! Always write `type=\"button\"` when you do not want a button to submit the form."
           ],
           "legend": [
             {
@@ -283,7 +303,17 @@
                 "text": "Submit",
                 "badge": "type=submit",
                 "provenanceId": "sub",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "form",
+                  "controls": [
+                    {
+                      "controlType": "button",
+                      "label": "Submit",
+                      "variant": "primary"
+                    }
+                  ]
+                }
               },
               {
                 "id": "n2",
@@ -291,7 +321,17 @@
                 "text": "Clear",
                 "badge": "type=reset",
                 "provenanceId": "rst",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "form",
+                  "controls": [
+                    {
+                      "controlType": "button",
+                      "label": "Reset",
+                      "variant": "secondary"
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -341,13 +381,13 @@
         }
       ],
       "practice": {
-        "instructions": "Test typing into Email/Password and clicking Reset vs Log in.",
+        "instructions": "The starter code in `index.html` already renders a stacked login `<form>` with paired Email and Password fields plus `Log in` (`submit`) and `Reset` (`reset`) buttons, styled in `styles.css`. Try clicking the labels, testing Reset, and adding a plain button.",
         "starterHtml": "<form>\n  <label for=\"email\">Email</label>\n  <input id=\"email\" type=\"email\" placeholder=\"you@example.com\" />\n  <label for=\"pass\">Password</label>\n  <input id=\"pass\" type=\"password\" />\n  <div style=\"display:flex; gap:8px;\">\n    <button type=\"submit\">Log in</button>\n    <button type=\"reset\">Reset</button>\n  </div>\n</form>",
         "starterCss": "form { display: flex; flex-direction: column; gap: 8px; max-width: 260px; }\ninput { padding: 6px 8px; border: 1px solid #d6d0c3; border-radius: 6px; }\nbutton[type='submit'] { background: #e8714f; color: white; border: 0; padding: 8px 14px; border-radius: 8px; }\nbutton[type='reset'] { background: #ece8de; border: 1px solid #d6d0c3; padding: 8px 14px; border-radius: 8px; }",
         "exercises": [
-          "Click the label text in the preview to watch the paired input focus.",
-          "Test clicking Reset vs Submit buttons inside the <form>.",
-          "Add a plain type=\"button\" action button that doesn't submit."
+          "[HTML] Click the word `Email` or `Password` in the preview—because `for` matches `id`, watch the cursor jump straight into the paired `<input>` box; then type something and click `Reset` to watch the fields clear.",
+          "[HTML] Inside the button `<div>` in `index.html`, add `<button type=\"button\">Show tip</button>` so a third button appears that will not accidentally submit the form.",
+          "[CSS] In `styles.css`, change `button[type='submit']`'s `background` from `#e8714f` to `#2e9387` to turn the primary Log in button teal in the preview."
         ]
       },
       "cheatsheet": [
@@ -378,8 +418,8 @@
       ],
       "challenge": {
         "title": "Login form",
-        "prompt": "Build a <form> with paired email and password fields (<label for> matching <input id>), a <button type=\"submit\">, and a <button type=\"reset\">.",
-        "hint": "Include <label for=\"email\"> + <input id=\"email\" type=\"email\">, <label for=\"password\"> + <input id=\"password\" type=\"password\">, <button type=\"submit\">, and <button type=\"reset\">.",
+        "prompt": "In `index.html`, upgrade the starter `<form>` into an accessible login form: add `<label for=\"email\">` paired with `<input id=\"email\" type=\"email\" />`, a password `<input type=\"password\" id=\"password\" />` (with its `<label>`), a `<button type=\"submit\">`, and a `<button type=\"reset\">`.",
+        "hint": "In `index.html`, give the email label `for=\"email\"` and input `id=\"email\" type=\"email\"`, add `<label for=\"password\">Password</label><input id=\"password\" type=\"password\" />`, set `type=\"submit\"` on the sign-in button, and add `<button type=\"reset\">Reset</button>`.",
         "starterHtml": "<form>\n  <input type=\"text\" placeholder=\"Email\" />\n  <button>Sign in</button>\n</form>",
         "starterCss": "form { display: flex; flex-direction: column; gap: 8px; max-width: 240px; }",
         "solutionHtml": "<form>\n  <label for=\"email\">Email</label>\n  <input id=\"email\" type=\"email\" />\n  <label for=\"password\">Password</label>\n  <input id=\"password\" type=\"password\" />\n  <button type=\"submit\">Log in</button>\n  <button type=\"reset\">Reset</button>\n</form>",
@@ -387,25 +427,25 @@
         "checks": [
           {
             "id": "chk-em-l",
-            "label": "Has <label for=\"email\"> paired with #email",
+            "label": "[HTML] Add <label for=\"email\"> inside <form> in index.html",
             "type": "selector",
             "selector": "form label[for='email']"
           },
           {
             "id": "chk-em-i",
-            "label": "Has <input id=\"email\" type=\"email\">",
+            "label": "[HTML] Add <input id=\"email\" type=\"email\"> inside <form> in index.html",
             "type": "selector",
             "selector": "form input#email[type='email']"
           },
           {
             "id": "chk-pw-i",
-            "label": "Has <input type=\"password\"> with id",
+            "label": "[HTML] Add an <input type=\"password\"> with an id attribute inside <form>",
             "type": "selector",
             "selector": "form input[type='password'][id]"
           },
           {
             "id": "chk-sub",
-            "label": "Has <button type=\"submit\"> and <button type=\"reset\">",
+            "label": "[HTML] Include both <button type=\"submit\"> and <button type=\"reset\"> inside <form>",
             "type": "selector",
             "selector": "form button[type='submit'], form button[type='reset']",
             "minCount": 2
@@ -420,7 +460,7 @@
       "chapterNumber": "07",
       "chapterTitle": "Forms",
       "title": "Dropdowns, choices & datalist",
-      "summary": "Create dropdown menus (<select>, <optgroup>, <option>), searchable suggestions (<datalist>), single-choice radio buttons, and multi-choice checkboxes.",
+      "summary": "Let visitors pick options using grouped dropdowns (`<select>`, `<optgroup>`, `<option>`), typing suggestions (`<datalist>`), single-pick `radio` buttons, and multi-pick `checkbox` toggles.",
       "keywords": [
         "select",
         "option",
@@ -437,9 +477,9 @@
           "title": "Group dropdown choices with <select>, <optgroup>, and <option>",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** When users need to pick from options, HTML gives you native dropdowns (`<select>`), searchable hints (`<datalist>`), single-pick circles (`radio`), and multi-pick squares (`checkbox`).",
-            "**Small details:** `<select>` wraps `<option>` choices—or `<optgroup label=\"...\">` headings to group long menus. `<datalist id=\"...\">` attaches autocomplete suggestions to `<input list=\"...\">`. Radio buttons sharing the same `name` allow picking 1; checkboxes toggle independently.",
-            "**Beginner tip:** Remember: radio buttons MUST share the exact same `name=\"size\"` attribute so selecting one unselects the others."
+            "**In simple words:** When visitors need to choose from a menu instead of typing from scratch, HTML gives you four handy controls: a dropdown list (`<select>`), a search box with suggestions (`<datalist>`), pick-one circles (`radio`), and check-all-that-apply boxes (`checkbox`).",
+            "**How it works:** Inside `<select>`, list `<option>` choices—or wrap related choices under `<optgroup label=\"Classic\">` headings. To show typing suggestions on a regular `<input>`, give it `list=\"cities\"` pointing to a `<datalist id=\"cities\">`. For `type=\"radio\"`, buttons with the same `name` let you pick only one; `type=\"checkbox\"` lets you tick as many as you want.",
+            "**Watch out:** Radio buttons only lock together as a single-choice group when they share the exact same `name` attribute (like `name=\"size\"`)—if the names differ, users can accidentally select all of them!"
           ],
           "legend": [
             {
@@ -531,21 +571,64 @@
                 "tag": "div",
                 "text": "Crust: [ Thin (Classic) ▾ ]",
                 "provenanceId": "sel",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "form",
+                  "controls": [
+                    {
+                      "controlType": "select",
+                      "label": "Crust",
+                      "options": [
+                        "Thin (Classic)",
+                        "Deep Dish"
+                      ]
+                    }
+                  ]
+                }
               },
               {
                 "id": "n2",
                 "tag": "div",
                 "text": "(•) Large  ( ) Medium",
                 "provenanceId": "rad",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "form",
+                  "controls": [
+                    {
+                      "controlType": "radio",
+                      "label": "Large",
+                      "checked": true
+                    },
+                    {
+                      "controlType": "radio",
+                      "label": "Medium",
+                      "checked": false
+                    }
+                  ]
+                }
               },
               {
                 "id": "n3",
                 "tag": "div",
                 "text": "[✓] Basil  [✓] Olives",
                 "provenanceId": "chk",
-                "tone": "neutral"
+                "tone": "neutral",
+                "widget": {
+                  "kind": "form",
+                  "controls": [
+                    {
+                      "controlType": "checkbox",
+                      "label": "Basil",
+                      "checked": true
+                    },
+                    {
+                      "controlType": "checkbox",
+                      "label": "Olives",
+                      "checked": true
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -595,13 +678,13 @@
         }
       ],
       "practice": {
-        "instructions": "Open the <select> dropdown to see <optgroup>, and type in the <datalist> box.",
+        "instructions": "The starter code in `index.html` already renders a `<select>` dropdown with a `Classic` `<optgroup>`, a City `<input>` wired to a `<datalist>`, two `size` radio buttons, and an Olives checkbox. Try expanding the dropdown, testing the City suggestions, and adding more choices.",
         "starterHtml": "<form>\n  <select name=\"crust\">\n    <optgroup label=\"Classic\">\n      <option value=\"thin\">Thin Crust</option>\n      <option value=\"pan\">Pan Crust</option>\n    </optgroup>\n  </select>\n  <label>City <input list=\"cities\" /></label>\n  <datalist id=\"cities\"><option value=\"Austin\" /><option value=\"Tokyo\" /></datalist>\n  <label><input type=\"radio\" name=\"size\" value=\"sm\" /> Small</label>\n  <label><input type=\"radio\" name=\"size\" value=\"lg\" /> Large</label>\n  <label><input type=\"checkbox\" name=\"topping\" value=\"olives\" /> Olives</label>\n</form>",
         "starterCss": "form { display: flex; flex-direction: column; gap: 8px; }",
         "exercises": [
-          "Add another <optgroup> and <option> inside <select>.",
-          "Type in the <input list=\"...\"> field to test <datalist> suggestions.",
-          "Check that sharing name=\"size\" limits radios to one selection."
+          "[HTML] Inside `<select>` in `index.html`, add `<optgroup label=\"Special\"><option value=\"stuffed\">Stuffed Crust</option></optgroup>` to see a second bold section heading appear inside the dropdown menu.",
+          "[HTML] In the preview, click the City box and type `A` or `T` to see `Austin` and `Tokyo` suggestions pop up, then add `<option value=\"Lisbon\" />` inside `<datalist>` to make `Lisbon` appear as a suggestion too.",
+          "[HTML] Click between `Small` and `Large` in the preview to verify only one stays picked at a time, then add another `<label><input type=\"checkbox\" name=\"topping\" value=\"basil\" /> Basil</label>` so you can check both toppings together."
         ]
       },
       "cheatsheet": [
@@ -632,8 +715,8 @@
       ],
       "challenge": {
         "title": "Pizza order form",
-        "prompt": "Build a pizza <form> with a <select> containing an <optgroup> and at least 2 <option> choices, at least 2 <input type=\"radio\"> sharing the same name, and at least 2 <input type=\"checkbox\"> toppings.",
-        "hint": "Use <select><optgroup label=\"Crusts\"><option>...</option><option>...</option></optgroup></select>, two <input type=\"radio\" name=\"size\">, and two <input type=\"checkbox\">.",
+        "prompt": "In `index.html`, build a pizza order `<form>` that has a `<select>` with an `<optgroup>` and at least 2 `<option>` choices, at least 2 `<input type=\"radio\">` buttons with a `name`, and at least 2 `<input type=\"checkbox\">` toppings.",
+        "hint": "Inside `<form>` in `index.html`, wrap two `<option>` tags inside `<optgroup label=\"Classic\">...</optgroup>` in `<select>`, add two `<input type=\"radio\" name=\"size\" />` buttons, and add two `<input type=\"checkbox\" />` inputs.",
         "starterHtml": "<form>\n  <select><option>Thin</option></select>\n</form>",
         "starterCss": "form { display: flex; flex-direction: column; gap: 8px; }",
         "solutionHtml": "<form>\n  <select name=\"crust\">\n    <optgroup label=\"Classic\">\n      <option value=\"thin\">Thin</option>\n      <option value=\"thick\">Thick</option>\n    </optgroup>\n  </select>\n  <label><input type=\"radio\" name=\"size\" value=\"m\" /> Medium</label>\n  <label><input type=\"radio\" name=\"size\" value=\"l\" /> Large</label>\n  <label><input type=\"checkbox\" name=\"top\" value=\"basil\" /> Basil</label>\n  <label><input type=\"checkbox\" name=\"top\" value=\"olives\" /> Olives</label>\n</form>",
@@ -641,27 +724,27 @@
         "checks": [
           {
             "id": "chk-og",
-            "label": "<select> groups options with <optgroup>",
+            "label": "[HTML] Add an <optgroup> inside <select> in index.html",
             "type": "selector",
             "selector": "form select optgroup"
           },
           {
             "id": "chk-opt",
-            "label": "<select> has at least 2 <option> choices",
+            "label": "[HTML] Include at least 2 <option> elements inside <select> in index.html",
             "type": "selector",
             "selector": "form select option",
             "minCount": 2
           },
           {
             "id": "chk-rad",
-            "label": "Has at least 2 radio inputs",
+            "label": "[HTML] Add at least 2 <input type=\"radio\"> elements with a name attribute",
             "type": "selector",
             "selector": "form input[type='radio'][name]",
             "minCount": 2
           },
           {
             "id": "chk-chk",
-            "label": "Has at least 2 checkbox inputs",
+            "label": "[HTML] Add at least 2 <input type=\"checkbox\"> elements inside <form>",
             "type": "selector",
             "selector": "form input[type='checkbox']",
             "minCount": 2
@@ -676,7 +759,7 @@
       "chapterNumber": "07",
       "chapterTitle": "Forms",
       "title": "Grouping",
-      "summary": "Organize long forms cleanly into labeled sections with <fieldset> and <legend>, and add multi-line text boxes with <textarea>.",
+      "summary": "Break long forms into clear titled boxes using `<fieldset>` and `<legend>`, and give visitors multi-line message boxes with `<textarea>`.",
       "keywords": [
         "fieldset",
         "legend",
@@ -689,9 +772,9 @@
           "title": "Group related inputs inside <fieldset> with a <legend>",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** Long forms feel overwhelming unless split into cozy sections—just like boxes on a paper application form.",
-            "**Small details:** `<fieldset>` draws a grouped box around related controls, and `<legend>` puts a clean title directly into the top border of that box. For long multi-line paragraphs (like messages or bios), use `<textarea rows=\"3\">` instead of `<input>`.",
-            "**Beginner tip:** Screen readers read `<legend>` aloud before every input inside its `<fieldset>`, making questions like 'Shipping Address' crystal clear."
+            "**In simple words:** A long form without sections feels like a wall of questions. Wrapping related inputs inside `<fieldset>` is like drawing neat boxes on a paper form, with `<legend>` as the bold title sitting right on the box's top border.",
+            "**How it works:** Place `<legend>` as the very first child inside `<fieldset>`, then put your related labels and inputs below it. When someone needs to type a longer note (more than one line), use `<textarea rows=\"3\">` instead of a single-line `<input>`.",
+            "**Tip:** Screen readers announce the `<legend>` title before each input inside that `<fieldset>`, which makes multi-section forms (like Billing vs. Shipping address) much easier to follow."
           ],
           "legend": [
             {
@@ -766,7 +849,22 @@
                 "text": "Your Feedback (<legend>)",
                 "subtext": "[ Multi-line textarea... ]",
                 "provenanceId": "fs",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "form",
+                  "controls": [
+                    {
+                      "controlType": "fieldset",
+                      "label": "Your Feedback",
+                      "value": "Grouped controls"
+                    },
+                    {
+                      "controlType": "textarea",
+                      "label": "Share thoughts...",
+                      "value": "Clean layout!"
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -823,13 +921,13 @@
         }
       ],
       "practice": {
-        "instructions": "Customize the <legend> title and <textarea> rows.",
+        "instructions": "The starter code in `index.html` already renders a `<form>` containing a bordered `<fieldset>` titled `Feedback` (`<legend>`) and a 4-row `<textarea>` box, styled with rounded corners in `styles.css`. Try changing the box title, resizing the textarea, and adding a second section.",
         "starterHtml": "<form>\n  <fieldset>\n    <legend>Feedback</legend>\n    <label for=\"msg\">Comments</label>\n    <textarea id=\"msg\" rows=\"4\" placeholder=\"Write here...\"></textarea>\n  </fieldset>\n</form>",
         "starterCss": "fieldset { border: 1.5px solid #1f1d1a; border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }\ntextarea { padding: 8px; border-radius: 6px; border: 1px solid #d6d0c3; }",
         "exercises": [
-          "Edit the <legend> title inside <fieldset>.",
-          "Increase rows on <textarea> from 3 to 5.",
-          "Add a second <fieldset> group below the first."
+          "[HTML] In `index.html`, edit the text inside `<legend>` from `Feedback` to `Course Review` and watch the label sitting on the top border update immediately.",
+          "[HTML] Change `rows=\"4\"` on `<textarea>` to `rows=\"6\"` to make the multi-line comment box noticeably taller in the preview.",
+          "[HTML] Below `</fieldset>` in `index.html`, add a second `<fieldset><legend>Rating</legend><label>Score <input type=\"number\" min=\"1\" max=\"5\" /></label></fieldset>` to see a second framed group appear underneath."
         ]
       },
       "cheatsheet": [
@@ -848,8 +946,8 @@
       ],
       "challenge": {
         "title": "Feedback form",
-        "prompt": "Wrap a <textarea> inside a <fieldset> with a <legend> inside a <form>, and add a submit <button>.",
-        "hint": "Put <fieldset><legend>...</legend><textarea ...></textarea></fieldset> and <button type=\"submit\"> inside <form>.",
+        "prompt": "In `index.html`, wrap the starter `<textarea>` inside a `<fieldset>` that begins with a `<legend>` inside `<form>`, and add a submit `<button>`.",
+        "hint": "Inside `<form>` in `index.html`, wrap `<textarea>` in `<fieldset><legend>Feedback</legend>...</fieldset>` and add `<button type=\"submit\">Submit</button>` below `</fieldset>`.",
         "starterHtml": "<form>\n  <textarea placeholder=\"Feedback\"></textarea>\n</form>",
         "starterCss": "fieldset { border: 1.5px solid #1f1d1a; border-radius: 8px; padding: 10px; }",
         "solutionHtml": "<form>\n  <fieldset>\n    <legend>Feedback</legend>\n    <label for=\"notes\">Notes</label>\n    <textarea id=\"notes\" rows=\"4\"></textarea>\n  </fieldset>\n  <button type=\"submit\">Submit</button>\n</form>",
@@ -857,25 +955,25 @@
         "checks": [
           {
             "id": "chk-fs",
-            "label": "Uses <fieldset> inside <form>",
+            "label": "[HTML] Wrap the controls in a <fieldset> inside <form> in index.html",
             "type": "selector",
             "selector": "form fieldset"
           },
           {
             "id": "chk-lg",
-            "label": "Places <legend> inside <fieldset>",
+            "label": "[HTML] Place a <legend> directly inside <fieldset> in index.html",
             "type": "selector",
             "selector": "form fieldset > legend"
           },
           {
             "id": "chk-ta",
-            "label": "Places <textarea> inside <fieldset>",
+            "label": "[HTML] Place the <textarea> inside <fieldset> in index.html",
             "type": "selector",
             "selector": "form fieldset textarea"
           },
           {
             "id": "chk-btn",
-            "label": "Has submit <button>",
+            "label": "[HTML] Add a <button> inside <form> in index.html",
             "type": "selector",
             "selector": "form button"
           }
@@ -889,7 +987,7 @@
       "chapterNumber": "07",
       "chapterTitle": "Forms",
       "title": "Validation",
-      "summary": "Let the browser block empty or wrong inputs automatically with required, type, min, max, and pattern—plus <progress>, <meter>, and <output> feedback.",
+      "summary": "Catch missing or mistyped form entries automatically with `required`, `type`, `min`, `max`, and `pattern`, and show live feedback with `<progress>`, `<meter>`, and `<output>`.",
       "keywords": [
         "required",
         "pattern",
@@ -907,9 +1005,9 @@
           "title": "Let HTML5 attributes block empty or invalid submissions",
           "badge": "MARKUP",
           "narrative": [
-            "**Simple idea:** You don't need JavaScript just to stop blank forms or misspelled emails—HTML5 attributes check user input right in the browser!",
-            "**Small details:** `required` blocks empty fields; `type=\"email\"` checks for `@`; `min` and `max` lock number ranges; `pattern` checks custom formats like 5-digit PINs. For live status feedback, show task progress with `<progress>`, ranges/gauges with `<meter>`, and calculations with `<output>`.",
-            "**Beginner tip:** Combine HTML5 attributes with CSS `:valid` and `:invalid` pseudo-classes to show instant green or red input borders automatically."
+            "**In simple words:** You do not need JavaScript just to stop an empty form or a broken email address—HTML can check what the user typed and pop up a helpful warning automatically!",
+            "**How it works:** Add `required` so an empty box cannot be submitted; use `type=\"email\"` to require an `@` address; set `min` and `max` on number boxes to limit the allowed range; and use `pattern` for a custom format rule (called a regular expression, like `[0-9]{5}` for 5 digits). For live visual feedback, `<progress>` shows task completion, `<meter>` shows a gauge inside a range, and `<output>` displays a live calculated total.",
+            "**Tip:** Pair HTML checks with CSS `:valid` and `:invalid` selectors so input borders automatically turn green when an entry passes or red while it still needs fixing."
           ],
           "legend": [
             {
@@ -992,7 +1090,22 @@
                 "text": "Email (required)",
                 "badge": "valid ✓",
                 "provenanceId": "em",
-                "tone": "b"
+                "tone": "b",
+                "widget": {
+                  "kind": "form",
+                  "controls": [
+                    {
+                      "controlType": "input",
+                      "label": "Email (required ✓)",
+                      "value": "alex@site.dev"
+                    },
+                    {
+                      "controlType": "progress",
+                      "label": "Upload: 70%",
+                      "value": "70"
+                    }
+                  ]
+                }
               },
               {
                 "id": "n2",
@@ -1000,7 +1113,22 @@
                 "text": "Age (13–120)",
                 "badge": "min/max",
                 "provenanceId": "age",
-                "tone": "a"
+                "tone": "a",
+                "widget": {
+                  "kind": "form",
+                  "controls": [
+                    {
+                      "controlType": "meter",
+                      "label": "Disk Gauge: 65%",
+                      "value": "65"
+                    },
+                    {
+                      "controlType": "output",
+                      "label": "2 + 3 =",
+                      "value": "5"
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -1050,13 +1178,13 @@
         }
       ],
       "practice": {
-        "instructions": "Try submitting empty or out-of-range values to see built-in browser tooltips.",
+        "instructions": "The starter code in `index.html` already renders a full validation demo: required Email, Age (18–99), 5-digit ZIP, an interactive `a + b = <output>` calculator, a `<progress>` bar at 70%, and a `<meter>` gauge at 65%, with red/green `:invalid` and `:valid` border colors in `styles.css`. Try triggering the built-in browser checks and updating the values.",
         "starterHtml": "<form oninput=\"res.value = Number(a.value) + Number(b.value)\">\n  <label>Email <input type=\"email\" required /></label>\n  <label>Age <input type=\"number\" min=\"18\" max=\"99\" required /></label>\n  <label>ZIP <input type=\"text\" pattern=\"[0-9]{5}\" required /></label>\n  <label>Add: <input id=\"a\" type=\"number\" value=\"2\" /> + <input id=\"b\" type=\"number\" value=\"3\" /> = <output name=\"res\" for=\"a b\">5</output></label>\n  <label>Upload: <progress value=\"70\" max=\"100\">70%</progress></label>\n  <label>Disk: <meter min=\"0\" max=\"100\" low=\"30\" high=\"80\" optimum=\"50\" value=\"65\">65%</meter></label>\n  <button type=\"submit\">Create Account</button>\n</form>",
         "starterCss": "form { display: flex; flex-direction: column; gap: 8px; }\ninput:invalid { border-color: #d6544a; }\ninput:valid { border-color: #3f9a62; }",
         "exercises": [
-          "Try submitting an invalid email to trigger native validation styling.",
-          "Change the <progress> and <meter> value numbers and watch the bars update.",
-          "Change the number inputs next to <output> to see the calculated value."
+          "[HTML] In the preview, type `hello` (without `@`) into Email or `10` into Age and click `Create Account`—notice the red `:invalid` border and the browser tooltip blocking submission until the value is valid.",
+          "[HTML] In `index.html`, change `value=\"70\"` on `<progress>` to `value=\"90\"` and `value=\"65\"` on `<meter>` to `value=\"20\"` to watch the progress bar fill up and the meter bar shift color in its low zone.",
+          "[HTML] Type new numbers into the two `Add:` boxes in the preview (or change `value=\"2\"` and `value=\"3\"` in `index.html`) to watch the `<output>` element recalculate the sum automatically."
         ]
       },
       "cheatsheet": [
@@ -1093,8 +1221,8 @@
       ],
       "challenge": {
         "title": "Signup form that blocks bad input",
-        "prompt": "Create a signup <form> with a required email input, a number input with min=\"13\" and max=\"120\", and a text input using pattern.",
-        "hint": "Add <input type=\"email\" required>, <input type=\"number\" min=\"13\" max=\"120\" required>, and <input pattern=\"[A-Za-z0-9]{4,}\" required>.",
+        "prompt": "In `index.html`, add built-in validation rules to the signup `<form>`: make the Email input `type=\"email\"` and `required`, make the Age input `type=\"number\"` with `min=\"13\"` and `max=\"120\"`, and add an input with a `pattern` attribute.",
+        "hint": "In `index.html`, update the first two inputs to `<input type=\"email\" required placeholder=\"Email\" />` and `<input type=\"number\" min=\"13\" max=\"120\" required placeholder=\"Age\" />`, then add `<input type=\"text\" pattern=\"[A-Za-z0-9]{4,}\" required placeholder=\"Username\" />`.",
         "starterHtml": "<form>\n  <input type=\"text\" placeholder=\"Email\" />\n  <input type=\"text\" placeholder=\"Age\" />\n  <button type=\"submit\">Sign Up</button>\n</form>",
         "starterCss": "form { display: flex; flex-direction: column; gap: 8px; }",
         "solutionHtml": "<form>\n  <input type=\"email\" required placeholder=\"Email\" />\n  <input type=\"number\" min=\"13\" max=\"120\" required placeholder=\"Age\" />\n  <input type=\"text\" pattern=\"[A-Za-z0-9]{4,}\" required placeholder=\"Username\" />\n  <button type=\"submit\">Sign Up</button>\n</form>",
@@ -1102,19 +1230,19 @@
         "checks": [
           {
             "id": "chk-em",
-            "label": "Has required email input",
+            "label": "[HTML] Update the email input to type=\"email\" and add required inside <form>",
             "type": "selector",
             "selector": "form input[type='email'][required]"
           },
           {
             "id": "chk-age",
-            "label": "Has number input with min and max",
+            "label": "[HTML] Update the age input to type=\"number\" with both min and max attributes",
             "type": "selector",
             "selector": "form input[type='number'][min][max]"
           },
           {
             "id": "chk-pat",
-            "label": "Has input with pattern validation",
+            "label": "[HTML] Add an <input> with a pattern=\"...\" attribute inside <form>",
             "type": "selector",
             "selector": "form input[pattern]"
           }

@@ -2,7 +2,7 @@
   "id": "ch-02",
   "number": "02",
   "title": "The Box Model",
-  "description": "Master the four layers of every CSS box, min/max sizing limits, box-sizing: border-box, and margin rules.",
+  "description": "Understand the 4 invisible layers around every HTML box, set safe width limits, stop padding from overflowing with border-box, and center cards cleanly.",
   "lessons": [
     {
       "id": "box-01-layers",
@@ -11,7 +11,7 @@
       "chapterNumber": "02",
       "chapterTitle": "The Box Model",
       "title": "Layers",
-      "summary": "Every HTML element is a 4-layer box: content inside, padding around it, a visible border frame, and outer margin space separating neighbors.",
+      "summary": "Every HTML element is a 4-layer box from inside out: your **content**, inner cushion (**padding**), frame line (**border**), and outer breathing room (**margin**).",
       "keywords": [
         "box model",
         "content",
@@ -26,9 +26,9 @@
           "title": "Start with the inner content box",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** Imagine every HTML button or card as a framed picture: at the very center sits the photo itself—that is the **content** box.",
-            "**Small details:** Setting `width: 200px; height: 60px;` sets the size of that inner content area before any padding, border, or outer margin is added around it.",
-            "**Beginner tip:** If an element has no width set, block tags stretch to 100% of their parent, while `inline` tags shrink to fit their text."
+            "**In simple words:** Picture a framed photo on a wall: right at the very center sits the photo itself—that center area is the **content** box.",
+            "**How it works:** Writing `width: 200px; height: 60px;` sets the size of that inner content zone before adding any padding, border, or margin around it.",
+            "**Tip:** Try dragging the interactive Box Model handles in the Browser Engine panel to see each layer grow live!"
           ],
           "legend": [
             {
@@ -144,9 +144,9 @@
           "title": "Add padding inside and border + margin outside",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Around the inner content sit 3 protective layers: **padding** (soft cushion inside the frame), **border** (the visible picture frame), and **margin** (empty wall space outside the frame).",
-            "**Small details:** `padding: 16px` pushes the border outward while keeping the element's background color; `border: 2px solid` draws a line around the padding; `margin: 12px` pushes neighboring boxes away invisibly.",
-            "**Beginner tip:** Background colors fill content + padding, stop at the border, and NEVER spill into the margin."
+            "**In simple words:** Wrap three layers around that inner content: **padding** adds soft space *inside* the box, **border** draws the visible outline, and **margin** pushes neighboring boxes away *outside*.",
+            "**How it works:** Padding shares your element's background color, whereas margin is always transparent empty space outside the border.",
+            "**Watch out:** Want more breathing room inside a button? Use `padding`. Want space *between* two buttons? Use `margin`!"
           ],
           "legend": [
             {
@@ -304,13 +304,13 @@
         }
       ],
       "practice": {
-        "instructions": "Adjust padding, border, and margin on .card and watch the spacing change live.",
+        "instructions": "The starter preview displays a peach `.card` box with padding, a black border, and outer margin. Tweak the spacing numbers in `styles.css` to feel each layer!",
         "starterHtml": "<div class=\"card\">Box Model Card</div>",
         "starterCss": ".card {\n  background: #fde6dd;\n  padding: 16px;\n  border: 2px solid #1f1d1a;\n  margin: 12px;\n}",
         "exercises": [
-          "Increase padding from 16px to 24px and notice space grows inside the border.",
-          "Change border width to 4px dashed and watch the outer frame thicken.",
-          "Increase margin to see the box push further away from edges."
+          "[CSS] In `styles.css`, change `padding: 16px;` to `padding: 28px;` on `.card` and notice the space grows *inside* the black border.",
+          "[CSS] Change `border: 2px solid #1f1d1a;` to `border: 6px dashed #e8714f;` to thicken the visible frame.",
+          "[CSS] Increase `margin: 12px;` to `margin: 32px;` to see the whole card push further away from the preview edges."
         ]
       },
       "cheatsheet": [
@@ -335,8 +335,8 @@
       ],
       "challenge": {
         "title": "Match a card's spacing",
-        "prompt": "Style .card with padding: 20px, a 2px solid border, and margin: 16px.",
-        "hint": "Set padding: 20px; border: 2px solid #1f1d1a; and margin: 16px; inside .card.",
+        "prompt": "Style `.card` in `styles.css` so it has `padding: 20px`, a `2px solid` border, and `margin: 16px`.",
+        "hint": "Inside `.card { ... }` in `styles.css`, write `padding: 20px;`, `border: 2px solid #1f1d1a;`, and `margin: 16px;`.",
         "starterHtml": "<div class=\"card\">Card Content</div>",
         "starterCss": ".card {\n  background: #fbfaf6;\n  padding: 0;\n}",
         "solutionHtml": "<div class=\"card\">Card Content</div>",
@@ -344,7 +344,7 @@
         "checks": [
           {
             "id": "chk-pad",
-            "label": ".card has padding-top of 20px",
+            "label": "[CSS] Set `.card` `padding` to `20px` in `styles.css`",
             "type": "computed",
             "selector": ".card",
             "property": "padding-top",
@@ -352,7 +352,7 @@
           },
           {
             "id": "chk-bdr",
-            "label": ".card has border-top-width of 2px",
+            "label": "[CSS] Set `.card` `border` width to `2px` (`border: 2px solid ...`)",
             "type": "computed",
             "selector": ".card",
             "property": "border-top-width",
@@ -360,7 +360,7 @@
           },
           {
             "id": "chk-mgn",
-            "label": ".card has margin-top of 16px",
+            "label": "[CSS] Set `.card` `margin` to `16px` in `styles.css`",
             "type": "computed",
             "selector": ".card",
             "property": "margin-top",
@@ -376,7 +376,7 @@
       "chapterNumber": "02",
       "chapterTitle": "The Box Model",
       "title": "Sizing",
-      "summary": "Control element width and height safely using width, min-width, and max-width so cards never get squished on phones or stretched too wide on big screens.",
+      "summary": "Set smart size boundaries using `width`, `min-width`, and `max-width` so cards stay comfortable on narrow phones and never stretch awkwardly on wide monitors.",
       "keywords": [
         "width",
         "height",
@@ -390,9 +390,9 @@
           "title": "Constrain fluid width with min-width and max-width",
           "badge": "LAYOUT",
           "narrative": [
-            "**Simple idea:** Fixed widths like `width: 400px` overflow narrow phone screens, so fluid sizing uses `width: 100%` paired with safety guardrails.",
-            "**Small details:** `width: 100%` lets a card shrink neatly on small screens; `max-width: 320px` stops it from growing wider than 320px on monitors; `min-width: 180px` prevents text from getting squished too narrow.",
-            "**Beginner tip:** Remember: `max-width` always beats `width` if `width` tries to go larger, making `width: 100%; max-width: 600px;` a favorite responsive recipe."
+            "**In simple words:** Giving a box `width: 100%` lets it shrink smoothly on phones, while `max-width: 320px` puts a ceiling on it so it never stretches ridiculously wide on big screens.",
+            "**How it works:** Adding `min-width: 160px` also sets a floor so a narrow column cannot squish your card too small to read.",
+            "**Tip:** Combining `width: 100%; max-width: 340px;` is the golden rule for responsive cards and articles!"
           ],
           "legend": [
             {
@@ -527,13 +527,13 @@
         }
       ],
       "practice": {
-        "instructions": "Try changing max-width and min-height on .panel to see how limits constrain the box.",
+        "instructions": "The starter `.panel` stretches up to `max-width: 340px` and stays at least `90px` tall. Adjust its width and height limits in `styles.css` and test resizing the preview!",
         "starterHtml": "<div class=\"panel\">Fluid panel with a comfortable max-width for reading.</div>",
         "starterCss": ".panel {\n  width: 100%;\n  max-width: 340px;\n  min-height: 90px;\n  padding: 14px;\n  background: #fde6dd;\n  border: 2px solid #1f1d1a;\n}",
         "exercises": [
-          "Change max-width from 320px to 240px and observe the card shrink safely.",
-          "Lower min-width to 120px to allow narrower cards.",
-          "Try width: 50% alongside max-width to test responsive clamping."
+          "[CSS] In `styles.css`, change `max-width: 340px;` to `max-width: 220px;` on `.panel` and watch the card cap earlier.",
+          "[CSS] Add `min-width: 180px;` to `.panel` and click the `375px` preview size button to check how it fits.",
+          "[CSS] Try `min-height: 140px;` on `.panel` and add extra words inside `index.html` to see it grow naturally when needed."
         ]
       },
       "cheatsheet": [
@@ -558,8 +558,8 @@
       ],
       "challenge": {
         "title": "Stop a card from stretching",
-        "prompt": "Keep .card at width: 100%, but cap its max-width at 280px and give it min-width: 160px and height: 100px.",
-        "hint": "Add max-width: 280px; min-width: 160px; and height: 100px; to .card.",
+        "prompt": "In `styles.css`, style `.card` with `width: 100%`, set a ceiling of `max-width: 280px`, a floor of `min-width: 160px`, and `height: 100px`.",
+        "hint": "Inside `.card`, include `width: 100%; max-width: 280px; min-width: 160px; height: 100px;`.",
         "starterHtml": "<div class=\"card\">Keep me under 280px wide!</div>",
         "starterCss": ".card {\n  width: 100%;\n  padding: 12px;\n  background: #d7eeea;\n  border: 2px solid #1f1d1a;\n}",
         "solutionHtml": "<div class=\"card\">Keep me under 280px wide!</div>",
@@ -567,7 +567,7 @@
         "checks": [
           {
             "id": "chk-maxw",
-            "label": ".card has max-width: 280px",
+            "label": "[CSS] Set `.card` `max-width: 280px` in `styles.css`",
             "type": "computed",
             "selector": ".card",
             "property": "max-width",
@@ -575,7 +575,7 @@
           },
           {
             "id": "chk-minw",
-            "label": ".card has min-width: 160px",
+            "label": "[CSS] Set `.card` `min-width: 160px` in `styles.css`",
             "type": "computed",
             "selector": ".card",
             "property": "min-width",
@@ -583,7 +583,7 @@
           },
           {
             "id": "chk-h",
-            "label": ".card height is 100px",
+            "label": "[CSS] Set `.card` `height: 100px` in `styles.css`",
             "type": "computed",
             "selector": ".card",
             "property": "height",
@@ -599,7 +599,7 @@
       "chapterNumber": "02",
       "chapterTitle": "The Box Model",
       "title": "Box sizing",
-      "summary": "Fix the #1 layout headache in CSS: switch from content-box (where padding and border add extra pixels) to border-box so width stays exact.",
+      "summary": "Solve the most common CSS layout surprise: `box-sizing: border-box` keeps padding and borders *inside* your set width instead of making boxes overflow.",
       "keywords": [
         "box-sizing",
         "border-box",
@@ -612,9 +612,9 @@
           "title": "Watch out: content-box overflows a 260px panel",
           "badge": "WATCH OUT",
           "narrative": [
-            "**Simple idea:** By default (`box-sizing: content-box`), CSS adds padding and borders *on top* of your `width`—just like a shipping box getting thicker when you wrap bubble wrap around the outside.",
-            "**Small details:** `width: 260px` + `padding: 20px` (left + right = `40px`) + `border: 2px` (left + right = `4px`) equals **304px** total—so the box unexpectedly spills `44px` outside a `260px` container!",
-            "**Watch out:** Almost every unexpected horizontal scrollbar beginners run into happens because default `content-box` grew wider than they expected."
+            "**In simple words:** By default (`content-box`), CSS adds your padding and border *on top of* `width`—so a `200px` card with `20px` padding on both sides secretly becomes `240px` wide and breaks out of its row!",
+            "**How it works:** Notice the red overflow warning when padding + border push total rendered width past the container limit.",
+            "**Watch out:** Putting two `width: 50%` boxes side by side fails under `content-box` the moment you add 1px of padding or border."
           ],
           "legend": [
             {
@@ -743,9 +743,9 @@
           "title": "Set box-sizing: border-box to lock outer width",
           "badge": "CHANGE",
           "narrative": [
-            "**Simple idea:** `box-sizing: border-box` tells CSS: 'My `width` is the FINAL outer size—keep borders and padding tucked *inside* that measurement.'",
-            "**Small details:** With `border-box`, setting `width: 260px; padding: 20px; border: 2px;` locks the outer box to **260px** exact, automatically adjusting the inner content space down to `216px` (`260 - 40 - 4`).",
-            "**Beginner tip:** Most real-world stylesheets put `*, *::before, *::after { box-sizing: border-box; }` at the very top so every box stays predictable."
+            "**In simple words:** Switching to `box-sizing: border-box` tells the browser: \"Never exceed my `width`! Tuck padding and border safely *inside* that measurement.\"",
+            "**How it works:** Now a `200px` box stays strictly `200px` wide from border to border—even if you tweak padding later.",
+            "**Tip:** Most modern websites put `*, *::before, *::after { box-sizing: border-box; }` at the very top of their CSS file!"
           ],
           "legend": [
             {
@@ -884,13 +884,13 @@
         }
       ],
       "practice": {
-        "instructions": "Toggle box-sizing between content-box and border-box on the two 50% boxes.",
+        "instructions": "The starter code puts two `50%` width `.half` boxes inside a `300px` row using `box-sizing: border-box`. Toggle `box-sizing` in `styles.css` to see what breaks without it!",
         "starterHtml": "<div class=\"row\">\n  <div class=\"half\">Left 50%</div><div class=\"half\">Right 50%</div>\n</div>",
         "starterCss": ".row { width: 300px; border: 2px dashed #1f1d1a; }\n.half {\n  display: inline-block;\n  width: 50%;\n  padding: 12px;\n  border: 2px solid #2e9387;\n  box-sizing: border-box;\n}",
         "exercises": [
-          "Switch box-sizing from content-box to border-box in styles.css.",
-          "Increase padding to 30px and verify border-box keeps outer width fixed.",
-          "Compare total width when border-box is removed vs enabled."
+          "[CSS] Change `box-sizing: border-box;` on `.half` to `content-box` and watch the Right 50% box wrap onto a second line!",
+          "[CSS] Switch back to `box-sizing: border-box;` and increase `padding` to `20px`—notice both halves stay cleanly on one row.",
+          "[CSS] Add `border: 4px solid #1f1d1a;` on `.half` with `border-box` enabled and verify nothing overflows."
         ]
       },
       "cheatsheet": [
@@ -909,8 +909,8 @@
       ],
       "challenge": {
         "title": "Fit two boxes in one row",
-        "prompt": "Both .box elements are width: 50% with padding and border. Switch them to box-sizing: border-box so each stays within half the row.",
-        "hint": "Add box-sizing: border-box; inside .box.",
+        "prompt": "Both `.box` cards in `styles.css` have `width: 50%`, padding, and a border so they wrap onto two lines. Add `box-sizing: border-box;` to `.box` so both fit cleanly in one row.",
+        "hint": "Inside `.box { ... }` in `styles.css`, add `box-sizing: border-box;`.",
         "starterHtml": "<div class=\"row\">\n  <div class=\"box\">Box A</div><div class=\"box\">Box B</div>\n</div>",
         "starterCss": ".row { width: 300px; border: 1.5px solid #1f1d1a; }\n.box {\n  display: inline-block;\n  width: 50%;\n  padding: 16px;\n  border: 2px solid #e8714f;\n  box-sizing: content-box;\n}",
         "solutionHtml": "<div class=\"row\">\n  <div class=\"box\">Box A</div><div class=\"box\">Box B</div>\n</div>",
@@ -918,7 +918,7 @@
         "checks": [
           {
             "id": "chk-bs",
-            "label": ".box uses box-sizing: border-box",
+            "label": "[CSS] Set `box-sizing: border-box` on `.box` in `styles.css`",
             "type": "computed",
             "selector": ".box",
             "property": "box-sizing",
@@ -926,7 +926,7 @@
           },
           {
             "id": "chk-w",
-            "label": ".box total width fits <= 150px",
+            "label": "[CSS] Keep `.box` total width at or under `150px` so both fit side-by-side",
             "type": "computed",
             "selector": ".box",
             "property": "width",
@@ -942,7 +942,7 @@
       "chapterNumber": "02",
       "chapterTitle": "The Box Model",
       "title": "Spacing rules",
-      "summary": "Learn why vertical margins between two stacked boxes merge instead of doubling, and how margin: 0 auto centers a sized block horizontally.",
+      "summary": "Learn two handy margin habits: vertical margins between stacked boxes combine instead of adding up, and `margin: 0 auto` centers any fixed-width box.",
       "keywords": [
         "margin: auto",
         "margin collapse",
@@ -955,9 +955,9 @@
           "title": "Vertical margins collapse; margin: auto centers horizontally",
           "badge": "CONCEPT",
           "narrative": [
-            "**Simple idea:** Two stacked paragraphs with top and bottom margins don't add their gaps together like two bricks—instead, the smaller margin slides inside the bigger one.",
-            "**Small details:** When a box above has `margin-bottom: 24px` and the box below has `margin-top: 16px`, **margin collapse** keeps the gap at `24px` (not `40px`). Meanwhile, `margin: 24px auto` splits leftover left/right width equally to center a fixed-width block.",
-            "**Beginner tip:** Note that `margin: auto` only centers horizontally if the block has a smaller `width` or `max-width` than its parent—and Flexbox/Grid containers never collapse margins!"
+            "**In simple words:** When two stacked boxes both push apart vertically (`margin-bottom: 20px` and `margin-top: 16px`), CSS keeps only the **larger** gap (`20px`) instead of `36px`—this is called **margin collapse**.",
+            "**How it works:** Horizontally, setting left and right margin to `auto` (`margin: 24px auto;`) splits remaining side space equally, centering any fixed-width block dead center.",
+            "**Tip:** For `margin: auto` centering to work, remember the element must have a specific `width` or `max-width` narrower than its parent!"
           ],
           "legend": [
             {
@@ -1072,13 +1072,13 @@
         }
       ],
       "practice": {
-        "instructions": "Center .card horizontally with margin: 20px auto; and give it a fixed width.",
+        "instructions": "The starter `.card` uses `width: 220px` and `margin: 20px auto` to stay centered. Try changing its width and margins in `styles.css`!",
         "starterHtml": "<div class=\"card\">Centered Box</div>",
         "starterCss": ".card {\n  width: 220px;\n  margin: 20px auto;\n  padding: 14px;\n  background: #d7eeea;\n  border: 2px solid #1f1d1a;\n}",
         "exercises": [
-          "Change margin: 24px auto on .panel to margin-inline: auto.",
-          "Adjust top and bottom margins on two stacked boxes to observe margin collapse.",
-          "Shrink width below parent width so horizontal auto centering becomes visible."
+          "[CSS] Change `margin: 20px auto;` to `margin: 20px 0;` on `.card` and see it snap straight to the left edge.",
+          "[CSS] Restore `margin: 20px auto;` and resize the preview (`375px` vs `Full`) to watch it stay centered.",
+          "[HTML] Add a second `<div class=\"card\">Second Box</div>` in `index.html` and see the shared gap between them."
         ]
       },
       "cheatsheet": [
@@ -1097,8 +1097,8 @@
       ],
       "challenge": {
         "title": "Centre a box and fix a gap",
-        "prompt": "Center .card horizontally (with width: 200px and auto left/right margin) and give it margin-top: 24px.",
-        "hint": "Use width: 200px; and margin: 24px auto; on .card.",
+        "prompt": "In `styles.css`, keep `.card` at `width: 200px`, center it horizontally with `auto` left/right margins, and give it `margin-top: 24px`.",
+        "hint": "In `.card`, write `width: 200px;` and `margin: 24px auto;` (or `margin-left: auto; margin-right: auto; margin-top: 24px;`).",
         "starterHtml": "<div class=\"card\">Center Me</div>",
         "starterCss": ".card {\n  width: 200px;\n  padding: 14px;\n  background: #fde6dd;\n  border: 2px solid #1f1d1a;\n}",
         "solutionHtml": "<div class=\"card\">Center Me</div>",
@@ -1106,7 +1106,7 @@
         "checks": [
           {
             "id": "chk-mtop",
-            "label": ".card has margin-top: 24px",
+            "label": "[CSS] Set `.card` `margin-top: 24px` in `styles.css`",
             "type": "computed",
             "selector": ".card",
             "property": "margin-top",
@@ -1114,7 +1114,7 @@
           },
           {
             "id": "chk-center",
-            "label": "Left and right margins are equal and > 0px",
+            "label": "[CSS] Make left and right margins equal using `auto` so `.card` centers",
             "type": "computedMatch",
             "selectorA": ".card",
             "propertyA": "margin-left",
@@ -1123,7 +1123,7 @@
           },
           {
             "id": "chk-mleft",
-            "label": "margin-left is greater than 0px",
+            "label": "[CSS] Verify `margin-left` is greater than `0px` (centered)",
             "type": "computed",
             "selector": ".card",
             "property": "margin-left",
