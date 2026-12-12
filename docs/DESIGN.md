@@ -1,8 +1,8 @@
 # Design System
 
 ## Source of design
-- **Desktop & Tablet:** Directly modeled after `https://well-structured-queries.vercel.app/` (warm paper-and-ink workspace, 3-zone pan/zoom visual canvas, step timeline, 360px 3-card sidebar, Light & Dark themes).
-- **Mobile (`< 768px`):** Custom responsive adaptation designed to fix cramped/unusable mobile ergonomics on the reference layout while leaving desktop and tablet layouts untouched.
+- **Desktop & Tablet:** Editorial paper-and-ink workspace (warm light/dark surfaces, 3-zone pan/zoom visual canvas, step timeline, 360px 3-card sidebar).
+- **Mobile (`< 768px`):** Custom responsive adaptation designed for comfortable touch ergonomics on phones while leaving desktop and tablet layouts untouched.
 
 ## Style
 Editorial technical workspace — tactile paper surfaces, crisp `1.5px` diagram edges, monospace data/code pills, warm terracotta coral & teal accents, subtle drafting-grid canvas.
@@ -51,7 +51,7 @@ Editorial technical workspace — tactile paper surfaces, crisp `1.5px` diagram 
 
 ### 1. Desktop (`>= 1024px`) — Reference Parity
 - `100dvh` fixed grid shell (`padding: 0 14px 14px`, `gap: 0 14px`).
-- **Row 1 (`60px`):** Logo mark + **"Well-Structured `Styles`"** wordmark | Center pill tabs (`Learn` active + icon tabs) | Right controls (`Ctrl K` search button, Theme toggle).
+- **Row 1 (`60px`):** **𝓛ogic𝓛ader** logo | Center pill tabs (`Learn`, `Practice`, `Challenge`) | Right controls (`Ctrl K` search button, Theme toggle).
 - **Row 2 (`1fr 360px`):**
   - Left/Center `main.center` (`14px` radius): Interactive pan/zoom 3-zone Canvas (Course pill top-left, Legend top-right, HUD bottom-right) + `49px` Step Timeline bar at bottom.
   - Right `aside.right` (`360px` scrollable stack): Step Narrative card, Computed Styles / Box Inspector card, HTML & CSS Code card with **"Render order"** bar (`Parse HTML > Parse CSS > Cascade > Layout > Paint`).

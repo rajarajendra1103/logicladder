@@ -16,9 +16,9 @@ describe('Safe localStorage helpers', () => {
   });
 
   it('defaults safely on empty or corrupted storage', () => {
-    window.localStorage.setItem('wss.theme', 'invalid-theme');
-    window.localStorage.setItem('wss.completedLessons', '{bad json');
-    window.localStorage.setItem('wss.recentLessons', '["not-an-object"]');
+    window.localStorage.setItem('logicladder.theme', 'invalid-theme');
+    window.localStorage.setItem('logicladder.completedLessons', '{bad json');
+    window.localStorage.setItem('logicladder.recentLessons', '["not-an-object"]');
 
     expect(loadTheme()).toBe('light');
     expect(loadCompletedLessons()).toEqual([]);

@@ -706,7 +706,7 @@
       ],
       "practice": {
         "instructions": "The starter `.banner` shows `<strong>`, `<abbr>` tooltip, `<time>`, `<mark>`, `<em>`, `<data>`, and `<small>`. Hover `HTML` and try editing these text tags!",
-        "starterHtml": "<div class=\"banner\">\n  <p><strong>Limited Offer:</strong> <abbr title=\"HyperText Markup Language\">HTML</abbr> Course ends <time datetime=\"2026-05-01\">May 1</time> — now <mark><data value=\"29\">$29</data></mark> <em>today</em>.</p>\n  <p>Formula: H<sub>2</sub>O &middot; 10<sup>2</sup> &middot; well-structured<wbr>-styles.dev</p>\n  <small>*Online access only.</small>\n</div>",
+        "starterHtml": "<div class=\"banner\">\n  <p><strong>Limited Offer:</strong> <abbr title=\"HyperText Markup Language\">HTML</abbr> Course ends <time datetime=\"2026-05-01\">May 1</time> — now <mark><data value=\"29\">$29</data></mark> <em>today</em>.</p>\n  <p>Formula: H<sub>2</sub>O &middot; 10<sup>2</sup> &middot; logicladder<wbr>-learning.dev</p>\n  <small>*Online access only.</small>\n</div>",
         "starterCss": ".banner { border: 1.5px solid #1f1d1a; padding: 12px; border-radius: 10px; }\nmark { background: #fbeecf; padding: 1px 4px; border-radius: 4px; }",
         "exercises": [
           "[HTML] Wrap another word inside `<p>` with `<mark>...</mark>` to highlight it with the soft yellow marker.",

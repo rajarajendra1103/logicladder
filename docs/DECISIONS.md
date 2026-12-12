@@ -20,7 +20,7 @@
 - **Status:** accepted
 
 ## ADR-003: Desktop/Tablet Parity + Dedicated Mobile Layout
-- **Decision:** Keep desktop (`>= 1024px`) and tablet (`768px–1023px`) layout faithful to the `well-structured-queries.vercel.app` two-column `100dvh` workspace, while isolating a redesigned touch-friendly layout inside `@media (max-width: 767px)`.
+- **Decision:** Keep desktop (`>= 1024px`) and tablet (`768px–1023px`) as a two-column `100dvh` workspace, while isolating a redesigned touch-friendly layout inside `@media (max-width: 767px)`.
 - **Options considered:**
   - Option A: Shrink desktop two-column `100dvh` layout proportionally onto mobile
   - Option B: Dedicated mobile vertical/segmented layout isolated behind `< 768px` breakpoint

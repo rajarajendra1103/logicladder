@@ -1,9 +1,9 @@
 import type { ThemeMode } from '../data/types';
 
-const THEME_KEY = 'wss.theme';
-const COMPLETED_KEY = 'wss.completedLessons';
-const COMPLETED_CHALLENGES_KEY = 'wss.completedChallenges';
-const RECENT_KEY = 'wss.recentLessons';
+const THEME_KEY = 'logicladder.theme';
+const COMPLETED_KEY = 'logicladder.completedLessons';
+const COMPLETED_CHALLENGES_KEY = 'logicladder.completedChallenges';
+const RECENT_KEY = 'logicladder.recentLessons';
 const PROFILE_KEY = 'logicladder.profile';
 const BOOKMARKS_KEY = 'logicladder.bookmarks';
 const NOTES_KEY = 'logicladder.notes';

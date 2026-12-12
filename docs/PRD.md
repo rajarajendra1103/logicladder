@@ -1,7 +1,7 @@
 # Product Requirements Document (PRD)
 
 ## Product
-Well-Structured Markup & Styles — Interactive Visual HTML & CSS Learning Platform
+𝓛ogic𝓛ader — Interactive Visual HTML & CSS Learning Platform
 
 ## Problem
 Beginners learning HTML and CSS often memorize tags and properties in isolation without seeing how HTML structure, browser layout calculations (DOM tree, Box Model, specificity, Flexbox axes, Grid tracks), and the final rendered webpage connect step-by-step. Existing interactive tools either feel like cluttered text editors or break down on mobile screens.
